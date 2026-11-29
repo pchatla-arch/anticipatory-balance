@@ -11,7 +11,7 @@ set -u
 ROOT=${ROOT:?set ROOT}
 HEURISTIC=${HEURISTIC:?set HEURISTIC to the frozen heuristic.json (d756c37)}
 CEILING_MIN=${CEILING_MIN:-135}
-SEEDS=${SEEDS:-"11 12 13 14 15"}
+SEEDS=${SEEDS:-"11 12 13 14 15 16 17 18"}   # 11-15 committed; 16-18 only while the ceiling allows
 ARMS="A0_none_g1.00:none:1.0 A1_none_g0.70:none:0.70 A2_gate_g0.70:heuristic_gate:0.70 A3_none_g0.55:none:0.55 A4_gate_g0.55:heuristic_gate:0.55"
 mkdir -p "$ROOT"
 SHA=$(git rev-parse HEAD)

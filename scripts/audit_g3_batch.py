@@ -83,6 +83,20 @@ def audit_run(root: Path, name: str, arm: dict, seed: int, reg: dict):
         "elapsed_wall_s": status.get("elapsed_wall_s"),
     })
     win = [t for t in ticks if onset <= t["tick"] < ret]
+    # path length ratio and clearance (evaluation only) from the logged pose and the stride-5 frames
+    xy = [(float(t["x"]), float(t["y"])) for t in ticks if "x" in t]
+    path_len = sum(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5 for a, b in zip(xy, xy[1:]))
+    straight = ((5.0 - xy[0][0]) ** 2 + (0.0 - xy[0][1]) ** 2) ** 0.5 if xy else None
+    out["path_length_m"] = path_len
+    out["path_length_ratio"] = (path_len / straight) if straight else None
+    frames_path = d / "frames.jsonl"
+    if frames_path.is_file():
+        frames = [json.loads(l) for l in frames_path.read_text().splitlines() if l.strip()]
+        dist = [float(f["ground_truth_distance_evaluation_only"]) for f in frames if "ground_truth_distance_evaluation_only" in f]
+        out["min_clearance_m_evaluation_only"] = (min(dist) - 0.30) if dist else None
+        est_err = [((f["estimated_xy"][0] - 2.8) ** 2 + (f["estimated_xy"][1] - 0.0) ** 2) ** 0.5
+                   for f in frames if f.get("estimated_xy")]
+        out["obstacle_estimate_error_m_mean"] = (sum(est_err) / len(est_err)) if est_err else None
     by_reason = {}
     for t in win:
         r = t.get("navigator_reason", "?")
@@ -103,6 +117,8 @@ def audit_run(root: Path, name: str, arm: dict, seed: int, reg: dict):
         healthy = [t for t in ticks if t["tick"] < onset or t["tick"] >= ret]
         out["spurious_offset_leg_mean_abs_rad"] = (
             sum(float(t["effective_offset_leg_mean_abs_rad"]) for t in healthy) / len(healthy) if healthy else None)
+        out["adaptation_latency_ticks"] = next(
+            (t["tick"] - onset for t in win if float(t["effective_offset_max_abs_rad"]) > WITHDRAWN_RAD), None)
         after = [t for t in ticks if t["tick"] >= ret]
         wd = next((t["tick"] - ret for t in after if float(t["effective_offset_max_abs_rad"]) < WITHDRAWN_RAD), None)
         out["withdrawal_ticks_after_return"] = wd if after else None

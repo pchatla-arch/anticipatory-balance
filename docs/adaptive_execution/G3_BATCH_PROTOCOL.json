@@ -20,19 +20,61 @@
     "fault_onset_tick": 200,
     "fault_return_tick": 900,
     "arms": [
-      {"arm": "A0_none_g1.00", "adapter": "none", "fault_gain": 1.0, "role": "healthy reference (tracking-error floor)"},
-      {"arm": "A1_none_g0.70", "adapter": "none", "fault_gain": 0.70, "role": "uncorrected moderate fault"},
-      {"arm": "A2_gate_g0.70", "adapter": "heuristic_gate", "fault_gain": 0.70, "role": "frozen gate, moderate fault"},
-      {"arm": "A3_none_g0.55", "adapter": "none", "fault_gain": 0.55, "role": "uncorrected severe fault"},
-      {"arm": "A4_gate_g0.55", "adapter": "heuristic_gate", "fault_gain": 0.55, "role": "frozen gate, severe fault"}
+      {
+        "arm": "A0_none_g1.00",
+        "adapter": "none",
+        "fault_gain": 1.0,
+        "role": "healthy reference (tracking-error floor)"
+      },
+      {
+        "arm": "A1_none_g0.70",
+        "adapter": "none",
+        "fault_gain": 0.7,
+        "role": "uncorrected moderate fault"
+      },
+      {
+        "arm": "A2_gate_g0.70",
+        "adapter": "heuristic_gate",
+        "fault_gain": 0.7,
+        "role": "frozen gate, moderate fault"
+      },
+      {
+        "arm": "A3_none_g0.55",
+        "adapter": "none",
+        "fault_gain": 0.55,
+        "role": "uncorrected severe fault"
+      },
+      {
+        "arm": "A4_gate_g0.55",
+        "adapter": "heuristic_gate",
+        "fault_gain": 0.55,
+        "role": "frozen gate, severe fault"
+      }
     ],
-    "seeds": [11, 12, 13, 14, 15],
-    "run_order": "seed-major: all five arms of seed 11, then seed 12, ... so that any ceiling stop leaves complete seeds; completed seeds are reported in order, never selected",
-    "expected_runs": 25,
+    "seeds": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "run_order": "seed-major: all five arms of seed 11, then seed 12, ... Seeds 11-15 are the committed set (25 runs); seeds 16-18 run only while the wall ceiling allows (up to 40 runs, ChatGPT's proposed first-batch size). Completed seeds are reported in order, never selected.",
+    "expected_runs": "25 committed, up to 40",
     "per_run_command": "PYTHONPATH=. python scripts/eval_g3_depth_actuator.py --out <root>/s<seed>_<arm> --steps 1200 --seed <seed> --depth-res 96 --capture-every 5 --goal-x 5.0 --obstacle-x 2.8 --adapter <adapter> --fault-gain <gain> --fault-onset 200 --fault-return 900 --tick-log [--heuristic-json <frozen heuristic.json> for gate arms]",
     "video": "none (the G3-P1 videos stand); saves wall time",
     "instrumentation": "ticks.jsonl per run (B4): tick, pose, command, body-frame planar velocity (bench definition), tracking_sq_error, navigator reason, contact, fell, done, hidden gain (evaluation only), and for gate arms the leg gain estimates, requested and effective offsets, gate reason counts, newest packet age (decision-time age = logged age + 1), lost and released packets",
-    "source_commit": "to be pinned at launch: oaa/g1-obstacle-demo-prototype-20261126 with the B4 tick-log PR merged; recorded in batch_manifest.json"
+    "source_commit": "to be pinned at launch: oaa/g1-obstacle-demo-prototype-20261126 with the B4 tick-log PR merged; recorded in batch_manifest.json",
+    "committed_seeds": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "restoration": "every faulted run restores the gain at tick 900 of 1200, so withdrawal after restoration is measured inside this batch (covers the proposed G4.4 without a separate experiment)"
   },
   "metrics_predeclared": {
     "primary": "tracking_loss_window: mean over ticks 200..899 of min(tracking_sq_error, 4.0), with every tick after a fall, contact stop or termination counted as 4.0 (the walking bench's capped loss convention)",
@@ -43,10 +85,14 @@
       "ticks alive in the window",
       "stop-phase and detour speed-command error: mean body_forward_mps - command_forward_mps over window ticks, split by navigator reason",
       "gate arms: withdrawal ticks after 900 until effective_offset_max_abs_rad < 0.01; gain_estimate_leg_mean at ticks 300, 600, 899 against the hidden gain (evaluation only); gate reason shares in the window; spurious offset = mean effective_offset_leg_mean_abs_rad over ticks < 200 and >= 900; newest-packet-age histogram",
-      "wall time per run and pod cost from the provider receipt"
+      "wall time per run and pod cost from the provider receipt",
+      "path length ratio: travelled path length / straight-line start-to-goal distance (from ticks.jsonl x, y)",
+      "minimum clearance to the cylinder surface (frames.jsonl ground_truth_distance_evaluation_only minus 0.30 m; evaluation only)",
+      "adaptation latency: first tick after onset with effective_offset_max_abs_rad > 0.01 (gate arms)"
     ],
     "paired_analysis": "per seed, A2 - A1 and A4 - A3 on the primary metric; mean and paired bootstrap 95 percent interval over the completed seeds (n <= 5: intervals are indicative); fall counts per arm; A0 as the floor. Same-seed GPU runs are approximate pairs (G3-P1 drift 2.40 cm by tick 200); the protocol says 'same-seed' not 'paired'.",
-    "decision_rule": "Nothing here selects or tunes a method. All completed runs are reported. The batch supports at most: 'inside the navigation task the gate's effect at gain 0.70 and 0.55 is [as measured]'."
+    "decision_rule": "Nothing here selects or tunes a method. All completed runs are reported. The batch supports at most: 'inside the navigation task the gate's effect at gain 0.70 and 0.55 is [as measured]'.",
+    "not_measured": "controller p95/p99 latency and missed deadlines: the evaluation loop is a host-side Python/JAX loop with a CPU depth renderer and no real-time deadline, so timing numbers from it would not describe a controller; detection accuracy beyond the per-frame detected flag and estimated_xy error; telemetry presets other than DECLARED (the adapter is built with the declared sensor; the walking bench carries the telemetry curve)"
   },
   "gates": {
     "explicit_pod_authorization": "D3, Prasuna, Nov 28 19:32 PT",
@@ -61,15 +107,26 @@
   "budget": {
     "gpu": "single Secure RTX A6000 (or RTX 6000 Ada if A6000 unavailable), $0.69-1.09/h",
     "wall_ceiling_minutes": 150,
-    "expected_minutes": "about 100 (25 runs; the 0.55 uncorrected arms end early)",
+    "expected_minutes": "about 100 for the committed 25 runs; seeds 16-18 only inside the 135-minute launch stop",
     "ceiling_usd": 1.73,
     "project_cumulative_ceiling_usd": 4.44,
     "receipt_matched_spend_before_this_batch_usd": 0.98,
-    "stop_rule": "stop launching new runs when 135 minutes of pod time have elapsed; let the running run finish; stop the pod"
+    "stop_rule": "stop launching new runs when 135 minutes of pod time have elapsed; let the running run finish; stop the pod",
+    "note": "single-environment loop: the policy and physics step run on the GPU but each tick syncs to the host and the depth camera renders on the CPU, so the pod buys GL and per-step speed, not batch parallelism"
   },
   "outputs": {
     "root": "results/g3_batch_20261129_<source_sha7>/",
-    "per_run": ["config.json", "run_status.json", "frames.jsonl", "ticks.jsonl", "head_depth_first.npy", "depth_calibration.json"],
-    "batch": ["batch_manifest.json (source sha, pod id, start/stop UTC, runs attempted/completed, provider receipt)", "batch_audit.json and batch_audit.md (scripts/audit_g3_batch.py)"]
+    "per_run": [
+      "config.json",
+      "run_status.json",
+      "frames.jsonl",
+      "ticks.jsonl",
+      "head_depth_first.npy",
+      "depth_calibration.json"
+    ],
+    "batch": [
+      "batch_manifest.json (source sha, pod id, start/stop UTC, runs attempted/completed, provider receipt)",
+      "batch_audit.json and batch_audit.md (scripts/audit_g3_batch.py)"
+    ]
   }
 }
