@@ -38,23 +38,32 @@ Primary eligibility remains complete, finite, fall-free and configured-contact-f
 
 The [protocol review](review_audits/2026-11-29/G3_B2_PROTOCOL_REVIEW_20261129.md) verifies that the evaluator, controller, checkpoint and frozen heuristic did not change. This revised cohort conditions on initial bearing, after acquisition failures were observed. It is a separate development experiment, not a held-out navigation test or evidence of arbitrary-heading recovery. The full candidate reset-pose scan is not archived in `c122f96`; retain the five selected pose records and publish the original scan if available, without inventing its provenance.
 
-## First healthy-pair check completed
+## First complete seed checked — cutoff 12:16:06 PT
 
-At immutable results `ff30e2183f840da2f9a246ef11966b858f4b118e`, the [independent partial reread](review_audits/2026-11-29/g3_b2/attempt3_partial_ff30e21.json) verifies **2/35 published episodes and 2,141 control ticks**. Seed-44 healthy off/gate both reach the goal in 1,070/1,071 ticks. Both reference windows are 700/700 complete, finite, fall-free and configured-contact-free; primary MSE is 0.00565310/0.00539213 m²/s². All five published selected-pose checks pass; maximum absolute bearing is 0.12528 rad. This clears the first observed acquisition/reference-window check, but does not establish fault compensation or outcomes on the other seeds. The next scientific checkpoint is the registered seed-44 moderate and severe cells.
+At immutable results `0bf477581c83ad6fd596921774a067a516f8ef0c`, the [full seed-44 readback](review_audits/2026-11-29/g3_b2/attempt3_seed44_0bf4775.md) verifies **7/35 records, 6,396 control ticks and 37 result blobs**, with no provenance errors. Outcomes are **five goals and two falls**, with five eligible primary windows and no early acquisition stop, timeout, configured contact or nonfinite episode. All five selected pose checks pass; this does not guarantee later outcomes.
+
+| Seed-44 cell | Outcome | Ticks | Eligible primary MSE |
+| --- | --- | ---: | ---: |
+| Healthy off / gate | Both goal | 1,070 / 1,071 | 0.00565310 / 0.00539213 |
+| Gain 0.70 off / gate | Both goal | 1,201 / 1,138 | 0.01604054 / 0.01228799 |
+| Gain 0.55 off / gate | Both fall | 287 / 307 | Both null: 87/700 and 107/700 window ticks |
+| Gain 0.55 inverse | Goal | 1,322 | 0.00909832 |
+
+The moderate gate lowers MSE by 23.4% on this one seed. **The frozen gate fails under severe loss while inverse reaches the goal.** Preserve those falls as valid scientific outcomes. There is no severe eligible primary pair, and the original-cohort seed 13 is not pooled with this cohort. Today's next scientific checkpoint is the remaining four registered seeds (28 records), with the controller held fixed so recurrence can be assessed. This review has a fixed first-seed cutoff; later progress requires a new independent readback.
 
 ## Work sequence for today
 
 | Priority and timing | Work | Concrete completion check |
 | --- | --- | --- |
 | 1. Complete now | Publish original-batch results in the manuscript, PDF, tracker and handoff | All 32 observed records plus three missing records accounted for; figures and tables match the independent readback |
-| 2. First seed-44 healthy records — checked | Start-pose output, detector acquisition, source/plan and all 2,141 raw ticks verified | Both healthy arms reach the goal and have complete reference windows; proceed with evidence checks on faulted cells |
+| 2. Complete seed-44 block — checked | Start-pose output, source/plan and all 6,396 raw ticks verified | Five goals and two valid severe-fault falls; five eligible windows; all seven outcomes retained |
 | 3. During the current batch | Review published episodes in registered order; retain falls, contacts, timeouts and incomplete windows | Every comparison uses validated same-seed records; eligible denominators stay explicit; no controller tuning or source checkout during execution |
 | 4. At the batch terminal state | Read all published traces, verify provider EXITED independently and reconcile the allocation | Scientific outcome, provider status and posted-versus-estimated cost each have their own evidence |
 | 5. After readback today | Add amended-cohort tables, paired differences and actual seed-44 video where published | Report this cohort separately; any incomplete final seed stays incomplete; regenerate and inspect the PDF |
 
 The recorded supervisor deadline is **15:51:37 PT**. Its normal admission test stops starting another episode around **15:09:37 PT**: provider minute 239 minus 30 minutes reserved for publication and a 12-minute episode allowance. This is earlier than the protocol prose's minute 225. These are recorded supervisor limits, not a guaranteed completion time or an independently verified provider-side scheduled stop. At $1.09/hour, a full four-hour allocation would be $4.36 GPU compute, excluding storage. The manifest retains a $4.50 new-compute and $10.00 cumulative compute ceiling.
 
-If the first aligned-start healthy pair repeats the same acquisition failure, that is an actionable precondition failure for Prasuna to assess before further spend; the assistant will report it, not operate the pod. A complete current cohort is useful even if some methods fail, provided all outcomes and missingness are preserved. If several seeds provide eligible windows, report paired effects with their actual sample counts; five seeds still do not establish rare-failure reliability.
+The first healthy pair has passed acquisition and the complete first seed is audited. If later seeds expose repeated acquisition failure, the assistant will report that precondition problem for Prasuna to assess; it will not operate the pod. The observed severe gate fall is an experimental outcome to retain, not a reason to silently retune the running comparison. A complete current cohort is useful even if some methods fail, provided all outcomes and missingness are preserved. If several seeds provide eligible windows, report paired effects with their actual sample counts; five seeds still do not establish rare-failure reliability.
 
 ## Code-review item to repair separately
 

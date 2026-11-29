@@ -1,0 +1,92 @@
+{
+  "results_revision": "0bf477581c83ad6fd596921774a067a516f8ef0c",
+  "commit_time_utc": "2026-11-29T20:16:06Z",
+  "run_path": "results/g3_b2_20261129T195331Z_2da9b7",
+  "runtime_source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+  "plan_sha256": "b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56",
+  "expected_episodes": 35,
+  "published_episodes": 7,
+  "unpublished_scheduled_episodes": 28,
+  "control_ticks_read": 6396,
+  "eligible_primaries": 5,
+  "outcome_counts": {
+    "goal": 5,
+    "fall": 2
+  },
+  "configured_contact_ticks": 0,
+  "nonfinite_ticks": 0,
+  "errors": [],
+  "eligible_pairs": [
+    {
+      "comparison": "healthy_gate_minus_none",
+      "eligible_pairs": 1,
+      "first_mse_m2_s2": 0.005392126083632632,
+      "reference_mse_m2_s2": 0.005653104926081508,
+      "difference_m2_s2": -0.00026097884244887654,
+      "relative_change_percent": -4.616557553085715
+    },
+    {
+      "comparison": "moderate_gate_minus_none",
+      "eligible_pairs": 1,
+      "first_mse_m2_s2": 0.012287987774070856,
+      "reference_mse_m2_s2": 0.0160405371571788,
+      "difference_m2_s2": -0.003752549383107942,
+      "relative_change_percent": -23.39416284091535
+    }
+  ],
+  "severe_primary_pairs": {
+    "gate_minus_none": 0,
+    "inverse_minus_none": 0,
+    "reason": "Both no-correction and gate windows terminate in falls before tick900; no severe primary comparison is eligible."
+  },
+  "previous_healthy_trace_hashes": [
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_healthy_none/control_trace.jsonl",
+      "git_blob_sha": "ccb59f72a1a5da8172c6e41563be58d4a48ccea1",
+      "sha256": "a4925c5bcdedd571a614e2badb2a0210918565958b26cffe60bdc72114b3ded7",
+      "unchanged": true
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_healthy_gate/control_trace.jsonl",
+      "git_blob_sha": "a4f9bdf8f5151c4a3fda2b8a0076ecc303d6f86f",
+      "sha256": "3f9f9e601c912edc73042aebbcc1f2698ff8c27d97af37db3b879ac64553e836",
+      "unchanged": true
+    }
+  ],
+  "all_consumed_result_blobs": 37,
+  "new_control_trace_hashes": [
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_moderate_none/control_trace.jsonl",
+      "git_blob_sha": "8f7ad6795de38d55f1b7051382620f53739a32d1",
+      "sha256": "37b6be6a212eed9475efb73965409d1e97c48485c7984f5e391eafe63cf308cb",
+      "bytes": 7975594
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_moderate_gate/control_trace.jsonl",
+      "git_blob_sha": "0b48d617cb606514e2b14a51d84561a83669852d",
+      "sha256": "98e8c46caf588c28bfe58a4b112516997c5ff4ac6774818074f498d92fc1450c",
+      "bytes": 7768619
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_severe_none/control_trace.jsonl",
+      "git_blob_sha": "6c67d6bbc7e901046cd9bc831f84d4d82931a137",
+      "sha256": "c314ccac226b31844805500f7abdd913609cae4c9ff7b06f53c3b757084db7d3",
+      "bytes": 1881617
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_severe_gate/control_trace.jsonl",
+      "git_blob_sha": "6e8bf4980ea1ba46e2f029306626078c4da2e28c",
+      "sha256": "b5f8bea8dce3771deefe45a5321cead65a974e0a120842a3b3ce29134defd320",
+      "bytes": 2039002
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_severe_inverse/control_trace.jsonl",
+      "git_blob_sha": "fadd6bdfc8f6437ab714596aafbfd9de1cb37d57",
+      "sha256": "9ad339c5b69d270d9f99db77f720a97497ad91f34133e4a8608248a2c69a2c44",
+      "bytes": 11456539
+    }
+  ],
+  "readback_json_sha256": "ea65c57add15d790fa02e06424acb00953e5dcdc98f27ded810c8a9346c59c45",
+  "readback_csv_sha256": "9389dd74a72bd01384d7d4eb4f8e8f9fb8e76b1945f88c7c0679b790cd36c10f",
+  "scope": "Complete first-seed block only; n=1 independent scenario per cell. Fixed review cutoff. No later snapshots, confidence interval, or population claim."
+}
