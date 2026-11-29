@@ -1,0 +1,36 @@
+{
+  "revision": "9dad80e2897c86fce584ee9811701fd6e7f2ad9a",
+  "source": "b1270707e951c903be8a5f9e66dfdf85139dc4c6",
+  "checks": [
+    {
+      "id": "s14_healthy_none",
+      "config_blob": "f706b5a3c8c438baf910e2949a64008c58a98b8b",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    },
+    {
+      "id": "s14_healthy_gate",
+      "config_blob": "ab285d30f917aba1bff8888a522aa83db68ac022",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    },
+    {
+      "id": "s14_moderate_none",
+      "config_blob": "e07a77fb19123ed0cfcf15bd7507e3a90e4e62da",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    },
+    {
+      "id": "s14_moderate_gate",
+      "config_blob": "59d401725b74480694eb465bd6a43a3643cea904",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    },
+    {
+      "id": "s14_severe_none",
+      "config_blob": "6f90cf86c469a76a42cb2ecdeae98068530bb4fe",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    }
+  ]
+}
