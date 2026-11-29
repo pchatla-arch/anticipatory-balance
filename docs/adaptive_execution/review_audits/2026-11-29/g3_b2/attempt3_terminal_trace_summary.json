@@ -643,5 +643,175 @@
       ]
     }
   ],
-  "limitations": "Seed 44 independently read at prior revision, unchanged according to comparison; other 28 traces read and Git SHA1 verified at terminal revision. Raw per-episode config/manifest validation for later seeds pending; current run's published audit provides these metadata. No population CI or pooling with original cohort."
+  "limitations": "Seed 44 locally audited at prior immutable revision, unchanged per compare. Other 28 full traces independently read, Git SHA1 verified and numeric/status checks compared to published audit; raw configs and manifests also checked against the registered source/plan. Independent local Python script could not run in this session because GitHub DNS is unavailable in the local container; connector-side equivalent used. Direct per-episode raw run_status readback and video decode not repeated for later seeds. No population CI or pooling with original cohort.",
+  "raw_config_manifest_checks": [
+    {
+      "id": "s60_healthy_none",
+      "config_sha": "466db13f19e97d5490099468a1fae4747fac7502",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s60_healthy_gate",
+      "config_sha": "582e0653e67cef11223da798176397f1cd9d4484",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s60_moderate_none",
+      "config_sha": "53305e1a20f540fcd890173d1277ee1012fc5ed1",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s60_moderate_gate",
+      "config_sha": "fb024b0247b07c30e97a550375eb77352df62665",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s60_severe_none",
+      "config_sha": "417e6f85f9c2a0fec541adf3a302c8c37bcc4110",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s60_severe_gate",
+      "config_sha": "341e5f3f4360b6d2f3bb05bc5aa77d68fd5e3cf1",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s60_severe_inverse",
+      "config_sha": "b85f7763d5b8a377b7cdfa80159f792ebdbd950e",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s95_healthy_none",
+      "config_sha": "8fcea4e1ac4510686a708ff94764b1cd7b1726fa",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s95_healthy_gate",
+      "config_sha": "c8d757ce5b66448b1e811b7cf8fa7c5b4b469e4b",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s95_moderate_none",
+      "config_sha": "7ef0d0f1b297fadca843e5555b8c8ccad78f6edd",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s95_moderate_gate",
+      "config_sha": "5c5726e9eed9035b14c79f6119e19d1a262d6d35",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s95_severe_none",
+      "config_sha": "7ca46f4c31379fb055e7eab845b9f02302e6b464",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s95_severe_gate",
+      "config_sha": "c0b702e26d03fce3358b08917bc98becaa709c82",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s95_severe_inverse",
+      "config_sha": "9e3314b7e88dcb019c027490d4b68977dce54a95",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s104_healthy_none",
+      "config_sha": "aa771dd79f29fd60b468ffb14c2c8cdd37280df1",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s104_healthy_gate",
+      "config_sha": "ff429a5b275cd23e04585235fe3d5013996e9880",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s104_moderate_none",
+      "config_sha": "f1e23625e98578b4079c2722aef07d03b4419b5d",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s104_moderate_gate",
+      "config_sha": "a007bad3762175ec38d5a801dbe1dec248eea8d2",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s104_severe_none",
+      "config_sha": "8ac2b58aa8471d71a7bfa40fa4e03d323ac2568a",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s104_severe_gate",
+      "config_sha": "4062996865faccf971931542b5efe6c3a7cfb428",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s104_severe_inverse",
+      "config_sha": "76f4d9bae4861efea2b5315b76c54dae93d63697",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s125_healthy_none",
+      "config_sha": "177b405e3082cf9f5285e3782fad2f2d1a956cd9",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s125_healthy_gate",
+      "config_sha": "49ea8f04c5a03a18fe3d7b06b89311c0c0a42148",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s125_moderate_none",
+      "config_sha": "21e0f9ca6d5cf91ab8fb655dae2297cd2303926b",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s125_moderate_gate",
+      "config_sha": "1dc45c94e7b6ea043f04925261573e0b2c45d778",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s125_severe_none",
+      "config_sha": "0d266d66dd91daacadb5ee56fd77f84f4add92c1",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s125_severe_gate",
+      "config_sha": "86a5d3f0aaf527cec549a8afd3e8dda0783f3a11",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    },
+    {
+      "id": "s125_severe_inverse",
+      "config_sha": "5973172359ed214c9e2b02929be2b4f1a3a07c22",
+      "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    }
+  ]
 }
