@@ -31,6 +31,13 @@ import subprocess
 import sys
 import time
 
+# Direct CLI execution sets sys.path to scripts/, including from an unrelated
+# working directory. Keep the lightweight evidence helpers importable before
+# argparse handles --help; simulator imports stay deferred until execution.
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from foresight.adaptive.navigation_evidence import (
     SCHEMA_VERSION, TERM_REASON_MAPPING, append_record, checkpoint_digest,
     finite_fields, json_value, post_step_outcome, source_ages, write_json,
@@ -251,8 +258,14 @@ def main(argv=None):
             "telemetry": S.summarize(adapter.telemetry),
             "resolved_rls": adapter.rls_config._asdict(),
             "resolved_heuristic": adapter.heuristic_config._asdict(),
-            "runtime": {"python": sys.version.split()[0], "jax": jax.__version__,
-                        "mujoco": mujoco.__version__, "devices": status["hardware"]},
+            "runtime": {
+                "python": sys.version.split()[0], "jax": jax.__version__,
+                "mujoco": mujoco.__version__, "devices": status["hardware"],
+                "jax_enable_x64": bool(jax.config.jax_enable_x64),
+                "jax_default_matmul_precision": jax.config.jax_default_matmul_precision,
+                "MUJOCO_GL": os.environ.get("MUJOCO_GL"),
+                "XLA_PYTHON_CLIENT_PREALLOCATE": os.environ.get("XLA_PYTHON_CLIENT_PREALLOCATE"),
+            },
             "information_boundary": "True obstacle pose/gain/onset/return only in environment injection and evaluator logs; practical decisions consume causal telemetry and rendered depth",
         }
         write_json(args.out / "episode_manifest.json", manifest)

@@ -2,7 +2,7 @@
   "kind": "CPU_ENGINEERING_READINESS_NOT_GPU_PHYSICS",
   "source_parent": "98b55e65bf806ec150c1a4078f347669e85c3642",
   "date_pacific": "2026-11-28",
-  "tests": 111,
+  "tests": 112,
   "failures": 0,
   "errors": 0,
   "skipped": 0,
@@ -30,5 +30,6 @@
     "test_g3_paired_audit.py"
   ],
   "limits": "Mocked launch lifecycle and CPU array tests. Static physical fixture is not G1 locomotion. New9episode navigation screen not run. No new pod.",
-  "junit_reported_test_total_including_subtests": 120
+  "junit_reported_test_total_including_subtests": 121,
+  "fresh_checkout_cli_regression": "Direct evaluator --help succeeds outside the repository with PYTHONPATH removed; first CI run exposed the now-corrected import path dependency."
 }

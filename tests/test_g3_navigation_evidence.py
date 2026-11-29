@@ -1,6 +1,9 @@
 """Evidence and endpoint contracts; no simulator or GPU is claimed by these tests."""
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -12,6 +15,18 @@ from scripts.eval_g3_depth_actuator import main, parse_args
 
 
 class NavigationEvidenceTests(unittest.TestCase):
+    def test_direct_cli_help_works_without_pythonpath_or_repo_cwd(self):
+        script = Path(__file__).resolve().parents[1] / "scripts" / "eval_g3_depth_actuator.py"
+        environment = dict(os.environ)
+        environment.pop("PYTHONPATH", None)
+        with tempfile.TemporaryDirectory() as directory:
+            result = subprocess.run(
+                [sys.executable, str(script), "--help"], cwd=directory,
+                env=environment, capture_output=True, text=True, timeout=20,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--heuristic-json", result.stdout)
+
     def outcome(self, **changed):
         values = dict(finite=True, cylinder_contact=False, fell=False,
                       parent_done=False, terminated=False,
