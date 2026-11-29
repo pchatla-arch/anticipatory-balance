@@ -1,0 +1,647 @@
+{
+  "revision": "22a0746b40e3ee674ccb2664b15ae7badbcfa913",
+  "source": "c122f96ec179c8bc71775872c3018909b4c57786",
+  "plan_sha256": "b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56",
+  "manifest_unchanged": true,
+  "canonical_plan_field_mismatches": [],
+  "prior_seed44_plan_verification": {
+    "source_revision": "c122f96ec179c8bc71775872c3018909b4c57786",
+    "path": "docs/adaptive_execution/G3_B2_MULTISEED_20261129.json",
+    "declared_sha256": "b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56",
+    "actual_sha256": "b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56",
+    "source_blobs": [
+      {
+        "path": "docs/adaptive_execution/G3_B2_MULTISEED_20261129.json",
+        "git_blob_sha": "bcb9a8cc634e1b4fb141dcb606348018c08bb918",
+        "sha256": "b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56",
+        "bytes": 22639
+      }
+    ]
+  },
+  "ticks": 33856,
+  "eligible": 26,
+  "goals": 26,
+  "falls": 9,
+  "rows": [
+    {
+      "id": "s44_healthy_none",
+      "ticks": 1070,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.005653104926081508,
+      "outcome": "goal",
+      "planar": 0.013714942143755874,
+      "contacts": 0,
+      "nonfinite": 0,
+      "issues": []
+    },
+    {
+      "id": "s44_healthy_gate",
+      "ticks": 1071,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.005392126083632632,
+      "outcome": "goal",
+      "planar": 0.013261277439311058,
+      "contacts": 0,
+      "nonfinite": 0,
+      "issues": []
+    },
+    {
+      "id": "s44_moderate_none",
+      "ticks": 1201,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.0160405371571788,
+      "outcome": "goal",
+      "planar": 0.029036860645684393,
+      "contacts": 0,
+      "nonfinite": 0,
+      "issues": []
+    },
+    {
+      "id": "s44_moderate_gate",
+      "ticks": 1138,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.012287987774070856,
+      "outcome": "goal",
+      "planar": 0.02401429907032367,
+      "contacts": 0,
+      "nonfinite": 0,
+      "issues": []
+    },
+    {
+      "id": "s44_severe_none",
+      "ticks": 287,
+      "window_ticks": 87,
+      "eligible": false,
+      "primary": null,
+      "outcome": "fall",
+      "planar": 3.6944906887795477,
+      "contacts": 0,
+      "nonfinite": 0,
+      "issues": []
+    },
+    {
+      "id": "s44_severe_gate",
+      "ticks": 307,
+      "window_ticks": 107,
+      "eligible": false,
+      "primary": null,
+      "outcome": "fall",
+      "planar": 3.6516098473747283,
+      "contacts": 0,
+      "nonfinite": 0,
+      "issues": []
+    },
+    {
+      "id": "s44_severe_inverse",
+      "ticks": 1322,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.009098315961735331,
+      "outcome": "goal",
+      "planar": 0.024161190915440278,
+      "contacts": 0,
+      "nonfinite": 0,
+      "issues": []
+    },
+    {
+      "id": "s60_healthy_none",
+      "ticks": 1113,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.005997183377457177,
+      "planar": 0.016256004246204294,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "d0b0ffbaf1109c807acd8e8353ce9c171be067bf",
+      "issues": []
+    },
+    {
+      "id": "s60_healthy_gate",
+      "ticks": 1104,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.007004397584245297,
+      "planar": 0.017529734763434852,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "db4f0c2821722268c783ff38622523e000edd07d",
+      "issues": []
+    },
+    {
+      "id": "s60_moderate_none",
+      "ticks": 961,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.01396847294832717,
+      "planar": 0.030046400122030203,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "5fb04294c1bbb353936c978412e6244ca6220af1",
+      "issues": []
+    },
+    {
+      "id": "s60_moderate_gate",
+      "ticks": 1206,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.007226537736886675,
+      "planar": 0.021805983298549,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "eadaa8fec3d644d563c6aa6861d7398ed363aa99",
+      "issues": []
+    },
+    {
+      "id": "s60_severe_none",
+      "ticks": 275,
+      "window_ticks": 75,
+      "eligible": false,
+      "primary": null,
+      "planar": 3.6483248019376946,
+      "outcome": "fall",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "86bf17657e768dd0d56398ae659f57d0cc726109",
+      "issues": []
+    },
+    {
+      "id": "s60_severe_gate",
+      "ticks": 277,
+      "window_ticks": 77,
+      "eligible": false,
+      "primary": null,
+      "planar": 3.6506902993579837,
+      "outcome": "fall",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "b1cb5563659ff7b0c0ae27f570b7d14b274aeb1a",
+      "issues": []
+    },
+    {
+      "id": "s60_severe_inverse",
+      "ticks": 1113,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.010356348874925633,
+      "planar": 0.027503331549803417,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "88251cd24bbbc4f0e88b737d011690d3379e6778",
+      "issues": []
+    },
+    {
+      "id": "s95_healthy_none",
+      "ticks": 1243,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.008447756510574517,
+      "planar": 0.019237492399273224,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "3e7517229c9e64fc094c69e7cdc18524adb2d25e",
+      "issues": []
+    },
+    {
+      "id": "s95_healthy_gate",
+      "ticks": 1221,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.009325255452441781,
+      "planar": 0.01927227028439942,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "817d02135992caf681a6f7eaedb107359c9ebf23",
+      "issues": []
+    },
+    {
+      "id": "s95_moderate_none",
+      "ticks": 1123,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.011549326237292646,
+      "planar": 0.024068204195168086,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "9ef7a352ff1b53bedeaa561a1ca9b255381158b9",
+      "issues": []
+    },
+    {
+      "id": "s95_moderate_gate",
+      "ticks": 1202,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.009833764580767413,
+      "planar": 0.023254446885060228,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "5e7d8fdc649858a9c6075b976f7cc22021e87809",
+      "issues": []
+    },
+    {
+      "id": "s95_severe_none",
+      "ticks": 286,
+      "window_ticks": 86,
+      "eligible": false,
+      "primary": null,
+      "planar": 3.5867224040808363,
+      "outcome": "fall",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "141d2bd5cfbab0cc23bf2a8dbbc1604ecf597a85",
+      "issues": []
+    },
+    {
+      "id": "s95_severe_gate",
+      "ticks": 347,
+      "window_ticks": 147,
+      "eligible": false,
+      "primary": null,
+      "planar": 3.2030045147665,
+      "outcome": "fall",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "e10fe83e3cc511f960c64d1f8811c2798a1dd0ee",
+      "issues": []
+    },
+    {
+      "id": "s95_severe_inverse",
+      "ticks": 1267,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.014753916393470883,
+      "planar": 0.02889991970425867,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "8d242de5800b9cc22a0468340b9e9fdce34e20ca",
+      "issues": []
+    },
+    {
+      "id": "s104_healthy_none",
+      "ticks": 1218,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.008152530322636511,
+      "planar": 0.019343557017745185,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "e968e57b5247a82cfa0515c61aef445cd0ea6578",
+      "issues": []
+    },
+    {
+      "id": "s104_healthy_gate",
+      "ticks": 1207,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.008057310735780076,
+      "planar": 0.018598359782981626,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "d8a843cca5331d081c53fcdad028d8ee54f2215c",
+      "issues": []
+    },
+    {
+      "id": "s104_moderate_none",
+      "ticks": 1285,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.015451121899508407,
+      "planar": 0.027874408874478004,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "a50c283443e8fcc0f07872ed5836090304200fb7",
+      "issues": []
+    },
+    {
+      "id": "s104_moderate_gate",
+      "ticks": 1277,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.012208341984867366,
+      "planar": 0.02488267323172888,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "3484272a6a91e8945e28271ac572e982a02f34bb",
+      "issues": []
+    },
+    {
+      "id": "s104_severe_none",
+      "ticks": 310,
+      "window_ticks": 110,
+      "eligible": false,
+      "primary": null,
+      "planar": 3.5059056356779315,
+      "outcome": "fall",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "8d2367a654831cb87d00dcd825ddc4e6d4fc39d3",
+      "issues": []
+    },
+    {
+      "id": "s104_severe_gate",
+      "ticks": 1525,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.028531391482488292,
+      "planar": 0.060460056046662394,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "080f70eef8d7122ba99c29747421d83155866fee",
+      "issues": []
+    },
+    {
+      "id": "s104_severe_inverse",
+      "ticks": 1216,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.01167137759059693,
+      "planar": 0.026372206914545473,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "86fa49960cafd7dc0bf42224a0bb635b14a8473f",
+      "issues": []
+    },
+    {
+      "id": "s125_healthy_none",
+      "ticks": 1142,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.007356623774786487,
+      "planar": 0.01908253036761451,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "1903e1d86f8db1f195cd41b86609c4cd0a039021",
+      "issues": []
+    },
+    {
+      "id": "s125_healthy_gate",
+      "ticks": 1152,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.009239513693969961,
+      "planar": 0.02137630045808898,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "0337c26705eea0733c1ac553d1d08103804d10f4",
+      "issues": []
+    },
+    {
+      "id": "s125_moderate_none",
+      "ticks": 1099,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.007547112625261269,
+      "planar": 0.02359405589195009,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "779fcfe9d76ff3311b6149fa0373c6fe77786983",
+      "issues": []
+    },
+    {
+      "id": "s125_moderate_gate",
+      "ticks": 1195,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.01163112706810291,
+      "planar": 0.027087378351120184,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "f661b721b5cc368aaf6c817a80f5898da144d836",
+      "issues": []
+    },
+    {
+      "id": "s125_severe_none",
+      "ticks": 307,
+      "window_ticks": 107,
+      "eligible": false,
+      "primary": null,
+      "planar": 3.587659934571736,
+      "outcome": "fall",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "ca8e31070de3d5445a92a9c5c9cc4c4324d7a2fb",
+      "issues": []
+    },
+    {
+      "id": "s125_severe_gate",
+      "ticks": 593,
+      "window_ticks": 393,
+      "eligible": false,
+      "primary": null,
+      "planar": 1.8550059689184069,
+      "outcome": "fall",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "58440a07d9d5f3ef635222f15c5ad31258be0e45",
+      "issues": []
+    },
+    {
+      "id": "s125_severe_inverse",
+      "ticks": 1196,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.014136118588576812,
+      "planar": 0.03282645319584145,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "c5baf861e99e351dc320bee61c3e1f3b5eb1dbf3",
+      "issues": []
+    }
+  ],
+  "cells": [
+    {
+      "cell": "healthy_none",
+      "n": 5,
+      "goals": 5,
+      "falls": 0,
+      "eligible": 5,
+      "mean": 0.00712143978230724,
+      "coverage_ticks": 3500
+    },
+    {
+      "cell": "healthy_gate",
+      "n": 5,
+      "goals": 5,
+      "falls": 0,
+      "eligible": 5,
+      "mean": 0.007803720710013949,
+      "coverage_ticks": 3500
+    },
+    {
+      "cell": "moderate_none",
+      "n": 5,
+      "goals": 5,
+      "falls": 0,
+      "eligible": 5,
+      "mean": 0.012911314173513658,
+      "coverage_ticks": 3500
+    },
+    {
+      "cell": "moderate_gate",
+      "n": 5,
+      "goals": 5,
+      "falls": 0,
+      "eligible": 5,
+      "mean": 0.010637551828939044,
+      "coverage_ticks": 3500
+    },
+    {
+      "cell": "severe_none",
+      "n": 5,
+      "goals": 0,
+      "falls": 5,
+      "eligible": 0,
+      "mean": null,
+      "coverage_ticks": 465
+    },
+    {
+      "cell": "severe_gate",
+      "n": 5,
+      "goals": 1,
+      "falls": 4,
+      "eligible": 1,
+      "mean": 0.028531391482488292,
+      "coverage_ticks": 1424
+    },
+    {
+      "cell": "severe_inverse",
+      "n": 5,
+      "goals": 5,
+      "falls": 0,
+      "eligible": 5,
+      "mean": 0.012003215481861118,
+      "coverage_ticks": 3500
+    }
+  ],
+  "pairs": [
+    {
+      "name": "healthy gate-off",
+      "n": 5,
+      "mean": 0.000682280927706709,
+      "sd": 0.0008774109218977965,
+      "ds": [
+        {
+          "seed": 44,
+          "diff": -0.00026097884244887654,
+          "left": 0.005392126083632632,
+          "right": 0.005653104926081508
+        },
+        {
+          "seed": 60,
+          "diff": 0.0010072142067881198,
+          "left": 0.007004397584245297,
+          "right": 0.005997183377457177
+        },
+        {
+          "seed": 95,
+          "diff": 0.0008774989418672639,
+          "left": 0.009325255452441781,
+          "right": 0.008447756510574517
+        },
+        {
+          "seed": 104,
+          "diff": -0.00009521958685643553,
+          "left": 0.008057310735780076,
+          "right": 0.008152530322636511
+        },
+        {
+          "seed": 125,
+          "diff": 0.0018828899191834737,
+          "left": 0.009239513693969961,
+          "right": 0.007356623774786487
+        }
+      ]
+    },
+    {
+      "name": "moderate gate-off",
+      "n": 5,
+      "mean": -0.002273762344574614,
+      "sd": 0.00399447395195462,
+      "ds": [
+        {
+          "seed": 44,
+          "diff": -0.003752549383107942,
+          "left": 0.012287987774070856,
+          "right": 0.0160405371571788
+        },
+        {
+          "seed": 60,
+          "diff": -0.006741935211440495,
+          "left": 0.007226537736886675,
+          "right": 0.01396847294832717
+        },
+        {
+          "seed": 95,
+          "diff": -0.0017155616565252326,
+          "left": 0.009833764580767413,
+          "right": 0.011549326237292646
+        },
+        {
+          "seed": 104,
+          "diff": -0.003242779914641041,
+          "left": 0.012208341984867366,
+          "right": 0.015451121899508407
+        },
+        {
+          "seed": 125,
+          "diff": 0.004084014442841641,
+          "left": 0.01163112706810291,
+          "right": 0.007547112625261269
+        }
+      ]
+    },
+    {
+      "name": "severe gate-off",
+      "n": 0,
+      "mean": null,
+      "sd": null,
+      "ds": []
+    },
+    {
+      "name": "severe inverse-off",
+      "n": 0,
+      "mean": null,
+      "sd": null,
+      "ds": []
+    },
+    {
+      "name": "severe inverse-gate",
+      "n": 1,
+      "mean": -0.016860013891891363,
+      "sd": null,
+      "ds": [
+        {
+          "seed": 104,
+          "diff": -0.016860013891891363,
+          "left": 0.01167137759059693,
+          "right": 0.028531391482488292
+        }
+      ]
+    }
+  ],
+  "limitations": "Seed 44 independently read at prior revision, unchanged according to comparison; other 28 traces read and Git SHA1 verified at terminal revision. Raw per-episode config/manifest validation for later seeds pending; current run's published audit provides these metadata. No population CI or pooling with original cohort."
+}
