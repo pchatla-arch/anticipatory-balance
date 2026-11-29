@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "kind": "RETROSPECTIVE_G3_TERMINAL_APPROACH_AUDIT",
+  "status": "read_only_analysis_of_published_results",
+  "retrospective": true,
+  "runtime_source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+  "results_commit": "756b9c97887a0c97301f8fc227c9c4c25e2c5254",
+  "run_id": "g3_screen_20261129T035505Z_2183bc",
+  "analyzer": {
+    "path": "scripts/analyze_g3_terminal_approach.py",
+    "sha256": "f656ba75f2c37b3d5aeef5caea2e8be1277c5ee7f1dbd278b09eccb6088e8649",
+    "git_blob": "588370d7106f2b85e08e6be13d3f71503aa8da0b",
+    "bytes": 16312,
+    "provenance_scope": "Exact script bytes; no claim that the current checkout HEAD contains them or is clean."
+  },
+  "source_files": {
+    "foresight/adaptive/obstacle_route.py": {
+      "sha256": "3794680cbdbc5bec1e88d4cc6014a637fbea0c53de31627df3cac961487d9468",
+      "git_blob": "65d787714badd6113f82637a09b8e28d4e9823e2",
+      "bytes": 3520,
+      "matches_commit": true
+    },
+    "foresight/adaptive/obstacle_depth.py": {
+      "sha256": "da6215e3a6b2cbdba74da42c855c0e0d546269be97198399f4a1da748e7c6ce1",
+      "git_blob": "7c29ee6279adb70eac4be529b39d357e3f9ee1c6",
+      "bytes": 10499,
+      "matches_commit": true
+    },
+    "scripts/eval_g3_depth_actuator.py": {
+      "sha256": "79c0b1d8d5178f9396857940ac7d529252c479c9c1677c339017bacf6a57bff5",
+      "git_blob": "81e1a6fed543d5a2645add43923e60433af7b5c3",
+      "bytes": 29677,
+      "matches_commit": true
+    }
+  },
+  "source_verification_scope": "Runtime files read from pinned Git objects, independent of current source working-tree edits.",
+  "window_definition": "Last 100 executed ticks, 1100 through 1199: pre state at nominal 22.00 s through post state at nominal 24.00 s. Approach speed divides radial distance reduction by nominal 2.00 s; recorded simulator times are also retained.",
+  "goal_command_definition": {
+    "speed_mps": 0.4,
+    "yaw_gain": 2.0,
+    "max_yaw_rate_rps": 0.5,
+    "forward_heading_cutoff_rad": 1.0471975511965976,
+    "acceptance_radius_m": 0.2
+  },
+  "episodes": [
+    {
+      "episode_id": "healthy_none",
+      "original_outcome": "timeout",
+      "original_outcome_unchanged": true,
+      "window_ticks_inclusive": [
+        1100,
+        1199
+      ],
+      "window_nominal_seconds": [
+        22,
+        24
+      ],
+      "recorded_simulator_time_s": [
+        22.001630783081055,
+        24.002439498901367
+      ],
+      "goal_xy_m": [
+        5.0,
+        0.0
+      ],
+      "goal_radius_m": 0.2,
+      "start_xy_m": [
+        4.906955242156982,
+        1.0502815246582031
+      ],
+      "end_xy_m": [
+        5.01315975189209,
+        0.4071939289569855
+      ],
+      "start_goal_distance_m": 1.0543949013535798,
+      "end_goal_distance_m": 0.40740652283596035,
+      "goal_distance_reduction_m": 0.6469883785176195,
+      "mean_goal_approach_speed_mps": 0.32349418925880974,
+      "last_1s_goal_distance_reduction_m": 0.35694322080483354,
+      "last_halfsecond_goal_distance_reduction_m": 0.18068644015541568,
+      "ticks_decreasing_goal_distance": 100,
+      "forward_command_mps": {
+        "mean": 0.39189415514469145,
+        "min": 0.3762052357196808,
+        "max": 0.3999127149581909
+      },
+      "yaw_command_rps": {
+        "mean": -0.3471425861492753,
+        "max_abs": 0.5
+      },
+      "mean_post_step_body_forward_velocity_mps": 0.3267659650743008,
+      "pre_step_goal_heading_error_deg": {
+        "mean_abs": 10.489229006400985,
+        "max_abs": 19.862092692303868
+      },
+      "final_post_step_heading_deg": -87.35953854623492,
+      "final_post_step_goal_bearing_deg": -91.85104896225872,
+      "final_post_step_goal_heading_error_deg": -4.491510416023796,
+      "final_command_vx_vy_wz": [
+        0.3990139663219452,
+        0.0,
+        -0.14045825600624084
+      ],
+      "zero_forward_command_ticks": 0,
+      "window_navigator_reason_counts": {
+        "detour": 100
+      },
+      "full_episode_navigator_reason_counts": {
+        "approach_slow": 5,
+        "detour": 1095,
+        "detour_memory": 100
+      },
+      "command_max_abs_error_vs_pinned_goal_target_law": 1.489934220444411e-08,
+      "command_comparison_tolerance": 2e-07,
+      "continuous_observed_goal_approach": true,
+      "window_contact_ticks": 0,
+      "window_fall_flag_ticks": 0,
+      "window_nonfinite_ticks": 0,
+      "input_provenance": {
+        "control_trace.jsonl": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_none/control_trace.jsonl",
+          "sha256": "29a1b214a2dcf59c1aed23aa4159b31620e13518486e26ad35b631bac319292b",
+          "git_blob": "3538c0c761001530867cefa3ac26789233c86f06",
+          "bytes": 7910264,
+          "matches_commit": true
+        },
+        "config.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_none/config.json",
+          "sha256": "31afbfc1e92449da38238471dedc52b2af6f5edfe057cf89228284c1a0d1dd99",
+          "git_blob": "b8f335758055d9e7de8280b2ffa91127b0e28097",
+          "bytes": 443,
+          "matches_commit": true
+        },
+        "run_status.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_none/run_status.json",
+          "sha256": "495475527b3010864ccac528acfdb5c876beca3762438233fc37d2d6245be047",
+          "git_blob": "d1724ef698b6109ab1c68fe18156c1c02d804f1e",
+          "bytes": 2368,
+          "matches_commit": true
+        },
+        "episode_manifest.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_none/episode_manifest.json",
+          "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+          "git_blob": "f10bf94280b1b97ef924c75b8af7c7a25399f085",
+          "bytes": 3604,
+          "matches_commit": true
+        }
+      },
+      "checkpoint_tree_sha256": "14bd6650f06c4e3171b6e2d2403ef0da5d9dd3604709f0c22b488329dd0223de",
+      "heuristic_file_sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10"
+    },
+    {
+      "episode_id": "healthy_none_repeat",
+      "original_outcome": "timeout",
+      "original_outcome_unchanged": true,
+      "window_ticks_inclusive": [
+        1100,
+        1199
+      ],
+      "window_nominal_seconds": [
+        22,
+        24
+      ],
+      "recorded_simulator_time_s": [
+        22.001630783081055,
+        24.002439498901367
+      ],
+      "goal_xy_m": [
+        5.0,
+        0.0
+      ],
+      "goal_radius_m": 0.2,
+      "start_xy_m": [
+        4.83429479598999,
+        1.0456924438476562
+      ],
+      "end_xy_m": [
+        4.936332702636719,
+        0.37082406878471375
+      ],
+      "start_goal_distance_m": 1.0587402428150554,
+      "end_goal_distance_m": 0.376249936536333,
+      "goal_distance_reduction_m": 0.6824903062787224,
+      "mean_goal_approach_speed_mps": 0.3412451531393612,
+      "last_1s_goal_distance_reduction_m": 0.377880884224575,
+      "last_halfsecond_goal_distance_reduction_m": 0.18618863885709902,
+      "ticks_decreasing_goal_distance": 100,
+      "forward_command_mps": {
+        "mean": 0.39630005866289136,
+        "min": 0.38515061140060425,
+        "max": 0.3999935984611511
+      },
+      "yaw_command_rps": {
+        "mean": -0.18437880462035536,
+        "max_abs": 0.5
+      },
+      "mean_post_step_body_forward_velocity_mps": 0.34008245646953583,
+      "pre_step_goal_heading_error_deg": {
+        "mean_abs": 6.471437549526622,
+        "max_abs": 15.660834372553746
+      },
+      "final_post_step_heading_deg": -81.17010484205,
+      "final_post_step_goal_bearing_deg": -80.2577939608804,
+      "final_post_step_goal_heading_error_deg": 0.9123108811695892,
+      "final_command_vx_vy_wz": [
+        0.39989253878593445,
+        0.0,
+        0.046358395367860794
+      ],
+      "zero_forward_command_ticks": 0,
+      "window_navigator_reason_counts": {
+        "detour": 100
+      },
+      "full_episode_navigator_reason_counts": {
+        "approach_slow": 5,
+        "detour": 987,
+        "detour_memory": 208
+      },
+      "command_max_abs_error_vs_pinned_goal_target_law": 1.486911904713395e-08,
+      "command_comparison_tolerance": 2e-07,
+      "continuous_observed_goal_approach": true,
+      "window_contact_ticks": 0,
+      "window_fall_flag_ticks": 0,
+      "window_nonfinite_ticks": 0,
+      "input_provenance": {
+        "control_trace.jsonl": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/control_trace.jsonl",
+          "sha256": "6da0e76615ebb4d33d21456da77b62892aac5e3631d0ee1968927b274079f61e",
+          "git_blob": "8be241f03b4d02918e8b12a7c8fbf795f88b17c6",
+          "bytes": 7909574,
+          "matches_commit": true
+        },
+        "config.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/config.json",
+          "sha256": "822e6e0f5a7dffca544f62c5b73cb12976951fc386f621cded221b15460cd259",
+          "git_blob": "3e2b1eb9345104b79b6ac7f98d226d31d0c04c4d",
+          "bytes": 450,
+          "matches_commit": true
+        },
+        "run_status.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/run_status.json",
+          "sha256": "ceff2cd5b29b5f3b7222c288b3dd2afdf3d899a20e7620f273b0ebb0b5b7f154",
+          "git_blob": "fb57e29bc4f15eaee229d786aebed6ecccffc028",
+          "bytes": 2368,
+          "matches_commit": true
+        },
+        "episode_manifest.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/episode_manifest.json",
+          "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+          "git_blob": "f10bf94280b1b97ef924c75b8af7c7a25399f085",
+          "bytes": 3604,
+          "matches_commit": true
+        }
+      },
+      "checkpoint_tree_sha256": "14bd6650f06c4e3171b6e2d2403ef0da5d9dd3604709f0c22b488329dd0223de",
+      "heuristic_file_sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10"
+    },
+    {
+      "episode_id": "healthy_gate",
+      "original_outcome": "timeout",
+      "original_outcome_unchanged": true,
+      "window_ticks_inclusive": [
+        1100,
+        1199
+      ],
+      "window_nominal_seconds": [
+        22,
+        24
+      ],
+      "recorded_simulator_time_s": [
+        22.001630783081055,
+        24.002439498901367
+      ],
+      "goal_xy_m": [
+        5.0,
+        0.0
+      ],
+      "goal_radius_m": 0.2,
+      "start_xy_m": [
+        4.829734802246094,
+        1.1581528186798096
+      ],
+      "end_xy_m": [
+        4.947999000549316,
+        0.5036543607711792
+      ],
+      "start_goal_distance_m": 1.170601635477315,
+      "end_goal_distance_m": 0.5063317282846248,
+      "goal_distance_reduction_m": 0.6642699071926902,
+      "mean_goal_approach_speed_mps": 0.3321349535963451,
+      "last_1s_goal_distance_reduction_m": 0.36752119058816535,
+      "last_halfsecond_goal_distance_reduction_m": 0.18346728284463032,
+      "ticks_decreasing_goal_distance": 100,
+      "forward_command_mps": {
+        "mean": 0.3939706498384476,
+        "min": 0.37841591238975525,
+        "max": 0.4000000059604645
+      },
+      "yaw_command_rps": {
+        "mean": -0.26070539116015423,
+        "max_abs": 0.5
+      },
+      "mean_post_step_body_forward_velocity_mps": 0.3319769214093685,
+      "pre_step_goal_heading_error_deg": {
+        "mean_abs": 8.379925055583977,
+        "max_abs": 18.90805540094986
+      },
+      "final_post_step_heading_deg": -83.47437337616007,
+      "final_post_step_goal_bearing_deg": -84.10524702318465,
+      "final_post_step_goal_heading_error_deg": -0.6308736470245675,
+      "final_command_vx_vy_wz": [
+        0.39999422430992126,
+        0.0,
+        -0.01075148768723011
+      ],
+      "zero_forward_command_ticks": 0,
+      "window_navigator_reason_counts": {
+        "detour": 100
+      },
+      "full_episode_navigator_reason_counts": {
+        "approach_slow": 5,
+        "detour": 986,
+        "detour_memory": 209
+      },
+      "command_max_abs_error_vs_pinned_goal_target_law": 1.4791071478725826e-08,
+      "command_comparison_tolerance": 2e-07,
+      "continuous_observed_goal_approach": true,
+      "window_contact_ticks": 0,
+      "window_fall_flag_ticks": 0,
+      "window_nonfinite_ticks": 0,
+      "input_provenance": {
+        "control_trace.jsonl": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/control_trace.jsonl",
+          "sha256": "4f870549aac118ffe83e2e90ea51d90ae7d2f1b2a8e99c98f3c6ccef1d8d0cb6",
+          "git_blob": "59c2d17630b5ede712021803e5f1afc5759fd247",
+          "bytes": 7925935,
+          "matches_commit": true
+        },
+        "config.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/config.json",
+          "sha256": "683dc6fb334a985eb596235e996a30fa7d266ba9df95ec00585709a6679082fd",
+          "git_blob": "9e777e5b9186bb36482c573d2ca668debeb5e600",
+          "bytes": 453,
+          "matches_commit": true
+        },
+        "run_status.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/run_status.json",
+          "sha256": "c73405b1402ae163ddd90f69e2e84b91f390fa52c85be16c25ff4be8110798be",
+          "git_blob": "375b829e75a7056774f61dbb252de358300243d4",
+          "bytes": 2379,
+          "matches_commit": true
+        },
+        "episode_manifest.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/episode_manifest.json",
+          "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+          "git_blob": "f10bf94280b1b97ef924c75b8af7c7a25399f085",
+          "bytes": 3604,
+          "matches_commit": true
+        }
+      },
+      "checkpoint_tree_sha256": "14bd6650f06c4e3171b6e2d2403ef0da5d9dd3604709f0c22b488329dd0223de",
+      "heuristic_file_sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10"
+    },
+    {
+      "episode_id": "moderate_gate",
+      "original_outcome": "timeout",
+      "original_outcome_unchanged": true,
+      "window_ticks_inclusive": [
+        1100,
+        1199
+      ],
+      "window_nominal_seconds": [
+        22,
+        24
+      ],
+      "recorded_simulator_time_s": [
+        22.001630783081055,
+        24.002439498901367
+      ],
+      "goal_xy_m": [
+        5.0,
+        0.0
+      ],
+      "goal_radius_m": 0.2,
+      "start_xy_m": [
+        4.879196643829346,
+        1.0280667543411255
+      ],
+      "end_xy_m": [
+        4.98166561126709,
+        0.37098458409309387
+      ],
+      "start_goal_distance_m": 1.0351399433137483,
+      "end_goal_distance_m": 0.37143735870929206,
+      "goal_distance_reduction_m": 0.6637025846044562,
+      "mean_goal_approach_speed_mps": 0.3318512923022281,
+      "last_1s_goal_distance_reduction_m": 0.3590823324664565,
+      "last_halfsecond_goal_distance_reduction_m": 0.18532022924142233,
+      "ticks_decreasing_goal_distance": 100,
+      "forward_command_mps": {
+        "mean": 0.3955342778563499,
+        "min": 0.38308006525039673,
+        "max": 0.3999973237514496
+      },
+      "yaw_command_rps": {
+        "mean": -0.23596678313799202,
+        "max_abs": 0.5
+      },
+      "mean_post_step_body_forward_velocity_mps": 0.33174029752612116,
+      "pre_step_goal_heading_error_deg": {
+        "mean_abs": 7.354729567009173,
+        "max_abs": 16.72437197653654
+      },
+      "final_post_step_heading_deg": -85.89698907410646,
+      "final_post_step_goal_bearing_deg": -87.17069347726317,
+      "final_post_step_goal_heading_error_deg": -1.273704403156717,
+      "final_command_vx_vy_wz": [
+        0.3999638557434082,
+        0.0,
+        -0.02688242495059967
+      ],
+      "zero_forward_command_ticks": 0,
+      "window_navigator_reason_counts": {
+        "detour": 100
+      },
+      "full_episode_navigator_reason_counts": {
+        "approach_slow": 5,
+        "detour": 1054,
+        "detour_memory": 141
+      },
+      "command_max_abs_error_vs_pinned_goal_target_law": 1.4724580610359084e-08,
+      "command_comparison_tolerance": 2e-07,
+      "continuous_observed_goal_approach": true,
+      "window_contact_ticks": 0,
+      "window_fall_flag_ticks": 0,
+      "window_nonfinite_ticks": 0,
+      "input_provenance": {
+        "control_trace.jsonl": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/control_trace.jsonl",
+          "sha256": "403a335d55c033259089a0cf3811a99bb84ba67cd7123d5089071a42ebf6e0ad",
+          "git_blob": "d827c473dc7fe5d0433f93ae412522b2d6424ae6",
+          "bytes": 8203096,
+          "matches_commit": true
+        },
+        "config.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/config.json",
+          "sha256": "3736a245ef179347ead12f7409dcc48863d325a3c6c6b92504e768d3769df9f2",
+          "git_blob": "bc0a4d0aa176476f62d10bd3fd9e05451e16e658",
+          "bytes": 454,
+          "matches_commit": true
+        },
+        "run_status.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/run_status.json",
+          "sha256": "a4be76d7d09a3d20a1b663b989509406cfbf4afb7a70fd57cbc827db9799184f",
+          "git_blob": "50cde5b247d5c65a280f02221417f5ee94e9c1fc",
+          "bytes": 2381,
+          "matches_commit": true
+        },
+        "episode_manifest.json": {
+          "path": "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/episode_manifest.json",
+          "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+          "git_blob": "f10bf94280b1b97ef924c75b8af7c7a25399f085",
+          "bytes": 3604,
+          "matches_commit": true
+        }
+      },
+      "checkpoint_tree_sha256": "14bd6650f06c4e3171b6e2d2403ef0da5d9dd3604709f0c22b488329dd0223de",
+      "heuristic_file_sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10"
+    }
+  ],
+  "all_four_continuous_observed_goal_approach": true,
+  "supported_conclusion": "All four recorded timeouts made continuous observed progress toward the goal during their final 100 ticks, with nonzero forward commands matching the final-goal law and no terminal-window depth-stop reason. These terminal windows show approach, not a stall.",
+  "interpretation_limits": [
+    "The window was selected after observing the screen; it is not a new preregistered primary endpoint or a substitute for the full independent screen audit.",
+    "All original 24-second timeout outcomes and primary eligibility remain unchanged.",
+    "No future goal arrival or time to completion is observed or predicted.",
+    "Command agreement is evidence of the final-goal command law, not a directly logged waypoint index.",
+    "Earlier route quality, cornering and locomotion tracking can still contribute to the timeouts.",
+    "These four selected episodes share one development seed; they do not establish a population failure rate or a causal controller advantage."
+  ],
+  "next_test_consideration": "A separately documented bounded horizon diagnostic can test goal entry beyond 24 seconds while preserving the original 24-second result. The pinned evaluator rejects more than 1200 ticks; any extension requires an explicit new protocol/source revision and matching audit support. Saved traces do not provide a complete resumable state, so a new rollout is not an exact continuation of a historical one."
+}

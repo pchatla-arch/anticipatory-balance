@@ -4,7 +4,7 @@
 
 The current deliverables are on [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54), stacked on the earlier integration work. S1b is complete across all 32 GPU traces and 864 frozen CPU records. The new nine-episode instrumented navigation screen is executed, published and independently recomputed; the provider is confirmed EXITED. Actual comparison videos and a rendered review paper are available.
 
-**Start with the [completed-screen guide](G3_SCREEN_READINESS_20261128.md), [independent nine-arm analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md), [review PDF](Course_Report_20261128_Review.pdf) and [videos](review_audits/2026-11-28/g3_screen/video/README.md).**
+**Start with the [current Claude review handoff](CLAUDE_REVIEW_HANDOFF_20261128.md), [next actions](NEXT_ACTIONS_20261128.md), [review PDF](Course_Report_20261128_Review.pdf) and [videos](review_audits/2026-11-28/g3_screen/video/README.md).** The [completed-screen guide](G3_SCREEN_READINESS_20261128.md) and [independent nine-arm analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) supply detailed evidence; the new [terminal-approach supplement](review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md) is retrospective analysis of saved traces only.
 
 | Earlier review issue | Current resolution |
 | --- | --- |
@@ -19,7 +19,7 @@ The current deliverables are on [PR #54](https://github.com/pchatla-arch/anticip
 
 The screen records three goals, five timeouts and one environment fall flag. Healthy runs also time out. Lower observed velocity error does not consistently lead to task completion. Only successful, valid full-window episodes have primary values; failures retain diagnostics and coverage. The original 72-row study is still unexecuted. Reliability is an objective, not an established property of the system.
 
-The remaining author step is review of course format, references/disclosure and submission. The next scientific experiment would need a separately frozen multi-seed design with task outcomes, gate ablations and a sensor-scale negative control. No new pod is needed to review or reproduce the saved analysis.
+The remaining author step is review of course format, references/disclosure and submission. No different-method pair has primary-eligible values in both arms; failed-run tracking errors remain diagnostic. The immediate proposed experiment is one healthy/off 30-second deadline diagnostic with separate 24/30-second endpoints. It is not implemented, GPU-ready or executed. A broader multi-seed study with task outcomes, gate ablations and a sensor-scale negative control needs a separate scope and budget decision. No new pod is needed to review or reproduce the saved analysis.
 
 ## Historical November 26 handoff and pre-launch November 28 notes
 

@@ -2,7 +2,7 @@
 
 The Markdown source is `../Course_Report_20261127_Draft.md`; the delivery is `../Course_Report_20261128_Review.pdf`. It is a review draft with measured development scope, not a claim of final course submission or general reliability.
 
-The delivered [render manifest](../Course_Report_20261128_Review.render.json) and [final content/layout QA receipt](../Course_Report_20261128_Review.qa.json) identify the exact manuscript and PDF hashes. The manuscript/assets source is `c69f37258cd56029390f405816f873034b84b967`. All 14 pages were visually checked; all 54 cells in the nine-arm table match the independent CSV.
+The delivered [render manifest](../Course_Report_20261128_Review.render.json) and [final content/layout QA receipt](../Course_Report_20261128_Review.qa.json) identify the exact manuscript/source revision and PDF hashes. The current source revision is the QA record's `source_commit` and the render manifest's immutable link-base revision. All pages must be visually checked after each rebuild; all 54 cells in the nine-arm table are checked against the independent CSV.
 
 `build_review_pdf.py` uses the installed Pandoc JSON AST parser, ReportLab, Matplotlib mathtext and Noto/DejaVu fonts. It does not install software, fetch remote images or require a TeX engine. Python, Pandoc, those Python packages/fonts and Poppler for page QA must be available in the reproduction environment.
 
@@ -25,3 +25,19 @@ pdftoppm -r 110 -png /workspace/review_pdf/Course_Report_20261128_Review.pdf /wo
 ```
 
 The delivered layout-QA JSON records the final page/figure/table/math counts, text-frame checks and visual review. These layout checks complement, and do not replace, the independent scientific data audit. Intermediate page PNGs and regenerable math assets need not be committed.
+
+## Assemble the compact Claude review packet
+
+`build_claude_review_packet.py` uses only the Python standard library and Git. It verifies selected source files against a full immutable source commit, adds lightweight raw metadata from scientific results `756b9c97887a0c97301f8fc227c9c4c25e2c5254` and runtime code snapshots from `3e76c94525952cd1c6ed0b3b455759a06809bc2e`, and requires the derived PDF/render/QA hashes and link base to match that source manuscript. It does not claim the newly rebuilt PDF existed in the earlier source commit.
+
+After publishing source revision A, rebuilding its PDF with A as the link base, and completing all-page QA, run:
+
+```bash
+python docs/adaptive_execution/report_tools/build_claude_review_packet.py \
+  --source-repo /path/to/anticipatory-balance \
+  --results-root /path/to/anticipatory-balance-results \
+  --source-commit FULL_MANUSCRIPT_SOURCE_COMMIT \
+  --out /path/to/new/Claude_Review_Packet_20261128.zip
+```
+
+The output is a portable ZIP with `START_HERE.md`, `PACKET_MANIFEST.json` and `SHA256SUMS`, plus external checksum, manifest and verification sidecars. Every archive entry is reopened and checked. Actual comparison videos, the paper, figures, CSV and audit outputs are included; high-rate raw traces, checkpoint files and execution credentials are excluded. The complete immutable GitHub results remain necessary for full numerical recomputation. Publish the ZIP and its sidecars alongside the derived PDF after verification. No GPU is needed.

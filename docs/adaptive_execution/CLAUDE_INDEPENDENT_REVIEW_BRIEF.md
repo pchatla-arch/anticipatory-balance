@@ -1,5 +1,7 @@
 # Claude review and execution handoff
 
+**Historical brief — superseded November 28, 2026.** Use [CLAUDE_REVIEW_HANDOFF_20261128.md](CLAUDE_REVIEW_HANDOFF_20261128.md) for the current paper, completed nine-episode screen, full-rate traces, compact review packet and proposed next actions. Statements below about missing G3 traces and an unexecuted comparison refer to the earlier development pair, not the completed instrumented screen. This dated record is retained for review history.
+
 **Agreed title:** Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution
 
 **Author:** Prasuna Chatla · Stanford AA228/CS238  

@@ -4,6 +4,8 @@
 
 Current work is on [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54), stacked on the earlier integration [PR #51](https://github.com/pchatla-arch/anticipatory-balance/pull/51). The [completed-screen guide](G3_SCREEN_READINESS_20261128.md) and [independent analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) are the current evidence entry points. Earlier protocols remain historical records.
 
+**Current review and follow-up:** [Claude review handoff](CLAUDE_REVIEW_HANDOFF_20261128.md) · [next-actions register](NEXT_ACTIONS_20261128.md) · [terminal-approach supplement](review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md). The supplement is CPU-only analysis of saved results. One healthy/off 30-second diagnostic is proposed, but its new profile is not implemented, GPU-ready or executed. All original outcomes remain fixed.
+
 ## 1. Stage scoreboard
 
 | Stage | Experiment or deliverable | Evidence and status | Remaining work |

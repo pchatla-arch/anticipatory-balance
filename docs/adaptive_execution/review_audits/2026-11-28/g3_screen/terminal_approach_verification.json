@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "raw_data_executions": 1,
+  "tests": "7 unittest tests passed; malformed-input test contains three subcases",
+  "numeric_values_compared_with_prior_diagnostic": 172,
+  "maximum_absolute_difference": 4.440892098500626e-16,
+  "floating_point_note": "Standard-library math/statistics replaces NumPy; any differences are below 2e-12 and do not alter rounded values or classifications.",
+  "analyzer": {
+    "path": "scripts/analyze_g3_terminal_approach.py",
+    "sha256": "f656ba75f2c37b3d5aeef5caea2e8be1277c5ee7f1dbd278b09eccb6088e8649",
+    "git_blob": "588370d7106f2b85e08e6be13d3f71503aa8da0b",
+    "bytes": 16312,
+    "provenance_scope": "Exact script bytes; no claim that the current checkout HEAD contains them or is clean."
+  },
+  "output_sha256": "882e7e3752dd3835b42167969eca9817be7b0a4669202262c1b7d3b7494cfb71",
+  "results_commit": "756b9c97887a0c97301f8fc227c9c4c25e2c5254",
+  "runtime_source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+  "verified_input_files": 16,
+  "verified_source_files": 3,
+  "episodes": [
+    {
+      "episode_id": "healthy_none",
+      "goal_distance_reduction_m": 0.6469883785176195,
+      "ticks_decreasing_goal_distance": 100,
+      "command_max_abs_error_vs_pinned_goal_target_law": 1.489934220444411e-08
+    },
+    {
+      "episode_id": "healthy_none_repeat",
+      "goal_distance_reduction_m": 0.6824903062787224,
+      "ticks_decreasing_goal_distance": 100,
+      "command_max_abs_error_vs_pinned_goal_target_law": 1.486911904713395e-08
+    },
+    {
+      "episode_id": "healthy_gate",
+      "goal_distance_reduction_m": 0.6642699071926902,
+      "ticks_decreasing_goal_distance": 100,
+      "command_max_abs_error_vs_pinned_goal_target_law": 1.4791071478725826e-08
+    },
+    {
+      "episode_id": "moderate_gate",
+      "goal_distance_reduction_m": 0.6637025846044562,
+      "ticks_decreasing_goal_distance": 100,
+      "command_max_abs_error_vs_pinned_goal_target_law": 1.4724580610359084e-08
+    }
+  ]
+}

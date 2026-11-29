@@ -6,6 +6,8 @@
 
 The frozen nine-episode screen is complete. All nine records passed the aggregate runtime audit and a separate corrected recomputation. Results were published before shutdown, and an external RunPod query confirmed **EXITED**. This guide supersedes its pre-launch readiness wording; the frozen manifest and billing authorization remain preserved as dated records.
 
+For the current external review, start with the [Claude handoff](CLAUDE_REVIEW_HANDOFF_20261128.md) and [next-actions register](NEXT_ACTIONS_20261128.md). The new [terminal-approach supplement](review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md) uses only saved traces; it does not run physics or alter the original timeouts.
+
 ### Current stage status
 
 | Stage | Verified state | Remaining scope |
@@ -89,6 +91,8 @@ The script refuses incomplete or invalid input, preserves original evidence and 
 
 ## 5. What remains scientifically open
 
-The original 72-row navigation study is not executed. The current nine episodes contain one independent development seed, seven condition cells and two repeats, not nine independent seeds or a confirmatory reliability result. A next experiment should freeze a multi-seed design, task-success endpoint, gate ablations and sensor-scale negative control before allocation. It requires a fresh scope and billing decision; this completed screen does not silently authorize a larger batch.
+The original 72-row navigation study is not executed. The current nine episodes contain one independent development seed, seven condition cells and two repeats, not nine independent seeds or a confirmatory reliability result. No different-method pair has primary-eligible values in both arms. The immediate [proposal](NEXT_ACTIONS_20261128.md) is one healthy correction-off 30-second diagnostic with explicit 24/30-second endpoints, motivated by continued approach in four inspected terminal windows. The new profile and auditor are not implemented, GPU-ready or executed; the old 24-second failures remain unchanged.
+
+A broader study would freeze multiple seeds, a task-success endpoint, gate ablations and a sensor-scale negative control before allocation. It requires a new scope and billing decision; this completed screen does not authorize a larger batch. The next-actions register identifies the remaining CPU preparation and conservative budget boundary.
 
 The current report can be reviewed now with its measured scope intact. Reliability remains the research objective, not an established property of the system.
