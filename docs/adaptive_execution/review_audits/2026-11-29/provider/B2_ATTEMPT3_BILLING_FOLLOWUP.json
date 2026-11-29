@@ -1,0 +1,52 @@
+{
+  "observed_utc": "2026-11-29T21:54:11.710Z",
+  "pod_id": "dc9r71hs0dda0z",
+  "billing": {
+    "metadata": {
+      "query": {
+        "bucketSize": "hour",
+        "endTime": "2026-11-29T23:00:00Z",
+        "podId": "dc9r71hs0dda0z",
+        "startTime": "2026-11-29T19:00:00Z"
+      },
+      "recordCount": 2,
+      "totals": {
+        "cpuAmount": 0,
+        "diskAmount": 0.00752314820419997,
+        "gpuAmount": 1.1165224127471447,
+        "totalAmount": 1.1240455609513447
+      },
+      "uniquePodCount": 1
+    },
+    "records": [
+      {
+        "cpuAmount": 0,
+        "diskAmount": 0.0011574074160307646,
+        "endTime": "2026-11-29T20:00:00Z",
+        "gpuAmount": 0.11820263043045998,
+        "podId": "dc9r71hs0dda0z",
+        "startTime": "2026-11-29T19:00:00Z",
+        "totalAmount": 0.11936003784649074
+      },
+      {
+        "cpuAmount": 0,
+        "diskAmount": 0.006365740788169205,
+        "endTime": "2026-11-29T21:00:00Z",
+        "gpuAmount": 0.9983197823166847,
+        "podId": "dc9r71hs0dda0z",
+        "startTime": "2026-11-29T20:00:00Z",
+        "totalAmount": 1.004685523104854
+      }
+    ],
+    "pagination": {
+      "returned": 2,
+      "total": 2,
+      "hasNextPage": false,
+      "nextCursor": null
+    }
+  },
+  "prior_attributed_posted_gpu": 3.420181778492406,
+  "attributed_posted_with_partial": 4.536704191239551,
+  "stop_hour_posted": false,
+  "note": "Current partial billing snapshot; prior independent EXITED receipt remains valid. No pod operation."
+}
