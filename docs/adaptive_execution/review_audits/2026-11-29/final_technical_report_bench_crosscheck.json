@@ -1,0 +1,1394 @@
+{
+  "scope": "Independent aggregation of immutable CSV measurements, not a fresh simulator or full per-tick trace audit; cross-check of technical report sections 7.1–7.2. Naive comma split valid for retrieved numeric/identifier schema; no quoted-comma values in these rows.",
+  "source_report": "oaa/claude-bench:docs/adaptive_execution/FINAL_TECHNICAL_REPORT_20261129.md",
+  "report_blob": "829288ac4d94971c41cdfd984699205f100e0b78",
+  "total_records": 1248,
+  "datasets": [
+    {
+      "split": "development",
+      "preset": "declared",
+      "path": "results/bench_dev_cpu_v1_frozen/declared/episodes.csv",
+      "ref": "be29666cd6d66323c5e667dff8261b33343f063b",
+      "sha": "a5f06b30fd10775e2a73b1d2f00281f06710e6db",
+      "records": 288,
+      "cells": {
+        "gain_085/none": {
+          "n": 8,
+          "mean_loss": 0.029024674789980054,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/oracle": {
+          "n": 8,
+          "mean_loss": 0.02688769344240427,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.026887472020462155,
+          "mean_harm": 0.08417603746056557,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.027696916135028005,
+          "mean_harm": 0.0004013012985524256,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/none": {
+          "n": 8,
+          "mean_loss": 0.07342024333775043,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/oracle": {
+          "n": 8,
+          "mean_loss": 0.02828409313224256,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.029545589815825224,
+          "mean_harm": 0.08227736968547106,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.032182596158236265,
+          "mean_harm": 0.00024215257008108892,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/none": {
+          "n": 8,
+          "mean_loss": 2.635512262582779,
+          "mean_harm": 0,
+          "falls": 8,
+          "withdrawal": []
+        },
+        "gain_055/oracle": {
+          "n": 8,
+          "mean_loss": 0.04125599516555667,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.03613659203983843,
+          "mean_harm": 0.07762910146266222,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 1.8547209594398737,
+          "mean_harm": 0.0007949696391733596,
+          "falls": 6,
+          "withdrawal": []
+        },
+        "gain_070_return/none": {
+          "n": 8,
+          "mean_loss": 0.05023777671158314,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gain_070_return/oracle": {
+          "n": 8,
+          "mean_loss": 0.026115785352885723,
+          "mean_harm": 0.0008557712244510185,
+          "falls": 0,
+          "withdrawal": [
+            2,
+            3,
+            1,
+            2,
+            4,
+            4,
+            1,
+            2
+          ]
+        },
+        "gain_070_return/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.026443566661328077,
+          "mean_harm": 0.08073778357356787,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070_return/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.029893529135733843,
+          "mean_harm": 0.0036681787169072777,
+          "falls": 0,
+          "withdrawal": [
+            5,
+            9,
+            2,
+            6,
+            10,
+            7,
+            11,
+            2
+          ]
+        },
+        "healthy/none": {
+          "n": 8,
+          "mean_loss": 0.022439823020249605,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "healthy/oracle": {
+          "n": 8,
+          "mean_loss": 0.022439823020249605,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "healthy/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.021891946787945926,
+          "mean_harm": 0.07639098167419434,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "healthy/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.022801417158916593,
+          "mean_harm": 0.0004284453134459909,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/none": {
+          "n": 8,
+          "mean_loss": 0.030863877153024077,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/oracle": {
+          "n": 8,
+          "mean_loss": 0.030863877153024077,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.03217632998712361,
+          "mean_harm": 0.10718605667352676,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.03263834095560014,
+          "mean_harm": 0.04656085558235645,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/none": {
+          "n": 8,
+          "mean_loss": 0.027147251646965742,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/oracle": {
+          "n": 8,
+          "mean_loss": 0.027147251646965742,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.026281522121280432,
+          "mean_harm": 0.1564589999616146,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.027719030855223536,
+          "mean_harm": 0.008167640829924494,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/none": {
+          "n": 8,
+          "mean_loss": 0.03456786344759166,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/oracle": {
+          "n": 8,
+          "mean_loss": 0.03456786344759166,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.034423619508743286,
+          "mean_harm": 0.08142744284123182,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.03422760986723006,
+          "mean_harm": 0.000211948294463582,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/none": {
+          "n": 8,
+          "mean_loss": 0.05704254424199462,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/oracle": {
+          "n": 8,
+          "mean_loss": 0.030040941666811705,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.03174460167065263,
+          "mean_harm": 0.09880337212234735,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.05704254424199462,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        }
+      }
+    },
+    {
+      "split": "test",
+      "preset": "declared",
+      "path": "results/bench_test_cpu_v1_frozen/declared/episodes.csv",
+      "ref": "53e724b3cb365d902c0b77d2ef15e1466e548dd7",
+      "sha": "22edd2e10739d2ebdb31f31028513cdc4822c636",
+      "records": 128,
+      "cells": {
+        "gain_085/none": {
+          "n": 8,
+          "mean_loss": 0.022316371789202094,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/oracle": {
+          "n": 8,
+          "mean_loss": 0.021731257904320955,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.022268875036388636,
+          "mean_harm": 0.07712035067379475,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.022396932123228908,
+          "mean_harm": 0.00040934845492301974,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/none": {
+          "n": 8,
+          "mean_loss": 0.07332264259457588,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/oracle": {
+          "n": 8,
+          "mean_loss": 0.03176099876873195,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.03385056834667921,
+          "mean_harm": 0.08406658470630646,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.038202234311029315,
+          "mean_harm": 0.0003410158324186341,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/none": {
+          "n": 8,
+          "mean_loss": 2.7074048817157745,
+          "mean_harm": 0,
+          "falls": 8,
+          "withdrawal": []
+        },
+        "gain_055/oracle": {
+          "n": 8,
+          "mean_loss": 0.04724194575101137,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.04006161657162011,
+          "mean_harm": 0.07485363446176052,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 1.655186296440661,
+          "mean_harm": 0.0006059812640160089,
+          "falls": 5,
+          "withdrawal": []
+        },
+        "gain_070_return/none": {
+          "n": 8,
+          "mean_loss": 0.06920339073985815,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gain_070_return/oracle": {
+          "n": 8,
+          "mean_loss": 0.0289622419513762,
+          "mean_harm": 0.0012057877429469954,
+          "falls": 0,
+          "withdrawal": [
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            2,
+            3
+          ]
+        },
+        "gain_070_return/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.030994337052106857,
+          "mean_harm": 0.08236927818506956,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070_return/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.040907447692006826,
+          "mean_harm": 0.0034429687075316906,
+          "falls": 0,
+          "withdrawal": [
+            6,
+            5,
+            7,
+            4,
+            10,
+            0,
+            4,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "split": "development",
+      "preset": "declared_fast",
+      "path": "results/bench_dev_cpu_v1_frozen/declared_fast/episodes.csv",
+      "ref": "be29666cd6d66323c5e667dff8261b33343f063b",
+      "sha": "2f62af05dc93f5743017610ef415f9227a0bc58b",
+      "records": 288,
+      "cells": {
+        "gain_085/none": {
+          "n": 8,
+          "mean_loss": 0.029024674789980054,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/oracle": {
+          "n": 8,
+          "mean_loss": 0.02688769344240427,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.026885828701779246,
+          "mean_harm": 0.07312021451070905,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.027397194178774953,
+          "mean_harm": 0.0004697055819633533,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/none": {
+          "n": 8,
+          "mean_loss": 0.07342024333775043,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/oracle": {
+          "n": 8,
+          "mean_loss": 0.02828409313224256,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.029143958585336804,
+          "mean_harm": 0.07119569554924965,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.03084909892641008,
+          "mean_harm": 0.0003390869460417889,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/none": {
+          "n": 8,
+          "mean_loss": 2.635512262582779,
+          "mean_harm": 0,
+          "falls": 8,
+          "withdrawal": []
+        },
+        "gain_055/oracle": {
+          "n": 8,
+          "mean_loss": 0.04125599516555667,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.04363801167346537,
+          "mean_harm": 0.06476923916488886,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 1.2520948762539774,
+          "mean_harm": 0.0008548593605155475,
+          "falls": 4,
+          "withdrawal": []
+        },
+        "gain_070_return/none": {
+          "n": 8,
+          "mean_loss": 0.05023777671158314,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gain_070_return/oracle": {
+          "n": 8,
+          "mean_loss": 0.026115785352885723,
+          "mean_harm": 0.0008557712244510185,
+          "falls": 0,
+          "withdrawal": [
+            2,
+            3,
+            1,
+            2,
+            4,
+            4,
+            1,
+            2
+          ]
+        },
+        "gain_070_return/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.026049206964671612,
+          "mean_harm": 0.07125733885914087,
+          "falls": 0,
+          "withdrawal": [
+            96
+          ]
+        },
+        "gain_070_return/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.02826695330440998,
+          "mean_harm": 0.003747341484995559,
+          "falls": 0,
+          "withdrawal": [
+            6,
+            9,
+            9,
+            7,
+            7,
+            8,
+            5,
+            4
+          ]
+        },
+        "healthy/none": {
+          "n": 8,
+          "mean_loss": 0.022439823020249605,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "healthy/oracle": {
+          "n": 8,
+          "mean_loss": 0.022439823020249605,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "healthy/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.022532270872034132,
+          "mean_harm": 0.06419237656518817,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "healthy/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.022420278866775334,
+          "mean_harm": 0.0005200572886678856,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/none": {
+          "n": 8,
+          "mean_loss": 0.030863877153024077,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/oracle": {
+          "n": 8,
+          "mean_loss": 0.030863877153024077,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.031255619367584586,
+          "mean_harm": 0.09800398536026478,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.034557160222902894,
+          "mean_harm": 0.06666817888617516,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/none": {
+          "n": 8,
+          "mean_loss": 0.027147251646965742,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/oracle": {
+          "n": 8,
+          "mean_loss": 0.027147251646965742,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.026400641538202763,
+          "mean_harm": 0.16065429896116257,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.026662254240363836,
+          "mean_harm": 0.012949883821420372,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/none": {
+          "n": 8,
+          "mean_loss": 0.03456786344759166,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/oracle": {
+          "n": 8,
+          "mean_loss": 0.03456786344759166,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.03408876643516123,
+          "mean_harm": 0.07112006191164255,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.034001958556473255,
+          "mean_harm": 0.00033735801434886525,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/none": {
+          "n": 8,
+          "mean_loss": 0.05704254424199462,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/oracle": {
+          "n": 8,
+          "mean_loss": 0.030040941666811705,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.03174460167065263,
+          "mean_harm": 0.09880337212234735,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.05704254424199462,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        }
+      }
+    },
+    {
+      "split": "test",
+      "preset": "declared_fast",
+      "path": "results/bench_test_cpu_v1_frozen/declared_fast/episodes.csv",
+      "ref": "53e724b3cb365d902c0b77d2ef15e1466e548dd7",
+      "sha": "95a7495eee938b0b229a2b921bb448d6822dd47d",
+      "records": 128,
+      "cells": {
+        "gain_085/none": {
+          "n": 8,
+          "mean_loss": 0.022316371789202094,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/oracle": {
+          "n": 8,
+          "mean_loss": 0.021731257904320955,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.02190353744663298,
+          "mean_harm": 0.06811665324494243,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.0225806743837893,
+          "mean_harm": 0.0004606963320838986,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/none": {
+          "n": 8,
+          "mean_loss": 0.07332264259457588,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/oracle": {
+          "n": 8,
+          "mean_loss": 0.03176099876873195,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.034853276447393,
+          "mean_harm": 0.06920085474848747,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.03351112478412688,
+          "mean_harm": 0.0004854035241805832,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/none": {
+          "n": 8,
+          "mean_loss": 2.7074048817157745,
+          "mean_harm": 0,
+          "falls": 8,
+          "withdrawal": []
+        },
+        "gain_055/oracle": {
+          "n": 8,
+          "mean_loss": 0.04724194575101137,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.03743618121370673,
+          "mean_harm": 0.06506299180909991,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.9603066858835518,
+          "mean_harm": 0.0007392191291728523,
+          "falls": 3,
+          "withdrawal": []
+        },
+        "gain_070_return/none": {
+          "n": 8,
+          "mean_loss": 0.06920339073985815,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gain_070_return/oracle": {
+          "n": 8,
+          "mean_loss": 0.0289622419513762,
+          "mean_harm": 0.0012057877429469954,
+          "falls": 0,
+          "withdrawal": [
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            2,
+            3
+          ]
+        },
+        "gain_070_return/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.030253924895077944,
+          "mean_harm": 0.069329927675426,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070_return/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.03442208538763225,
+          "mean_harm": 0.004136663628742099,
+          "falls": 0,
+          "withdrawal": [
+            7,
+            4,
+            7,
+            7,
+            8,
+            10,
+            5,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "split": "development",
+      "preset": "exact",
+      "path": "results/bench_dev_cpu_v1_frozen/exact/episodes.csv",
+      "ref": "be29666cd6d66323c5e667dff8261b33343f063b",
+      "sha": "e14a2ea74e9f8fb8d51a58e0bafd2d8972d3d24b",
+      "records": 288,
+      "cells": {
+        "gain_085/none": {
+          "n": 8,
+          "mean_loss": 0.029024674789980054,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/oracle": {
+          "n": 8,
+          "mean_loss": 0.02688769344240427,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.026693513384088874,
+          "mean_harm": 2.3996328146758117e-8,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.026625592494383454,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/none": {
+          "n": 8,
+          "mean_loss": 0.07342024333775043,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/oracle": {
+          "n": 8,
+          "mean_loss": 0.02828409313224256,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.029318501008674502,
+          "mean_harm": 1.8234137699746356e-8,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.0324884201399982,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/none": {
+          "n": 8,
+          "mean_loss": 2.635512262582779,
+          "mean_harm": 0,
+          "falls": 8,
+          "withdrawal": []
+        },
+        "gain_055/oracle": {
+          "n": 8,
+          "mean_loss": 0.04125599516555667,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.04123234050348401,
+          "mean_harm": 2.0545283585526875e-8,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 1.076968116685748,
+          "mean_harm": 0,
+          "falls": 3,
+          "withdrawal": []
+        },
+        "gain_070_return/none": {
+          "n": 8,
+          "mean_loss": 0.05023777671158314,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gain_070_return/oracle": {
+          "n": 8,
+          "mean_loss": 0.026115785352885723,
+          "mean_harm": 0.0008557712244510185,
+          "falls": 0,
+          "withdrawal": [
+            2,
+            3,
+            1,
+            2,
+            4,
+            4,
+            1,
+            2
+          ]
+        },
+        "gain_070_return/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.02559546078555286,
+          "mean_harm": 0.008123783976770937,
+          "falls": 0,
+          "withdrawal": [
+            27,
+            27,
+            32,
+            23,
+            31,
+            33,
+            33,
+            34
+          ]
+        },
+        "gain_070_return/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.026647961232811213,
+          "mean_harm": 0.0038971512694843113,
+          "falls": 0,
+          "withdrawal": [
+            10,
+            6,
+            13,
+            9,
+            7,
+            18,
+            5,
+            10
+          ]
+        },
+        "healthy/none": {
+          "n": 8,
+          "mean_loss": 0.022439823020249605,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "healthy/oracle": {
+          "n": 8,
+          "mean_loss": 0.022439823020249605,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "healthy/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.02269168454222381,
+          "mean_harm": 1.7919310146830014e-8,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "healthy/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.022439823020249605,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/none": {
+          "n": 8,
+          "mean_loss": 0.030863877153024077,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/oracle": {
+          "n": 8,
+          "mean_loss": 0.030863877153024077,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.03182494593784213,
+          "mean_harm": 0.08168605901300907,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_scale_080/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.031141003593802452,
+          "mean_harm": 0.0787145309150219,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/none": {
+          "n": 8,
+          "mean_loss": 0.027147251646965742,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/oracle": {
+          "n": 8,
+          "mean_loss": 0.027147251646965742,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.025658984202891588,
+          "mean_harm": 0.1607031561434269,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "sensor_bias/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.02663640887476504,
+          "mean_harm": 0.014519599732011557,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/none": {
+          "n": 8,
+          "mean_loss": 0.03456786344759166,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/oracle": {
+          "n": 8,
+          "mean_loss": 0.03456786344759166,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.03428225964307785,
+          "mean_harm": 1.206314953483556e-8,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "damping_x3/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.03456786344759166,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/none": {
+          "n": 8,
+          "mean_loss": 0.05704254424199462,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/oracle": {
+          "n": 8,
+          "mean_loss": 0.030040941666811705,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.030538836028426886,
+          "mean_harm": 4.155957245011166e-8,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "stale_telemetry/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.05704254424199462,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        }
+      }
+    },
+    {
+      "split": "test",
+      "preset": "exact",
+      "path": "results/bench_test_cpu_v1_frozen/exact/episodes.csv",
+      "ref": "53e724b3cb365d902c0b77d2ef15e1466e548dd7",
+      "sha": "72db5aa650bd6bfbe30c70db0015651bfd5bafd4",
+      "records": 128,
+      "cells": {
+        "gain_085/none": {
+          "n": 8,
+          "mean_loss": 0.022316371789202094,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/oracle": {
+          "n": 8,
+          "mean_loss": 0.021731257904320955,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.022017162526026368,
+          "mean_harm": 2.6377797529564262e-8,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_085/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.02298038313165307,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/none": {
+          "n": 8,
+          "mean_loss": 0.07332264259457588,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/oracle": {
+          "n": 8,
+          "mean_loss": 0.03176099876873195,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.032829402829520404,
+          "mean_harm": 2.285551725655921e-8,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_070/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.033243944868445396,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/none": {
+          "n": 8,
+          "mean_loss": 2.7074048817157745,
+          "mean_harm": 0,
+          "falls": 8,
+          "withdrawal": []
+        },
+        "gain_055/oracle": {
+          "n": 8,
+          "mean_loss": 0.04724194575101137,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.03945092065259814,
+          "mean_harm": 2.0909401876600953e-8,
+          "falls": 0,
+          "withdrawal": []
+        },
+        "gain_055/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.45772094931453466,
+          "mean_harm": 0,
+          "falls": 1,
+          "withdrawal": []
+        },
+        "gain_070_return/none": {
+          "n": 8,
+          "mean_loss": 0.06920339073985815,
+          "mean_harm": 0,
+          "falls": 0,
+          "withdrawal": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "gain_070_return/oracle": {
+          "n": 8,
+          "mean_loss": 0.0289622419513762,
+          "mean_harm": 0.0012057877429469954,
+          "falls": 0,
+          "withdrawal": [
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            2,
+            3
+          ]
+        },
+        "gain_070_return/estimated_inverse": {
+          "n": 8,
+          "mean_loss": 0.029656766215339303,
+          "mean_harm": 0.008384426590055227,
+          "falls": 0,
+          "withdrawal": [
+            27,
+            30,
+            29,
+            26,
+            29,
+            34,
+            26,
+            27
+          ]
+        },
+        "gain_070_return/heuristic_gate": {
+          "n": 8,
+          "mean_loss": 0.032680158503353596,
+          "mean_harm": 0.004396282747620717,
+          "falls": 0,
+          "withdrawal": [
+            8,
+            7,
+            7,
+            12,
+            9,
+            7,
+            14,
+            8
+          ]
+        }
+      }
+    }
+  ],
+  "counterexamples_gate_lower_loss": [
+    {
+      "split": "development",
+      "preset": "declared",
+      "family": "damping_x3",
+      "gate": 0.03422760986723006,
+      "inverse": 0.034423619508743286
+    },
+    {
+      "split": "development",
+      "preset": "declared_fast",
+      "family": "healthy",
+      "gate": 0.022420278866775334,
+      "inverse": 0.022532270872034132
+    },
+    {
+      "split": "development",
+      "preset": "declared_fast",
+      "family": "damping_x3",
+      "gate": 0.034001958556473255,
+      "inverse": 0.03408876643516123
+    },
+    {
+      "split": "test",
+      "preset": "declared_fast",
+      "family": "gain_070",
+      "gate": 0.03351112478412688,
+      "inverse": 0.034853276447393
+    },
+    {
+      "split": "development",
+      "preset": "exact",
+      "family": "gain_085",
+      "gate": 0.026625592494383454,
+      "inverse": 0.026693513384088874
+    },
+    {
+      "split": "development",
+      "preset": "exact",
+      "family": "healthy",
+      "gate": 0.022439823020249605,
+      "inverse": 0.02269168454222381
+    },
+    {
+      "split": "development",
+      "preset": "exact",
+      "family": "sensor_scale_080",
+      "gate": 0.031141003593802452,
+      "inverse": 0.03182494593784213
+    }
+  ],
+  "conclusion": "Main severe gain fall counts and moderate losses match. 'Gate never improves tracking over inverse' is false across the reported family/preset matrix; the differences in counterexamples are descriptive. The moderate gate-oracle ~0.004 gap applies to declared development only, not all splits. Bound the claim to tested cells. No new physics."
+}
