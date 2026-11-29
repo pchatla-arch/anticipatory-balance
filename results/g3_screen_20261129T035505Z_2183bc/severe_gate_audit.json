@@ -1,0 +1,323 @@
+{
+  "actuator_joint_names": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "audit_pass": true,
+  "camera_evidence": {
+    "collision_frames": 0,
+    "detected_frames": 26,
+    "frames": 217,
+    "frames_sha256": "4014ce82adbddc7665ad45885fac0a0a172992d094719abe62a57ac6e8aac2be",
+    "video": {
+      "codec": "h264",
+      "decoded_frames": 217,
+      "height": 240,
+      "sha256": "a6a11e241c49820659dfe06e9f37b4a1196c5b8a2ec856963805222df205ef72",
+      "width": 320
+    }
+  },
+  "checkpoint_tree_sha256": "14bd6650f06c4e3171b6e2d2403ef0da5d9dd3604709f0c22b488329dd0223de",
+  "config": {
+    "adapter": "heuristic_gate",
+    "capture_every": 5,
+    "depth_res": 96,
+    "fault_gain": 0.55,
+    "fault_onset": 200,
+    "fault_return": 900,
+    "goal_x": 5.0,
+    "heuristic_json": "/workspace/anticipatory-balance-g3/docs/adaptive_execution/frozen/heuristic_d756c37.json",
+    "obstacle_x": 2.8,
+    "out": "/workspace/g3_screen_outputs/20261129T035505Z_2183bc/severe_gate",
+    "render_video": true,
+    "schema_version": 2,
+    "seed": 20261128,
+    "steps": 1200
+  },
+  "contact_coverage": {
+    "claim_limit": "Configured contact targets sampled at control endpoints; not full-body or swept-substep clearance.",
+    "sampling": "control_tick_endpoint",
+    "target_names": [
+      "torso_impact_geom",
+      "pelvis_impact_geom",
+      "left_thigh",
+      "right_thigh"
+    ]
+  },
+  "correction": {
+    "bounded_max_slew_rad_s": 2.0000003278255463,
+    "by_phase": {
+      "fault": {
+        "bounded_max_slew_rad_s": 2.0000003278255463,
+        "effective_max_abs_rad": 0.20000001788139343,
+        "mean_abs_leg_offset_rad": 0.04626267411137676,
+        "nonzero_control_ticks": 654,
+        "numeric_valid_ticks": 700
+      },
+      "pre_fault": {
+        "bounded_max_slew_rad_s": 0.5307585466653109,
+        "effective_max_abs_rad": 0.0,
+        "mean_abs_leg_offset_rad": 0.0,
+        "nonzero_control_ticks": 4,
+        "numeric_valid_ticks": 200
+      },
+      "recovery": {
+        "bounded_max_slew_rad_s": 1.9999999552965164,
+        "effective_max_abs_rad": 0.1897602081298828,
+        "mean_abs_leg_offset_rad": 0.0008434526219561294,
+        "nonzero_control_ticks": 21,
+        "numeric_valid_ticks": 185
+      }
+    },
+    "effective_max_abs_rad": 0.20000001788139343,
+    "effective_max_slew_rad_s": 7.372929155826569,
+    "effective_slew_note": "Control-range clipping can reduce effective offset abruptly; only bounded command is slew limited.",
+    "healthy_mean_abs_leg_offset_rad": 0.00040529541574515305,
+    "healthy_mean_abs_offset_note": "Includes pre-fault and post-restoration phases, disclosed separately in by_phase.",
+    "healthy_nonzero_control_ticks": 25,
+    "healthy_observed_ticks": 385,
+    "nonzero_control_ticks": 679
+  },
+  "directory": "/workspace/g3_screen_outputs/20261129T035505Z_2183bc/severe_gate",
+  "dt_s": 0.02,
+  "episode_id": "severe_gate",
+  "executed_control_steps": 1085,
+  "execution_complete": true,
+  "fault_gain": 0.55,
+  "heuristic_file_sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+  "leg_actuator_mask": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "method": "heuristic_gate",
+  "outcomes": {
+    "collision_frames": 0,
+    "environment_fall_flag": false,
+    "goal_distance_m": 0.19121609337632242,
+    "goal_reached": true,
+    "last_reason": "goal_reached",
+    "nonfinite_ticks": 0,
+    "parent_done": false,
+    "physical_contact_ticks": 0,
+    "terminated": false,
+    "timeout": false
+  },
+  "phases": {
+    "fault": {
+      "commanded_stop_abs_forward_velocity_mps": null,
+      "commanded_stop_drift_m": 0.0,
+      "commanded_stop_ticks": 0,
+      "coverage": 1.0,
+      "expected_ticks": 700,
+      "forward_error_mps": {
+        "count": 700,
+        "mae": 0.15080251307625855,
+        "mean_signed": 0.048917267240051715,
+        "mse": 0.0477845831551918,
+        "rmse": 0.21859685074399357
+      },
+      "lateral_error_mps": {
+        "count": 700,
+        "mae": 0.1077292823028152,
+        "mean_signed": -0.017642716041134137,
+        "mse": 0.018058667661706034,
+        "rmse": 0.13438254225049484
+      },
+      "mean_forward_command_mps": 0.312019644677639,
+      "numeric_valid_coverage": 1.0,
+      "numeric_valid_seconds": 14.0,
+      "numeric_valid_ticks": 700,
+      "observed_path_length_m": 5.627555428467099,
+      "observed_seconds": 14.0,
+      "observed_ticks": 700,
+      "ticks_half_open": [
+        200,
+        900
+      ],
+      "yaw_error_rps": {
+        "count": 700,
+        "mae": 0.3447537744286646,
+        "mean_signed": 0.19961544116375973,
+        "mse": 0.18330113584746782,
+        "rmse": 0.4281368190747764
+      },
+      "zero_forward_command_abs_forward_velocity_mps": 0.46849274691433096,
+      "zero_forward_command_ticks_including_turns": 78
+    },
+    "pre_fault": {
+      "commanded_stop_abs_forward_velocity_mps": null,
+      "commanded_stop_drift_m": 0.0,
+      "commanded_stop_ticks": 0,
+      "coverage": 1.0,
+      "expected_ticks": 200,
+      "forward_error_mps": {
+        "count": 200,
+        "mae": 0.0780558256432414,
+        "mean_signed": -0.07493343275040389,
+        "mse": 0.008244040607613561,
+        "rmse": 0.0907966993211403
+      },
+      "lateral_error_mps": {
+        "count": 200,
+        "mae": 0.07469504506938392,
+        "mean_signed": -0.03676786429743515,
+        "mse": 0.007969768511298872,
+        "rmse": 0.08927355997885865
+      },
+      "mean_forward_command_mps": 0.3332514597475529,
+      "numeric_valid_coverage": 1.0,
+      "numeric_valid_seconds": 4.0,
+      "numeric_valid_ticks": 200,
+      "observed_path_length_m": 1.1301916067015196,
+      "observed_seconds": 4.0,
+      "observed_ticks": 200,
+      "ticks_half_open": [
+        0,
+        200
+      ],
+      "yaw_error_rps": {
+        "count": 200,
+        "mae": 0.19208378310917276,
+        "mean_signed": -0.13566553351082886,
+        "mse": 0.05974340798195085,
+        "rmse": 0.24442464683814286
+      },
+      "zero_forward_command_abs_forward_velocity_mps": null,
+      "zero_forward_command_ticks_including_turns": 0
+    },
+    "recovery": {
+      "commanded_stop_abs_forward_velocity_mps": 0.23926208913326263,
+      "commanded_stop_drift_m": 0.006599318814555412,
+      "commanded_stop_ticks": 1,
+      "coverage": 0.6166666666666667,
+      "expected_ticks": 300,
+      "forward_error_mps": {
+        "count": 185,
+        "mae": 0.0895383068435901,
+        "mean_signed": -0.08025817472387005,
+        "mse": 0.011581267270433829,
+        "rmse": 0.10761629649097681
+      },
+      "lateral_error_mps": {
+        "count": 185,
+        "mae": 0.07460992892675504,
+        "mean_signed": -0.014267082450710036,
+        "mse": 0.008140154231552118,
+        "rmse": 0.09022280327917172
+      },
+      "mean_forward_command_mps": 0.38576732181213996,
+      "numeric_valid_coverage": 0.6166666666666667,
+      "numeric_valid_seconds": 3.7,
+      "numeric_valid_ticks": 185,
+      "observed_path_length_m": 1.2090404396877372,
+      "observed_seconds": 3.7,
+      "observed_ticks": 185,
+      "ticks_half_open": [
+        900,
+        1200
+      ],
+      "yaw_error_rps": {
+        "count": 185,
+        "mae": 0.20406859897839205,
+        "mean_signed": 0.1396646720068557,
+        "mse": 0.06184700249510845,
+        "rmse": 0.24869057580678133
+      },
+      "zero_forward_command_abs_forward_velocity_mps": 0.23926208913326263,
+      "zero_forward_command_ticks_including_turns": 1
+    }
+  },
+  "primary_eligible": true,
+  "primary_forward_mse_m2_s2": 0.0477845831551918,
+  "primary_forward_rmse_mps": 0.21859685074399357,
+  "primary_withheld_reason": null,
+  "raw_file_sha256": {
+    "config.json": "348b517a8c9395cea26e8bebf358c8eb31fc7dde864636ea7b589d6f9bfac557",
+    "control_trace.jsonl": "7888b1e5ec60dbd7e9a51bd6cddcac1e8ec7df5ef237c89855589a3de85eee38",
+    "episode_manifest.json": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+    "run_status.json": "cb788f587915e43f6303ce3a8871a3b501d66c1f5bb7c58bada411b35d61473b"
+  },
+  "released_packet_count_recomputed": 1066,
+  "repetition": 0,
+  "schema_version": 2,
+  "seed": 20261128,
+  "source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+  "withdrawal": {
+    "eligible_faulted_adaptive_episode": true,
+    "first_below_threshold_latency_ticks": 10,
+    "first_below_threshold_tick": 910,
+    "first_hold_confirmation_tick": 919,
+    "first_hold_window_tick": 910,
+    "first_qualifying_tick": 910,
+    "hold_ticks": 10,
+    "intervention_observed_during_fault": true,
+    "latency_ticks": 40,
+    "latency_ticks_definition": "Retrospective stable-tail START, not the time when an online detector could confirm withdrawal.",
+    "limitation": "A quiet-window detector can first confirm at start+hold_ticks-1. Stable-to-end is retrospective, verified only at the last observed recovery tick; unobserved future time is not assumed safe.",
+    "online_first_hold_confirmation_latency_s": 0.38,
+    "online_first_hold_confirmation_latency_ticks": 19,
+    "post_return_observed_ticks": 185,
+    "reason": "withdrawn",
+    "recurrence_after_first_hold": true,
+    "retrospective_stable_tail_start_latency_s": 0.8,
+    "stable_tail_quiet_window_confirmation_tick": 949,
+    "stable_tail_verified_at_tick": 1084,
+    "success": true,
+    "sustained_to_observed_end_tick": 940,
+    "threshold_rad": 0.01
+  }
+}
