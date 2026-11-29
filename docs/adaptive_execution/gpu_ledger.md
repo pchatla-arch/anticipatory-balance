@@ -119,3 +119,8 @@ S0: eight-lane arms took ≈ 1.8 s warmed; Warp kernel compilation ≈ 35 s at f
 ceiling assumes ≤ 6 s per arm over ≈ 200 arms plus one compile per method/telemetry variant, i.e.
 ≈ 40 min of compute, with the rest as setup, publication and margin. S1b's actual time sets the
 S2/S3 ceilings; revise this file after S1.
+
+
+## Nov 29 ~06:57 UTC interim billing update (supersedes earlier unposted snapshots)
+
+[Fresh provider and billing receipt](review_audits/2026-11-28/g3_b2/b2_provider_065720.json). Screen `0wo9zsts8vtp0x` EXITED, posted GPU $0.581833299, disk $0.005787037 unchanged. Failed B2 attempt `li3vme0rdz31kd` EXITED; posted GPU **$0.078955060**, disk $0.000578704, replacing its $0.078926 elapsed estimate (not additive). Active B2 `wr7licaa7v04qh` RUNNING at 4665 s uptime, $0.69/h, estimated elapsed GPU $0.894125, posted GPU **$0.227892816 partial**, disk $0.002314815; do not add partial posted to elapsed estimate. Ten historical + screen + failed B2 posted subtotal $1.643551567; including active partial posted GPU $1.871444383. Account-wide 24 posted rows for Nov20–30 UTC: GPU $3.865597012, disk $0.033564815. Nine unassigned scope rows remain as previously recorded. No final charge or EXITED claim for active allocation; B6 original requirement remains resolved. No readiness receipt refresh or new authorization.
