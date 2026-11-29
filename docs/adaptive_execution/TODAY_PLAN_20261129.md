@@ -2,7 +2,7 @@
 
 **Owner of all pod operations: Prasuna.** This plan records source review, local analysis of published evidence, report updates and read-only provider/billing checks. It does not authorize assistant pod operations or a physics rerun.
 
-## Current decision
+## Historical launch decision (superseded by final closeout below)
 
 Finish and independently audit the **already running amended start-pose cohort**, while incorporating the original batch's actual outcomes into the report. Keep the cohorts separate. The immediate experimental question is whether the revised starts let multiple paired seeds reach the registered tracking window and complete the route; the controller is frozen throughout this run.
 
@@ -85,3 +85,8 @@ All 35 scheduled records published at [terminal revision `22a0746b`](https://git
 Follow-up: all 28 later direct raw status blobs now checked with zero mismatches; [outcome matrix](review_audits/2026-11-29/g3_b2/attempt3_outcome_matrix.svg) published. Latest report source includes figure link and status checks. Partial billing increased to $1.116522413 GPU at 21:54:11 UTC, still missing stop-hour bucket. PDF remains stale; no independent rebuild or visual QA in this session (local GitHub DNS unavailable).
 
 **22:00 UTC follow-up:** [All seven seed-44 MP4 files](review_audits/2026-11-29/g3_b2/attempt3_seed44_video_metadata.json) independently fetched at immutable terminal revision; Git blob hashes, byte sizes, H.264 track and recorded sample counts all match. No decode or visual content validation. [Latest provider/billing readback](review_audits/2026-11-29/provider/B2_ATTEMPT3_BILLING_220005Z.json) independently confirms EXITED, $1.208132979 partial posted GPU; stop-hour still pending. Report source and ledger updated. Existing review PDF remains stale because the local environment cannot retrieve the repository/figure assets (GitHub DNS unavailable; direct raw-source retrieval also failed). No new physics, no pod operations, no readiness refresh.
+
+
+## Final billing and publication handoff — 15:11 PT
+
+Amended 35/35 scientific closeout, prior provider EXITED and final billing reconciliation complete. [Receipt](review_audits/2026-11-29/provider/B2_ATTEMPT3_FINAL_BILLING.json): provider stop 13:35:40 PT, prior independent EXITED 13:44:54 PT, delete 14:50:06 PT, current GET 404 expected. Final observed GPU $1.871898165; disk $0.012152778 separately; cumulative attributed GPU $5.292079943. No new compute required. The [publication evidence index](PUBLICATION_EVIDENCE_INDEX.md) and README retain original records and videos. Final report is for author review; the older repository PDF is not the terminal edition. Keep the original 32/35 cohort and unexecuted 72-episode registration separate. No pod operations, new physics or readiness refresh.
