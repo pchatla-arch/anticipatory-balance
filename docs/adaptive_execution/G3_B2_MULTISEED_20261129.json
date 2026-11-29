@@ -487,7 +487,10 @@
     ],
     "paired_analysis": "Per seed: gate - none and inverse - none at 0.70 (gate only, no inverse cell at 0.70) and at 0.55 on the primary; mean and paired bootstrap 95 percent interval over completed seeds (n <= 5: indicative). Fall and completion counts per cell out of completed seeds. Same-seed GPU runs are approximate pairs (screen: 0.1-1.7 cm drift at tick 200, 4.5-9.7 cm at 600).",
     "early_failure": "Keep every scheduled outcome; a fall, contact or timeout is a result, never a reason to relaunch. Stop on software exception, invalid/missing trace, failed provenance audit, publication failure, non-finite simulation or the ceiling.",
-    "decision_rule": "Nothing here selects or tunes a method. All completed episodes are reported. The batch supports at most: 'inside the navigation task, on n of 5 seeds, cell X fell / completed / tracked with error Y.'"
+    "decision_rule": "Nothing here selects or tunes a method. All completed episodes are reported. The batch supports at most: 'inside the navigation task, on n of 5 seeds, cell X fell / completed / tracked with error Y.'",
+    "offset_epsilon_rad": 0.0001,
+    "withdrawal_threshold_rad": 0.01,
+    "withdrawal_hold_ticks": 10
   },
   "control_inputs": "Rendered metric head depth, disclosed simulator pose/camera extrinsics, frozen PPO and causal delayed DECLARED telemetry. True gain, fault labels and obstacle coordinates are evaluator-only.",
   "frozen_changes": "No gate/estimator retuning or locomotion retraining. Correction request limits remain amplitude 0.20 rad and slew 2.0 rad/s before control-range clipping; the motor target itself is not slew-bounded (screen: effective offset slew up to 7.5 rad/s), which the paper states.",
@@ -499,11 +502,34 @@
     "launch_stop_minutes": 225,
     "maximum_new_compute_usd": 2.9,
     "accounting": "Prasuna's Nov 28 21:18 PT ruling: use the remaining credit and she covers additional budget. Receipt-matched project spend before this batch $1.56 (Nov 27 receipts $0.98 plus the screen's $0.58); ChatGPT's conservative account-wide figure $3.61. This batch may exceed the earlier $4.44 figure under the conservative accounting; it is authorized under the ruling above.",
-    "sessions": "One session with the 240-minute ceiling; if the operator prefers two sessions, split by seed (11-13, then 14-15), each with its own manifest and provider stop."
+    "sessions": "One session with the 240-minute ceiling; if the operator prefers two sessions, split by seed (11-13, then 14-15), each with its own manifest and provider stop.",
+    "cumulative_cap_usd": 7.0,
+    "cumulative_cap_hours": 10.0,
+    "authorized_hardware": [
+      [
+        "SECURE",
+        "NVIDIA RTX A6000"
+      ],
+      [
+        "SECURE",
+        "NVIDIA RTX 6000 Ada Generation"
+      ],
+      [
+        "COMMUNITY",
+        "NVIDIA RTX 6000 Ada Generation"
+      ]
+    ],
+    "episode_max_minutes": [
+      15,
+      12
+    ],
+    "publish_total_mb": 1200,
+    "cap_note": "cumulative_cap_usd 7.00 / 10 h encodes Prasuna's Nov 28 21:18 PT ruling (use the remaining credit; additional budget covered) against the launcher's conservative account-wide prior ($3.02 in the Nov 28 receipt, $3.61 after the screen); the per-batch limit stays maximum_new_compute_usd 2.90 and wall_ceiling_minutes 240."
   },
   "stop": "Provider-side max-runtime/auto-stop set before launch; pod-side monitor plus provider stop requests on completion, failure and deadline; execution owner independently checks provider EXITED and posts the receipt and the ledger row.",
   "publication": "Publish execution manifest before physics and all raw artifacts after each episode to foresight/experiment-results; archive all failures; verify pushed revision and manifest readback.",
   "audit": "Claude: scripts/audit_g3_b2.py from result files only; ChatGPT: readback. Both posted on PR #51 before any number reaches the paper.",
   "original_72_episode_plan": "Unchanged and unexecuted; this batch is a different, smaller registration and is not presented as that study.",
-  "created_local_date": "2026-11-28"
+  "created_local_date": "2026-11-28",
+  "publish_prefix": "results/g3_b2_"
 }

@@ -27,12 +27,50 @@ import time
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-PLAN = ROOT / "docs/adaptive_execution/G3_INSTRUMENTED_SCREEN_20261128.json"
+SCREEN_PLAN = ROOT / "docs/adaptive_execution/G3_INSTRUMENTED_SCREEN_20261128.json"
+PLAN = Path(os.environ.get("G3_PLAN", str(SCREEN_PLAN)))   # --plan sets this before any use
 FROZEN = ROOT / "docs/adaptive_execution/frozen/heuristic_d756c37.json"
 OUTPUT = Path("/workspace/g3_screen_outputs")
 RESERVE_SECONDS = 30 * 60
+# Budget limits of the nine-episode screen; a plan with a "budget" block overrides them (see plan_budget).
 MAX_SECONDS = 90 * 60
 MAX_NEW_USD = 1.05
+CUMULATIVE_CAP_USD = 4.44
+CUMULATIVE_CAP_HOURS = 6.0
+MAX_RATE = .69
+AUTHORIZED_HARDWARE = {("SECURE", "NVIDIA RTX A6000")}
+PUBLISH_PREFIX = "results/g3_screen_"
+PUBLISH_TOTAL_MB = 300
+EPISODE_SECONDS = (10 * 60, 8 * 60)   # first episode (includes compilation), later episodes
+KNOWN_ADAPTERS = ("none", "heuristic_gate", "estimated_inverse")
+COMMON_KEYS = ("steps", "dt", "depth_res", "capture_every", "goal_x", "obstacle_x", "fault_onset", "fault_return")
+
+
+def plan_budget(plan):
+    """Apply a plan's budget block (G3-B2 and later) to the module limits; the screen plan has none
+    of these keys and keeps the original constants."""
+    global MAX_SECONDS, MAX_NEW_USD, CUMULATIVE_CAP_USD, CUMULATIVE_CAP_HOURS, MAX_RATE
+    global AUTHORIZED_HARDWARE, PUBLISH_PREFIX, EPISODE_SECONDS, PUBLISH_TOTAL_MB
+    b = plan.get("budget", {})
+    if "wall_ceiling_minutes" in b:
+        MAX_SECONDS = int(b["wall_ceiling_minutes"]) * 60
+    if "maximum_new_compute_usd" in b:
+        MAX_NEW_USD = float(b["maximum_new_compute_usd"])
+    if "cumulative_cap_usd" in b:
+        CUMULATIVE_CAP_USD = float(b["cumulative_cap_usd"])
+    if "cumulative_cap_hours" in b:
+        CUMULATIVE_CAP_HOURS = float(b["cumulative_cap_hours"])
+    if "maximum_hourly_usd" in b:
+        MAX_RATE = float(b["maximum_hourly_usd"])
+    if "authorized_hardware" in b:
+        AUTHORIZED_HARDWARE = {tuple(x) for x in b["authorized_hardware"]}
+    if "publish_prefix" in plan:
+        PUBLISH_PREFIX = plan["publish_prefix"]
+    if "publish_total_mb" in b:
+        PUBLISH_TOTAL_MB = int(b["publish_total_mb"])
+    if "episode_max_minutes" in b:
+        first, later = b["episode_max_minutes"]
+        EPISODE_SECONDS = (int(first) * 60, int(later) * 60)
 
 
 def load_module(name, path):
@@ -75,9 +113,37 @@ def checked_git(argv, cwd=ROOT, env=None, timeout=90):
     return result.stdout.decode(errors="replace").strip()
 
 
+def validate_generic_plan(plan):
+    """A registered multi-arm plan (G3-B2 and later): every arm fully specified, one physical task,
+    frozen heuristic by hash, horizon at most 1600 ticks, fault window inside the horizon."""
+    if not str(plan.get("protocol_id", "")).startswith("G3-") or plan.get("split") != "dev":
+        raise ValueError("Unexpected registered protocol")
+    arms = plan.get("arms", [])
+    if not arms or len({a.get("id") for a in arms}) != len(arms):
+        raise ValueError("Arms must be non-empty with unique ids")
+    for a in arms:
+        if a.get("adapter") not in KNOWN_ADAPTERS or not (0.5 <= float(a.get("fault_gain", -1)) <= 1.0):
+            raise ValueError("Arm adapter or gain outside the registered range: " + str(a.get("id")))
+        if not isinstance(a.get("seed"), int) or a.get("directory") != a.get("id"):
+            raise ValueError("Arm seed or directory invalid: " + str(a.get("id")))
+    common = plan.get("common", {})
+    if set(common) != set(COMMON_KEYS):
+        raise ValueError("Physical task keys differ from the registered set")
+    if not (200 <= int(common["steps"]) <= 1600 and common["dt"] == .02 and common["depth_res"] == 96
+            and common["capture_every"] == 5 and common["goal_x"] == 5.0 and common["obstacle_x"] == 2.8
+            and 0 <= int(common["fault_onset"]) < int(common["fault_return"]) <= int(common["steps"])):
+        raise ValueError("Physical task or windows outside the registered range")
+    if sha256(FROZEN) != plan.get("heuristic_sha256"):
+        raise ValueError("Frozen heuristic file changed")
+    if plan.get("status") not in ("REGISTERED_NOT_EXECUTED",):
+        raise ValueError("Plan status must be REGISTERED_NOT_EXECUTED at launch")
+    plan_budget(plan)
+    return plan
+
+
 def validate_plan(plan):
     if plan.get("protocol_id") != "G3-INSTRUMENTED-SCREEN-20261128":
-        raise ValueError("Unexpected registered protocol")
+        return validate_generic_plan(plan)
     if plan.get("split") != "dev" or len(plan.get("arms", [])) != 9:
         raise ValueError("This entry is only the registered nine-episode dev screen")
     expected = [
@@ -117,7 +183,9 @@ def episode_command(python, arm, common, out):
     command = [str(python), str(ROOT / "scripts/eval_g3_depth_actuator.py"),
                "--out", str(out), "--seed", str(arm["seed"]),
                "--adapter", arm["adapter"], "--fault-gain", str(arm["fault_gain"]),
-               "--heuristic-json", str(FROZEN), "--render-video"]
+               "--heuristic-json", str(FROZEN)]
+    if arm.get("render_video", True):
+        command.append("--render-video")
     for key in ("steps", "depth_res", "capture_every", "goal_x", "obstacle_x",
                 "fault_onset", "fault_return"):
         command.extend(["--" + key.replace("_", "-"), str(common[key])])
@@ -129,10 +197,10 @@ def budget_deadline(started_epoch, current_epoch, rate, prior_usd, prior_hours):
     if not all(math.isfinite(v) for v in (started_epoch, current_epoch, rate,
                                          prior_usd, prior_hours)):
         raise ValueError("Budget inputs must be finite")
-    if not (0 < rate <= .69 and 0 <= prior_usd < 4.44 and 0 <= prior_hours < 6):
-        raise ValueError("Screen requires Secure RTX A6000 <=$0.69/h and remaining project budget")
-    seconds = min(MAX_SECONDS, (min(MAX_NEW_USD, 4.44 - prior_usd) / rate) * 3600,
-                  (6 - prior_hours) * 3600)
+    if not (0 < rate <= MAX_RATE and 0 <= prior_usd < CUMULATIVE_CAP_USD and 0 <= prior_hours < CUMULATIVE_CAP_HOURS):
+        raise ValueError("Pod rate or cumulative budget outside the registered limits")
+    seconds = min(MAX_SECONDS, (min(MAX_NEW_USD, CUMULATIVE_CAP_USD - prior_usd) / rate) * 3600,
+                  (CUMULATIVE_CAP_HOURS - prior_hours) * 3600)
     # Provider latency is covered inside, rather than added to, these limits.
     deadline = started_epoch + seconds - 60
     if deadline - current_epoch < RESERVE_SECONDS + 10 * 60:
@@ -187,7 +255,7 @@ def publish(run, deadline):
     with (run.parent / (run.name + ".publish.lock")).open("a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         checkout = run.parent / ("publisher_" + run.name)
-        relative = "results/g3_screen_" + run.name
+        relative = PUBLISH_PREFIX + run.name
         if not checkout.exists():
             checked_git(["clone", "--depth", "1", "--filter=blob:none", "--sparse",
                          "--branch", R.RESULT_BRANCH, R.REPO_URL, str(checkout)], env=env)
@@ -204,7 +272,7 @@ def publish(run, deadline):
                 continue
             size = path.stat().st_size
             total_bytes += size
-            if size > 85 * 1024**2 or total_bytes > 300 * 1024**2:
+            if size > 85 * 1024**2 or total_bytes > PUBLISH_TOTAL_MB * 1024**2:
                 raise RuntimeError("Result-size publication guard; raw data retained")
             target = destination / path.relative_to(run)
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -213,7 +281,7 @@ def publish(run, deadline):
         checked_git(["config", "user.email", "g1-results@users.noreply.github.com"], cwd=checkout, env=env)
         checked_git(["add", "--", relative], cwd=checkout, env=env)
         if checked_git(["status", "--porcelain"], cwd=checkout, env=env):
-            checked_git(["commit", "-m", "data: instrumented G3 screen " + run.name], cwd=checkout, env=env)
+            checked_git(["commit", "-m", "data: " + PUBLISH_PREFIX.split("/")[-1].rstrip("_") + " " + run.name], cwd=checkout, env=env)
         for attempt in range(3):
             try:
                 checked_git(["push", "origin", "HEAD:refs/heads/" + R.RESULT_BRANCH], cwd=checkout, env=env)
@@ -238,7 +306,8 @@ def worker(run, deadline):
     pod_id = receipt["pod_id"]
     token = (R.SECRETS / "runpod").read_text().strip()
     manifest = json.loads((run / "execution_manifest.json").read_text())
-    state = {"run_id": run.name, "stage": "preflight", "expected_episodes": 9,
+    plan_budget(manifest)
+    state = {"run_id": run.name, "stage": "preflight", "expected_episodes": len(manifest["arms"]),
              "completed_episodes": [], "attempted_episodes": [], "started_utc": now(),
              "source_commit": manifest["source_commit"], "split": "dev",
              "original_72_episode_study": "NOT_EXECUTED", "last_publication_sha": None}
@@ -256,8 +325,8 @@ def worker(run, deadline):
         if ready.get("worker_pid") != os.getpid() or process_start_ticks(ready.get("monitor_pid")) is None:
             raise RuntimeError("Detached monitor is not alive for this worker")
         pod = R.validate_pod(pod_id, token)
-        if (pod["cloud"], pod["gpu"]["id"]) != ("SECURE", "NVIDIA RTX A6000"):
-            raise RuntimeError("Unexpected screen hardware")
+        if (pod["cloud"], pod["gpu"]["id"]) not in AUTHORIZED_HARDWARE:
+            raise RuntimeError("Unexpected hardware for this plan")
         if checked_git(["rev-parse", "HEAD"]) != manifest["source_commit"]:
             raise RuntimeError("Source changed after registration")
         if checked_git(["status", "--porcelain", "--untracked-files=no"]):
@@ -304,8 +373,8 @@ def worker(run, deadline):
         for arm in manifest["arms"]:
             # A failure/timeout in one valid physical episode is data, not an
             # excuse to omit its comparator. Software/audit/budget failures stop.
-            if deadline - RESERVE_SECONDS - time.time() < 6 * 60:
-                raise TimeoutError("No six-minute episode allowance before publication reserve")
+            if deadline - RESERVE_SECONDS - time.time() < EPISODE_SECONDS[1]:
+                raise TimeoutError("No episode allowance before publication reserve; remaining arms unexecuted")
             if (checked_git(["rev-parse", "HEAD"]) != manifest["source_commit"]
                     or checked_git(["status", "--porcelain", "--untracked-files=no"])
                     or sha256(FROZEN) != manifest["heuristic_sha256"]
@@ -317,7 +386,7 @@ def worker(run, deadline):
             episode = run / arm["directory"]
             run_command(episode_command(python, arm, manifest["common"], episode),
                         run / (arm["id"] + ".log"), deadline, env,
-                        maximum_seconds=10 * 60 if not state["completed_episodes"] else 8 * 60)
+                        maximum_seconds=EPISODE_SECONDS[0] if not state["completed_episodes"] else EPISODE_SECONDS[1])
             report = auditor.audit_episode(episode, expected=arm,
                                            common=manifest["common"], pins=manifest,
                                            metrics=manifest["metrics"])
@@ -335,7 +404,7 @@ def worker(run, deadline):
                      "--manifest", str(run / "execution_manifest.json"),
                      "--results-root", str(run), "--out", str(run / "independent_audit.json")],
                     run / "audit.log", deadline, env)
-        state["stage"] = "COMPLETED_DEVELOPMENT_SCREEN"
+        state["stage"] = "COMPLETED_DEVELOPMENT_SCREEN"   # name kept for the audit tooling; the manifest names the protocol
     except BaseException as exc:
         state.update(stage="FAILED_OR_PARTIAL", error_type=type(exc).__name__,
                      error=str(exc)[:500])
@@ -349,7 +418,7 @@ def worker(run, deadline):
                 state["last_publication_sha"] = publish(run, deadline)
                 atomic_json(run / "publication_receipt.json", {
                     "commit": state["last_publication_sha"], "verified_utc": now(),
-                    "result_path": "results/g3_screen_" + run.name})
+                    "result_path": PUBLISH_PREFIX + run.name})
             except Exception as exc:
                 atomic_json(run / "publication_failure.json", {"type": type(exc).__name__,
                                                                "message": str(exc)[:300]})
@@ -361,6 +430,10 @@ def worker(run, deadline):
 
 def monitor(run, pid, start_ticks, deadline):
     receipt = json.loads((run / "launch_receipt.json").read_text())
+    try:
+        plan_budget(json.loads((run / "execution_manifest.json").read_text()))
+    except (OSError, ValueError):
+        pass
     token = (R.SECRETS / "runpod").read_text().strip()
     pod_id = receipt["pod_id"]
     while process_start_ticks(pid) == start_ticks and time.time() < deadline:
@@ -414,8 +487,9 @@ def launch(args):
         ticks = None
         try:
             pod = R.validate_pod(pod_id, token)
-            if (pod["cloud"], pod["gpu"]["id"]) != ("SECURE", "NVIDIA RTX A6000"):
-                raise RuntimeError("Screen requires one Secure RTX A6000")
+            if (pod["cloud"], pod["gpu"]["id"]) not in AUTHORIZED_HARDWARE:
+                raise RuntimeError("Pod hardware is not authorized for this plan (screen: Secure RTX A6000 only): "
+                                   + str((pod["cloud"], pod["gpu"]["id"])))
             deadline = budget_deadline(R.started_epoch(pod), time.time(), float(pod["cost"]),
                                        float(receipt["prior_gpu_compute_usd_upper_bound"]),
                                        float(receipt["prior_gpu_hours_upper_bound"]))
@@ -475,8 +549,10 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="mode", required=True)
     prep = sub.add_parser("plan", help="CPU-only validation and command preview")
     prep.add_argument("--out", type=Path)
+    prep.add_argument("--plan", type=Path, default=None, help="registered plan JSON (default: the nine-episode screen)")
     start = sub.add_parser("launch", help="Run only on the explicitly scheduled pod")
     start.add_argument("--billing-receipt", type=Path, required=True)
+    start.add_argument("--plan", type=Path, default=None, help="registered plan JSON (default: the nine-episode screen)")
     for name in ("worker", "monitor"):
         child = sub.add_parser(name)
         child.add_argument("--out", type=Path, required=True)
@@ -485,6 +561,10 @@ def main(argv=None):
             child.add_argument("--pid", type=int, required=True)
             child.add_argument("--start-ticks", type=int, required=True)
     args = parser.parse_args(argv)
+    global PLAN
+    if getattr(args, "plan", None):
+        PLAN = args.plan.resolve()
+        os.environ["G3_PLAN"] = str(PLAN)   # the detached worker and monitor re-read the same plan
     if args.mode == "plan":
         plan = validate_plan(json.loads(PLAN.read_text()))
         preview = execution_manifest(plan, checked_git(["rev-parse", "HEAD"]))
