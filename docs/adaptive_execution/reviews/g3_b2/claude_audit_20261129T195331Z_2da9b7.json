@@ -1,0 +1,3189 @@
+{
+  "protocol": "G3-B2-MULTISEED-20261129",
+  "root": "/tmp/claude-0/-home-claude/97e7cb73-7453-5a9b-8fc6-0b799baa252b/scratchpad/b2run3",
+  "manifest": {
+    "arms": [
+      {
+        "adapter": "none",
+        "cell": "healthy_none",
+        "directory": "s44_healthy_none",
+        "fault_gain": 1.0,
+        "id": "s44_healthy_none",
+        "pair_group": "healthy_s44",
+        "render_video": true,
+        "repetition": 0,
+        "seed": 44
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "healthy_gate",
+        "directory": "s44_healthy_gate",
+        "fault_gain": 1.0,
+        "id": "s44_healthy_gate",
+        "pair_group": "healthy_s44",
+        "render_video": true,
+        "repetition": 0,
+        "seed": 44
+      },
+      {
+        "adapter": "none",
+        "cell": "moderate_none",
+        "directory": "s44_moderate_none",
+        "fault_gain": 0.7,
+        "id": "s44_moderate_none",
+        "pair_group": "moderate_s44",
+        "render_video": true,
+        "repetition": 0,
+        "seed": 44
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "moderate_gate",
+        "directory": "s44_moderate_gate",
+        "fault_gain": 0.7,
+        "id": "s44_moderate_gate",
+        "pair_group": "moderate_s44",
+        "render_video": true,
+        "repetition": 0,
+        "seed": 44
+      },
+      {
+        "adapter": "none",
+        "cell": "severe_none",
+        "directory": "s44_severe_none",
+        "fault_gain": 0.55,
+        "id": "s44_severe_none",
+        "pair_group": "severe_s44",
+        "render_video": true,
+        "repetition": 0,
+        "seed": 44
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "severe_gate",
+        "directory": "s44_severe_gate",
+        "fault_gain": 0.55,
+        "id": "s44_severe_gate",
+        "pair_group": "severe_s44",
+        "render_video": true,
+        "repetition": 0,
+        "seed": 44
+      },
+      {
+        "adapter": "estimated_inverse",
+        "cell": "severe_inverse",
+        "directory": "s44_severe_inverse",
+        "fault_gain": 0.55,
+        "id": "s44_severe_inverse",
+        "pair_group": "severe_s44",
+        "render_video": true,
+        "repetition": 0,
+        "seed": 44
+      },
+      {
+        "adapter": "none",
+        "cell": "healthy_none",
+        "directory": "s60_healthy_none",
+        "fault_gain": 1.0,
+        "id": "s60_healthy_none",
+        "pair_group": "healthy_s60",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 60
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "healthy_gate",
+        "directory": "s60_healthy_gate",
+        "fault_gain": 1.0,
+        "id": "s60_healthy_gate",
+        "pair_group": "healthy_s60",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 60
+      },
+      {
+        "adapter": "none",
+        "cell": "moderate_none",
+        "directory": "s60_moderate_none",
+        "fault_gain": 0.7,
+        "id": "s60_moderate_none",
+        "pair_group": "moderate_s60",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 60
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "moderate_gate",
+        "directory": "s60_moderate_gate",
+        "fault_gain": 0.7,
+        "id": "s60_moderate_gate",
+        "pair_group": "moderate_s60",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 60
+      },
+      {
+        "adapter": "none",
+        "cell": "severe_none",
+        "directory": "s60_severe_none",
+        "fault_gain": 0.55,
+        "id": "s60_severe_none",
+        "pair_group": "severe_s60",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 60
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "severe_gate",
+        "directory": "s60_severe_gate",
+        "fault_gain": 0.55,
+        "id": "s60_severe_gate",
+        "pair_group": "severe_s60",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 60
+      },
+      {
+        "adapter": "estimated_inverse",
+        "cell": "severe_inverse",
+        "directory": "s60_severe_inverse",
+        "fault_gain": 0.55,
+        "id": "s60_severe_inverse",
+        "pair_group": "severe_s60",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 60
+      },
+      {
+        "adapter": "none",
+        "cell": "healthy_none",
+        "directory": "s95_healthy_none",
+        "fault_gain": 1.0,
+        "id": "s95_healthy_none",
+        "pair_group": "healthy_s95",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 95
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "healthy_gate",
+        "directory": "s95_healthy_gate",
+        "fault_gain": 1.0,
+        "id": "s95_healthy_gate",
+        "pair_group": "healthy_s95",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 95
+      },
+      {
+        "adapter": "none",
+        "cell": "moderate_none",
+        "directory": "s95_moderate_none",
+        "fault_gain": 0.7,
+        "id": "s95_moderate_none",
+        "pair_group": "moderate_s95",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 95
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "moderate_gate",
+        "directory": "s95_moderate_gate",
+        "fault_gain": 0.7,
+        "id": "s95_moderate_gate",
+        "pair_group": "moderate_s95",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 95
+      },
+      {
+        "adapter": "none",
+        "cell": "severe_none",
+        "directory": "s95_severe_none",
+        "fault_gain": 0.55,
+        "id": "s95_severe_none",
+        "pair_group": "severe_s95",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 95
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "severe_gate",
+        "directory": "s95_severe_gate",
+        "fault_gain": 0.55,
+        "id": "s95_severe_gate",
+        "pair_group": "severe_s95",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 95
+      },
+      {
+        "adapter": "estimated_inverse",
+        "cell": "severe_inverse",
+        "directory": "s95_severe_inverse",
+        "fault_gain": 0.55,
+        "id": "s95_severe_inverse",
+        "pair_group": "severe_s95",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 95
+      },
+      {
+        "adapter": "none",
+        "cell": "healthy_none",
+        "directory": "s104_healthy_none",
+        "fault_gain": 1.0,
+        "id": "s104_healthy_none",
+        "pair_group": "healthy_s104",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 104
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "healthy_gate",
+        "directory": "s104_healthy_gate",
+        "fault_gain": 1.0,
+        "id": "s104_healthy_gate",
+        "pair_group": "healthy_s104",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 104
+      },
+      {
+        "adapter": "none",
+        "cell": "moderate_none",
+        "directory": "s104_moderate_none",
+        "fault_gain": 0.7,
+        "id": "s104_moderate_none",
+        "pair_group": "moderate_s104",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 104
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "moderate_gate",
+        "directory": "s104_moderate_gate",
+        "fault_gain": 0.7,
+        "id": "s104_moderate_gate",
+        "pair_group": "moderate_s104",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 104
+      },
+      {
+        "adapter": "none",
+        "cell": "severe_none",
+        "directory": "s104_severe_none",
+        "fault_gain": 0.55,
+        "id": "s104_severe_none",
+        "pair_group": "severe_s104",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 104
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "severe_gate",
+        "directory": "s104_severe_gate",
+        "fault_gain": 0.55,
+        "id": "s104_severe_gate",
+        "pair_group": "severe_s104",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 104
+      },
+      {
+        "adapter": "estimated_inverse",
+        "cell": "severe_inverse",
+        "directory": "s104_severe_inverse",
+        "fault_gain": 0.55,
+        "id": "s104_severe_inverse",
+        "pair_group": "severe_s104",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 104
+      },
+      {
+        "adapter": "none",
+        "cell": "healthy_none",
+        "directory": "s125_healthy_none",
+        "fault_gain": 1.0,
+        "id": "s125_healthy_none",
+        "pair_group": "healthy_s125",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 125
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "healthy_gate",
+        "directory": "s125_healthy_gate",
+        "fault_gain": 1.0,
+        "id": "s125_healthy_gate",
+        "pair_group": "healthy_s125",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 125
+      },
+      {
+        "adapter": "none",
+        "cell": "moderate_none",
+        "directory": "s125_moderate_none",
+        "fault_gain": 0.7,
+        "id": "s125_moderate_none",
+        "pair_group": "moderate_s125",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 125
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "moderate_gate",
+        "directory": "s125_moderate_gate",
+        "fault_gain": 0.7,
+        "id": "s125_moderate_gate",
+        "pair_group": "moderate_s125",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 125
+      },
+      {
+        "adapter": "none",
+        "cell": "severe_none",
+        "directory": "s125_severe_none",
+        "fault_gain": 0.55,
+        "id": "s125_severe_none",
+        "pair_group": "severe_s125",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 125
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "severe_gate",
+        "directory": "s125_severe_gate",
+        "fault_gain": 0.55,
+        "id": "s125_severe_gate",
+        "pair_group": "severe_s125",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 125
+      },
+      {
+        "adapter": "estimated_inverse",
+        "cell": "severe_inverse",
+        "directory": "s125_severe_inverse",
+        "fault_gain": 0.55,
+        "id": "s125_severe_inverse",
+        "pair_group": "severe_s125",
+        "render_video": false,
+        "repetition": 0,
+        "seed": 125
+      }
+    ],
+    "audit": "Claude: scripts/audit_g3_b2.py from result files only; ChatGPT: readback. Both posted on PR #51 before any number reaches the paper.",
+    "authorization": "Prasuna, Nov 28 2026 21:18 PT: 'go ahead and use all the credit for you to complete the runs. I will take care of additional budget.' Operator: ChatGPT runs the pod (standing split); Claude registered the protocol and audits; Prasuna makes every gate call.",
+    "budget": {
+      "accounting": "Prasuna's Nov 28 21:18 PT ruling: use the remaining credit and she covers additional budget. Receipt-matched project spend before this batch $1.56 (Nov 27 receipts $0.98 plus the screen's $0.58); ChatGPT's conservative account-wide figure $3.61. This batch may exceed the earlier $4.44 figure under the conservative accounting; it is authorized under the ruling above.",
+      "authorized_hardware": [
+        [
+          "SECURE",
+          "NVIDIA RTX A6000"
+        ],
+        [
+          "SECURE",
+          "NVIDIA RTX 6000 Ada Generation"
+        ],
+        [
+          "COMMUNITY",
+          "NVIDIA RTX 6000 Ada Generation"
+        ]
+      ],
+      "cap_note": "cumulative_cap_usd 10.00 / 10 h encodes Prasuna's Nov 28 21:18 PT ruling (use the remaining credit; additional budget covered) against the launcher's conservative account-wide prior, which after attempts 1-2 is about $5.5 ($3.02 in the Nov 28 receipt + about $0.10 for attempt 1 on the Ada + about $1.76 for attempt 2's 2.5 h on the A6000); the per-batch limits stay maximum_new_compute_usd 4.50 and wall_ceiling_minutes 240. Receipt-matched project spend before attempt 3 is about $3.42 ($0.98 Nov 27 receipts + $0.58 screen + $1.86 attempts 1-2).",
+      "cumulative_cap_hours": 10.0,
+      "cumulative_cap_usd": 10.0,
+      "episode_max_minutes": [
+        15,
+        12
+      ],
+      "expected_minutes": "about 205 of compute (30 full episodes at about 6.6 min each at 1600 ticks, five early-fall episodes at about 1.5 min) plus setup and publication",
+      "gpu": "one Secure NVIDIA RTX A6000 48 GB (RTX 6000 Ada acceptable if A6000 unavailable)",
+      "launch_stop_minutes": 225,
+      "maximum_hourly_usd": 1.09,
+      "maximum_new_compute_usd": 4.5,
+      "publish_total_mb": 1200,
+      "rate_note": "the first launch (05:35 UTC, run 20261129T053521Z_d8c32e, pod li3vme0rdz31kd) landed on a Secure RTX 6000 Ada at $1.09/h; 240 minutes at that rate is $4.36, so the new-compute limit is 4.50 and the cumulative cap 8.00 against the launcher's $3.02 prior. At the A6000 rate ($0.69/h) 240 minutes is $2.76.",
+      "sessions": "One session with the 240-minute ceiling; if the operator prefers two sessions, split by seed (11-13, then 14-15), each with its own manifest and provider stop.",
+      "wall_ceiling_minutes": 240
+    },
+    "cells": [
+      {
+        "adapter": "none",
+        "cell": "healthy_none",
+        "fault_gain": 1.0,
+        "group": "healthy"
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "healthy_gate",
+        "fault_gain": 1.0,
+        "group": "healthy"
+      },
+      {
+        "adapter": "none",
+        "cell": "moderate_none",
+        "fault_gain": 0.7,
+        "group": "moderate"
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "moderate_gate",
+        "fault_gain": 0.7,
+        "group": "moderate"
+      },
+      {
+        "adapter": "none",
+        "cell": "severe_none",
+        "fault_gain": 0.55,
+        "group": "severe"
+      },
+      {
+        "adapter": "heuristic_gate",
+        "cell": "severe_gate",
+        "fault_gain": 0.55,
+        "group": "severe"
+      },
+      {
+        "adapter": "estimated_inverse",
+        "cell": "severe_inverse",
+        "fault_gain": 0.55,
+        "group": "severe"
+      }
+    ],
+    "checkpoint_tree_sha256": "14bd6650f06c4e3171b6e2d2403ef0da5d9dd3604709f0c22b488329dd0223de",
+    "common": {
+      "capture_every": 5,
+      "depth_res": 96,
+      "dt": 0.02,
+      "fault_onset": 200,
+      "fault_return": 900,
+      "goal_x": 5.0,
+      "obstacle_x": 2.8,
+      "steps": 1600
+    },
+    "control_inputs": "Rendered metric head depth, disclosed simulator pose/camera extrinsics, frozen PPO and causal delayed DECLARED telemetry. True gain, fault labels and obstacle coordinates are evaluator-only.",
+    "created_local_date": "2026-11-28",
+    "created_utc": "2026-11-29T19:53:31.898606+00:00",
+    "expected_episodes": 35,
+    "frozen_changes": "No gate/estimator retuning or locomotion retraining. Correction request limits remain amplitude 0.20 rad and slew 2.0 rad/s before control-range clipping; the motor target itself is not slew-bounded (screen: effective offset slew up to 7.5 rad/s), which the paper states.",
+    "heuristic_commit": "d756c37d0564837a74132c30f8e366320a6bb1a5",
+    "heuristic_path": "docs/adaptive_execution/frozen/heuristic_d756c37.json",
+    "heuristic_sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+    "horizon_rationale": "In the screen all three healthy episodes timed out at 1200 ticks 0.38-0.51 m from the goal and G3-P1's healthy walker needed 1185 ticks; 1600 ticks (32 s) leaves about 400 ticks of margin so that completion is a legitimate outcome. The fault window [200, 900) and the restoration at 900 are unchanged from the screen, so fault-window metrics remain comparable with it.",
+    "metrics": {
+      "attempt_log": [
+        "Attempt 1, 2026-11-29T05:35Z: aborted by the launcher before any episode (the screen's unit tests were run against the B2 plan and asserted nine arms); pod stopped by the worker after about five minutes; no physics ran. Fixed in the launcher (tests run against the screen plan).",
+        "Attempt 2, 2026-11-29T05:42Z (run 20261129T054246Z_29878b, pod wr7licaa7v04qh, A6000): launched cleanly, but seeds 11-15 all start facing away from the course (initial bearings 2.66, -1.79, -0.93, 2.80, 2.40 rad), so every episode ended at tick 29 with stop_no_confirmed_depth_obstacle after about 4.4 minutes of compilation; the operator kill did not happen, the worker ran 32 such null episodes (about 2.5 h, no physics) until an operator checkout changed the source and the pre-episode integrity check stopped it at 08:13 UTC; the worker then stopped the pod. Fixes: seeds chosen by the initial-heading rule; a start-pose guard in the worker before the first episode (scripts/check_g3_start_poses.py); an `abort` subcommand in the launcher. The 32 null episodes stay on the results branch under that run id and are not part of G3-B2's data.",
+        "Attempt 3: planned for Sunday Nov 29 morning PT on the resumed pod or a fresh Secure A6000, source 'oaa/claude-g3-b2-protocol' at the sha recorded in the launch comment."
+      ],
+      "co_primary": [
+        "fall (environment latch) and fall tick",
+        "completion within 1600 ticks (goal distance <= 0.20 m) and completion tick; final goal distance for timeouts"
+      ],
+      "companion": [
+        "lateral and yaw error",
+        "commanded-stop residual motion",
+        "healthy-phase effective offset (legs and non-legs separately) = false intervention",
+        "adaptation latency (first tick after onset with max |effective offset| > 0.01 rad)",
+        "withdrawal after restoration: first tick >= 900 from which max |effective offset| < 0.01 rad holds for 10 ticks, and recurrence",
+        "gain-estimate leg mean against the hidden gain (evaluation only) at onset+20, onset+60, 600, 899",
+        "gate reason shares and decision-time packet age in the window",
+        "shadow requested offsets in correction-off arms",
+        "path length, minimum clearance (evaluation only), wall time",
+        "same-seed drift between cells before onset (ticks 0-199)"
+      ],
+      "decision_rule": "Nothing here selects or tunes a method. All completed episodes are reported. The batch supports at most: 'inside the navigation task, on n of 5 seeds, cell X fell / completed / tracked with error Y.'",
+      "early_failure": "Keep every scheduled outcome; a fall, contact or timeout is a result, never a reason to relaunch. Stop on software exception, invalid/missing trace, failed provenance audit, publication failure, non-finite simulation or the ceiling.",
+      "fault_window": [
+        200,
+        900
+      ],
+      "offset_epsilon_rad": 0.0001,
+      "paired_analysis": "Per seed: gate - none and inverse - none at 0.70 (gate only, no inverse cell at 0.70) and at 0.55 on the primary; mean and paired bootstrap 95 percent interval over completed seeds (n <= 5: indicative). Fall and completion counts per cell out of completed seeds. Same-seed GPU runs are approximate pairs (screen: 0.1-1.7 cm drift at tick 200, 4.5-9.7 cm at 600).",
+      "primary": "Fault-window body-frame forward tracking MSE (post-step velocity against the command applied that tick), reported for every episode whose fault window is complete, finite, without fall and without cylinder contact. Goal timeout at the horizon does NOT withhold the primary (the screen's null-on-timeout rule produced a primary only for the overshooting arms). The walking bench's capped planar loss (forward and lateral, cap 4.0, post-termination ticks at the cap) is reported beside it.",
+      "withdrawal_hold_ticks": 10,
+      "withdrawal_threshold_rad": 0.01
+    },
+    "original_72_episode_plan": "Unchanged and unexecuted; this batch is a different, smaller registration and is not presented as that study.",
+    "plan_sha256": "b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56",
+    "project_title": "Toward Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution (title word 'Toward' pending the author's final choice; reliability is the objective, not an established result)",
+    "protocol_id": "G3-B2-MULTISEED-20261129",
+    "publication": "Publish execution manifest before physics and all raw artifacts after each episode to foresight/experiment-results; archive all failures; verify pushed revision and manifest readback.",
+    "publish_prefix": "results/g3_b2_",
+    "purpose": "Multi-seed version of the nine-episode screen G3-INSTRUMENTED-SCREEN-20261128: the same seven condition cells on five scenario seeds, with the horizon lengthened so that a healthy walker completes the course with margin. Measures, inside the depth-guided navigation task, the fault-window tracking, falls and completion of no correction, the frozen heuristic gate and the ungated bounded inverse at gains 0.70 and 0.55, and false intervention on a healthy plant. Five seeds give a first in-task failure rate per cell (0-5 of 5), not a population reliability estimate.",
+    "run_order": "seed-major in the order 44, 60, 95, 104, 125 (all seven cells of a seed before the next). A ceiling stop leaves complete seeds; completed seeds are reported in order, never selected. Video for seed 44 only.",
+    "schema_version": 1,
+    "seed_selection": {
+      "candidates_scanned": "11-140 (results in review_audits start_poses table)",
+      "original_seeds_11_to_15_bearings_rad": {
+        "11": 2.662,
+        "12": -1.794,
+        "13": -0.933,
+        "14": 2.795,
+        "15": 2.401
+      },
+      "rule": "The base locomotion environment randomizes the start pose at reset: xy within +-0.5 m and heading uniformly in +-pi. The navigator stops a run at tick 30 if the head camera has not confirmed the cylinder, so a start facing away from the course ends at tick 29 without physics (attempt 2 lost four episodes to this). Seeds are therefore the five seeds >= 11 with the smallest absolute initial bearing from heading to the cylinder, computed on CPU from env.reset before any GPU run, with the bearing at most 0.15 rad; no outcome information was used. Start xy offsets remain as drawn.",
+      "screen_seed_for_reference": {
+        "20261128": {
+          "bearing_to_cylinder_rad": 0.058,
+          "x": 0.129,
+          "y": 0.292,
+          "yaw_rad": -0.166
+        }
+      },
+      "selected": {
+        "104": {
+          "bearing_to_cylinder_rad": 0.095,
+          "x": 0.231,
+          "y": 0.435,
+          "yaw_rad": -0.263
+        },
+        "125": {
+          "bearing_to_cylinder_rad": -0.084,
+          "x": -0.452,
+          "y": -0.284,
+          "yaw_rad": 0.171
+        },
+        "44": {
+          "bearing_to_cylinder_rad": -0.074,
+          "x": -0.068,
+          "y": -0.453,
+          "yaw_rad": 0.23
+        },
+        "60": {
+          "bearing_to_cylinder_rad": -0.079,
+          "x": -0.392,
+          "y": -0.463,
+          "yaw_rad": 0.223
+        },
+        "95": {
+          "bearing_to_cylinder_rad": 0.125,
+          "x": -0.168,
+          "y": 0.449,
+          "yaw_rad": -0.275
+        }
+      }
+    },
+    "seeds": [
+      44,
+      60,
+      95,
+      104,
+      125
+    ],
+    "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+    "source_commit_rule": "Actual clean checkout HEAD (this branch merged, which lifts the evaluator's --steps limit from 1200 to 1600 and changes nothing else in physics or control) and this file's SHA256 recorded in execution_manifest.json and published before physics; all episodes use that identical revision.",
+    "source_parent_commit": "ffdcd79ec198c262290cf662a0446d1c2a0ac9b2",
+    "split": "dev",
+    "status": "FROZEN_BEFORE_PHYSICS",
+    "stop": "Provider-side max-runtime/auto-stop set before launch; pod-side monitor plus provider stop requests on completion, failure and deadline; execution owner independently checks provider EXITED and posts the receipt and the ledger row."
+  },
+  "episodes_audited": 35,
+  "episodes_expected": 35,
+  "summary_by_cell": {
+    "healthy_none": {
+      "episodes": 5,
+      "falls": 0,
+      "completed": 5,
+      "contacts": 0,
+      "primary_n": 5,
+      "primary_mean": 0.007121439782307254,
+      "bench_loss_mean": 0.0175269052349186,
+      "false_intervention_leg_rad": 0.0,
+      "withdrawal_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "healthy_gate": {
+      "episodes": 5,
+      "falls": 0,
+      "completed": 5,
+      "contacts": 0,
+      "primary_n": 5,
+      "primary_mean": 0.007803720710013963,
+      "bench_loss_mean": 0.018007588545643168,
+      "false_intervention_leg_rad": 0.0,
+      "withdrawal_ticks": [
+        9,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "moderate_none": {
+      "episodes": 5,
+      "falls": 0,
+      "completed": 5,
+      "contacts": 0,
+      "primary_n": 5,
+      "primary_mean": 0.012911314173513747,
+      "bench_loss_mean": 0.026923985945862133,
+      "false_intervention_leg_rad": 0.0,
+      "withdrawal_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "moderate_gate": {
+      "episodes": 5,
+      "falls": 0,
+      "completed": 5,
+      "contacts": 0,
+      "primary_n": 5,
+      "primary_mean": 0.010637551828939076,
+      "bench_loss_mean": 0.02420895616735639,
+      "false_intervention_leg_rad": 0.00032206298876617285,
+      "withdrawal_ticks": [
+        35,
+        26,
+        26,
+        12,
+        23
+      ]
+    },
+    "severe_none": {
+      "episodes": 5,
+      "falls": 5,
+      "completed": 0,
+      "contacts": 0,
+      "primary_n": 0,
+      "primary_mean": null,
+      "bench_loss_mean": 3.6046206930095495,
+      "false_intervention_leg_rad": 0.0,
+      "withdrawal_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "severe_gate": {
+      "episodes": 5,
+      "falls": 4,
+      "completed": 1,
+      "contacts": 0,
+      "primary_n": 1,
+      "primary_mean": 0.028531391482488365,
+      "bench_loss_mean": 2.4841541372928564,
+      "false_intervention_leg_rad": 2.6899787564432684e-05,
+      "withdrawal_ticks": [
+        null,
+        null,
+        null,
+        15,
+        null
+      ]
+    },
+    "severe_inverse": {
+      "episodes": 5,
+      "falls": 0,
+      "completed": 5,
+      "contacts": 0,
+      "primary_n": 5,
+      "primary_mean": 0.012003215481861163,
+      "bench_loss_mean": 0.027952620455977833,
+      "false_intervention_leg_rad": 0.007869199298135732,
+      "withdrawal_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "same_seed_differences": {
+    "moderate_gate - moderate_none": {
+      "seeds": [
+        44,
+        60,
+        95,
+        104,
+        125
+      ],
+      "diffs": [
+        -0.003752549383107942,
+        -0.006741935211440616,
+        -0.0017155616565252552,
+        -0.0032427799146411834,
+        0.0040840144428416405
+      ],
+      "mean": -0.0022737623445746712,
+      "ci95": [
+        -0.005036829441097657,
+        0.0010513428061551592
+      ]
+    },
+    "severe_gate - severe_none (bench loss)": {
+      "seeds": [
+        44,
+        60,
+        95,
+        104,
+        125
+      ],
+      "diffs": [
+        -0.0428808414048194,
+        0.002365497420289131,
+        -0.38371788931433626,
+        -3.445445579631269,
+        -1.732653965653329
+      ],
+      "mean": -1.120466555716693,
+      "ci95": [
+        -2.417770611244505,
+        -0.09294971545667936
+      ]
+    },
+    "severe_inverse - severe_gate": {
+      "seeds": [
+        104
+      ],
+      "diffs": [
+        -0.016860013891891394
+      ],
+      "mean": -0.016860013891891394,
+      "ci95": [
+        -0.016860013891891394,
+        -0.016860013891891394
+      ]
+    },
+    "healthy_gate - healthy_none": {
+      "seeds": [
+        44,
+        60,
+        95,
+        104,
+        125
+      ],
+      "diffs": [
+        -0.00026097884244887654,
+        0.001007214206788118,
+        0.0008774989418672621,
+        -9.521958685643726e-05,
+        0.0018828899191834815
+      ],
+      "mean": 0.0006822809277067096,
+      "ci95": [
+        2.581161851701024e-05,
+        0.0013315414387620923
+      ]
+    }
+  },
+  "problems": [],
+  "results": [
+    {
+      "episode": "s44_healthy_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 1.0,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1070,
+      "last_tick": 1069,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 179.09554634499364,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.005653104926081508,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.005653104926081508,
+      "bench_capped_planar_loss_window": 0.013714942143755874,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": null,
+      "prefault_planar_mse": 0.01566578991405348,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.9567235112190247,
+        "260": 0.9843981141845385,
+        "600": 0.9049188643693924,
+        "899": 1.022604341308276
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.0,
+        "few_samples": 0.0,
+        "residual": 0.1944047619047619,
+        "excitation": 0.0,
+        "dead_band": 0.4141666666666667,
+        "stale": 0.3914285714285714
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 145,
+        "3": 281,
+        "4": 254,
+        "5": 20
+      },
+      "pose_at": {
+        "200": [
+          0.8249492645263672,
+          0.3590732216835022
+        ],
+        "600": [
+          2.7452874183654785,
+          1.4971474409103394
+        ],
+        "899": [
+          4.534206390380859,
+          1.1862454414367676
+        ]
+      },
+      "seed": 44,
+      "cell": "healthy_none",
+      "b2_primary_forward_mse": 0.005653104926081508,
+      "completed": true
+    },
+    {
+      "episode": "s44_healthy_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 1.0,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1071,
+      "last_tick": 1070,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 179.45000376715325,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.005392126083632632,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.005392126083632632,
+      "bench_capped_planar_loss_window": 0.013261277439311058,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": null,
+      "prefault_planar_mse": 0.01546764312094031,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.02604621648788452,
+      "adaptation_latency_ticks": 13,
+      "withdrawal_ticks_after_return": 9,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0,
+      "gain_estimate_leg_mean_at": {
+        "220": 1.0160427391529083,
+        "260": 1.0161311278740566,
+        "600": 0.9038388431072235,
+        "899": 1.0412291834751766
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.0,
+        "few_samples": 0.0,
+        "residual": 0.19428571428571428,
+        "excitation": 0.0,
+        "dead_band": 0.4142857142857143,
+        "stale": 0.3914285714285714
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 145,
+        "3": 281,
+        "4": 254,
+        "5": 20
+      },
+      "pose_at": {
+        "200": [
+          0.8096914291381836,
+          0.3726613223552704
+        ],
+        "600": [
+          2.688709259033203,
+          1.5652897357940674
+        ],
+        "899": [
+          4.508457660675049,
+          1.2073265314102173
+        ]
+      },
+      "seed": 44,
+      "cell": "healthy_gate",
+      "b2_primary_forward_mse": 0.005392126083632632,
+      "completed": true
+    },
+    {
+      "episode": "s44_moderate_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 0.7,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1201,
+      "last_tick": 1200,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 174.2876528648194,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.0160405371571788,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.0160405371571788,
+      "bench_capped_planar_loss_window": 0.029036860645684393,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": null,
+      "prefault_planar_mse": 0.01566588695482622,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.04027391642706789,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.7335114926099777,
+        "260": 0.7291325206557909,
+        "600": 0.6418502430121104,
+        "899": 0.7456642637650172
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.40095238095238095,
+        "few_samples": 0.0,
+        "residual": 0.20333333333333334,
+        "excitation": 0.0,
+        "dead_band": 0.004285714285714286,
+        "stale": 0.3914285714285714
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 145,
+        "3": 281,
+        "4": 254,
+        "5": 20
+      },
+      "pose_at": {
+        "200": [
+          0.8252094984054565,
+          0.3591775894165039
+        ],
+        "600": [
+          3.1762523651123047,
+          1.7651283740997314
+        ],
+        "899": [
+          5.261022567749023,
+          0.8227392435073853
+        ]
+      },
+      "seed": 44,
+      "cell": "moderate_none",
+      "b2_primary_forward_mse": 0.0160405371571788,
+      "completed": true
+    },
+    {
+      "episode": "s44_moderate_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 0.7,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1138,
+      "last_tick": 1137,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 168.49380059796385,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.012287987774070856,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.012287987774070856,
+      "bench_capped_planar_loss_window": 0.02401429907032367,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.19934378599917346,
+      "prefault_planar_mse": 0.015470513165067559,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.00028518466877820514,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.026001871344314646,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 13,
+      "withdrawal_ticks_after_return": 35,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.03344060682031839,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.7447872708241144,
+        "260": 0.7333998903632164,
+        "600": 0.6434921100735664,
+        "899": 0.7384117245674133
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.4008333333333333,
+        "few_samples": 0.0,
+        "residual": 0.2038095238095238,
+        "excitation": 0.0,
+        "dead_band": 0.003928571428571429,
+        "stale": 0.3914285714285714
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 145,
+        "3": 281,
+        "4": 254,
+        "5": 20
+      },
+      "pose_at": {
+        "200": [
+          0.8100501894950867,
+          0.37265104055404663
+        ],
+        "600": [
+          3.001847267150879,
+          1.4493892192840576
+        ],
+        "899": [
+          4.584607124328613,
+          1.4386762380599976
+        ]
+      },
+      "seed": 44,
+      "cell": "moderate_gate",
+      "b2_primary_forward_mse": 0.012287987774070856,
+      "completed": true
+    },
+    {
+      "episode": "s44_severe_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 287,
+      "last_tick": 286,
+      "last_reason": "fell",
+      "goal_reached": false,
+      "fell": true,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 147.25742773688398,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": null,
+      "screen_primary_withheld": true,
+      "forward_mse_observed_ticks": 2.355758853827712,
+      "bench_capped_planar_loss_window": 3.6944906887795477,
+      "window_coverage": 0.12428571428571429,
+      "stop_phase_mean_abs_forward_mps": 2.072050628207979,
+      "prefault_planar_mse": 0.015665400625641698,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.06438816576659541,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.597881942987442,
+        "260": 0.5731447065869967,
+        "600": null,
+        "899": null
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.29118773946360155,
+        "few_samples": 0.0,
+        "residual": 0.3726053639846743,
+        "excitation": 0.0,
+        "dead_band": 0.02586206896551724,
+        "stale": 0.3103448275862069
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 22,
+        "3": 38,
+        "4": 26,
+        "5": 1
+      },
+      "fall_tick": 286,
+      "pose_at": {
+        "200": [
+          0.8253448605537415,
+          0.35924413800239563
+        ]
+      },
+      "seed": 44,
+      "cell": "severe_none",
+      "b2_primary_forward_mse": null,
+      "completed": false
+    },
+    {
+      "episode": "s44_severe_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 307,
+      "last_tick": 306,
+      "last_reason": "fell",
+      "goal_reached": false,
+      "fell": true,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 149.90415097796358,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": null,
+      "screen_primary_withheld": true,
+      "forward_mse_observed_ticks": 2.213061660982647,
+      "bench_capped_planar_loss_window": 3.6516098473747283,
+      "window_coverage": 0.15285714285714286,
+      "stop_phase_mean_abs_forward_mps": 2.0235397481918334,
+      "prefault_planar_mse": 0.01547078926112985,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.031003410768378932,
+      "effective_offset_max_abs_rad": 0.20000004768371582,
+      "adaptation_latency_ticks": 21,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.08392670816035866,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.6078468958536783,
+        "260": 0.6058850437402725,
+        "600": null,
+        "899": null
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.2842679127725857,
+        "few_samples": 0.0,
+        "residual": 0.3294392523364486,
+        "excitation": 0.0,
+        "dead_band": 0.021806853582554516,
+        "stale": 0.3644859813084112
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 24,
+        "3": 44,
+        "4": 38,
+        "5": 1
+      },
+      "fall_tick": 306,
+      "pose_at": {
+        "200": [
+          0.8101900815963745,
+          0.37273409962654114
+        ]
+      },
+      "seed": 44,
+      "cell": "severe_gate",
+      "b2_primary_forward_mse": null,
+      "completed": false
+    },
+    {
+      "episode": "s44_severe_inverse",
+      "problems": [],
+      "adapter": "estimated_inverse",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1322,
+      "last_tick": 1321,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 187.0953831539955,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.009098315961735331,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.009098315961735331,
+      "bench_capped_planar_loss_window": 0.024161190915440278,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.08004593956723167,
+      "prefault_planar_mse": 0.016330667981581618,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.007970753072980665,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.09121641354342934,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 0,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.16043262858338722,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.6018580496311188,
+        "260": 0.5888283227880796,
+        "600": 0.5583361983299255,
+        "899": 0.5645676429073015
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.3920238095238095,
+        "few_samples": 0.0,
+        "residual": 0.21321428571428572,
+        "excitation": 0.0,
+        "dead_band": 0.0033333333333333335,
+        "stale": 0.3914285714285714
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 145,
+        "3": 281,
+        "4": 254,
+        "5": 20
+      },
+      "pose_at": {
+        "200": [
+          0.778746485710144,
+          0.374125212430954
+        ],
+        "600": [
+          1.3799408674240112,
+          1.29629647731781
+        ],
+        "899": [
+          3.4717464447021484,
+          1.3436018228530884
+        ]
+      },
+      "seed": 44,
+      "cell": "severe_inverse",
+      "b2_primary_forward_mse": 0.009098315961735331,
+      "completed": true
+    },
+    {
+      "episode": "s60_healthy_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 1.0,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1113,
+      "last_tick": 1112,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 176.63570182397962,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.005997183377457194,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.005997183377457194,
+      "bench_capped_planar_loss_window": 0.016256004246204294,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.237424336373806,
+      "prefault_planar_mse": 0.01884317209071151,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.8660141651829084,
+        "260": 0.9759585224092007,
+        "600": 1.0018225113550823,
+        "899": 1.0119023223718007
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.0,
+        "few_samples": 0.0,
+        "residual": 0.20857142857142857,
+        "excitation": 0.0,
+        "dead_band": 0.4357142857142857,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 151,
+        "3": 300,
+        "4": 239,
+        "5": 10
+      },
+      "pose_at": {
+        "200": [
+          0.5834690928459167,
+          0.3666759729385376
+        ],
+        "600": [
+          2.7412631511688232,
+          1.4246186017990112
+        ],
+        "899": [
+          4.535212993621826,
+          1.2599904537200928
+        ]
+      },
+      "seed": 60,
+      "cell": "healthy_none",
+      "b2_primary_forward_mse": 0.005997183377457194,
+      "completed": true
+    },
+    {
+      "episode": "s60_healthy_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 1.0,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1104,
+      "last_tick": 1103,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 179.02944870409556,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.007004397584245312,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.007004397584245312,
+      "bench_capped_planar_loss_window": 0.017529734763434817,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.26328670730193454,
+      "prefault_planar_mse": 0.019164163380363957,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.025513827800750732,
+      "adaptation_latency_ticks": 63,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.865759181479613,
+        "260": 0.9761995188891888,
+        "600": 0.9728406444191933,
+        "899": 1.0056066662073135
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.0,
+        "few_samples": 0.0,
+        "residual": 0.20833333333333334,
+        "excitation": 0.0,
+        "dead_band": 0.435952380952381,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 151,
+        "3": 300,
+        "4": 239,
+        "5": 10
+      },
+      "pose_at": {
+        "200": [
+          0.6189785599708557,
+          0.36400601267814636
+        ],
+        "600": [
+          2.7409183979034424,
+          1.4005098342895508
+        ],
+        "899": [
+          4.548199653625488,
+          1.2266924381256104
+        ]
+      },
+      "seed": 60,
+      "cell": "healthy_gate",
+      "b2_primary_forward_mse": 0.007004397584245312,
+      "completed": true
+    },
+    {
+      "episode": "s60_moderate_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 0.7,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 961,
+      "last_tick": 960,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 174.96248549805023,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.013968472948327315,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.013968472948327315,
+      "bench_capped_planar_loss_window": 0.03004640012203019,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.17215043306350708,
+      "prefault_planar_mse": 0.020462537182462662,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.04233484188668171,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.64241245140632,
+        "260": 0.7301803206404051,
+        "600": 0.7241901854674021,
+        "899": 0.7599209994077682
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.41869047619047617,
+        "few_samples": 0.0,
+        "residual": 0.22071428571428572,
+        "excitation": 0.0,
+        "dead_band": 0.004880952380952381,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 151,
+        "3": 300,
+        "4": 239,
+        "5": 10
+      },
+      "pose_at": {
+        "200": [
+          0.6451811790466309,
+          0.3610142171382904
+        ],
+        "600": [
+          2.8589048385620117,
+          2.0550460815429688
+        ],
+        "899": [
+          4.860523223876953,
+          0.7274317741394043
+        ]
+      },
+      "seed": 60,
+      "cell": "moderate_none",
+      "b2_primary_forward_mse": 0.013968472948327315,
+      "completed": true
+    },
+    {
+      "episode": "s60_moderate_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 0.7,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1206,
+      "last_tick": 1205,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 177.42855755100027,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.007226537736886699,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.007226537736886699,
+      "bench_capped_planar_loss_window": 0.021805983298548996,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.1380180384258966,
+      "prefault_planar_mse": 0.019164993487356462,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.00039536119941793805,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.027856182077304677,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 9,
+      "withdrawal_ticks_after_return": 26,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.03306620944432087,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.6413487369815508,
+        "260": 0.7265852391719818,
+        "600": 0.7135139306386312,
+        "899": 0.7182215253512064
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.4180952380952381,
+        "few_samples": 0.0,
+        "residual": 0.22142857142857142,
+        "excitation": 0.0,
+        "dead_band": 0.004761904761904762,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 151,
+        "3": 300,
+        "4": 239,
+        "5": 10
+      },
+      "pose_at": {
+        "200": [
+          0.6189422011375427,
+          0.3641606867313385
+        ],
+        "600": [
+          2.5776963233947754,
+          1.5445659160614014
+        ],
+        "899": [
+          4.520199775695801,
+          1.446363925933838
+        ]
+      },
+      "seed": 60,
+      "cell": "moderate_gate",
+      "b2_primary_forward_mse": 0.007226537736886699,
+      "completed": true
+    },
+    {
+      "episode": "s60_severe_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 275,
+      "last_tick": 274,
+      "last_reason": "fell",
+      "goal_reached": false,
+      "fell": true,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 150.3201483930461,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": null,
+      "screen_primary_withheld": true,
+      "forward_mse_observed_ticks": 0.673328933448123,
+      "bench_capped_planar_loss_window": 3.6483248019376946,
+      "window_coverage": 0.10714285714285714,
+      "stop_phase_mean_abs_forward_mps": 1.5331501483917236,
+      "prefault_planar_mse": 0.01885009740321189,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.07494389022183087,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.5680333922306696,
+        "260": 0.493204182634751,
+        "600": null,
+        "899": null
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.2688888888888889,
+        "few_samples": 0.0,
+        "residual": 0.43444444444444447,
+        "excitation": 0.0,
+        "dead_band": 0.03,
+        "stale": 0.26666666666666666
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 23,
+        "3": 32,
+        "4": 19,
+        "5": 1
+      },
+      "fall_tick": 274,
+      "pose_at": {
+        "200": [
+          0.5862500667572021,
+          0.3607235848903656
+        ]
+      },
+      "seed": 60,
+      "cell": "severe_none",
+      "b2_primary_forward_mse": null,
+      "completed": false
+    },
+    {
+      "episode": "s60_severe_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 277,
+      "last_tick": 276,
+      "last_reason": "fell",
+      "goal_reached": false,
+      "fell": true,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 140.77573602995835,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": null,
+      "screen_primary_withheld": true,
+      "forward_mse_observed_ticks": 0.7943716806269425,
+      "bench_capped_planar_loss_window": 3.6506902993579837,
+      "window_coverage": 0.11,
+      "stop_phase_mean_abs_forward_mps": 1.5064595878124236,
+      "prefault_planar_mse": 0.019276694666595765,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.030794113805896535,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 8,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.08268100179913776,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.6175346126159033,
+        "260": 0.4964582460621993,
+        "600": null,
+        "899": null
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.2846320346320346,
+        "few_samples": 0.0,
+        "residual": 0.4264069264069264,
+        "excitation": 0.0,
+        "dead_band": 0.02922077922077922,
+        "stale": 0.2597402597402597
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 24,
+        "3": 33,
+        "4": 19,
+        "5": 1
+      },
+      "fall_tick": 276,
+      "pose_at": {
+        "200": [
+          0.6149917244911194,
+          0.346732497215271
+        ]
+      },
+      "seed": 60,
+      "cell": "severe_gate",
+      "b2_primary_forward_mse": null,
+      "completed": false
+    },
+    {
+      "episode": "s60_severe_inverse",
+      "problems": [],
+      "adapter": "estimated_inverse",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1113,
+      "last_tick": 1112,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 177.69804273406044,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.01035634887492565,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.01035634887492565,
+      "bench_capped_planar_loss_window": 0.027503331549803386,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.33722259719734604,
+      "prefault_planar_mse": 0.019162339857501976,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0076317361034925766,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.09009411673403174,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 0,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.15182639441138063,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.5891901900370916,
+        "260": 0.6016804600755373,
+        "600": 0.5824702382087708,
+        "899": 0.6214670787254969
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.41095238095238096,
+        "few_samples": 0.0,
+        "residual": 0.2301190476190476,
+        "excitation": 0.0,
+        "dead_band": 0.0032142857142857142,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 151,
+        "3": 300,
+        "4": 239,
+        "5": 10
+      },
+      "pose_at": {
+        "200": [
+          0.5882653594017029,
+          0.35359901189804077
+        ],
+        "600": [
+          2.5327916145324707,
+          1.6588627099990845
+        ],
+        "899": [
+          4.482916831970215,
+          1.2246633768081665
+        ]
+      },
+      "seed": 60,
+      "cell": "severe_inverse",
+      "b2_primary_forward_mse": 0.01035634887492565,
+      "completed": true
+    },
+    {
+      "episode": "s95_healthy_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 1.0,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1243,
+      "last_tick": 1242,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 179.6392214661464,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.008447756510574536,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.008447756510574536,
+      "bench_capped_planar_loss_window": 0.019237492399273196,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.09194326013618824,
+      "prefault_planar_mse": 0.018173337051634625,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0,
+      "gain_estimate_leg_mean_at": {
+        "220": 1.0285385598738988,
+        "260": 1.0335604548454285,
+        "600": 1.0092899302641551,
+        "899": 1.0820667048295338
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.0,
+        "few_samples": 0.0,
+        "residual": 0.2086904761904762,
+        "excitation": 0.0,
+        "dead_band": 0.44416666666666665,
+        "stale": 0.34714285714285714
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 157,
+        "3": 300,
+        "4": 222,
+        "5": 21
+      },
+      "pose_at": {
+        "200": [
+          0.7893775105476379,
+          0.7723165154457092
+        ],
+        "600": [
+          2.260209798812866,
+          1.9805939197540283
+        ],
+        "899": [
+          4.310103416442871,
+          1.544180154800415
+        ]
+      },
+      "seed": 95,
+      "cell": "healthy_none",
+      "b2_primary_forward_mse": 0.008447756510574536,
+      "completed": true
+    },
+    {
+      "episode": "s95_healthy_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 1.0,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1221,
+      "last_tick": 1220,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 167.92037160601467,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.009325255452441799,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.009325255452441799,
+      "bench_capped_planar_loss_window": 0.019272270284399384,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.08071803830733354,
+      "prefault_planar_mse": 0.018238190358328077,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.024029485881328583,
+      "adaptation_latency_ticks": 76,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0,
+      "gain_estimate_leg_mean_at": {
+        "220": 1.040480429927508,
+        "260": 1.0440450658400853,
+        "600": 1.0143046826124191,
+        "899": 0.9839698672294617
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.0,
+        "few_samples": 0.0,
+        "residual": 0.20773809523809525,
+        "excitation": 0.0,
+        "dead_band": 0.44511904761904764,
+        "stale": 0.34714285714285714
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 157,
+        "3": 300,
+        "4": 222,
+        "5": 21
+      },
+      "pose_at": {
+        "200": [
+          0.7601792812347412,
+          0.7679712772369385
+        ],
+        "600": [
+          2.3168344497680664,
+          1.954428791999817
+        ],
+        "899": [
+          4.384983539581299,
+          1.5172595977783203
+        ]
+      },
+      "seed": 95,
+      "cell": "healthy_gate",
+      "b2_primary_forward_mse": 0.009325255452441799,
+      "completed": true
+    },
+    {
+      "episode": "s95_moderate_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 0.7,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1123,
+      "last_tick": 1122,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 177.60130217694677,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.011549326237292684,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.011549326237292684,
+      "bench_capped_planar_loss_window": 0.024068204195168082,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.169427085094727,
+      "prefault_planar_mse": 0.01817344833636222,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.04331359916292925,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.6973822812239329,
+        "260": 0.6785171627998352,
+        "600": 0.7395953138669332,
+        "899": 0.6910325388113657
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.4288095238095238,
+        "few_samples": 0.0,
+        "residual": 0.22,
+        "excitation": 0.0,
+        "dead_band": 0.004047619047619047,
+        "stale": 0.34714285714285714
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 157,
+        "3": 300,
+        "4": 222,
+        "5": 21
+      },
+      "pose_at": {
+        "200": [
+          0.789225697517395,
+          0.7722291946411133
+        ],
+        "600": [
+          2.5161266326904297,
+          2.0975594520568848
+        ],
+        "899": [
+          4.721463680267334,
+          1.404962182044983
+        ]
+      },
+      "seed": 95,
+      "cell": "moderate_none",
+      "b2_primary_forward_mse": 0.011549326237292684,
+      "completed": true
+    },
+    {
+      "episode": "s95_moderate_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 0.7,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1202,
+      "last_tick": 1201,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 182.51001850795,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.009833764580767429,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.009833764580767429,
+      "bench_capped_planar_loss_window": 0.023254446885060218,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.10697307957238272,
+      "prefault_planar_mse": 0.018148148306796678,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.00044944912153772345,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.029186702686974538,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 15,
+      "withdrawal_ticks_after_return": 26,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.03476740068890736,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.6882577786842982,
+        "260": 0.7667941798766454,
+        "600": 0.7444616854190826,
+        "899": 0.7031476050615311
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.42964285714285716,
+        "few_samples": 0.0,
+        "residual": 0.21988095238095237,
+        "excitation": 0.0,
+        "dead_band": 0.0033333333333333335,
+        "stale": 0.34714285714285714
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 157,
+        "3": 300,
+        "4": 222,
+        "5": 21
+      },
+      "pose_at": {
+        "200": [
+          0.766752302646637,
+          0.7584017515182495
+        ],
+        "600": [
+          2.2025675773620605,
+          1.9753955602645874
+        ],
+        "899": [
+          4.369074821472168,
+          1.638452172279358
+        ]
+      },
+      "seed": 95,
+      "cell": "moderate_gate",
+      "b2_primary_forward_mse": 0.009833764580767429,
+      "completed": true
+    },
+    {
+      "episode": "s95_severe_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 286,
+      "last_tick": 285,
+      "last_reason": "fell",
+      "goal_reached": false,
+      "fell": true,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 140.06312898010947,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": null,
+      "screen_primary_withheld": true,
+      "forward_mse_observed_ticks": 0.5799592102667434,
+      "bench_capped_planar_loss_window": 3.5867224040808363,
+      "window_coverage": 0.12285714285714286,
+      "stop_phase_mean_abs_forward_mps": 1.357516023847792,
+      "prefault_planar_mse": 0.0168623460081529,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.08336436689033555,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.5985051393508911,
+        "260": 0.5492301831642786,
+        "600": null,
+        "899": null
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.2751937984496124,
+        "few_samples": 0.0,
+        "residual": 0.37790697674418605,
+        "excitation": 0.0,
+        "dead_band": 0.02131782945736434,
+        "stale": 0.32558139534883723
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 17,
+        "3": 41,
+        "4": 24,
+        "5": 4
+      },
+      "fall_tick": 285,
+      "pose_at": {
+        "200": [
+          0.7847352623939514,
+          0.8014886975288391
+        ]
+      },
+      "seed": 95,
+      "cell": "severe_none",
+      "b2_primary_forward_mse": null,
+      "completed": false
+    },
+    {
+      "episode": "s95_severe_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 347,
+      "last_tick": 346,
+      "last_reason": "fell",
+      "goal_reached": false,
+      "fell": true,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 139.02752061607316,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": null,
+      "screen_primary_withheld": true,
+      "forward_mse_observed_ticks": 0.12481075130887447,
+      "bench_capped_planar_loss_window": 3.2030045147665,
+      "window_coverage": 0.21,
+      "stop_phase_mean_abs_forward_mps": 0.2124275794607212,
+      "prefault_planar_mse": 0.01802591603093865,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.043714824738192146,
+      "effective_offset_max_abs_rad": 0.20000004768371582,
+      "adaptation_latency_ticks": 23,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.09377651431663452,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.5895906239748001,
+        "260": 0.5706242024898529,
+        "600": null,
+        "899": null
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.3764172335600907,
+        "few_samples": 0.0,
+        "residual": 0.3129251700680272,
+        "excitation": 0.0,
+        "dead_band": 0.011337868480725623,
+        "stale": 0.29931972789115646
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 35,
+        "3": 68,
+        "4": 38,
+        "5": 6
+      },
+      "fall_tick": 346,
+      "pose_at": {
+        "200": [
+          0.7661471366882324,
+          0.7635795474052429
+        ]
+      },
+      "seed": 95,
+      "cell": "severe_gate",
+      "b2_primary_forward_mse": null,
+      "completed": false
+    },
+    {
+      "episode": "s95_severe_inverse",
+      "problems": [],
+      "adapter": "estimated_inverse",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1267,
+      "last_tick": 1266,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 165.64346392196603,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.014753916393471019,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.014753916393471019,
+      "bench_capped_planar_loss_window": 0.028899919704258648,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.1023834292692217,
+      "prefault_planar_mse": 0.017152949404264557,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.008150664629867584,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0904558353903537,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 0,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.15088819101511328,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.5517293351391951,
+        "260": 0.5495996301372846,
+        "600": 0.5804698218901952,
+        "899": 0.5759871999422709
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.42154761904761906,
+        "few_samples": 0.0,
+        "residual": 0.22916666666666666,
+        "excitation": 0.0,
+        "dead_band": 0.002142857142857143,
+        "stale": 0.34714285714285714
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 157,
+        "3": 300,
+        "4": 222,
+        "5": 21
+      },
+      "pose_at": {
+        "200": [
+          0.7931773662567139,
+          0.7457507848739624
+        ],
+        "600": [
+          2.0822458267211914,
+          1.9557744264602661
+        ],
+        "899": [
+          3.9493141174316406,
+          1.7455852031707764
+        ]
+      },
+      "seed": 95,
+      "cell": "severe_inverse",
+      "b2_primary_forward_mse": 0.014753916393471019,
+      "completed": true
+    },
+    {
+      "episode": "s104_healthy_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 1.0,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1218,
+      "last_tick": 1217,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 157.8958248370327,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.008152530322636525,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.008152530322636525,
+      "bench_capped_planar_loss_window": 0.019343557017745143,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.09223057127162589,
+      "prefault_planar_mse": 0.02075228704479115,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0,
+      "gain_estimate_leg_mean_at": {
+        "220": 1.0469857553641002,
+        "260": 1.007886603474617,
+        "600": 1.0431682268778484,
+        "899": 1.0458055436611176
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.0,
+        "few_samples": 0.0,
+        "residual": 0.2,
+        "excitation": 0.0,
+        "dead_band": 0.4442857142857143,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 154,
+        "3": 297,
+        "4": 232,
+        "5": 17
+      },
+      "pose_at": {
+        "200": [
+          1.0114456415176392,
+          0.6988705992698669
+        ],
+        "600": [
+          2.253600835800171,
+          2.1054153442382812
+        ],
+        "899": [
+          4.23217248916626,
+          1.6430317163467407
+        ]
+      },
+      "seed": 104,
+      "cell": "healthy_none",
+      "b2_primary_forward_mse": 0.008152530322636525,
+      "completed": true
+    },
+    {
+      "episode": "s104_healthy_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 1.0,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1207,
+      "last_tick": 1206,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 159.91951581696048,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.008057310735780088,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.008057310735780088,
+      "bench_capped_planar_loss_window": 0.01859835978298159,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.09647974306239913,
+      "prefault_planar_mse": 0.021313638708067736,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.04000002145767212,
+      "adaptation_latency_ticks": 0,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0,
+      "gain_estimate_leg_mean_at": {
+        "220": 1.0240356276432674,
+        "260": 1.0109758228063583,
+        "600": 1.0594073881705601,
+        "899": 1.0472412705421448
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.0,
+        "few_samples": 0.0,
+        "residual": 0.20047619047619047,
+        "excitation": 0.0,
+        "dead_band": 0.4438095238095238,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 154,
+        "3": 297,
+        "4": 232,
+        "5": 17
+      },
+      "pose_at": {
+        "200": [
+          1.0255234241485596,
+          0.6723240613937378
+        ],
+        "600": [
+          2.231626272201538,
+          2.1130759716033936
+        ],
+        "899": [
+          4.231809616088867,
+          1.6465137004852295
+        ]
+      },
+      "seed": 104,
+      "cell": "healthy_gate",
+      "b2_primary_forward_mse": 0.008057310735780088,
+      "completed": true
+    },
+    {
+      "episode": "s104_moderate_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 0.7,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1285,
+      "last_tick": 1284,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 162.53769692103378,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.015451121899508648,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.015451121899508648,
+      "bench_capped_planar_loss_window": 0.027874408874477938,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.16113101513280223,
+      "prefault_planar_mse": 0.02074590593643277,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.04270701252129692,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.8161185880502065,
+        "260": 0.686954120794932,
+        "600": 0.7263305361072222,
+        "899": 0.7219728231430054
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.4313095238095238,
+        "few_samples": 0.0,
+        "residual": 0.20892857142857144,
+        "excitation": 0.0,
+        "dead_band": 0.004047619047619047,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 154,
+        "3": 297,
+        "4": 232,
+        "5": 17
+      },
+      "pose_at": {
+        "200": [
+          1.0118992328643799,
+          0.6982887387275696
+        ],
+        "600": [
+          2.1994447708129883,
+          2.4200284481048584
+        ],
+        "899": [
+          4.086790084838867,
+          2.372270345687866
+        ]
+      },
+      "seed": 104,
+      "cell": "moderate_none",
+      "b2_primary_forward_mse": 0.015451121899508648,
+      "completed": true
+    },
+    {
+      "episode": "s104_moderate_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 0.7,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1277,
+      "last_tick": 1276,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 164.37535190116614,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.012208341984867465,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.012208341984867465,
+      "bench_capped_planar_loss_window": 0.024882673231728894,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.16207707481985184,
+      "prefault_planar_mse": 0.021729764518106053,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.00020664350701585316,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.028735074763424653,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 0,
+      "withdrawal_ticks_after_return": 12,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.03381770543681244,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.823948418100675,
+        "260": 0.8176183551549911,
+        "600": 0.7561125159263611,
+        "899": 0.7534165233373642
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.4297619047619048,
+        "few_samples": 0.0,
+        "residual": 0.21047619047619048,
+        "excitation": 0.0,
+        "dead_band": 0.004047619047619047,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 154,
+        "3": 297,
+        "4": 232,
+        "5": 17
+      },
+      "pose_at": {
+        "200": [
+          1.0224778652191162,
+          0.671466588973999
+        ],
+        "600": [
+          1.9350225925445557,
+          2.299813747406006
+        ],
+        "899": [
+          3.7518913745880127,
+          2.0032718181610107
+        ]
+      },
+      "seed": 104,
+      "cell": "moderate_gate",
+      "b2_primary_forward_mse": 0.012208341984867465,
+      "completed": true
+    },
+    {
+      "episode": "s104_severe_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 310,
+      "last_tick": 309,
+      "last_reason": "fell",
+      "goal_reached": false,
+      "fell": true,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 130.1953625420574,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": null,
+      "screen_primary_withheld": true,
+      "forward_mse_observed_ticks": 1.130512301190672,
+      "bench_capped_planar_loss_window": 3.5059056356779315,
+      "window_coverage": 0.15714285714285714,
+      "stop_phase_mean_abs_forward_mps": 2.172984798749288,
+      "prefault_planar_mse": 0.02075181844103304,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.08419975479559842,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.6499382555484772,
+        "260": 0.5155598931014538,
+        "600": null,
+        "899": null
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.3409090909090909,
+        "few_samples": 0.0,
+        "residual": 0.32651515151515154,
+        "excitation": 0.0,
+        "dead_band": 0.014393939393939395,
+        "stale": 0.3181818181818182
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 25,
+        "3": 50,
+        "4": 35
+      },
+      "fall_tick": 309,
+      "pose_at": {
+        "200": [
+          1.011189579963684,
+          0.6983343362808228
+        ]
+      },
+      "seed": 104,
+      "cell": "severe_none",
+      "b2_primary_forward_mse": null,
+      "completed": false
+    },
+    {
+      "episode": "s104_severe_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1525,
+      "last_tick": 1524,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 169.22651446890086,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.028531391482488365,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.028531391482488365,
+      "bench_capped_planar_loss_window": 0.060460056046662346,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.14838054127673186,
+      "prefault_planar_mse": 0.021313553047385317,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.00013449893782216342,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.045766417592434064,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 0,
+      "withdrawal_ticks_after_return": 15,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.08696151731919778,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.6700208683808645,
+        "260": 0.630899061759313,
+        "600": 0.6138594249884287,
+        "899": 0.5673182035485903
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.42404761904761906,
+        "few_samples": 0.0,
+        "residual": 0.2180952380952381,
+        "excitation": 0.0,
+        "dead_band": 0.002142857142857143,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 154,
+        "3": 297,
+        "4": 232,
+        "5": 17
+      },
+      "pose_at": {
+        "200": [
+          1.0252857208251953,
+          0.6717284917831421
+        ],
+        "600": [
+          0.8292534947395325,
+          2.584857940673828
+        ],
+        "899": [
+          2.4046413898468018,
+          3.3552064895629883
+        ]
+      },
+      "seed": 104,
+      "cell": "severe_gate",
+      "b2_primary_forward_mse": 0.028531391482488365,
+      "completed": true
+    },
+    {
+      "episode": "s104_severe_inverse",
+      "problems": [],
+      "adapter": "estimated_inverse",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1216,
+      "last_tick": 1215,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 166.35375699098222,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.011671377590596969,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.011671377590596969,
+      "bench_capped_planar_loss_window": 0.02637220691454546,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.14091542281456432,
+      "prefault_planar_mse": 0.020621810441250017,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.008177546185357732,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0895775259515947,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 0,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.15264509363720608,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.7018336703379949,
+        "260": 0.6442460318406423,
+        "600": 0.5666638314723969,
+        "899": 0.5910666634639105
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.42488095238095236,
+        "few_samples": 0.0,
+        "residual": 0.21738095238095237,
+        "excitation": 0.0,
+        "dead_band": 0.0020238095238095236,
+        "stale": 0.3557142857142857
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 154,
+        "3": 297,
+        "4": 232,
+        "5": 17
+      },
+      "pose_at": {
+        "200": [
+          1.0203592777252197,
+          0.6713536381721497
+        ],
+        "600": [
+          2.078470230102539,
+          2.226529598236084
+        ],
+        "899": [
+          4.076797008514404,
+          1.8747148513793945
+        ]
+      },
+      "seed": 104,
+      "cell": "severe_inverse",
+      "b2_primary_forward_mse": 0.011671377590596969,
+      "completed": true
+    },
+    {
+      "episode": "s125_healthy_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 1.0,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1142,
+      "last_tick": 1141,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 178.7085667399224,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.007356623774786504,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.007356623774786504,
+      "bench_capped_planar_loss_window": 0.019082530367614505,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": null,
+      "prefault_planar_mse": 0.017637020144602535,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0,
+      "gain_estimate_leg_mean_at": {
+        "220": 1.019758090376854,
+        "260": 1.005827322602272,
+        "600": 1.0298574765523274,
+        "899": 0.9610132028659185
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.0,
+        "few_samples": 0.0,
+        "residual": 0.20416666666666666,
+        "excitation": 0.0,
+        "dead_band": 0.43154761904761907,
+        "stale": 0.36428571428571427
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 139,
+        "3": 306,
+        "4": 242,
+        "5": 13
+      },
+      "pose_at": {
+        "200": [
+          0.6283760070800781,
+          0.46271464228630066
+        ],
+        "600": [
+          2.5951802730560303,
+          1.6162492036819458
+        ],
+        "899": [
+          4.440684795379639,
+          1.2870029211044312
+        ]
+      },
+      "seed": 125,
+      "cell": "healthy_none",
+      "b2_primary_forward_mse": 0.007356623774786504,
+      "completed": true
+    },
+    {
+      "episode": "s125_healthy_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 1.0,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1152,
+      "last_tick": 1151,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 171.02940248511732,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.009239513693969985,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.009239513693969985,
+      "bench_capped_planar_loss_window": 0.02137630045808898,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.27626457597528187,
+      "prefault_planar_mse": 0.017668521614964662,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.029387786984443665,
+      "adaptation_latency_ticks": 7,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.9960050384203593,
+        "260": 1.002274289727211,
+        "600": 1.0119291494290035,
+        "899": 0.9670896505316099
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.0,
+        "few_samples": 0.0,
+        "residual": 0.20404761904761906,
+        "excitation": 0.0,
+        "dead_band": 0.43166666666666664,
+        "stale": 0.36428571428571427
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 139,
+        "3": 306,
+        "4": 242,
+        "5": 13
+      },
+      "pose_at": {
+        "200": [
+          0.6296119093894958,
+          0.461961954832077
+        ],
+        "600": [
+          2.6458191871643066,
+          1.5878336429595947
+        ],
+        "899": [
+          4.466182708740234,
+          1.2553800344467163
+        ]
+      },
+      "seed": 125,
+      "cell": "healthy_gate",
+      "b2_primary_forward_mse": 0.009239513693969985,
+      "completed": true
+    },
+    {
+      "episode": "s125_moderate_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 0.7,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1099,
+      "last_tick": 1098,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 153.60978284105659,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.007547112625261285,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.007547112625261285,
+      "bench_capped_planar_loss_window": 0.023594055891950072,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.1554731371311041,
+      "prefault_planar_mse": 0.01744746178021207,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": 0,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.04132260079938327,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.809835359454155,
+        "260": 0.7198398013909658,
+        "600": 0.7231502334276835,
+        "899": 0.6866022845109304
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.4176190476190476,
+        "few_samples": 0.0,
+        "residual": 0.21452380952380953,
+        "excitation": 0.0,
+        "dead_band": 0.0035714285714285713,
+        "stale": 0.36428571428571427
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 139,
+        "3": 306,
+        "4": 242,
+        "5": 13
+      },
+      "pose_at": {
+        "200": [
+          0.6268623471260071,
+          0.47374534606933594
+        ],
+        "600": [
+          2.4465577602386475,
+          2.0149881839752197
+        ],
+        "899": [
+          4.568070411682129,
+          1.1899960041046143
+        ]
+      },
+      "seed": 125,
+      "cell": "moderate_none",
+      "b2_primary_forward_mse": 0.007547112625261285,
+      "completed": true
+    },
+    {
+      "episode": "s125_moderate_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 0.7,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1195,
+      "last_tick": 1194,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 162.1496832249686,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.011631127068102926,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.011631127068102926,
+      "bench_capped_planar_loss_window": 0.02708737835112018,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": null,
+      "prefault_planar_mse": 0.01766079411122019,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0002736764470811444,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.027644396781633118,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 7,
+      "withdrawal_ticks_after_return": 23,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.03381656509488161,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.8064851015806198,
+        "260": 0.7243436674276987,
+        "600": 0.7480622828006744,
+        "899": 0.6819360281030337
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.41773809523809524,
+        "few_samples": 0.0,
+        "residual": 0.2138095238095238,
+        "excitation": 0.0,
+        "dead_band": 0.004166666666666667,
+        "stale": 0.36428571428571427
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 139,
+        "3": 306,
+        "4": 242,
+        "5": 13
+      },
+      "pose_at": {
+        "200": [
+          0.6275976896286011,
+          0.46251189708709717
+        ],
+        "600": [
+          2.4697072505950928,
+          1.8598705530166626
+        ],
+        "899": [
+          4.319549083709717,
+          1.5544567108154297
+        ]
+      },
+      "seed": 125,
+      "cell": "moderate_gate",
+      "b2_primary_forward_mse": 0.011631127068102926,
+      "completed": true
+    },
+    {
+      "episode": "s125_severe_none",
+      "problems": [],
+      "adapter": "none",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 307,
+      "last_tick": 306,
+      "last_reason": "fell",
+      "goal_reached": false,
+      "fell": true,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 129.6095532120671,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": null,
+      "screen_primary_withheld": true,
+      "forward_mse_observed_ticks": 1.4650966537123435,
+      "bench_capped_planar_loss_window": 3.587659934571736,
+      "window_coverage": 0.15285714285714286,
+      "stop_phase_mean_abs_forward_mps": 1.7684779860252557,
+      "prefault_planar_mse": 0.017637025186547303,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.0,
+      "effective_offset_max_abs_rad": 0.0,
+      "adaptation_latency_ticks": null,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.0904725116659993,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.6907182534535726,
+        "260": 0.5640322913726171,
+        "600": null,
+        "899": null
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.3637071651090343,
+        "few_samples": 0.0,
+        "residual": 0.35358255451713394,
+        "excitation": 0.0,
+        "dead_band": 0.011682242990654205,
+        "stale": 0.27102803738317754
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 26,
+        "3": 52,
+        "4": 28,
+        "5": 1
+      },
+      "fall_tick": 306,
+      "pose_at": {
+        "200": [
+          0.6282004117965698,
+          0.4629749655723572
+        ]
+      },
+      "seed": 125,
+      "cell": "severe_none",
+      "b2_primary_forward_mse": null,
+      "completed": false
+    },
+    {
+      "episode": "s125_severe_gate",
+      "problems": [],
+      "adapter": "heuristic_gate",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 593,
+      "last_tick": 592,
+      "last_reason": "fell",
+      "goal_reached": false,
+      "fell": true,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 134.3504910590127,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": null,
+      "screen_primary_withheld": true,
+      "forward_mse_observed_ticks": 0.17951259119218915,
+      "bench_capped_planar_loss_window": 1.8550059689184069,
+      "window_coverage": 0.5614285714285714,
+      "stop_phase_mean_abs_forward_mps": 0.2252591900712282,
+      "prefault_planar_mse": 0.017668518160925878,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.0,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.041667136784641554,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 7,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.07240631014709131,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.69418665766716,
+        "260": 0.5630052834749222,
+        "600": null,
+        "899": null
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.4128498727735369,
+        "few_samples": 0.0,
+        "residual": 0.24787955894826125,
+        "excitation": 0.0,
+        "dead_band": 0.0033927056827820186,
+        "stale": 0.33587786259541985
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 87,
+        "3": 174,
+        "4": 127,
+        "5": 5
+      },
+      "fall_tick": 592,
+      "pose_at": {
+        "200": [
+          0.6295589804649353,
+          0.46216869354248047
+        ]
+      },
+      "seed": 125,
+      "cell": "severe_gate",
+      "b2_primary_forward_mse": null,
+      "completed": false
+    },
+    {
+      "episode": "s125_severe_inverse",
+      "problems": [],
+      "adapter": "estimated_inverse",
+      "hidden_gain_evaluation_only": 0.55,
+      "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+      "ticks": 1196,
+      "last_tick": 1195,
+      "last_reason": "goal_reached",
+      "goal_reached": true,
+      "fell": false,
+      "cylinder_contact": false,
+      "nonfinite_ticks": 0,
+      "elapsed_wall_s": 161.1452931088861,
+      "fault_window": [
+        200,
+        900
+      ],
+      "screen_primary_forward_mse": 0.014136118588576845,
+      "screen_primary_withheld": false,
+      "forward_mse_observed_ticks": 0.014136118588576845,
+      "bench_capped_planar_loss_window": 0.0328264531958414,
+      "window_coverage": 1.0,
+      "stop_phase_mean_abs_forward_mps": 0.07160768797621131,
+      "prefault_planar_mse": 0.017008051202955364,
+      "effective_offset_leg_mean_abs_while_healthy_rad": 0.007415296498980099,
+      "effective_offset_leg_mean_abs_in_window_rad": 0.09117907945404156,
+      "effective_offset_max_abs_rad": 0.20000001788139343,
+      "adaptation_latency_ticks": 0,
+      "withdrawal_ticks_after_return": null,
+      "shadow_request_leg_mean_abs_in_window_rad": 0.15934738898180148,
+      "gain_estimate_leg_mean_at": {
+        "220": 0.6742150311668714,
+        "260": 0.5770496129989624,
+        "600": 0.5944181134303411,
+        "899": 0.5477021684249243
+      },
+      "gate_reason_share_window_leg": {
+        "apply": 0.41083333333333333,
+        "few_samples": 0.0,
+        "residual": 0.22214285714285714,
+        "excitation": 0.0,
+        "dead_band": 0.0027380952380952383,
+        "stale": 0.36428571428571427
+      },
+      "decision_age_hist_window_leg_max": {
+        "2": 139,
+        "3": 306,
+        "4": 242,
+        "5": 13
+      },
+      "pose_at": {
+        "200": [
+          0.6298481225967407,
+          0.4664059281349182
+        ],
+        "600": [
+          2.6732568740844727,
+          1.624196171760559
+        ],
+        "899": [
+          4.407941818237305,
+          1.5026540756225586
+        ]
+      },
+      "seed": 125,
+      "cell": "severe_inverse",
+      "b2_primary_forward_mse": 0.014136118588576845,
+      "completed": true
+    }
+  ]
+}
