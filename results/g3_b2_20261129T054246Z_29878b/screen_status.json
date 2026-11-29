@@ -2,18 +2,20 @@
   "attempted_episodes": [
     "s11_healthy_none",
     "s11_healthy_gate",
-    "s11_moderate_none"
+    "s11_moderate_none",
+    "s11_moderate_gate"
   ],
   "completed_episodes": [
     "s11_healthy_none",
     "s11_healthy_gate",
-    "s11_moderate_none"
+    "s11_moderate_none",
+    "s11_moderate_gate"
   ],
-  "current_arm": "s11_moderate_none",
+  "current_arm": "s11_moderate_gate",
   "expected_episodes": 35,
   "github_write_probe_sha": "5df87d37d180446bff168d7e99f42869ab0d8a41",
-  "heartbeat_utc": "2026-11-29T05:53:11.614542+00:00",
-  "last_publication_sha": "a49fc30736f4ca6fd9f1a5ae399d0daff48ffd26",
+  "heartbeat_utc": "2026-11-29T05:57:44.466194+00:00",
+  "last_publication_sha": "783f72c1426252fe9641fcfc639dd8f3c4cd5c06",
   "original_72_episode_study": "NOT_EXECUTED",
   "run_id": "20261129T054246Z_29878b",
   "source_commit": "b1270707e951c903be8a5f9e66dfdf85139dc4c6",
