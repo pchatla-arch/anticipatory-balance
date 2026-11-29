@@ -1,72 +1,62 @@
 # Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution — experiment tracker
 
-**Author:** Prasuna Chatla
-**Project:** Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution
-**Checkpoint:** frozen G1 PPO, `checkpoints/nominal_s1/000202342400`
-**Evidence audit updated:** November 28, 2026 Pacific; no new physics since the earlier GPU runs
-**Submission strategy:** credible actuator-adaptation empirical study first, genuine navigation demonstration second; no invented results.
+**Prasuna Chatla · Stanford AA228/CS238 · updated November 28, 2026 Pacific**
 
-This is the experiment checklist for GitHub PR #51. **November 28 update:** [S1b complete analysis and bounded next-screen readiness](G3_SCREEN_READINESS_20261128.md). The [consolidated project plan and Claude handoff](PROJECT_PLAN_AND_REVIEW_HANDOFF.md) is the current entry point for agreed expectations, evidence, review corrections and completion work. Historical notes and older proposals are background, not separate executed experiments.
+Current work is on [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54), stacked on the earlier integration [PR #51](https://github.com/pchatla-arch/anticipatory-balance/pull/51). The [completed-screen guide](G3_SCREEN_READINESS_20261128.md) and [independent analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) are the current evidence entry points. Earlier protocols remain historical records.
 
-## 1. Experiment scoreboard
+## 1. Stage scoreboard
 
-| ID | Priority | Objective | Verified evidence | State | Next release gate |
-| --- | --- | --- | --- | --- | --- |
-| E0 / S0 | P0 | Frozen G1/JAX GPU smoke: 2 families × 3 methods × 2 paired scenarios | 12/12 paired rows, CUDA, full audit, GitHub result commit `9a9ed5ea3b3626d709c05d622f0e7e20ec85f876` | **PASS** | Do not rerun |
-| E1 / S1a | P0 | Longer 400-step actuator fault, restoration, healthy control and sensor confound | 32/32 paired rows, 16 cells, source `89b6d0dd31020f00032330c76684c727b1f697a0`, published commit `896000b68aa9c7ea6efcd33ea33b4973ed629bb0` | **PASS: data collection** | Analyze command segments and false intervention; do not infer a distance penalty |
-| E2 / S1b | P0 | Independent command-segment analysis, withdrawal denominators and confounded effort measurements | [Complete S1b audit](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md): all 32 GPU traces plus 864 CPU records/108 cells; new phase plots and withdrawal recurrence | **COMPLETE: analysis; controller robustness remains unresolved** | Avoid claiming corrected identification without another method/experiment |
-| E3 / G2a | P0 | Real static cylinder added to G1 MJCF, explicit physical contacts and sensors, head-camera retained | Actual G1 model compiled, 4 static-cylinder contact pairs, 4/4 evaluator-only forced contacts, 0 initial; [result evidence](https://github.com/pchatla-arch/anticipatory-balance/blob/foresight/experiment-results/results/g1_g2a_model_contact_20261127/physical_contact.json) | **PASS: G1 contact model** | Completed next stages are E4–E6; contact coverage remains limited |
-| E4 / G2b | P0 | Real head-camera depth frame and detector calibration against static cylinder | Genuine 96×96 G1 depth; z-depth row order calibrated on 4,183 ground pixels, 22 detections / 160 frames; [raw evidence](https://github.com/pchatla-arch/anticipatory-balance/tree/foresight/experiment-results/results/g1_g2b_nominal_20261127) | **PASS: depth/render integration; persistence limited** | Failure preserved; static-memory response evaluated in E5 |
-| E5 / G2c | P1 | Healthy frozen G1 follows conservative real-depth detour around a physical stationary cylinder | 1,186 control steps, goal reached ~0.186 m from target, 0 contacts, 238 real H.264 frames, [independently audited evidence](https://github.com/pchatla-arch/anticipatory-balance/tree/foresight/experiment-results/results/g1_g2c_nominal_20261127T045324Z_6d75add) | **PASS: one healthy nominal development trial** | Baseline for G3; no need to rerun |
-| E6 / G3 | P1 | Same-seed real-depth navigation under hidden gain 0.70 and restoration at tick900; none versus frozen heuristic | [G3 paired evidence](https://github.com/pchatla-arch/anticipatory-balance/tree/foresight/experiment-results/results/g3_paired_fault_20261127_seed1_7ea45d1): both reached goal, no contacts; none 1,159 ticks, heuristic 1,111 ticks; 703 corrective ticks, 1,090 released packets; [paired audit](https://github.com/pchatla-arch/anticipatory-balance/blob/foresight/experiment-results/results/g3_paired_fault_20261127_seed1_7ea45d1/paired_independent_audit.json) | **PASS: integration + paired n=1 development** | Cannot assert general task improvement; no 72-row confirmatory study |
-| E7 / video | P0 | Genuine simulator RGB videos from real G1 depth-and-obstacle navigation, baseline vs adaptation | G2c nominal 238-frame H.264; G3 [none 232-frame](https://github.com/pchatla-arch/anticipatory-balance/blob/foresight/experiment-results/results/g3_paired_fault_20261127_seed1_7ea45d1/none/real_simulator_g3.mp4) and [heuristic 223-frame](https://github.com/pchatla-arch/anticipatory-balance/blob/foresight/experiment-results/results/g3_paired_fault_20261127_seed1_7ea45d1/heuristic_gate/real_simulator_g3.mp4), decoder and raw-frame audit passed | **PASS: genuine paired simulator videos** | [Audited side-by-side video complete](review_audits/2026-11-28/video/g3_development_comparison.mp4); future screen videos pending |
-| E8 / paper | P0 | Reproducible research report, equations, measured tables, limitations and AI-use disclosure | [Evidence-grounded course report draft](Course_Report_20261127_Draft.md) covers S0/S1a, failed G2b, healthy G2c and the one-seed G3 pair, with full S1b figures, CPU severe-fault limitations and corrected restoration interpretation | **DRAFT; FINAL PDF/REVIEW OPEN** | Complete figures, references, raw-data audit, author-verified disclosure and rendered final PDF |
-| E9 / expanded | P2 | Original 72-episode registered obstacle test and 128-row actuator dev | Registered only; 72-obstacle integration missing | **NOT EXECUTED; SCOPE DECISION OPEN** | Account for unfinished original commitments; register any smaller replacement explicitly |
+| Stage | Experiment or deliverable | Evidence and status | Remaining work |
+| --- | --- | --- | --- |
+| S0 | Frozen G1 GPU physics smoke | Complete: 12 episodes, 160 ticks each, CUDA/checkpoint/publication audit | No rerun |
+| S1a | Longer actuator adaptation, restoration and telemetry confound | Complete: 32 episodes, 400 ticks each, four families × four methods × two paired scenarios | No rerun |
+| S1b | Tracking versus progress, false intervention and recovery analysis | Complete: all 32 GPU traces and 864 frozen CPU records/108 cells audited | Sensor-scale ambiguity and severe-fault robustness remain unresolved controller issues |
+| S2 | Contact-enabled cylinder, head depth and detour | Integrated and demonstrated on the simulated G1; initial failed route and later successful static-memory route retained | Limited contact coverage; physical hardware untested |
+| S3 | Healthy/degraded navigation comparison | Previous same-seed pair plus completed frozen nine-episode instrumented screen | One current development seed; original 72-row/multi-seed study unexecuted |
+| S4 | Actual video, independent audit and paper | Four actual comparison videos, full audit, figures, references and rendered review PDF | Author review of course format/disclosure and final submission |
 
-## 2. Current empirical findings and unresolved controls
+“Complete” describes the recorded deliverable, not universal success of the controller. Reliability is the research objective, not an established property of the system.
 
-S1a gain 0.70: mean velocity tracking loss **0.085517** (no correction), **0.038328** (heuristic), **0.031378** (inverse estimator), **0.028719** (privileged oracle). Heuristic reduces loss by ~55.2% versus none; recorded forward distance is **2.4409 m vs 3.6219 m**. **The previous interpretation of that distance reduction as a performance penalty was unsupported.** The [raw-trace segment audit](review_audits/2026-11-26/s1a_segment_audit.json) shows no-correction stop-phase velocities of 0.329/0.349 m/s despite a zero command, versus 0.054/0.274 m/s with the heuristic. Some extra distance is unwanted motion; the heuristic's stopping improvement is inconsistent. Neither aggregate distance nor loss alone proves superior navigation.
+## 2. Completed nine-episode screen
 
-Gain 0.70 then restoration: heuristic loss **0.036317** versus none **0.061005**; offset first crossed below 0.01 rad in **2 of 2** episodes, median **5.5 ticks (~110 ms)**. This was transient: ten-tick quiet intervals begin at 12/31 ticks and are confirmed at 21/40 ticks; a later violation occurs at +161 ticks in one case. Estimated inverse never withdrew in **2 of 2**. Report denominator, not only the conditional median.
+Run `20261129T035505Z_2183bc` used runtime source `3e76c94525952cd1c6ed0b3b455759a06809bc2e`. All nine scheduled records are present and valid at [immutable results revision `756b9c97`](https://github.com/pchatla-arch/anticipatory-balance/tree/756b9c97887a0c97301f8fc227c9c4c25e2c5254/results/g3_screen_20261129T035505Z_2183bc): 9,719 control ticks and 1,945 original decoded frames. Aggregate runtime audit and corrected independent re-audit pass.
 
-Sensor-scale confound (healthy gain, effort readings ×0.8): no correction loss **0.026801**; heuristic **0.031044** (worse), healthy harmful correction **0.043697 rad**. Inverse estimator harmful correction **0.107939 rad**. This is a **negative result** on sensing ambiguity, not a safe adaptation guarantee.
+| Condition / applied correction | Outcome | Simulation time | Final goal distance |
+| --- | --- | ---: | ---: |
+| Healthy / off | Timeout | 24.00 s | 0.407 m |
+| Healthy / heuristic | Timeout | 24.00 s | 0.506 m |
+| Gain 0.70 / off | Goal | 23.10 s | 0.188 m |
+| Gain 0.70 / heuristic | Timeout | 24.00 s | 0.371 m |
+| Gain 0.55 / off | Fall flag / terminated | 6.22 s | 3.769 m |
+| Gain 0.55 / heuristic | Goal | 21.70 s | 0.191 m |
+| Gain 0.55 / inverse | Timeout | 24.00 s | 0.647 m |
+| Healthy / off repeat | Timeout | 24.00 s | 0.376 m |
+| Gain 0.70 / off repeat | Goal | 23.36 s | 0.185 m |
 
-All S1a episodes have **0 falls / 32**, but only two paired scenarios per cell: no generalization or population-confidence claim. No physical G1 hardware experiment.
+This is one seed, seven condition cells and two repeats. There are three goals, five timeouts and one environment fall flag, with no configured cylinder-contact or nonfinite events. Zero configured contacts covers four explicit torso/pelvis/thigh pairs sampled at control endpoints; it is not whole-body clearance.
 
-S1b CPU-only work is now complete for all 32 GPU traces and all 864 frozen CPU records, including phase-wise plots, restoration recurrence and sensor-confound harm. The frozen CPU gate falls in6/8 declared gain0.55 cases versus0/8 for inverse/oracle, so general safe-adaptation claims remain unsupported. A sensor-confidence abstention rule is a candidate for a separate evaluation, **not** a measured solution. A new model training or held-out test should not be assumed from the existing development data.
+The moderate heuristic lowers observed fault-window forward RMSE but times out while both correction-off runs succeed. The severe heuristic reaches the goal while correction-off falls; the inverse stays upright with lower observed RMSE but times out. Failed episodes have null primary values. The severe correction-off arm observes 111/700 fault ticks and cannot support a full-window percentage comparison. All outcomes remain in the report.
 
-**G2a verification:** Real G1 scene check sourced from `15bfd72603d5dac6cecaf2d3cc192d0d10904291` ran in Secure A6000 pod `e9tnqh3jnvdwww`; the CPU MuJoCo model compiled with 29 actuators, two cameras, four explicit static-obstacle contact pairs, zero contacts in the start pose and four contacts under an evaluation-only overlap. The first attempt using raw XML loading failed to resolve a Menagerie asset path; using the same `AdaptiveJoystick` environment asset loader as S1a fixed it. The successful test exited 0 and the RunPod provider verified `EXITED`. **This does not establish closed-loop obstacle detection or route completion.**
+Healthy-gate intervention is primarily non-leg. The severe gate withdraws and then briefly reactivates in right shoulder yaw; inverse correction persists through recovery. Slew limits constrain the correction before final actuator-range clipping, not all effective target changes. These findings supersede unsupported claims of general safe adaptation.
 
-## 3. November 27 (Pacific) working deliverable and remaining work
+## 3. Earlier evidence retained
 
-G2a contact integration, G2b rendering/depth, G2c healthy route and one G3 pair have been completed. Do not list them as pending or rerun them merely to satisfy stale checklist wording. The original 72-row matrix and final submission artifacts are unfinished.
+The [full S1b report](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md) reconstructs all 32 GPU metrics within 2.39×10⁻⁷ and all 108 CPU summary cells exactly. The 864 CPU records reuse 72 family/scenario keys and are not pooled with GPU or navigation data.
 
-The [completion plan](PROJECT_PLAN_AND_REVIEW_HANDOFF.md#7-work-plan-for-completion) prioritizes corrected phase-wise analysis and figures, full-rate G3 instrumentation and fall/termination reporting, a frozen next-study decision, verified budget/publication/shutdown readiness, independent result audit, final report PDF and labeled comparison video. Claude is invited to assist with execution and recommendations as well as independent review.
+At gain 0.70, heuristic GPU loss is 0.038328 versus 0.085517 without correction. Shorter measured distance is not an established progress penalty: uncorrected stop-phase forward speeds are 0.329/0.349 m/s despite zero command, versus 0.054/0.274 m/s with the gate. Restoration first crossings at 5/6 ticks are not sustained withdrawal; later recurrence is observed. A healthy effort channel scaled by 0.8 causes harmful adaptation. In the frozen CPU gain-0.55 declared-telemetry condition, the gate falls in 6/8 cases versus 0/8 for inverse/oracle.
 
-The [nine-episode instrumented screen](G3_INSTRUMENTED_SCREEN_20261128.json) is now prepared with healthy, moderate and severe-fault controls, the bounded-inverse comparator and two repeat controls. It is not run and is not the original 72-row matrix. Earlier three/four-arm five-seed proposals are historical; a larger study needs a new frozen scope. A current-data fallback must state the resulting scope reduction honestly.
+Earlier navigation includes the failed 800-tick G2b pilot, the 1,186-tick healthy static-memory success, and a seed-1 G3 pair reaching the goal in 1,159/1,111 ticks. They use earlier source revisions and are development history, not additional replications of the new screen. See the [historical handoff and immutable evidence links](PROJECT_PLAN_AND_REVIEW_HANDOFF.md).
 
-**G2b/G2c measured evidence (Nov 27 UTC):** Source `1fd2d776cd06b270c1b099c6ce8d474d55ec4931`, one healthy frozen G1 policy, physical cylinder and head-depth pipeline, 800 control steps with 160 actual simulator RGB frames. The head camera used the calibrated z-depth convention (4183 ground-support pixels); 22 of 160 camera frames contained detected obstacle pixels (not a recall estimate because object visibility changed with route). First confirmed obstacle at t=5, final detection at t=105. Navigator followed the detour for 102 sampled frames, then commanded a conservative stop at t=515 for lost/stale obstacle; goal not reached. Last position x≈2.11, y≈1.57 m. No cylinder contact events were recorded in the sampled frames or control-tick contact sensors. This is a **partial negative navigation outcome**, not a successful obstacle-avoidance course. Real simulator MP4 [here](https://github.com/pchatla-arch/anticipatory-balance/blob/foresight/experiment-results/results/g1_g2b_nominal_20261127/real_simulator_nominal.mp4), decoded successfully and raw trajectory published at result commit `eff258a3e11129fbf31a64388229acd5ac8becb2`. The one A6000 pod was provider-confirmed EXITED after publication.
+## 4. Provider and budget closeout
 
-**G2c2 successful nominal route (Nov 27 UTC):** In a separate development run, source `6d75add0f2b6ceb601f90a5376818edcce10cfee`, the depth-built static map was retained after the cylinder moved out of the head-camera view; the controller checked remaining waypoint segments against an inflated obstruction disk, and still stopped on truly stale image delivery or insufficient clearance. The frozen G1 walker **reached its (5 m, 0 m) goal** at step 1185/1200, final pelvis XY (5.013 m, 0.185 m), with **zero recorded static cylinder contact events**. Independent audit of 238 sampled RGB/route frames found 22 initial detection frames, 161 normal detour, 75 depth-map-memory detour, one goal-reached, and minimum evaluator-only center-to-center cylinder distance 1.434 m (not a full-body swept-volume guarantee). [Verified real MP4](https://github.com/pchatla-arch/anticipatory-balance/blob/foresight/experiment-results/results/g1_g2c_static_memory_20261127/real_simulator_nominal.mp4), 131,636 bytes, passed independent ffmpeg decode; raw trace and audit published at `foresight/experiment-results` commit `521d00438f5efdf2e1682367baceffe56e83c923`. The pod `sjeltg0z9rw6op` was independently confirmed `EXITED` at publication. **This is one healthy, nominal-gain, simulator-only trial; no actuator adaptation in that scene, no trained VLA, no 72-episode generalization.**
+The independent [stop receipt](review_audits/2026-11-28/g3_screen/external_provider_stop_receipt.json) records pod `0wo9zsts8vtp0x` EXITED at November 28, 8:42:04 p.m. Pacific. Lifetime through readback is about 50 minutes 48 seconds; GPU cost at $0.69/hour is estimated at most $0.5843. The invoice had not posted; storage is excluded. The complete 34-pod account inventory was EXITED. Conservative prior allowance plus this run is $3.6061 and 5.2262 estimated GPU-hours, within $4.44/six hours. The 90-minute/$1.05 screen cap was respected.
 
+No further GPU run is part of this completed screen. The original 72-row registration remains unexecuted; a larger experiment needs a new frozen scope and refreshed billing decision.
 
-**G3 review update:** both same-seed arms reached the goal, but pre-fault pose differed by approximately 2.40 cm. Full per-tick estimator/correction/velocity traces were not retained. The runner checks a combined fall/termination condition; no separate per-tick fall evidence is available. The final gain estimate 0.937 is an across-leg snapshot after restoration, not a time average. See the [sampled G3 audit](review_audits/2026-11-26/g3_sampled_audit.json) and [Claude review](https://github.com/pchatla-arch/anticipatory-balance/pull/51#issuecomment-7210669939).
+## 5. Review package and remaining author step
 
-## 4. Budget and execution
+- [Complete nine-arm analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md), [all-nine CSV](review_audits/2026-11-28/g3_screen/episode_summary.csv) and [corrected raw-data audit](review_audits/2026-11-28/g3_screen/corrected_independent_audit.json).
+- [Actual all-nine and condition videos](review_audits/2026-11-28/g3_screen/video/README.md), with explicit held-frame labels and frame/provenance verification.
+- [Review PDF](Course_Report_20261128_Review.pdf), [source manuscript](Course_Report_20261127_Draft.md) and [reproduction instructions](report_tools/README.md).
 
-**Current preparation:** [November 28 billing receipt](G3_BILLING_READINESS_20261128.json) conservatively counts all November 20 onward posted GPU charges ($2.921769), adds an explicit $0.10 lag reserve, and fits a 90-minute/$1.05 next-screen cap inside the existing $4.44/six-hour limits. All 34 listed pods were EXITED. Refresh before launch. The following older budget note is historical.
-
-An earlier check recorded about **$2.31** of Nov 20–27 posted pod charges. This is a historical, wider-date-range figure with billing lag, **not a verified current demo balance**; reconcile scope, accrued charges and stop receipts before further spending. The original focused GPU demonstration budget is **$4.44 cumulative**; other early-November experiments used a separate historical scope and should not be silently attributed to this demo. Preferred one Secure RTX A6000 at **≤$0.69/h** with CUDA host 13.2, no concurrent project pod, visible RunPod ID, GitHub write access checked before physics. A pod-local time monitor is not a guaranteed provider stop; independently verify `EXITED`, and never enter GitHub/RunPod secrets in a tracked file or chat.
-
-## 5. Direct evidence
-
-- S0: [12-row CUDA smoke](https://github.com/pchatla-arch/anticipatory-balance/tree/foresight/experiment-results/results/g1_course_dev_20261127T024308Z_104a34)
-- S1a: [32-row long-horizon GPU screen](https://github.com/pchatla-arch/anticipatory-balance/tree/foresight/experiment-results/results/g1_course_dev_20261127T032240Z_5fc7dd)
-- [S1a queue registration](experiment_queue_G1_S1A_20261126.json) (completed but original queue record retained as preregistered history)
-- [Depth/collision design decision](ADR_obstacle_detection_avoidance.md)
-- [G1 GPU obstacle demo plan](G1_obstacle_recovery_demo_plan.md)
-- [PR #51](https://github.com/pchatla-arch/anticipatory-balance/pull/51)
-
-## 6. Evidence rule
-
-Every scoreboard status advances only after test output and raw artifacts have been saved, reviewed, and cited. An unexecuted script, passing synthetic unit tests, available GPU, successful GitHub authentication, or published draft paper **does not** establish physical obstacle avoidance, navigation under fault, safe adaptation, a trained VLA, or successful video generation.
+The author must confirm course format, bibliography and AI-use disclosure before submission. The package reports measured simulation evidence; it does not claim physical G1 hardware, trained VLA actions, statistical reliability or completion of the original 72-episode study.

@@ -1,99 +1,77 @@
 # Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution
 
-## November 28: S1b completed; next instrumented screen prepared
+## Completed instrumented screen and review package — November 28, 2026
 
-**Prasuna Chatla · AA228/CS238 · November 28, 2026, Pacific**
+**Prasuna Chatla · Stanford AA228/CS238 · simulation development evidence**
 
-The existing data now support a complete S1b analysis. The next code revision is ready for a **bounded, supervised GPU validation screen**. Its first instrumented episode remains a runtime gate: the revised evaluator has passed CPU engineering checks, but has not yet run on GPU. No new pod or scientific physics run was started during this work.
+The frozen nine-episode screen is complete. All nine records passed the aggregate runtime audit and a separate corrected recomputation. Results were published before shutdown, and an external RunPod query confirmed **EXITED**. This guide supersedes its pre-launch readiness wording; the frozen manifest and billing authorization remain preserved as dated records.
 
 ### Current stage status
 
-| Stage | Verified state | Remaining work |
+| Stage | Verified state | Remaining scope |
 | --- | --- | --- |
-| S0 | 12 GPU smoke episodes completed previously | No rerun needed |
-| S1a | 32 GPU development episodes completed previously | No rerun needed |
-| S1b | **Complete analysis:** all 32 GPU traces and 864 frozen CPU records audited; phase figures and restoration recurrence added | Controller robustness and sensor-scale ambiguity remain unresolved |
-| S2 | Physical cylinder, real rendered head depth, and one healthy detour already demonstrated | Coverage is four explicit torso/pelvis/thigh pairs at control endpoints; broader collision coverage is not established |
-| S3 | One previous same-seed fault/restoration pair; both arms reach goal | New full-rate nine-episode development screen is prepared, not executed; a larger seed study remains open |
-| S4 | Existing actual simulator videos now have an audited, labeled side-by-side comparison; manuscript updated with S1b/CPU findings | Independent audit of new runs, final paper PDF, author disclosure/submission review |
+| S0 | 12 GPU smoke episodes complete | No rerun needed |
+| S1a | 32 longer actuator episodes complete | No rerun needed |
+| S1b | All 32 GPU traces and 864 frozen CPU records audited; stop/progress interpretation and recovery recurrence corrected | Robustness and effort-sensor ambiguity remain unresolved research questions |
+| S2 | Contact-enabled simulated G1 cylinder, rendered head depth, detector and static-memory detour integrated | Four configured contact pairs; no whole-body or hardware validation |
+| S3 | Previous one-seed pair plus the new nine-episode instrumented screen executed and published | Current screen uses one development seed and two repeats; original 72-row study unexecuted |
+| S4 | Actual comparison videos, independent data audit, architecture/scientific figures and rendered review paper prepared | Author must verify course format, references/disclosure and final submission; broad reliability is not established |
 
-## 1. What the completed analysis changes
+## 1. What ran and what happened
 
-The [full S1b report](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md) reconstructs all 32 GPU records from 16 NPZ cells, within 2.39 × 10⁻⁷, and reproduces all 108 CPU summary cells exactly. The 864 CPU episode records reuse 72 family/scenario keys; they are not 864 independent scenarios.
+Frozen runtime source: `3e76c94525952cd1c6ed0b3b455759a06809bc2e`. Run: `20261129T035505Z_2183bc` (filenames use UTC; execution was November 28 Pacific). The [scientific evidence commit](https://github.com/pchatla-arch/anticipatory-balance/tree/756b9c97887a0c97301f8fc227c9c4c25e2c5254/results/g3_screen_20261129T035505Z_2183bc) contains all raw traces, per-episode manifests/status, original audits and actual RGB videos.
 
-- At gain 0.70, heuristic tracking loss falls from 0.085517 to 0.038328 in the two GPU scenarios. The lower distance includes less unwanted movement during stops. Turning and resuming also improve. Calling this an established progress penalty was incorrect.
-- The old 5–6-tick restoration claim is a first threshold crossing. Ten-tick quiet intervals begin at +12/+31 ticks and are confirmed online at +21/+40 ticks; one scenario later reactivates at +161 ticks.
-- Healthy actuators with effort readings scaled to 0.8 receive unnecessary correction; heuristic GPU loss increases 15.8%.
-- In the frozen CPU study at gain 0.55 under declared telemetry, the gate records 6/8 falls, versus 0/8 for the bounded inverse and oracle. Early gate decisions often reject residuals or packet age. This motivates measuring failure mechanisms without retuning the comparator.
+| Arm | Outcome | Observed simulation time | Final goal distance |
+| --- | --- | ---: | ---: |
+| Healthy, correction off | Timeout | 24.00 s | 0.407 m |
+| Healthy, heuristic | Timeout | 24.00 s | 0.506 m |
+| Gain 0.70, correction off | Goal | 23.10 s | 0.188 m |
+| Gain 0.70, heuristic | Timeout | 24.00 s | 0.371 m |
+| Gain 0.55, correction off | Fall flag / terminated | 6.22 s | 3.769 m |
+| Gain 0.55, heuristic | Goal | 21.70 s | 0.191 m |
+| Gain 0.55, inverse | Timeout | 24.00 s | 0.647 m |
+| Healthy, correction off repeat | Timeout | 24.00 s | 0.376 m |
+| Gain 0.70, correction off repeat | Goal | 23.36 s | 0.185 m |
 
-The supported research result concerns the trade-off between suppressing unnecessary correction and responding fast enough to a real fault. Reliability remains the project objective, not an established population-level result.
+All arms used seed 20261128, the same frozen actor/gate, goal (5,0), cylinder (2.8,0), 50 Hz control and 10 Hz depth/video. Hidden leg gain changed at tick 200 and returned at tick 900. No retuning or silent episode retry occurred. There were zero configured cylinder-contact activations and zero nonfinite ticks; contact coverage is limited to torso/pelvis/thigh pairs at control endpoints.
 
-## 2. The next experiment
+The [full analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) explains why lower observed tracking error does not consistently imply goal completion. Failed runs retain diagnostic errors and coverage, with null primary values. The severe correction-off trace covers only 111/700 fault ticks and must not be compared as though it completed the window. Neither practical method dominates. Healthy false intervention, severe-heuristic recovery recurrence and persistent inverse correction remain visible.
 
-The [frozen screen protocol](G3_INSTRUMENTED_SCREEN_20261128.json) keeps the current controller, scene, sensor model and checkpoint. All arms now execute telemetry and a shadow observer. True actuator gain, fault onset/restoration and obstacle position remain evaluation-only inputs.
+## 2. Audits, figures and actual videos
 
-| Execution order | Plant gain | Applied method | Purpose |
-| ---: | ---: | --- | --- |
-| 1 | 1.00 | Correction off | Healthy navigation reference and first runtime gate |
-| 2 | 1.00 | Frozen heuristic | False intervention in healthy navigation |
-| 3 | 0.70 | Correction off | Moderate-fault control |
-| 4 | 0.70 | Frozen heuristic | Moderate-fault adaptation |
-| 5 | 0.55 | Correction off | Severe-fault control |
-| 6 | 0.55 | Frozen heuristic | Test the severe-fault limitation in navigation |
-| 7 | 0.55 | Bounded estimated inverse | Recovery comparator for gate withholding |
-| 8 | 1.00 | Correction off, repeat | Descriptive GPU replay variability |
-| 9 | 0.70 | Correction off, repeat | Descriptive faulted replay variability |
+- [Complete episode table](review_audits/2026-11-28/g3_screen/episode_summary.csv), [corrected audit](review_audits/2026-11-28/g3_screen/corrected_independent_audit.json) and [retrospective diagnostics/provenance](review_audits/2026-11-28/g3_screen/retrospective_summary.json).
+- [Trajectory figure](review_audits/2026-11-28/g3_screen/figures/trajectories.pdf), [phase/outcome figure](review_audits/2026-11-28/g3_screen/figures/outcome_phase_diagnostics.pdf) and [implemented architecture](review_audits/2026-11-28/g3_screen/figures/g3_implemented_architecture.pdf).
+- [All-nine overview and condition comparison videos](review_audits/2026-11-28/g3_screen/video/README.md), derived from original simulator H.264 clips. Shorter episodes hold their final frame with an explicit outcome label; no generated robot imagery is evidence.
+- [Review manuscript](Course_Report_20261127_Draft.md), [review PDF](Course_Report_20261128_Review.pdf) and [PDF reproduction instructions](report_tools/README.md).
+- [Prior complete S1b analysis](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md), retaining the 864-record CPU severe-fault negative result and effort-scale confound.
 
-All use development seed `20261128`, a 1,200-tick cap at 50 Hz, gain onset at tick 200 and restoration at tick 900, head depth at 10 Hz, and the same 5 m goal and stationary cylinder. The repeated trajectories do not add independent seeds. No gate thresholds, estimator parameters or locomotion policy are tuned.
+An original audit field labeled as a generic effective maximum offset actually included only leg joints. The reporting-only fix at `b0abafeae365b87a61784c8793dfed7302e01a57` reports all joints and legs separately. Runtime, original raw files, original audits, outcomes and primary metrics are unchanged. The summarizer at `41a7cda7521118d5c568f3f3feeb5889d494f6f4` recorded clean source and verified immutable raw blobs. “Independent” means separate recomputation, not external/blinded peer review.
 
-This screen is **not** a replacement for the original 72-episode registration and does not establish navigation reliability. A proposed later seven-cell/five-seed study would have 35 episodes and requires its own frozen execution scope and budget check. This entry cannot launch that larger study.
+## 3. Shutdown and budget receipt
 
-### Measurements and acceptance
+The [external provider receipt](https://github.com/pchatla-arch/anticipatory-balance/blob/6279bb67b222297e815d63320714302c9d034206/results/g3_screen_20261129T035505Z_2183bc/external_provider_stop_receipt.json) records pod `0wo9zsts8vtp0x` as EXITED at November 28, 8:42:04 p.m. Pacific. Provider start to that observation is about **50 minutes 48 seconds**. At $0.69/hour, GPU compute is estimated at **at most $0.5843**, below the $1.05/90-minute run limits. This estimate includes setup and is not a posted invoice; disk/storage is separate.
 
-Each actually executed control tick has a durable JSONL record: command, pre/post body velocity and pose, estimated gain, residual/excitation/covariance, gate reason, requested/bounded/effective offsets, packet source/arrival/release times, contacts, environment fall flag, parent termination and nonfinite state. The exact source, frozen heuristic bytes, checkpoint tree digest, actuator order, contact coverage and runtime settings accompany every episode.
+The complete post-stop inventory returned 34 pods, all EXITED. Using the previously frozen conservative budget allowance plus this run gives at most $3.6061 and 5.2262 estimated GPU-hours, below the original $4.44/six-hour limits. The current pod invoice had not posted at the receipt check; the allowance includes the previously declared $0.10 lag reserve. The launcher correctly treated pod-local account-list HTTP403 as unverified exclusivity, required the operator's explicit confirmation, and the external account inventory subsequently confirmed only this project pod was running.
 
-The primary tracking measurement is forward body-velocity squared error over ticks `[200,900)`, with RMSE also reported. Lateral and yaw tracking remain separate. The auditor reports phase motion, commanded-stop drift, healthy intervention, sustained-release confirmation and recurrence, plus every goal, timeout, fall and contact outcome. Failed or incomplete episodes retain observed diagnostics and coverage but have a null primary scalar; they cannot look better merely because they ended early. No survivor-only batch mean is reported as a method result.
+## 4. Reproduce the analysis without a GPU
 
-The independent auditor must pass after each episode, including actual video decoding and frame counts. Legitimate task failures remain in the experiment and their comparators continue. Software, causal/provenance, publication, nonfinite-physics or time-budget failures stop the screen, preserve partial evidence, and request provider shutdown. Episodes are never silently retried.
-
-## 3. Pod and budget
-
-Schedule **one Secure NVIDIA RTX A6000, 48 GB**, with host CUDA 13.2, at **no more than $0.69/hour**. The maximum provider lifetime is **90 minutes including setup**, with **30 minutes reserved for publication/shutdown** and a **$1.05 maximum new GPU-compute allocation**. The original $4.44 and six-hour cumulative limits remain in force.
-
-The [billing checkpoint](G3_BILLING_READINESS_20261128.json) conservatively counts all posted account GPU charges since November 20 ($2.921769), even charges predating this focused demonstration. With a stated $0.10 billing-lag reserve, prior compute is budgeted at $3.021769. Adding the maximum new $1.05 yields $4.071769, below $4.44. Dividing prior charges plus reserve by the lowest observed $0.69/hour rate gives a conservative 4.3794-hour allowance; adding 1.5 hours remains below six. These are budget bounds, not an exact allocation of historical project costs. Disk/storage charges are separate.
-
-All 34 pods returned by the complete inventory read were EXITED. Inventory, stock/rate and billing must be checked again immediately before starting; the launcher refuses a billing receipt older than 24 hours. The receipt does not authorize another run after this one.
-
-The supervisor uses hidden credential prompts or existing private credential files, tests a real GitHub write/readback before physics, boots the pinned environment, provisions video/EGL dependencies when missing, checks checkpoint/configuration hashes, runs the focused tests and CUDA check, and freezes/publishes the execution manifest. A detached worker and separate pod-local monitor survive terminal disconnection. Every episode is published with remote commit readback; a worker death triggers rescue and stop.
-
-**The monitor is pod-local, not a provider-independent hard timer.** The execution owner must monitor the session externally, call provider stop if necessary, and independently read back `EXITED`. The final stop receipt must be archived from outside the stopped pod. No unconditional shutdown guarantee is claimed.
-
-## 4. Commands
-
-On a CPU workstation, this prints the exact plan and nine commands without allocation or physics:
+Use the published source and a separate checkout of immutable scientific results. The original two analysis commits must be available locally; do not use a shallow checkout that omits the corrected auditor revision.
 
 ```bash
-python scripts/run_g3_screen.py plan
+git fetch origin oaa/s1b-analysis-s3-readiness-20261128
+git fetch origin 756b9c97887a0c97301f8fc227c9c4c25e2c5254
 ```
 
-On the scheduled pod, use a fresh checkout of the reviewed source commit. Set up the source checkout under `/workspace` so the pinned runtime is available in `/workspace/mujoco_playground/rss2025/.venv`. Confirm the displayed commit matches the reviewed PR and the billing receipt is current, then invoke:
+With the data checkout under `/workspace/anticipatory-balance-results`, run from the source repository and choose a new output directory:
 
 ```bash
-python3 scripts/run_g3_screen.py launch \
-  --billing-receipt docs/adaptive_execution/G3_BILLING_READINESS_20261128.json
+python scripts/summarize_g3_screen.py   --manifest /workspace/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/execution_manifest.json   --results-root /workspace/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc   --results-commit 756b9c97887a0c97301f8fc227c9c4c25e2c5254   --out /workspace/g3_screen_reanalysis
 ```
 
-The launcher asks for `RUNPOD_API_KEY` and `GH_TOKEN` with hidden terminal input if they are not already provisioned privately; tokens are never command-line arguments or repository content. `RUNPOD_POD_ID` is read from the pod environment. The command prints the run directory and worker/monitor IDs. Follow `screen_status.json` and the worker log there. Source and results are kept separate; results go to `foresight/experiment-results:results/g3_screen_<run_id>/`.
+The script refuses incomplete or invalid input, preserves original evidence and emits the corrected audit, all-nine CSV, retrospective diagnostics and figures. Video and architecture reproduction commands accompany those deliverables. The original launch command remains in the runtime revision and frozen manifest; another GPU run is not needed to reproduce this analysis.
 
-The actual clean source SHA and plan SHA256 are captured before physics and rechecked before every episode. Do not use the old S0/S1a launcher for this screen: it still executes a different actuator-only profile.
+## 5. What remains scientifically open
 
-## 5. Work completed in this revision
+The original 72-row navigation study is not executed. The current nine episodes contain one independent development seed, seven condition cells and two repeats, not nine independent seeds or a confirmatory reliability result. A next experiment should freeze a multi-seed design, task-success endpoint, gate ablations and sensor-scale negative control before allocation. It requires a fresh scope and billing decision; this completed screen does not silently authorize a larger batch.
 
-- [S1b report, complete audits, tables and two scientific figures](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md).
-- [Authentic side-by-side G3 simulation video](review_audits/2026-11-28/video/g3_development_comparison.mp4) and [frame/provenance audit](review_audits/2026-11-28/video/g3_video_comparison_audit.json). The shorter heuristic clip holds its final frame for nine explicitly labeled frames; no generated robot/scene footage is used.
-- [Updated main course report](Course_Report_20261127_Draft.md), retaining the agreed title and the negative results.
-- [Full-rate evaluator](../../scripts/eval_g3_depth_actuator.py), [independent data auditor](../../scripts/audit_g3_instrumented.py), and [screen supervisor](../../scripts/run_g3_screen.py).
-- [CPU validation receipt](review_audits/2026-11-28/readiness_validation.json): 112 tests passed, plus nine reported subtests; no failures. The separate MuJoCo fixture generated all four configured contacts. These are engineering checks, not new G1 navigation results.
-- Fresh-checkout GitHub CI identified a direct-CLI import error before any physics. The evaluator now resolves its repository root explicitly, and a regression check invokes `--help` from an unrelated directory with `PYTHONPATH` removed. Runtime manifests also record resolved JAX precision and renderer/preallocation settings.
-
-After the screen, compare every arm, inspect worst cases and pre-fault drift, audit the frozen artifacts independently, and then decide whether a larger seed study adds enough evidence for the remaining time and budget. The final paper and video claims must match the resulting scope.
+The current report can be reviewed now with its measured scope intact. Reliability remains the research objective, not an established property of the system.

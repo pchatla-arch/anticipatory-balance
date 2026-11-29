@@ -1,0 +1,131 @@
+{
+  "kind": "ACTUAL_VIDEO_COMPOSITION_VISUAL_REVIEW",
+  "status": "COMPLETE",
+  "results_commit": "756b9c97887a0c97301f8fc227c9c4c25e2c5254",
+  "simulation_source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+  "reviewed_videos": [
+    {
+      "filename": "g3_screen_overview.mp4",
+      "sha256": "20c950eff4e13d7c6163124ba0d8f0686070fb9e8d797a68e59f73c9c0c32616"
+    },
+    {
+      "filename": "g3_screen_healthy.mp4",
+      "sha256": "54dd6589e0c44e6f034e93f8efe1c64cba3c8bd4a3d2cdf5bebebfc0a2b400c2"
+    },
+    {
+      "filename": "g3_screen_moderate.mp4",
+      "sha256": "3e940d44a51f84c92d392dd6911f5a86b72049e794cf56d1994db7635c149ff0"
+    },
+    {
+      "filename": "g3_screen_severe.mp4",
+      "sha256": "446696005ab329b7b4ffe463a1dbd2eadc7fee4e9c2034a121024c683ea28abc"
+    }
+  ],
+  "reviewed_frames": [
+    {
+      "video": "g3_screen_overview.mp4",
+      "frame": 0,
+      "nominal_simulation_time_s": 0.0,
+      "preview": "g3_screen_overview_frame_000.png",
+      "preview_sha256": "78498227310570a77fa8c7642c91be336977a02388f0cd798b60e1cdca17e2c9"
+    },
+    {
+      "video": "g3_screen_overview.mp4",
+      "frame": 180,
+      "nominal_simulation_time_s": 18.0,
+      "preview": "g3_screen_overview_frame_180.png",
+      "preview_sha256": "d17f63c094f283b982e413766d7c3089d915f1e7b8567e442592ee1726cfef0b"
+    },
+    {
+      "video": "g3_screen_overview.mp4",
+      "frame": 239,
+      "nominal_simulation_time_s": 23.9,
+      "preview": "g3_screen_overview_frame_239.png",
+      "preview_sha256": "85ffaac02d6008d76a543115b76ac59c439bc0c70710dc2e614aa46e41ce3755"
+    },
+    {
+      "video": "g3_screen_healthy.mp4",
+      "frame": 239,
+      "nominal_simulation_time_s": 23.9,
+      "preview": "g3_screen_healthy_frame_239.png",
+      "preview_sha256": "9c0c93cdeb12763e1b092703647c7bdd642e35c8f37faf2d46d9a8c49ca9bf06"
+    },
+    {
+      "video": "g3_screen_moderate.mp4",
+      "frame": 230,
+      "nominal_simulation_time_s": 23.0,
+      "preview": "g3_screen_moderate_frame_230.png",
+      "preview_sha256": "169a7f30774cdc9b04b3b3856d3e89787c94b72a31540446ce1f07cb1b14aed3"
+    },
+    {
+      "video": "g3_screen_moderate.mp4",
+      "frame": 231,
+      "nominal_simulation_time_s": 23.1,
+      "preview": "g3_screen_moderate_frame_231.png",
+      "preview_sha256": "3534a7f59f5fb67b3ae88a3000e75833fd3ba87ea298ff52b499e1e82454b99b"
+    },
+    {
+      "video": "g3_screen_moderate.mp4",
+      "frame": 233,
+      "nominal_simulation_time_s": 23.3,
+      "preview": "g3_screen_moderate_frame_233.png",
+      "preview_sha256": "94392f0339a9014d50e8ffa4e8b238ef5af566a1fab0aabf75fa2d8947dcd248"
+    },
+    {
+      "video": "g3_screen_moderate.mp4",
+      "frame": 234,
+      "nominal_simulation_time_s": 23.4,
+      "preview": "g3_screen_moderate_frame_234.png",
+      "preview_sha256": "aecbf9cad645af7587d0d19cd30e5fb43443077930d0f95c6813a89c60ce7606"
+    },
+    {
+      "video": "g3_screen_severe.mp4",
+      "frame": 62,
+      "nominal_simulation_time_s": 6.2,
+      "preview": "g3_screen_severe_frame_062.png",
+      "preview_sha256": "4b830556930af661823b3334b92d62ff0b9471362e03fca77399e31eb20f7aa3"
+    },
+    {
+      "video": "g3_screen_severe.mp4",
+      "frame": 63,
+      "nominal_simulation_time_s": 6.3,
+      "preview": "g3_screen_severe_frame_063.png",
+      "preview_sha256": "af41fc74f02e40bbdd746ca1c20dfb425a2ea4f5c020c0ab6a2c685cdf0d4a1f"
+    },
+    {
+      "video": "g3_screen_severe.mp4",
+      "frame": 216,
+      "nominal_simulation_time_s": 21.6,
+      "preview": "g3_screen_severe_frame_216.png",
+      "preview_sha256": "568c5b410dcd03857bc01d20225373b55fb7c2127caddad5c71de572f3a629d7"
+    },
+    {
+      "video": "g3_screen_severe.mp4",
+      "frame": 217,
+      "nominal_simulation_time_s": 21.7,
+      "preview": "g3_screen_severe_frame_217.png",
+      "preview_sha256": "b6137af4df2a9963c628824864df5ae47e5a36e3f48baa2525887ece3ec1a7e7"
+    }
+  ],
+  "findings": [
+    "The overview includes all nine arms in the declared healthy/moderate/severe grouping; repeats are labeled.",
+    "Static outcomes explicitly say Final log, matching archived outcomes rather than the currently displayed instant.",
+    "At each of four hold boundaries, the final original frame has no hold marker and the immediately next frame is marked FINAL FRAME HELD with its logged outcome.",
+    "Healthy comparisons contain no padding; all three source clips have 240 frames.",
+    "The severe correction-off marker is FALL FLAG / TERMINATED; no later settled physical-fall frame is synthesized or inferred.",
+    "The original 10 fps clock and scheduled gain phase labels are legible; held panels do not resume physics.",
+    "Source/result pins, one-seed limitation, approximate pairing, configured contact scope, and pre/post-step sampling distinction remain visible.",
+    "No observed title, outcome, or footer text overflow in the reviewed images."
+  ],
+  "automated_evidence": {
+    "all_source_and_output_decodes_clean": true,
+    "source_frame_prefixes_identical_before_scaling_and_labels": true,
+    "all_padding_clones_last_original_frame": true,
+    "all_outputs_240_frames_at_10fps": true,
+    "published_git_blob_checks": 93
+  },
+  "limitations": [
+    "Qualitative video review is not independent adjudication of physical fall causes or full-body collision safety.",
+    "One development seed and two repeats do not estimate comparative reliability."
+  ]
+}

@@ -1,5 +1,30 @@
 # Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution
 
+## Current handoff — November 28, 2026 Pacific
+
+The current deliverables are on [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54), stacked on the earlier integration work. S1b is complete across all 32 GPU traces and 864 frozen CPU records. The new nine-episode instrumented navigation screen is executed, published and independently recomputed; the provider is confirmed EXITED. Actual comparison videos and a rendered review paper are available.
+
+**Start with the [completed-screen guide](G3_SCREEN_READINESS_20261128.md), [independent nine-arm analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md), [review PDF](Course_Report_20261128_Review.pdf) and [videos](review_audits/2026-11-28/g3_screen/video/README.md).**
+
+| Earlier review issue | Current resolution |
+| --- | --- |
+| Tracking error versus shorter distance | Complete S1b phase audit shows unwanted uncorrected stop motion; shorter distance is not an established locomotion penalty |
+| Sparse paired navigation telemetry | New screen retains every control-tick velocity, pose, gain estimate, requested/bounded/effective offset, packet timing, contacts and fall/termination flags |
+| Healthy controls and replay variability | Healthy off/gate and two correction-off repeats executed under one unchanged source; one seed, not nine independent scenarios |
+| Selectivity versus severe-fault recovery | Current severe gate reaches goal, off raises fall flag, inverse stays upright but times out; CPU severe-gate failures remain disclosed |
+| Withdrawal and joint-scope ambiguity | All-29-joint analysis exposes healthy non-leg intervention, severe-gate shoulder recurrence and no inverse withdrawal; original leg-only phase field corrected in reporting only |
+| Actual comparison video | Four decoded/visually checked compositions retain every original frame and label held final frames |
+| Paper and references | Methods corrected against code, primary references verified, architecture/results figures integrated and review PDF rendered |
+| Publication and shutdown | Scientific commit `756b9c97`; external stop receipt `6279bb67`; all 34 listed pods EXITED; new GPU estimate below $0.59 |
+
+The screen records three goals, five timeouts and one environment fall flag. Healthy runs also time out. Lower observed velocity error does not consistently lead to task completion. Only successful, valid full-window episodes have primary values; failures retain diagnostics and coverage. The original 72-row study is still unexecuted. Reliability is an objective, not an established property of the system.
+
+The remaining author step is review of course format, references/disclosure and submission. The next scientific experiment would need a separately frozen multi-seed design with task outcomes, gate ablations and a sensor-scale negative control. No new pod is needed to review or reproduce the saved analysis.
+
+## Historical November 26 handoff and pre-launch November 28 notes
+
+The following dated record preserves prior proposals, review chronology and original evidence links. Its statements about prepared or pending work describe that earlier point in time; the current status above and the completed-screen guide supersede them.
+
 ## Project plan, evidence, and independent review handoff
 
 **Author:** Prasuna Chatla · Stanford AA228/CS238

@@ -4,15 +4,16 @@
 
 A frozen Unitree G1 PPO walker follows a route from rendered head-camera depth while a causal execution adapter estimates actuator gain and requests bounded target corrections.
 
-**Current update — November 28, 2026:** S1b analysis is complete across 32 GPU development episodes and 864 frozen CPU records. The existing navigation evidence is one healthy detour and one faulted correction-off/heuristic pair. A new nine-episode instrumented screen is prepared and CPU-tested, but not yet run. The original 72-episode study and final submission remain open.
+**Current update — November 28, 2026:** S1b analysis is complete across 32 GPU development episodes and 864 frozen CPU records. All nine episodes of the new instrumented navigation screen are executed, published and independently recomputed: **three goals, five timeouts and one environment fall/termination flag**. The GPU pod is provider-confirmed stopped. The actual comparison videos, scientific figures and review paper document the failures as well as successes. This is one development seed with two repeat controls; the original 72-episode study and author submission review remain open.
 
-- [Analysis, current stages and next pod run](docs/adaptive_execution/G3_SCREEN_READINESS_20261128.md)
+- [Completed screen, stages and reproduction guide](docs/adaptive_execution/G3_SCREEN_READINESS_20261128.md)
+- [Nine-episode analysis, data table and audit](docs/adaptive_execution/review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md)
+- [Actual nine-arm simulator videos](docs/adaptive_execution/review_audits/2026-11-28/g3_screen/video/README.md)
+- [Research review PDF](docs/adaptive_execution/Course_Report_20261128_Review.pdf) and [source manuscript](docs/adaptive_execution/Course_Report_20261127_Draft.md)
 - [Complete S1b report and figures](docs/adaptive_execution/review_audits/2026-11-28/S1B_ANALYSIS_20261128.md)
-- [Authentic paired simulator video](docs/adaptive_execution/review_audits/2026-11-28/video/g3_development_comparison.mp4)
-- [Updated course manuscript](docs/adaptive_execution/Course_Report_20261127_Draft.md)
 - [Project plan and independent-review handoff](docs/adaptive_execution/PROJECT_PLAN_AND_REVIEW_HANDOFF.md)
 
-The controller improves moderate-fault command tracking but remains vulnerable to effort-scale confounding, severe faults and stale telemetry. “Reliable” states the research objective; current results do not establish broad navigation reliability or hardware safety.
+The heuristic reaches the goal in the severe-fault case where correction-off terminates with a fall flag. The inverse stays upright with lower observed tracking error but times out, and the moderate heuristic also times out. Effort-scale confounding, false intervention and incomplete withdrawal remain unresolved. **Reliability is an objective, not an established property of this system.**
 
 ---
 

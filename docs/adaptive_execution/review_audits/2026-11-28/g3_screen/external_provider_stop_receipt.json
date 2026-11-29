@@ -1,0 +1,50 @@
+{
+  "pod_id": "0wo9zsts8vtp0x",
+  "provider_status": "EXITED",
+  "observed_utc": "2026-11-29T04:42:04.718Z",
+  "started_at": "2026-11-29T03:51:16.487Z",
+  "hourly_gpu_rate_usd": 0.69,
+  "method": "independent RunPod connector GET after worker stop",
+  "runtime_source": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+  "last_running_observed_utc": "2026-11-29T04:41:51.437Z",
+  "provider_runtime_hours_upper_bound": 0.8467308333333333,
+  "gpu_compute_usd_upper_bound": 0.584244275,
+  "estimate_note": "Elapsed provider start through independent EXITED observation times displayed GPU rate; not a posted invoice. Includes setup. Storage charges excluded.",
+  "scientific_results_commit": "756b9c97887a0c97301f8fc227c9c4c25e2c5254",
+  "result_path": "results/g3_screen_20261129T035505Z_2183bc",
+  "screen_complete": true,
+  "aggregate_audit_pass": true,
+  "completed_episodes": 9,
+  "billing": {
+    "query": {
+      "bucketSize": "day",
+      "endTime": "2026-11-30T00:00:00Z",
+      "startTime": "2026-11-20T00:00:00Z"
+    },
+    "posted_account_totals": {
+      "cpuAmount": 0,
+      "diskAmount": 0.02488425956107676,
+      "gpuAmount": 2.9247815462294966,
+      "totalAmount": 2.9496658057905734
+    },
+    "current_pod_records": [],
+    "current_pod_invoice_posted": false,
+    "prior_budget_upper_bound_usd": 3.021768546337262,
+    "prior_hours_upper_bound": 4.379374704836612,
+    "cumulative_gpu_budget_upper_bound_usd": 3.606012821337262,
+    "cumulative_gpu_hours_upper_bound": 5.226105538169945,
+    "original_limits": {
+      "gpu_usd": 4.44,
+      "gpu_hours": 6
+    },
+    "billing_lag_note": "Current pod GPU invoice not yet posted. Prior budget includes explicit $0.10 reserve; current run uses conservative elapsed-time estimate."
+  },
+  "account_inventory_after_stop": {
+    "observed_utc": "2026-11-29T04:43:07.046Z",
+    "pod_count": 34,
+    "pages": 2,
+    "complete": true,
+    "include_cluster_pods": true,
+    "non_exited": []
+  }
+}

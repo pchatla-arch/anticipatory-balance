@@ -1,0 +1,3793 @@
+{
+  "kind": "AUTHENTIC_NINE_ARM_SIMULATOR_VIDEO_COMPOSITION",
+  "simulation_runs_added": 0,
+  "synthetic_simulation_content_frames": 0,
+  "temporal_interpolation": false,
+  "speed_changes": false,
+  "spatial_processing": "Original 320x240 image preserved in overview; grouped videos scale to 416x312 using Lanczos. All annotations are outside the image except explicit held-frame overlays.",
+  "source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+  "results_commit": "756b9c97887a0c97301f8fc227c9c4c25e2c5254",
+  "seed": 20261128,
+  "independent_scenario_seed_count": 1,
+  "scheduled_episodes": 9,
+  "limitation": "One development seed with two same-seed repeats; approximate GPU pairing, not a reliability estimate. No full-body or swept-substep contact claim.",
+  "timeline": {
+    "fps": 10,
+    "control_hz": 50,
+    "capture_every_ticks": 5,
+    "frames": 240,
+    "duration_s": 24.0,
+    "scheduled_fault_window_s": [
+      4,
+      18
+    ],
+    "camera_sample_phase": "pre-control-step",
+    "outcome_sample_phase": "post-control-step",
+    "held_panels_continue_physics": false
+  },
+  "inputs_and_readiness": {
+    "kind": "G3_NINE_ARM_VIDEO_READINESS",
+    "source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+    "seed": 20261128,
+    "display_order": [
+      "healthy_none",
+      "healthy_gate",
+      "healthy_none_repeat",
+      "moderate_none",
+      "moderate_gate",
+      "moderate_none_repeat",
+      "severe_none",
+      "severe_gate",
+      "severe_inverse"
+    ],
+    "groups": {
+      "healthy": [
+        "healthy_none",
+        "healthy_gate",
+        "healthy_none_repeat"
+      ],
+      "moderate": [
+        "moderate_none",
+        "moderate_gate",
+        "moderate_none_repeat"
+      ],
+      "severe": [
+        "severe_none",
+        "severe_gate",
+        "severe_inverse"
+      ]
+    },
+    "manifest_execution_order": [
+      "healthy_none",
+      "healthy_gate",
+      "moderate_none",
+      "moderate_gate",
+      "severe_none",
+      "severe_gate",
+      "severe_inverse",
+      "healthy_none_repeat",
+      "moderate_none_repeat"
+    ],
+    "screen_stage": "COMPLETED_DEVELOPMENT_SCREEN",
+    "screen_complete": true,
+    "aggregate_audit_pass": true,
+    "ready": true,
+    "arms": {
+      "healthy_none": {
+        "id": "healthy_none",
+        "ready": true,
+        "spec": {
+          "adapter": "none",
+          "directory": "healthy_none",
+          "fault_gain": 1.0,
+          "id": "healthy_none",
+          "pair_group": "healthy",
+          "repetition": 0,
+          "seed": 20261128
+        },
+        "files": {
+          "real_simulator_g3.mp4": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/real_simulator_g3.mp4",
+            "hashes": {
+              "bytes": 124837,
+              "sha256": "1b0550dc65de4d254b2a648cf19ac0e133f5456eb199ade0ea8f543baafac0be",
+              "git_blob_sha1": "8b1d7f219b96bf7b76485c8d9a2ad83162303fb8"
+            }
+          },
+          "frames.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/frames.jsonl",
+            "hashes": {
+              "bytes": 104535,
+              "sha256": "98b4697f60934c1a540048d0aa1ce40529291f85d0fc124e054b39a12b64a9ff",
+              "git_blob_sha1": "52d9544cf2cd81032ad7678827ad3b8a62cd26b8"
+            }
+          },
+          "run_status.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/run_status.json",
+            "hashes": {
+              "bytes": 2368,
+              "sha256": "495475527b3010864ccac528acfdb5c876beca3762438233fc37d2d6245be047",
+              "git_blob_sha1": "d1724ef698b6109ab1c68fe18156c1c02d804f1e"
+            }
+          },
+          "config.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/config.json",
+            "hashes": {
+              "bytes": 443,
+              "sha256": "31afbfc1e92449da38238471dedc52b2af6f5edfe057cf89228284c1a0d1dd99",
+              "git_blob_sha1": "b8f335758055d9e7de8280b2ffa91127b0e28097"
+            }
+          },
+          "episode_manifest.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/episode_manifest.json",
+            "hashes": {
+              "bytes": 3604,
+              "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+              "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+            }
+          },
+          "control_trace.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/control_trace.jsonl",
+            "hashes": {
+              "bytes": 7910264,
+              "sha256": "29a1b214a2dcf59c1aed23aa4159b31620e13518486e26ad35b631bac319292b",
+              "git_blob_sha1": "3538c0c761001530867cefa3ac26789233c86f06"
+            }
+          },
+          "frozen_heuristic.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/frozen_heuristic.json",
+            "hashes": {
+              "bytes": 464,
+              "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+              "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+            }
+          },
+          "head_depth_first.npy": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/head_depth_first.npy",
+            "hashes": {
+              "bytes": 36992,
+              "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+              "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+            }
+          },
+          "depth_calibration.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/depth_calibration.json",
+            "hashes": {
+              "bytes": 401,
+              "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+              "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+            }
+          },
+          "episode_audit": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_audit.json",
+            "hashes": {
+              "bytes": 10214,
+              "sha256": "4c4fbd50b13643ef0040c8fb6c323dea1d426f22a3c97a94b892c38cf56aee96",
+              "git_blob_sha1": "218c9a81e2163dbffaaa9723c5b26256bcbf5760"
+            }
+          }
+        },
+        "ffprobe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "profile": "High",
+              "codec_type": "video",
+              "codec_tag_string": "avc1",
+              "codec_tag": "0x31637661",
+              "width": 320,
+              "height": 240,
+              "coded_width": 320,
+              "coded_height": 240,
+              "closed_captions": 0,
+              "film_grain": 0,
+              "has_b_frames": 2,
+              "pix_fmt": "yuv420p",
+              "level": 12,
+              "chroma_location": "left",
+              "field_order": "progressive",
+              "refs": 1,
+              "is_avc": "true",
+              "nal_length_size": "4",
+              "id": "0x1",
+              "r_frame_rate": "10/1",
+              "avg_frame_rate": "10/1",
+              "time_base": "1/10240",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 245760,
+              "duration": "24.000000",
+              "bit_rate": "40374",
+              "bits_per_raw_sample": "8",
+              "nb_frames": "240",
+              "extradata_size": 45,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "vendor_id": "[0][0][0][0]",
+                "encoder": "Lavc60.31.102 libx264"
+              }
+            }
+          ],
+          "format": {
+            "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/real_simulator_g3.mp4",
+            "nb_streams": 1,
+            "nb_programs": 0,
+            "nb_stream_groups": 0,
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "format_long_name": "QuickTime / MOV",
+            "start_time": "0.000000",
+            "duration": "24.000000",
+            "size": "124837",
+            "bit_rate": "41612",
+            "probe_score": 100,
+            "tags": {
+              "major_brand": "isom",
+              "minor_version": "512",
+              "compatible_brands": "isomiso2avc1mp41",
+              "encoder": "Lavf60.16.100"
+            }
+          }
+        },
+        "video_frames": 240,
+        "video_duration_s": 24.0,
+        "last_original_frame_tick": 1195,
+        "last_original_frame_time_s": 23.9,
+        "terminal_post_control_tick": 1199,
+        "terminal_nominal_time_s": 24.0,
+        "terminal_recorded_physics_time_s": 24.002439498901367,
+        "terminal_event_may_follow_last_camera_sample": true,
+        "outcome_label": "TIMEOUT",
+        "outcomes": {
+          "goal_reached": false,
+          "timeout": true,
+          "fell": false,
+          "fall_count": 0,
+          "parent_done": false,
+          "terminated": false,
+          "term_reason": 0,
+          "last_reason": "timeout",
+          "physical_contact_ticks": 0,
+          "collision_frames": 0,
+          "nonfinite_ticks": 0,
+          "final_goal_distance_m": 0.40740652283596035,
+          "final_xy": [
+            5.01315975189209,
+            0.4071939289569855
+          ]
+        },
+        "goal_radius_m": 0.2,
+        "primary_eligible": false,
+        "primary_withheld_reason": "incomplete fault window or unsuccessful/incomplete/nonfinite outcome; see outcomes and coverage",
+        "decode": {
+          "exit_code": 0,
+          "errors": ""
+        },
+        "frame_sequence_check": {
+          "source_prefix_identical_before_spatial_scaling_and_labels": true,
+          "all_padding_is_exact_last_source_frame_before_encoding": true,
+          "source_frame_digest_sequence_sha256": "09a82e268e4658665be125ecc31c87435597215bcc9adc6b071419ca71f6be6e",
+          "prepared_frame_digest_sequence_sha256": "09a82e268e4658665be125ecc31c87435597215bcc9adc6b071419ca71f6be6e"
+        },
+        "padding": {
+          "held_frames": 0,
+          "first_held_frame_index": null,
+          "held_interval_s": null,
+          "overlay": null
+        }
+      },
+      "healthy_gate": {
+        "id": "healthy_gate",
+        "ready": true,
+        "spec": {
+          "adapter": "heuristic_gate",
+          "directory": "healthy_gate",
+          "fault_gain": 1.0,
+          "id": "healthy_gate",
+          "pair_group": "healthy",
+          "repetition": 0,
+          "seed": 20261128
+        },
+        "files": {
+          "real_simulator_g3.mp4": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/real_simulator_g3.mp4",
+            "hashes": {
+              "bytes": 124204,
+              "sha256": "accee28ba064a9048e9a75d7208dfc88480c30c59171e5ac0c7b30c15945563e",
+              "git_blob_sha1": "e0fca9000e4347abe56f0fec59c9eecde3c44d51"
+            }
+          },
+          "frames.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/frames.jsonl",
+            "hashes": {
+              "bytes": 104558,
+              "sha256": "ccdadea8b96f57aaffcf9abf49ef9037355f073bea43098a8f600ec99c681dff",
+              "git_blob_sha1": "6e15c91b602dd5b810d8606928ebaf5a74d82919"
+            }
+          },
+          "run_status.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/run_status.json",
+            "hashes": {
+              "bytes": 2379,
+              "sha256": "c73405b1402ae163ddd90f69e2e84b91f390fa52c85be16c25ff4be8110798be",
+              "git_blob_sha1": "375b829e75a7056774f61dbb252de358300243d4"
+            }
+          },
+          "config.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/config.json",
+            "hashes": {
+              "bytes": 453,
+              "sha256": "683dc6fb334a985eb596235e996a30fa7d266ba9df95ec00585709a6679082fd",
+              "git_blob_sha1": "9e777e5b9186bb36482c573d2ca668debeb5e600"
+            }
+          },
+          "episode_manifest.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/episode_manifest.json",
+            "hashes": {
+              "bytes": 3604,
+              "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+              "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+            }
+          },
+          "control_trace.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/control_trace.jsonl",
+            "hashes": {
+              "bytes": 7925935,
+              "sha256": "4f870549aac118ffe83e2e90ea51d90ae7d2f1b2a8e99c98f3c6ccef1d8d0cb6",
+              "git_blob_sha1": "59c2d17630b5ede712021803e5f1afc5759fd247"
+            }
+          },
+          "frozen_heuristic.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/frozen_heuristic.json",
+            "hashes": {
+              "bytes": 464,
+              "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+              "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+            }
+          },
+          "head_depth_first.npy": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/head_depth_first.npy",
+            "hashes": {
+              "bytes": 36992,
+              "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+              "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+            }
+          },
+          "depth_calibration.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/depth_calibration.json",
+            "hashes": {
+              "bytes": 401,
+              "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+              "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+            }
+          },
+          "episode_audit": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate_audit.json",
+            "hashes": {
+              "bytes": 10395,
+              "sha256": "44c1b18f221c1fcdb4bcf59dbf175d3b3a5a11d23d55a0a01ffea30b6a874afe",
+              "git_blob_sha1": "3a18ddfdf0f622cc7166415bb2e205b3774a60a3"
+            }
+          }
+        },
+        "ffprobe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "profile": "High",
+              "codec_type": "video",
+              "codec_tag_string": "avc1",
+              "codec_tag": "0x31637661",
+              "width": 320,
+              "height": 240,
+              "coded_width": 320,
+              "coded_height": 240,
+              "closed_captions": 0,
+              "film_grain": 0,
+              "has_b_frames": 2,
+              "pix_fmt": "yuv420p",
+              "level": 12,
+              "chroma_location": "left",
+              "field_order": "progressive",
+              "refs": 1,
+              "is_avc": "true",
+              "nal_length_size": "4",
+              "id": "0x1",
+              "r_frame_rate": "10/1",
+              "avg_frame_rate": "10/1",
+              "time_base": "1/10240",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 245760,
+              "duration": "24.000000",
+              "bit_rate": "40168",
+              "bits_per_raw_sample": "8",
+              "nb_frames": "240",
+              "extradata_size": 45,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "vendor_id": "[0][0][0][0]",
+                "encoder": "Lavc60.31.102 libx264"
+              }
+            }
+          ],
+          "format": {
+            "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/real_simulator_g3.mp4",
+            "nb_streams": 1,
+            "nb_programs": 0,
+            "nb_stream_groups": 0,
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "format_long_name": "QuickTime / MOV",
+            "start_time": "0.000000",
+            "duration": "24.000000",
+            "size": "124204",
+            "bit_rate": "41401",
+            "probe_score": 100,
+            "tags": {
+              "major_brand": "isom",
+              "minor_version": "512",
+              "compatible_brands": "isomiso2avc1mp41",
+              "encoder": "Lavf60.16.100"
+            }
+          }
+        },
+        "video_frames": 240,
+        "video_duration_s": 24.0,
+        "last_original_frame_tick": 1195,
+        "last_original_frame_time_s": 23.9,
+        "terminal_post_control_tick": 1199,
+        "terminal_nominal_time_s": 24.0,
+        "terminal_recorded_physics_time_s": 24.002439498901367,
+        "terminal_event_may_follow_last_camera_sample": true,
+        "outcome_label": "TIMEOUT",
+        "outcomes": {
+          "goal_reached": false,
+          "timeout": true,
+          "fell": false,
+          "fall_count": 0,
+          "parent_done": false,
+          "terminated": false,
+          "term_reason": 0,
+          "last_reason": "timeout",
+          "physical_contact_ticks": 0,
+          "collision_frames": 0,
+          "nonfinite_ticks": 0,
+          "final_goal_distance_m": 0.5063317282846248,
+          "final_xy": [
+            4.947999000549316,
+            0.5036543607711792
+          ]
+        },
+        "goal_radius_m": 0.2,
+        "primary_eligible": false,
+        "primary_withheld_reason": "incomplete fault window or unsuccessful/incomplete/nonfinite outcome; see outcomes and coverage",
+        "decode": {
+          "exit_code": 0,
+          "errors": ""
+        },
+        "frame_sequence_check": {
+          "source_prefix_identical_before_spatial_scaling_and_labels": true,
+          "all_padding_is_exact_last_source_frame_before_encoding": true,
+          "source_frame_digest_sequence_sha256": "47fe71cacbe0dab6422051f36ef6ccc369bb0f459e39945147701bf91a61a948",
+          "prepared_frame_digest_sequence_sha256": "47fe71cacbe0dab6422051f36ef6ccc369bb0f459e39945147701bf91a61a948"
+        },
+        "padding": {
+          "held_frames": 0,
+          "first_held_frame_index": null,
+          "held_interval_s": null,
+          "overlay": null
+        }
+      },
+      "healthy_none_repeat": {
+        "id": "healthy_none_repeat",
+        "ready": true,
+        "spec": {
+          "adapter": "none",
+          "directory": "healthy_none_repeat",
+          "fault_gain": 1.0,
+          "id": "healthy_none_repeat",
+          "pair_group": "healthy",
+          "repetition": 1,
+          "seed": 20261128
+        },
+        "files": {
+          "real_simulator_g3.mp4": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/real_simulator_g3.mp4",
+            "hashes": {
+              "bytes": 125217,
+              "sha256": "fca83c0f00c513a2eb033c374503559832d8bafa861bea049f5ad13d09797016",
+              "git_blob_sha1": "659d25c591e70194a6a0d9af6f7e21d80ad0fe74"
+            }
+          },
+          "frames.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/frames.jsonl",
+            "hashes": {
+              "bytes": 104748,
+              "sha256": "5dd9b08dff8bd99eab085dde3b30850a4e41a9a60e7765b68ae36f29e02ca74f",
+              "git_blob_sha1": "49a79dfeeb83b4040da927a256ff31f5f1b1710d"
+            }
+          },
+          "run_status.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/run_status.json",
+            "hashes": {
+              "bytes": 2368,
+              "sha256": "ceff2cd5b29b5f3b7222c288b3dd2afdf3d899a20e7620f273b0ebb0b5b7f154",
+              "git_blob_sha1": "fb57e29bc4f15eaee229d786aebed6ecccffc028"
+            }
+          },
+          "config.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/config.json",
+            "hashes": {
+              "bytes": 450,
+              "sha256": "822e6e0f5a7dffca544f62c5b73cb12976951fc386f621cded221b15460cd259",
+              "git_blob_sha1": "3e2b1eb9345104b79b6ac7f98d226d31d0c04c4d"
+            }
+          },
+          "episode_manifest.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/episode_manifest.json",
+            "hashes": {
+              "bytes": 3604,
+              "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+              "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+            }
+          },
+          "control_trace.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/control_trace.jsonl",
+            "hashes": {
+              "bytes": 7909574,
+              "sha256": "6da0e76615ebb4d33d21456da77b62892aac5e3631d0ee1968927b274079f61e",
+              "git_blob_sha1": "8be241f03b4d02918e8b12a7c8fbf795f88b17c6"
+            }
+          },
+          "frozen_heuristic.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/frozen_heuristic.json",
+            "hashes": {
+              "bytes": 464,
+              "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+              "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+            }
+          },
+          "head_depth_first.npy": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/head_depth_first.npy",
+            "hashes": {
+              "bytes": 36992,
+              "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+              "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+            }
+          },
+          "depth_calibration.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/depth_calibration.json",
+            "hashes": {
+              "bytes": 401,
+              "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+              "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+            }
+          },
+          "episode_audit": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat_audit.json",
+            "hashes": {
+              "bytes": 10249,
+              "sha256": "4f7bd027d100dc9e3089dd67e9335537167e86c974e6b7602ad1db1da68d0adf",
+              "git_blob_sha1": "c961b1e863e3d70822a347d7b88b397a701f3d24"
+            }
+          }
+        },
+        "ffprobe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "profile": "High",
+              "codec_type": "video",
+              "codec_tag_string": "avc1",
+              "codec_tag": "0x31637661",
+              "width": 320,
+              "height": 240,
+              "coded_width": 320,
+              "coded_height": 240,
+              "closed_captions": 0,
+              "film_grain": 0,
+              "has_b_frames": 2,
+              "pix_fmt": "yuv420p",
+              "level": 12,
+              "chroma_location": "left",
+              "field_order": "progressive",
+              "refs": 1,
+              "is_avc": "true",
+              "nal_length_size": "4",
+              "id": "0x1",
+              "r_frame_rate": "10/1",
+              "avg_frame_rate": "10/1",
+              "time_base": "1/10240",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 245760,
+              "duration": "24.000000",
+              "bit_rate": "40501",
+              "bits_per_raw_sample": "8",
+              "nb_frames": "240",
+              "extradata_size": 45,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "vendor_id": "[0][0][0][0]",
+                "encoder": "Lavc60.31.102 libx264"
+              }
+            }
+          ],
+          "format": {
+            "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/real_simulator_g3.mp4",
+            "nb_streams": 1,
+            "nb_programs": 0,
+            "nb_stream_groups": 0,
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "format_long_name": "QuickTime / MOV",
+            "start_time": "0.000000",
+            "duration": "24.000000",
+            "size": "125217",
+            "bit_rate": "41739",
+            "probe_score": 100,
+            "tags": {
+              "major_brand": "isom",
+              "minor_version": "512",
+              "compatible_brands": "isomiso2avc1mp41",
+              "encoder": "Lavf60.16.100"
+            }
+          }
+        },
+        "video_frames": 240,
+        "video_duration_s": 24.0,
+        "last_original_frame_tick": 1195,
+        "last_original_frame_time_s": 23.9,
+        "terminal_post_control_tick": 1199,
+        "terminal_nominal_time_s": 24.0,
+        "terminal_recorded_physics_time_s": 24.002439498901367,
+        "terminal_event_may_follow_last_camera_sample": true,
+        "outcome_label": "TIMEOUT",
+        "outcomes": {
+          "goal_reached": false,
+          "timeout": true,
+          "fell": false,
+          "fall_count": 0,
+          "parent_done": false,
+          "terminated": false,
+          "term_reason": 0,
+          "last_reason": "timeout",
+          "physical_contact_ticks": 0,
+          "collision_frames": 0,
+          "nonfinite_ticks": 0,
+          "final_goal_distance_m": 0.376249936536333,
+          "final_xy": [
+            4.936332702636719,
+            0.37082406878471375
+          ]
+        },
+        "goal_radius_m": 0.2,
+        "primary_eligible": false,
+        "primary_withheld_reason": "incomplete fault window or unsuccessful/incomplete/nonfinite outcome; see outcomes and coverage",
+        "decode": {
+          "exit_code": 0,
+          "errors": ""
+        },
+        "frame_sequence_check": {
+          "source_prefix_identical_before_spatial_scaling_and_labels": true,
+          "all_padding_is_exact_last_source_frame_before_encoding": true,
+          "source_frame_digest_sequence_sha256": "0dfae4dd6419374cbb54186e53ceb57bedea9e1613263f7047501936db91c111",
+          "prepared_frame_digest_sequence_sha256": "0dfae4dd6419374cbb54186e53ceb57bedea9e1613263f7047501936db91c111"
+        },
+        "padding": {
+          "held_frames": 0,
+          "first_held_frame_index": null,
+          "held_interval_s": null,
+          "overlay": null
+        }
+      },
+      "moderate_none": {
+        "id": "moderate_none",
+        "ready": true,
+        "spec": {
+          "adapter": "none",
+          "directory": "moderate_none",
+          "fault_gain": 0.7,
+          "id": "moderate_none",
+          "pair_group": "moderate",
+          "repetition": 0,
+          "seed": 20261128
+        },
+        "files": {
+          "real_simulator_g3.mp4": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/real_simulator_g3.mp4",
+            "hashes": {
+              "bytes": 121877,
+              "sha256": "989bd9b07c670568a2a400aef0f8adb4fcea428e282c153529fc3e9c002bef57",
+              "git_blob_sha1": "6e3aa1b32308704287403df51f193533ef6b8c50"
+            }
+          },
+          "frames.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/frames.jsonl",
+            "hashes": {
+              "bytes": 100011,
+              "sha256": "1b69ff04cebb80ded1e9f999e9a275e1910539e5a94665f7dc73d82fb9f9d588",
+              "git_blob_sha1": "d7506fb3065e102fb6bab8790f93a89f935930e4"
+            }
+          },
+          "run_status.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/run_status.json",
+            "hashes": {
+              "bytes": 2377,
+              "sha256": "b83add94459bf462e0823ccd20465f13e6c5b8d81f8fc023a01601cd521a4ebf",
+              "git_blob_sha1": "8b3050894324275f3cb38b2b28e6cc20f19c3eb7"
+            }
+          },
+          "config.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/config.json",
+            "hashes": {
+              "bytes": 444,
+              "sha256": "e362fd5d35f04a7159eb96d1200abed46020f65db0f049fb5f7f2efc4c3fc5d2",
+              "git_blob_sha1": "dca0ce3139fbab262f21d261e1615dbb95f18d20"
+            }
+          },
+          "episode_manifest.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/episode_manifest.json",
+            "hashes": {
+              "bytes": 3604,
+              "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+              "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+            }
+          },
+          "control_trace.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/control_trace.jsonl",
+            "hashes": {
+              "bytes": 7673114,
+              "sha256": "0b4c9c102cc3b1888b97fc88e797ca48a4e5e8a0c4f541a62c463e813d897713",
+              "git_blob_sha1": "bafcfa92ebd68614a9bd64bb0729e1e698ac0786"
+            }
+          },
+          "frozen_heuristic.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/frozen_heuristic.json",
+            "hashes": {
+              "bytes": 464,
+              "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+              "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+            }
+          },
+          "head_depth_first.npy": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/head_depth_first.npy",
+            "hashes": {
+              "bytes": 36992,
+              "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+              "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+            }
+          },
+          "depth_calibration.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/depth_calibration.json",
+            "hashes": {
+              "bytes": 401,
+              "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+              "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+            }
+          },
+          "episode_audit": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_audit.json",
+            "hashes": {
+              "bytes": 10229,
+              "sha256": "b1d6a5b4251bc9b1815a1a03afd92e25b34f37a26a50805f733251dd9328c146",
+              "git_blob_sha1": "a7c9facb9e7356f15517555ab94a9ff7629c3913"
+            }
+          }
+        },
+        "ffprobe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "profile": "High",
+              "codec_type": "video",
+              "codec_tag_string": "avc1",
+              "codec_tag": "0x31637661",
+              "width": 320,
+              "height": 240,
+              "coded_width": 320,
+              "coded_height": 240,
+              "closed_captions": 0,
+              "film_grain": 0,
+              "has_b_frames": 2,
+              "pix_fmt": "yuv420p",
+              "level": 12,
+              "chroma_location": "left",
+              "field_order": "progressive",
+              "refs": 1,
+              "is_avc": "true",
+              "nal_length_size": "4",
+              "id": "0x1",
+              "r_frame_rate": "10/1",
+              "avg_frame_rate": "10/1",
+              "time_base": "1/10240",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 236544,
+              "duration": "23.100000",
+              "bit_rate": "40954",
+              "bits_per_raw_sample": "8",
+              "nb_frames": "231",
+              "extradata_size": 45,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "vendor_id": "[0][0][0][0]",
+                "encoder": "Lavc60.31.102 libx264"
+              }
+            }
+          ],
+          "format": {
+            "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/real_simulator_g3.mp4",
+            "nb_streams": 1,
+            "nb_programs": 0,
+            "nb_stream_groups": 0,
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "format_long_name": "QuickTime / MOV",
+            "start_time": "0.000000",
+            "duration": "23.100000",
+            "size": "121877",
+            "bit_rate": "42208",
+            "probe_score": 100,
+            "tags": {
+              "major_brand": "isom",
+              "minor_version": "512",
+              "compatible_brands": "isomiso2avc1mp41",
+              "encoder": "Lavf60.16.100"
+            }
+          }
+        },
+        "video_frames": 231,
+        "video_duration_s": 23.1,
+        "last_original_frame_tick": 1150,
+        "last_original_frame_time_s": 23.0,
+        "terminal_post_control_tick": 1154,
+        "terminal_nominal_time_s": 23.1,
+        "terminal_recorded_physics_time_s": 23.102075576782227,
+        "terminal_event_may_follow_last_camera_sample": true,
+        "outcome_label": "GOAL REACHED",
+        "outcomes": {
+          "goal_reached": true,
+          "timeout": false,
+          "fell": false,
+          "fall_count": 0,
+          "parent_done": false,
+          "terminated": false,
+          "term_reason": 0,
+          "last_reason": "goal_reached",
+          "physical_contact_ticks": 0,
+          "collision_frames": 0,
+          "nonfinite_ticks": 0,
+          "final_goal_distance_m": 0.18756439720130327,
+          "final_xy": [
+            4.997087478637695,
+            0.18754178285598755
+          ]
+        },
+        "goal_radius_m": 0.2,
+        "primary_eligible": true,
+        "primary_withheld_reason": null,
+        "decode": {
+          "exit_code": 0,
+          "errors": ""
+        },
+        "frame_sequence_check": {
+          "source_prefix_identical_before_spatial_scaling_and_labels": true,
+          "all_padding_is_exact_last_source_frame_before_encoding": true,
+          "source_frame_digest_sequence_sha256": "6bbb81c77e6ccd2c47e552526d755162ec285eff2c0d0813e891ab01e413858f",
+          "prepared_frame_digest_sequence_sha256": "e61af47d63ff9c602ec13232b2eced7bbef1cbaa64948cf0327543d5910ffd59"
+        },
+        "padding": {
+          "held_frames": 9,
+          "first_held_frame_index": 231,
+          "held_interval_s": [
+            23.1,
+            24.0
+          ],
+          "overlay": "FINAL FRAME HELD / Logged outcome: GOAL REACHED"
+        }
+      },
+      "moderate_gate": {
+        "id": "moderate_gate",
+        "ready": true,
+        "spec": {
+          "adapter": "heuristic_gate",
+          "directory": "moderate_gate",
+          "fault_gain": 0.7,
+          "id": "moderate_gate",
+          "pair_group": "moderate",
+          "repetition": 0,
+          "seed": 20261128
+        },
+        "files": {
+          "real_simulator_g3.mp4": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/real_simulator_g3.mp4",
+            "hashes": {
+              "bytes": 124440,
+              "sha256": "a7dbb78b0b14b0b2e67a89674f8fa5a1870f6f8f0d9a616919ba74f37560d46f",
+              "git_blob_sha1": "edab5ac30c2d774359ba076745b09eceab464734"
+            }
+          },
+          "frames.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/frames.jsonl",
+            "hashes": {
+              "bytes": 104529,
+              "sha256": "b8a8920ec23928824a9ae04f97d15a1ec98189bcaabe38d8d240a1510c81cdda",
+              "git_blob_sha1": "3a2de7099b8b06206a77bc5b5377a042266c7976"
+            }
+          },
+          "run_status.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/run_status.json",
+            "hashes": {
+              "bytes": 2381,
+              "sha256": "a4be76d7d09a3d20a1b663b989509406cfbf4afb7a70fd57cbc827db9799184f",
+              "git_blob_sha1": "50cde5b247d5c65a280f02221417f5ee94e9c1fc"
+            }
+          },
+          "config.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/config.json",
+            "hashes": {
+              "bytes": 454,
+              "sha256": "3736a245ef179347ead12f7409dcc48863d325a3c6c6b92504e768d3769df9f2",
+              "git_blob_sha1": "bc0a4d0aa176476f62d10bd3fd9e05451e16e658"
+            }
+          },
+          "episode_manifest.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/episode_manifest.json",
+            "hashes": {
+              "bytes": 3604,
+              "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+              "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+            }
+          },
+          "control_trace.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/control_trace.jsonl",
+            "hashes": {
+              "bytes": 8203096,
+              "sha256": "403a335d55c033259089a0cf3811a99bb84ba67cd7123d5089071a42ebf6e0ad",
+              "git_blob_sha1": "d827c473dc7fe5d0433f93ae412522b2d6424ae6"
+            }
+          },
+          "frozen_heuristic.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/frozen_heuristic.json",
+            "hashes": {
+              "bytes": 464,
+              "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+              "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+            }
+          },
+          "head_depth_first.npy": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/head_depth_first.npy",
+            "hashes": {
+              "bytes": 36992,
+              "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+              "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+            }
+          },
+          "depth_calibration.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/depth_calibration.json",
+            "hashes": {
+              "bytes": 401,
+              "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+              "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+            }
+          },
+          "episode_audit": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate_audit.json",
+            "hashes": {
+              "bytes": 10397,
+              "sha256": "80f59b60e5f0fc3d54a4c3ad3d8e5e1adcaefd076d71cf23f3ced5c81b3425eb",
+              "git_blob_sha1": "dfeb944f0cc400bcbf5fa67cc03f1de3c60cf2ef"
+            }
+          }
+        },
+        "ffprobe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "profile": "High",
+              "codec_type": "video",
+              "codec_tag_string": "avc1",
+              "codec_tag": "0x31637661",
+              "width": 320,
+              "height": 240,
+              "coded_width": 320,
+              "coded_height": 240,
+              "closed_captions": 0,
+              "film_grain": 0,
+              "has_b_frames": 2,
+              "pix_fmt": "yuv420p",
+              "level": 12,
+              "chroma_location": "left",
+              "field_order": "progressive",
+              "refs": 1,
+              "is_avc": "true",
+              "nal_length_size": "4",
+              "id": "0x1",
+              "r_frame_rate": "10/1",
+              "avg_frame_rate": "10/1",
+              "time_base": "1/10240",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 245760,
+              "duration": "24.000000",
+              "bit_rate": "40242",
+              "bits_per_raw_sample": "8",
+              "nb_frames": "240",
+              "extradata_size": 45,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "vendor_id": "[0][0][0][0]",
+                "encoder": "Lavc60.31.102 libx264"
+              }
+            }
+          ],
+          "format": {
+            "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/real_simulator_g3.mp4",
+            "nb_streams": 1,
+            "nb_programs": 0,
+            "nb_stream_groups": 0,
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "format_long_name": "QuickTime / MOV",
+            "start_time": "0.000000",
+            "duration": "24.000000",
+            "size": "124440",
+            "bit_rate": "41480",
+            "probe_score": 100,
+            "tags": {
+              "major_brand": "isom",
+              "minor_version": "512",
+              "compatible_brands": "isomiso2avc1mp41",
+              "encoder": "Lavf60.16.100"
+            }
+          }
+        },
+        "video_frames": 240,
+        "video_duration_s": 24.0,
+        "last_original_frame_tick": 1195,
+        "last_original_frame_time_s": 23.9,
+        "terminal_post_control_tick": 1199,
+        "terminal_nominal_time_s": 24.0,
+        "terminal_recorded_physics_time_s": 24.002439498901367,
+        "terminal_event_may_follow_last_camera_sample": true,
+        "outcome_label": "TIMEOUT",
+        "outcomes": {
+          "goal_reached": false,
+          "timeout": true,
+          "fell": false,
+          "fall_count": 0,
+          "parent_done": false,
+          "terminated": false,
+          "term_reason": 0,
+          "last_reason": "timeout",
+          "physical_contact_ticks": 0,
+          "collision_frames": 0,
+          "nonfinite_ticks": 0,
+          "final_goal_distance_m": 0.37143735870929206,
+          "final_xy": [
+            4.98166561126709,
+            0.37098458409309387
+          ]
+        },
+        "goal_radius_m": 0.2,
+        "primary_eligible": false,
+        "primary_withheld_reason": "incomplete fault window or unsuccessful/incomplete/nonfinite outcome; see outcomes and coverage",
+        "decode": {
+          "exit_code": 0,
+          "errors": ""
+        },
+        "frame_sequence_check": {
+          "source_prefix_identical_before_spatial_scaling_and_labels": true,
+          "all_padding_is_exact_last_source_frame_before_encoding": true,
+          "source_frame_digest_sequence_sha256": "2582276945d1c3b0a7e03dd1b1f2549499e5c0f99fbd35fd6cda5a89e36166de",
+          "prepared_frame_digest_sequence_sha256": "2582276945d1c3b0a7e03dd1b1f2549499e5c0f99fbd35fd6cda5a89e36166de"
+        },
+        "padding": {
+          "held_frames": 0,
+          "first_held_frame_index": null,
+          "held_interval_s": null,
+          "overlay": null
+        }
+      },
+      "moderate_none_repeat": {
+        "id": "moderate_none_repeat",
+        "ready": true,
+        "spec": {
+          "adapter": "none",
+          "directory": "moderate_none_repeat",
+          "fault_gain": 0.7,
+          "id": "moderate_none_repeat",
+          "pair_group": "moderate",
+          "repetition": 1,
+          "seed": 20261128
+        },
+        "files": {
+          "real_simulator_g3.mp4": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/real_simulator_g3.mp4",
+            "hashes": {
+              "bytes": 122203,
+              "sha256": "33759b3ca0b6e2c02664452a69c96559e91871bcc115d5b80e20820f5e0468d9",
+              "git_blob_sha1": "2bcfb7b19f4e422f5e50246ca0a849deb99ebb72"
+            }
+          },
+          "frames.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/frames.jsonl",
+            "hashes": {
+              "bytes": 101294,
+              "sha256": "fadbbf547e863e3a108cffdc1bf90c11068cefdf1c847817d82bab5c234c8632",
+              "git_blob_sha1": "9e42fdc6d1ee1b710269f4765b7f74f8914b9d6d"
+            }
+          },
+          "run_status.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/run_status.json",
+            "hashes": {
+              "bytes": 2378,
+              "sha256": "fc59326e24defaa01288b72e4e78362e5c74891f9de9a60d0e2e88d8c5d82a4d",
+              "git_blob_sha1": "536b918138cc6575d341b4967ba7661e0f20eadb"
+            }
+          },
+          "config.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/config.json",
+            "hashes": {
+              "bytes": 451,
+              "sha256": "22c6e7de23029259eea4d2e822ed831b31ecc61b2da1ecdc6bbb27d7d36d3547",
+              "git_blob_sha1": "ddd80728cc343b2d4eca045e571fe2f7956dbf16"
+            }
+          },
+          "episode_manifest.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/episode_manifest.json",
+            "hashes": {
+              "bytes": 3604,
+              "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+              "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+            }
+          },
+          "control_trace.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/control_trace.jsonl",
+            "hashes": {
+              "bytes": 7760160,
+              "sha256": "6220b3ae4e248c4d6712c7677cd0ff7974d6777de0f6fa1873bf690a98c3f9a5",
+              "git_blob_sha1": "3be80302da17bed3f6056c0a2a8b2c8c07bd18bb"
+            }
+          },
+          "frozen_heuristic.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/frozen_heuristic.json",
+            "hashes": {
+              "bytes": 464,
+              "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+              "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+            }
+          },
+          "head_depth_first.npy": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/head_depth_first.npy",
+            "hashes": {
+              "bytes": 36992,
+              "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+              "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+            }
+          },
+          "depth_calibration.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/depth_calibration.json",
+            "hashes": {
+              "bytes": 401,
+              "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+              "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+            }
+          },
+          "episode_audit": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat_audit.json",
+            "hashes": {
+              "bytes": 10248,
+              "sha256": "94ecbc847d992824ce1096a6f23a86b75650bad2d036ad41b7a612c30265cd56",
+              "git_blob_sha1": "ddb5e1da774307d0e85c7171a753cfcb42d75d14"
+            }
+          }
+        },
+        "ffprobe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "profile": "High",
+              "codec_type": "video",
+              "codec_tag_string": "avc1",
+              "codec_tag": "0x31637661",
+              "width": 320,
+              "height": 240,
+              "coded_width": 320,
+              "coded_height": 240,
+              "closed_captions": 0,
+              "film_grain": 0,
+              "has_b_frames": 2,
+              "pix_fmt": "yuv420p",
+              "level": 12,
+              "chroma_location": "left",
+              "field_order": "progressive",
+              "refs": 1,
+              "is_avc": "true",
+              "nal_length_size": "4",
+              "id": "0x1",
+              "r_frame_rate": "10/1",
+              "avg_frame_rate": "10/1",
+              "time_base": "1/10240",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 239616,
+              "duration": "23.400000",
+              "bit_rate": "40533",
+              "bits_per_raw_sample": "8",
+              "nb_frames": "234",
+              "extradata_size": 45,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "vendor_id": "[0][0][0][0]",
+                "encoder": "Lavc60.31.102 libx264"
+              }
+            }
+          ],
+          "format": {
+            "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/real_simulator_g3.mp4",
+            "nb_streams": 1,
+            "nb_programs": 0,
+            "nb_stream_groups": 0,
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "format_long_name": "QuickTime / MOV",
+            "start_time": "0.000000",
+            "duration": "23.400000",
+            "size": "122203",
+            "bit_rate": "41778",
+            "probe_score": 100,
+            "tags": {
+              "major_brand": "isom",
+              "minor_version": "512",
+              "compatible_brands": "isomiso2avc1mp41",
+              "encoder": "Lavf60.16.100"
+            }
+          }
+        },
+        "video_frames": 234,
+        "video_duration_s": 23.4,
+        "last_original_frame_tick": 1165,
+        "last_original_frame_time_s": 23.3,
+        "terminal_post_control_tick": 1167,
+        "terminal_nominal_time_s": 23.36,
+        "terminal_recorded_physics_time_s": 23.362180709838867,
+        "terminal_event_may_follow_last_camera_sample": true,
+        "outcome_label": "GOAL REACHED",
+        "outcomes": {
+          "goal_reached": true,
+          "timeout": false,
+          "fell": false,
+          "fall_count": 0,
+          "parent_done": false,
+          "terminated": false,
+          "term_reason": 0,
+          "last_reason": "goal_reached",
+          "physical_contact_ticks": 0,
+          "collision_frames": 0,
+          "nonfinite_ticks": 0,
+          "final_goal_distance_m": 0.1851298907589634,
+          "final_xy": [
+            5.035429954528809,
+            0.18170799314975739
+          ]
+        },
+        "goal_radius_m": 0.2,
+        "primary_eligible": true,
+        "primary_withheld_reason": null,
+        "decode": {
+          "exit_code": 0,
+          "errors": ""
+        },
+        "frame_sequence_check": {
+          "source_prefix_identical_before_spatial_scaling_and_labels": true,
+          "all_padding_is_exact_last_source_frame_before_encoding": true,
+          "source_frame_digest_sequence_sha256": "634a675edfcd35959239d2acaa6ca641d34f51369a70fc4a21d25e2b7fc49726",
+          "prepared_frame_digest_sequence_sha256": "20c8dda399b85db20c18cf89e2b0c626894ba5ecccfef5cf8ee2c122d5d4492a"
+        },
+        "padding": {
+          "held_frames": 6,
+          "first_held_frame_index": 234,
+          "held_interval_s": [
+            23.4,
+            24.0
+          ],
+          "overlay": "FINAL FRAME HELD / Logged outcome: GOAL REACHED"
+        }
+      },
+      "severe_none": {
+        "id": "severe_none",
+        "ready": true,
+        "spec": {
+          "adapter": "none",
+          "directory": "severe_none",
+          "fault_gain": 0.55,
+          "id": "severe_none",
+          "pair_group": "severe",
+          "repetition": 0,
+          "seed": 20261128
+        },
+        "files": {
+          "real_simulator_g3.mp4": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/real_simulator_g3.mp4",
+            "hashes": {
+              "bytes": 38415,
+              "sha256": "c69cc409c2954643c6e6e531c7cd15298edb915190b6bef0c27e2ddc7c90b163",
+              "git_blob_sha1": "3aa8eba255abf6d5d2354ee7eafb02e0fece795c"
+            }
+          },
+          "frames.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/frames.jsonl",
+            "hashes": {
+              "bytes": 27937,
+              "sha256": "52dfbab890defc92aae7c9a41087c9940e729e014efce46688525425c035fb4c",
+              "git_blob_sha1": "f0bf5d7e79083aa6b1ba53e013ec777a6bb52699"
+            }
+          },
+          "run_status.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/run_status.json",
+            "hashes": {
+              "bytes": 2355,
+              "sha256": "e05304f9262f149e582c9c6720b0db6bf0204c0b1c0f63f25854cca8d03452f0",
+              "git_blob_sha1": "881fabfca8ea45e0fa58d9f5099512cf80157b90"
+            }
+          },
+          "config.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/config.json",
+            "hashes": {
+              "bytes": 443,
+              "sha256": "9462055b4b02e319735a1716ad74788a7171dc5d3653f8ea9362c99d3642fc71",
+              "git_blob_sha1": "53f122af38125d5a59de1f3681d3e6b599cd5ece"
+            }
+          },
+          "episode_manifest.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/episode_manifest.json",
+            "hashes": {
+              "bytes": 3604,
+              "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+              "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+            }
+          },
+          "control_trace.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/control_trace.jsonl",
+            "hashes": {
+              "bytes": 2040351,
+              "sha256": "8ffcb895703cf8ca0ddbb132b1e7112c5bb085677d390c4cb0769993f92e12e2",
+              "git_blob_sha1": "034139b86b89e2f59bbd64353062b9c63b8c5705"
+            }
+          },
+          "frozen_heuristic.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/frozen_heuristic.json",
+            "hashes": {
+              "bytes": 464,
+              "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+              "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+            }
+          },
+          "head_depth_first.npy": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/head_depth_first.npy",
+            "hashes": {
+              "bytes": 36992,
+              "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+              "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+            }
+          },
+          "depth_calibration.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/depth_calibration.json",
+            "hashes": {
+              "bytes": 401,
+              "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+              "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+            }
+          },
+          "episode_audit": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none_audit.json",
+            "hashes": {
+              "bytes": 10000,
+              "sha256": "604cca47abad117de355f18f055da8ebf187f75b96c5afcfeb454cfaeda9ed25",
+              "git_blob_sha1": "12976f40de3992ad7320d86a2ff00069f692745f"
+            }
+          }
+        },
+        "ffprobe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "profile": "High",
+              "codec_type": "video",
+              "codec_tag_string": "avc1",
+              "codec_tag": "0x31637661",
+              "width": 320,
+              "height": 240,
+              "coded_width": 320,
+              "coded_height": 240,
+              "closed_captions": 0,
+              "film_grain": 0,
+              "has_b_frames": 2,
+              "pix_fmt": "yuv420p",
+              "level": 12,
+              "chroma_location": "left",
+              "field_order": "progressive",
+              "refs": 1,
+              "is_avc": "true",
+              "nal_length_size": "4",
+              "id": "0x1",
+              "r_frame_rate": "10/1",
+              "avg_frame_rate": "10/1",
+              "time_base": "1/10240",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 64512,
+              "duration": "6.300000",
+              "bit_rate": "46731",
+              "bits_per_raw_sample": "8",
+              "nb_frames": "63",
+              "extradata_size": 45,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "vendor_id": "[0][0][0][0]",
+                "encoder": "Lavc60.31.102 libx264"
+              }
+            }
+          ],
+          "format": {
+            "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/real_simulator_g3.mp4",
+            "nb_streams": 1,
+            "nb_programs": 0,
+            "nb_stream_groups": 0,
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "format_long_name": "QuickTime / MOV",
+            "start_time": "0.000000",
+            "duration": "6.300000",
+            "size": "38415",
+            "bit_rate": "48780",
+            "probe_score": 100,
+            "tags": {
+              "major_brand": "isom",
+              "minor_version": "512",
+              "compatible_brands": "isomiso2avc1mp41",
+              "encoder": "Lavf60.16.100"
+            }
+          }
+        },
+        "video_frames": 63,
+        "video_duration_s": 6.3,
+        "last_original_frame_tick": 310,
+        "last_original_frame_time_s": 6.2,
+        "terminal_post_control_tick": 310,
+        "terminal_nominal_time_s": 6.22,
+        "terminal_recorded_physics_time_s": 6.219913959503174,
+        "terminal_event_may_follow_last_camera_sample": true,
+        "outcome_label": "FALL FLAG / TERMINATED",
+        "outcomes": {
+          "goal_reached": false,
+          "timeout": false,
+          "fell": true,
+          "fall_count": 1,
+          "parent_done": true,
+          "terminated": true,
+          "term_reason": 1,
+          "last_reason": "fell",
+          "physical_contact_ticks": 0,
+          "collision_frames": 0,
+          "nonfinite_ticks": 0,
+          "final_goal_distance_m": 3.7690372739973674,
+          "final_xy": [
+            1.9767091274261475,
+            2.25063419342041
+          ]
+        },
+        "goal_radius_m": 0.2,
+        "primary_eligible": false,
+        "primary_withheld_reason": "incomplete fault window or unsuccessful/incomplete/nonfinite outcome; see outcomes and coverage",
+        "decode": {
+          "exit_code": 0,
+          "errors": ""
+        },
+        "frame_sequence_check": {
+          "source_prefix_identical_before_spatial_scaling_and_labels": true,
+          "all_padding_is_exact_last_source_frame_before_encoding": true,
+          "source_frame_digest_sequence_sha256": "96a233cfbfeef72457df77ade70ecb84fd4a7edbeff3c9d63ed70cfd8668024a",
+          "prepared_frame_digest_sequence_sha256": "5bb6caad513dac1eea0b9041ca7cd80aa5840517a30d7ae6d366d8aac6f48d78"
+        },
+        "padding": {
+          "held_frames": 177,
+          "first_held_frame_index": 63,
+          "held_interval_s": [
+            6.3,
+            24.0
+          ],
+          "overlay": "FINAL FRAME HELD / Logged outcome: FALL FLAG / TERMINATED"
+        }
+      },
+      "severe_gate": {
+        "id": "severe_gate",
+        "ready": true,
+        "spec": {
+          "adapter": "heuristic_gate",
+          "directory": "severe_gate",
+          "fault_gain": 0.55,
+          "id": "severe_gate",
+          "pair_group": "severe",
+          "repetition": 0,
+          "seed": 20261128
+        },
+        "files": {
+          "real_simulator_g3.mp4": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/real_simulator_g3.mp4",
+            "hashes": {
+              "bytes": 116748,
+              "sha256": "a6a11e241c49820659dfe06e9f37b4a1196c5b8a2ec856963805222df205ef72",
+              "git_blob_sha1": "ce58a247922a5542d6e4be17955d8c590af884aa"
+            }
+          },
+          "frames.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/frames.jsonl",
+            "hashes": {
+              "bytes": 94332,
+              "sha256": "4014ce82adbddc7665ad45885fac0a0a172992d094719abe62a57ac6e8aac2be",
+              "git_blob_sha1": "938fcc946baa692fb4e3c9119194ea5a7d66a829"
+            }
+          },
+          "run_status.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/run_status.json",
+            "hashes": {
+              "bytes": 2392,
+              "sha256": "cb788f587915e43f6303ce3a8871a3b501d66c1f5bb7c58bada411b35d61473b",
+              "git_blob_sha1": "6c546416192fceec1a9f1e6e8a42f48ebbd56867"
+            }
+          },
+          "config.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/config.json",
+            "hashes": {
+              "bytes": 453,
+              "sha256": "348b517a8c9395cea26e8bebf358c8eb31fc7dde864636ea7b589d6f9bfac557",
+              "git_blob_sha1": "30389dd4b1bd3abed6246b6d276ad570bc33664d"
+            }
+          },
+          "episode_manifest.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/episode_manifest.json",
+            "hashes": {
+              "bytes": 3604,
+              "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+              "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+            }
+          },
+          "control_trace.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/control_trace.jsonl",
+            "hashes": {
+              "bytes": 7429946,
+              "sha256": "7888b1e5ec60dbd7e9a51bd6cddcac1e8ec7df5ef237c89855589a3de85eee38",
+              "git_blob_sha1": "1d248925c380b2d5baba0817ac67464a55be9397"
+            }
+          },
+          "frozen_heuristic.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/frozen_heuristic.json",
+            "hashes": {
+              "bytes": 464,
+              "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+              "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+            }
+          },
+          "head_depth_first.npy": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/head_depth_first.npy",
+            "hashes": {
+              "bytes": 36992,
+              "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+              "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+            }
+          },
+          "depth_calibration.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/depth_calibration.json",
+            "hashes": {
+              "bytes": 401,
+              "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+              "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+            }
+          },
+          "episode_audit": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate_audit.json",
+            "hashes": {
+              "bytes": 10411,
+              "sha256": "07e81c65f75da760a10e61d3919eb4db75cfce24aabd21446e89da4e82d82651",
+              "git_blob_sha1": "a3b1e082eae28f76e2d56d924726ebeabb9fbdd0"
+            }
+          }
+        },
+        "ffprobe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "profile": "High",
+              "codec_type": "video",
+              "codec_tag_string": "avc1",
+              "codec_tag": "0x31637661",
+              "width": 320,
+              "height": 240,
+              "coded_width": 320,
+              "coded_height": 240,
+              "closed_captions": 0,
+              "film_grain": 0,
+              "has_b_frames": 2,
+              "pix_fmt": "yuv420p",
+              "level": 12,
+              "chroma_location": "left",
+              "field_order": "progressive",
+              "refs": 1,
+              "is_avc": "true",
+              "nal_length_size": "4",
+              "id": "0x1",
+              "r_frame_rate": "10/1",
+              "avg_frame_rate": "10/1",
+              "time_base": "1/10240",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 222208,
+              "duration": "21.700000",
+              "bit_rate": "41770",
+              "bits_per_raw_sample": "8",
+              "nb_frames": "217",
+              "extradata_size": 45,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "vendor_id": "[0][0][0][0]",
+                "encoder": "Lavc60.31.102 libx264"
+              }
+            }
+          ],
+          "format": {
+            "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/real_simulator_g3.mp4",
+            "nb_streams": 1,
+            "nb_programs": 0,
+            "nb_stream_groups": 0,
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "format_long_name": "QuickTime / MOV",
+            "start_time": "0.000000",
+            "duration": "21.700000",
+            "size": "116748",
+            "bit_rate": "43040",
+            "probe_score": 100,
+            "tags": {
+              "major_brand": "isom",
+              "minor_version": "512",
+              "compatible_brands": "isomiso2avc1mp41",
+              "encoder": "Lavf60.16.100"
+            }
+          }
+        },
+        "video_frames": 217,
+        "video_duration_s": 21.7,
+        "last_original_frame_tick": 1080,
+        "last_original_frame_time_s": 21.6,
+        "terminal_post_control_tick": 1084,
+        "terminal_nominal_time_s": 21.7,
+        "terminal_recorded_physics_time_s": 21.701509475708008,
+        "terminal_event_may_follow_last_camera_sample": true,
+        "outcome_label": "GOAL REACHED",
+        "outcomes": {
+          "goal_reached": true,
+          "timeout": false,
+          "fell": false,
+          "fall_count": 0,
+          "parent_done": false,
+          "terminated": false,
+          "term_reason": 0,
+          "last_reason": "goal_reached",
+          "physical_contact_ticks": 0,
+          "collision_frames": 0,
+          "nonfinite_ticks": 0,
+          "final_goal_distance_m": 0.19121609337632242,
+          "final_xy": [
+            4.990597248077393,
+            0.19098477065563202
+          ]
+        },
+        "goal_radius_m": 0.2,
+        "primary_eligible": true,
+        "primary_withheld_reason": null,
+        "decode": {
+          "exit_code": 0,
+          "errors": ""
+        },
+        "frame_sequence_check": {
+          "source_prefix_identical_before_spatial_scaling_and_labels": true,
+          "all_padding_is_exact_last_source_frame_before_encoding": true,
+          "source_frame_digest_sequence_sha256": "faa4efe492d4b0f631e069ae27adbfbafcd7165887b0ec4fa7d1d8b9d20faf32",
+          "prepared_frame_digest_sequence_sha256": "34a9b35a79129de8c98d93cd8e405cb9495d382e50b372c918709b24246b3d02"
+        },
+        "padding": {
+          "held_frames": 23,
+          "first_held_frame_index": 217,
+          "held_interval_s": [
+            21.7,
+            24.0
+          ],
+          "overlay": "FINAL FRAME HELD / Logged outcome: GOAL REACHED"
+        }
+      },
+      "severe_inverse": {
+        "id": "severe_inverse",
+        "ready": true,
+        "spec": {
+          "adapter": "estimated_inverse",
+          "directory": "severe_inverse",
+          "fault_gain": 0.55,
+          "id": "severe_inverse",
+          "pair_group": "severe",
+          "repetition": 0,
+          "seed": 20261128
+        },
+        "files": {
+          "real_simulator_g3.mp4": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/real_simulator_g3.mp4",
+            "hashes": {
+              "bytes": 122166,
+              "sha256": "cb5870f6c484f24872b3c595dde0bfb05fa26b172e38b8727577d9f993b4c2bf",
+              "git_blob_sha1": "ec85a19c1e8deed1faa89abbbe55315a445ae0c6"
+            }
+          },
+          "frames.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/frames.jsonl",
+            "hashes": {
+              "bytes": 104804,
+              "sha256": "7074599a950e09c98ee20f8cf9c9936c6747c84dcf96864380cefc5583324a87",
+              "git_blob_sha1": "8f7699b2b794ca4746ca45ee3bb1927a559ff9e6"
+            }
+          },
+          "run_status.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/run_status.json",
+            "hashes": {
+              "bytes": 2384,
+              "sha256": "ea2db049c693c69c87f391530297bc520e3174bae0c85bc1ba7bfa63d240ebd4",
+              "git_blob_sha1": "094c14dde44b36e1c617ab7abbf2182b0af32f32"
+            }
+          },
+          "config.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/config.json",
+            "hashes": {
+              "bytes": 459,
+              "sha256": "7817bd89cb8ed5d3b64f42295d84739901b2d05d3212b7bef56142a0106665f2",
+              "git_blob_sha1": "b3c6898eda0cff9c057f8cf5ff34da9bc3ab80c6"
+            }
+          },
+          "episode_manifest.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/episode_manifest.json",
+            "hashes": {
+              "bytes": 3604,
+              "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+              "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+            }
+          },
+          "control_trace.jsonl": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/control_trace.jsonl",
+            "hashes": {
+              "bytes": 10385191,
+              "sha256": "6c56c682232ed79a2fa351a9878343ff0b2401c8a7a5cc5448dbd93d053e9d95",
+              "git_blob_sha1": "737117f1528def0b6bfc0873bcaef15678cffe38"
+            }
+          },
+          "frozen_heuristic.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/frozen_heuristic.json",
+            "hashes": {
+              "bytes": 464,
+              "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+              "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+            }
+          },
+          "head_depth_first.npy": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/head_depth_first.npy",
+            "hashes": {
+              "bytes": 36992,
+              "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+              "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+            }
+          },
+          "depth_calibration.json": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/depth_calibration.json",
+            "hashes": {
+              "bytes": 401,
+              "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+              "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+            }
+          },
+          "episode_audit": {
+            "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse_audit.json",
+            "hashes": {
+              "bytes": 10481,
+              "sha256": "193ea0021869b719d69f4c81c166ceb79b4453caad6b7eadfe51c4b2fca42ac5",
+              "git_blob_sha1": "731c7058a39b1b9fa72a39fbacd9550e07a393fb"
+            }
+          }
+        },
+        "ffprobe": {
+          "streams": [
+            {
+              "index": 0,
+              "codec_name": "h264",
+              "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+              "profile": "High",
+              "codec_type": "video",
+              "codec_tag_string": "avc1",
+              "codec_tag": "0x31637661",
+              "width": 320,
+              "height": 240,
+              "coded_width": 320,
+              "coded_height": 240,
+              "closed_captions": 0,
+              "film_grain": 0,
+              "has_b_frames": 2,
+              "pix_fmt": "yuv420p",
+              "level": 12,
+              "chroma_location": "left",
+              "field_order": "progressive",
+              "refs": 1,
+              "is_avc": "true",
+              "nal_length_size": "4",
+              "id": "0x1",
+              "r_frame_rate": "10/1",
+              "avg_frame_rate": "10/1",
+              "time_base": "1/10240",
+              "start_pts": 0,
+              "start_time": "0.000000",
+              "duration_ts": 245760,
+              "duration": "24.000000",
+              "bit_rate": "39481",
+              "bits_per_raw_sample": "8",
+              "nb_frames": "240",
+              "extradata_size": 45,
+              "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+              },
+              "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "vendor_id": "[0][0][0][0]",
+                "encoder": "Lavc60.31.102 libx264"
+              }
+            }
+          ],
+          "format": {
+            "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/real_simulator_g3.mp4",
+            "nb_streams": 1,
+            "nb_programs": 0,
+            "nb_stream_groups": 0,
+            "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+            "format_long_name": "QuickTime / MOV",
+            "start_time": "0.000000",
+            "duration": "24.000000",
+            "size": "122166",
+            "bit_rate": "40722",
+            "probe_score": 100,
+            "tags": {
+              "major_brand": "isom",
+              "minor_version": "512",
+              "compatible_brands": "isomiso2avc1mp41",
+              "encoder": "Lavf60.16.100"
+            }
+          }
+        },
+        "video_frames": 240,
+        "video_duration_s": 24.0,
+        "last_original_frame_tick": 1195,
+        "last_original_frame_time_s": 23.9,
+        "terminal_post_control_tick": 1199,
+        "terminal_nominal_time_s": 24.0,
+        "terminal_recorded_physics_time_s": 24.002439498901367,
+        "terminal_event_may_follow_last_camera_sample": true,
+        "outcome_label": "TIMEOUT",
+        "outcomes": {
+          "goal_reached": false,
+          "timeout": true,
+          "fell": false,
+          "fall_count": 0,
+          "parent_done": false,
+          "terminated": false,
+          "term_reason": 0,
+          "last_reason": "timeout",
+          "physical_contact_ticks": 0,
+          "collision_frames": 0,
+          "nonfinite_ticks": 0,
+          "final_goal_distance_m": 0.646941439704111,
+          "final_xy": [
+            4.943103313446045,
+            0.6444346308708191
+          ]
+        },
+        "goal_radius_m": 0.2,
+        "primary_eligible": false,
+        "primary_withheld_reason": "incomplete fault window or unsuccessful/incomplete/nonfinite outcome; see outcomes and coverage",
+        "decode": {
+          "exit_code": 0,
+          "errors": ""
+        },
+        "frame_sequence_check": {
+          "source_prefix_identical_before_spatial_scaling_and_labels": true,
+          "all_padding_is_exact_last_source_frame_before_encoding": true,
+          "source_frame_digest_sequence_sha256": "14e31236cc72a8eb4c19e24ddedb8dbed37708d471a636523300e0ae2d420f87",
+          "prepared_frame_digest_sequence_sha256": "14e31236cc72a8eb4c19e24ddedb8dbed37708d471a636523300e0ae2d420f87"
+        },
+        "padding": {
+          "held_frames": 0,
+          "first_held_frame_index": null,
+          "held_interval_s": null,
+          "overlay": null
+        }
+      }
+    },
+    "published_inputs": {
+      "commit": "756b9c97887a0c97301f8fc227c9c4c25e2c5254",
+      "repository": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results",
+      "tracked_files": {
+        "results/g3_screen_20261129T035505Z_2183bc/execution_manifest.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/execution_manifest.json",
+          "hashes": {
+            "bytes": 7218,
+            "sha256": "727fce69ceed504fdfb1bc664aaf73cab166fac38430ccbf8be2e746cd5cf841",
+            "git_blob_sha1": "a8f97b4667d323875da0b4c27d6e716c96cb497b"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/screen_status.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/screen_status.json",
+          "hashes": {
+            "bytes": 1067,
+            "sha256": "4de82edb91e812800b85134d0e15bfe42df92f2455b77c7c54b1600a2fb243db",
+            "git_blob_sha1": "3fced80a4ff989b0146fa64ed8390cb828fdac45"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/independent_audit.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/independent_audit.json",
+          "hashes": {
+            "bytes": 109433,
+            "sha256": "e31baab355398ce769ff536747ec0e7610864c61d044eda63196c128c099c487",
+            "git_blob_sha1": "ff7522fed47a62b95a0b5fd9002683597bc92c72"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none/real_simulator_g3.mp4": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/real_simulator_g3.mp4",
+          "hashes": {
+            "bytes": 124837,
+            "sha256": "1b0550dc65de4d254b2a648cf19ac0e133f5456eb199ade0ea8f543baafac0be",
+            "git_blob_sha1": "8b1d7f219b96bf7b76485c8d9a2ad83162303fb8"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none/frames.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/frames.jsonl",
+          "hashes": {
+            "bytes": 104535,
+            "sha256": "98b4697f60934c1a540048d0aa1ce40529291f85d0fc124e054b39a12b64a9ff",
+            "git_blob_sha1": "52d9544cf2cd81032ad7678827ad3b8a62cd26b8"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none/run_status.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/run_status.json",
+          "hashes": {
+            "bytes": 2368,
+            "sha256": "495475527b3010864ccac528acfdb5c876beca3762438233fc37d2d6245be047",
+            "git_blob_sha1": "d1724ef698b6109ab1c68fe18156c1c02d804f1e"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none/config.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/config.json",
+          "hashes": {
+            "bytes": 443,
+            "sha256": "31afbfc1e92449da38238471dedc52b2af6f5edfe057cf89228284c1a0d1dd99",
+            "git_blob_sha1": "b8f335758055d9e7de8280b2ffa91127b0e28097"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none/episode_manifest.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/episode_manifest.json",
+          "hashes": {
+            "bytes": 3604,
+            "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+            "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none/control_trace.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/control_trace.jsonl",
+          "hashes": {
+            "bytes": 7910264,
+            "sha256": "29a1b214a2dcf59c1aed23aa4159b31620e13518486e26ad35b631bac319292b",
+            "git_blob_sha1": "3538c0c761001530867cefa3ac26789233c86f06"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none/frozen_heuristic.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/frozen_heuristic.json",
+          "hashes": {
+            "bytes": 464,
+            "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+            "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none/head_depth_first.npy": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/head_depth_first.npy",
+          "hashes": {
+            "bytes": 36992,
+            "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+            "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none/depth_calibration.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/depth_calibration.json",
+          "hashes": {
+            "bytes": 401,
+            "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+            "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_audit.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_audit.json",
+          "hashes": {
+            "bytes": 10214,
+            "sha256": "4c4fbd50b13643ef0040c8fb6c323dea1d426f22a3c97a94b892c38cf56aee96",
+            "git_blob_sha1": "218c9a81e2163dbffaaa9723c5b26256bcbf5760"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/real_simulator_g3.mp4": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/real_simulator_g3.mp4",
+          "hashes": {
+            "bytes": 124204,
+            "sha256": "accee28ba064a9048e9a75d7208dfc88480c30c59171e5ac0c7b30c15945563e",
+            "git_blob_sha1": "e0fca9000e4347abe56f0fec59c9eecde3c44d51"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/frames.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/frames.jsonl",
+          "hashes": {
+            "bytes": 104558,
+            "sha256": "ccdadea8b96f57aaffcf9abf49ef9037355f073bea43098a8f600ec99c681dff",
+            "git_blob_sha1": "6e15c91b602dd5b810d8606928ebaf5a74d82919"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/run_status.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/run_status.json",
+          "hashes": {
+            "bytes": 2379,
+            "sha256": "c73405b1402ae163ddd90f69e2e84b91f390fa52c85be16c25ff4be8110798be",
+            "git_blob_sha1": "375b829e75a7056774f61dbb252de358300243d4"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/config.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/config.json",
+          "hashes": {
+            "bytes": 453,
+            "sha256": "683dc6fb334a985eb596235e996a30fa7d266ba9df95ec00585709a6679082fd",
+            "git_blob_sha1": "9e777e5b9186bb36482c573d2ca668debeb5e600"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/episode_manifest.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/episode_manifest.json",
+          "hashes": {
+            "bytes": 3604,
+            "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+            "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/control_trace.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/control_trace.jsonl",
+          "hashes": {
+            "bytes": 7925935,
+            "sha256": "4f870549aac118ffe83e2e90ea51d90ae7d2f1b2a8e99c98f3c6ccef1d8d0cb6",
+            "git_blob_sha1": "59c2d17630b5ede712021803e5f1afc5759fd247"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/frozen_heuristic.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/frozen_heuristic.json",
+          "hashes": {
+            "bytes": 464,
+            "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+            "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/head_depth_first.npy": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/head_depth_first.npy",
+          "hashes": {
+            "bytes": 36992,
+            "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+            "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_gate/depth_calibration.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/depth_calibration.json",
+          "hashes": {
+            "bytes": 401,
+            "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+            "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_gate_audit.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate_audit.json",
+          "hashes": {
+            "bytes": 10395,
+            "sha256": "44c1b18f221c1fcdb4bcf59dbf175d3b3a5a11d23d55a0a01ffea30b6a874afe",
+            "git_blob_sha1": "3a18ddfdf0f622cc7166415bb2e205b3774a60a3"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/real_simulator_g3.mp4": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/real_simulator_g3.mp4",
+          "hashes": {
+            "bytes": 125217,
+            "sha256": "fca83c0f00c513a2eb033c374503559832d8bafa861bea049f5ad13d09797016",
+            "git_blob_sha1": "659d25c591e70194a6a0d9af6f7e21d80ad0fe74"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/frames.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/frames.jsonl",
+          "hashes": {
+            "bytes": 104748,
+            "sha256": "5dd9b08dff8bd99eab085dde3b30850a4e41a9a60e7765b68ae36f29e02ca74f",
+            "git_blob_sha1": "49a79dfeeb83b4040da927a256ff31f5f1b1710d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/run_status.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/run_status.json",
+          "hashes": {
+            "bytes": 2368,
+            "sha256": "ceff2cd5b29b5f3b7222c288b3dd2afdf3d899a20e7620f273b0ebb0b5b7f154",
+            "git_blob_sha1": "fb57e29bc4f15eaee229d786aebed6ecccffc028"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/config.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/config.json",
+          "hashes": {
+            "bytes": 450,
+            "sha256": "822e6e0f5a7dffca544f62c5b73cb12976951fc386f621cded221b15460cd259",
+            "git_blob_sha1": "3e2b1eb9345104b79b6ac7f98d226d31d0c04c4d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/episode_manifest.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/episode_manifest.json",
+          "hashes": {
+            "bytes": 3604,
+            "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+            "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/control_trace.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/control_trace.jsonl",
+          "hashes": {
+            "bytes": 7909574,
+            "sha256": "6da0e76615ebb4d33d21456da77b62892aac5e3631d0ee1968927b274079f61e",
+            "git_blob_sha1": "8be241f03b4d02918e8b12a7c8fbf795f88b17c6"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/frozen_heuristic.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/frozen_heuristic.json",
+          "hashes": {
+            "bytes": 464,
+            "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+            "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/head_depth_first.npy": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/head_depth_first.npy",
+          "hashes": {
+            "bytes": 36992,
+            "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+            "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/depth_calibration.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/depth_calibration.json",
+          "hashes": {
+            "bytes": 401,
+            "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+            "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat_audit.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat_audit.json",
+          "hashes": {
+            "bytes": 10249,
+            "sha256": "4f7bd027d100dc9e3089dd67e9335537167e86c974e6b7602ad1db1da68d0adf",
+            "git_blob_sha1": "c961b1e863e3d70822a347d7b88b397a701f3d24"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none/real_simulator_g3.mp4": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/real_simulator_g3.mp4",
+          "hashes": {
+            "bytes": 121877,
+            "sha256": "989bd9b07c670568a2a400aef0f8adb4fcea428e282c153529fc3e9c002bef57",
+            "git_blob_sha1": "6e3aa1b32308704287403df51f193533ef6b8c50"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none/frames.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/frames.jsonl",
+          "hashes": {
+            "bytes": 100011,
+            "sha256": "1b69ff04cebb80ded1e9f999e9a275e1910539e5a94665f7dc73d82fb9f9d588",
+            "git_blob_sha1": "d7506fb3065e102fb6bab8790f93a89f935930e4"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none/run_status.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/run_status.json",
+          "hashes": {
+            "bytes": 2377,
+            "sha256": "b83add94459bf462e0823ccd20465f13e6c5b8d81f8fc023a01601cd521a4ebf",
+            "git_blob_sha1": "8b3050894324275f3cb38b2b28e6cc20f19c3eb7"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none/config.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/config.json",
+          "hashes": {
+            "bytes": 444,
+            "sha256": "e362fd5d35f04a7159eb96d1200abed46020f65db0f049fb5f7f2efc4c3fc5d2",
+            "git_blob_sha1": "dca0ce3139fbab262f21d261e1615dbb95f18d20"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none/episode_manifest.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/episode_manifest.json",
+          "hashes": {
+            "bytes": 3604,
+            "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+            "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none/control_trace.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/control_trace.jsonl",
+          "hashes": {
+            "bytes": 7673114,
+            "sha256": "0b4c9c102cc3b1888b97fc88e797ca48a4e5e8a0c4f541a62c463e813d897713",
+            "git_blob_sha1": "bafcfa92ebd68614a9bd64bb0729e1e698ac0786"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none/frozen_heuristic.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/frozen_heuristic.json",
+          "hashes": {
+            "bytes": 464,
+            "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+            "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none/head_depth_first.npy": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/head_depth_first.npy",
+          "hashes": {
+            "bytes": 36992,
+            "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+            "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none/depth_calibration.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/depth_calibration.json",
+          "hashes": {
+            "bytes": 401,
+            "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+            "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_audit.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_audit.json",
+          "hashes": {
+            "bytes": 10229,
+            "sha256": "b1d6a5b4251bc9b1815a1a03afd92e25b34f37a26a50805f733251dd9328c146",
+            "git_blob_sha1": "a7c9facb9e7356f15517555ab94a9ff7629c3913"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/real_simulator_g3.mp4": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/real_simulator_g3.mp4",
+          "hashes": {
+            "bytes": 124440,
+            "sha256": "a7dbb78b0b14b0b2e67a89674f8fa5a1870f6f8f0d9a616919ba74f37560d46f",
+            "git_blob_sha1": "edab5ac30c2d774359ba076745b09eceab464734"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/frames.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/frames.jsonl",
+          "hashes": {
+            "bytes": 104529,
+            "sha256": "b8a8920ec23928824a9ae04f97d15a1ec98189bcaabe38d8d240a1510c81cdda",
+            "git_blob_sha1": "3a2de7099b8b06206a77bc5b5377a042266c7976"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/run_status.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/run_status.json",
+          "hashes": {
+            "bytes": 2381,
+            "sha256": "a4be76d7d09a3d20a1b663b989509406cfbf4afb7a70fd57cbc827db9799184f",
+            "git_blob_sha1": "50cde5b247d5c65a280f02221417f5ee94e9c1fc"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/config.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/config.json",
+          "hashes": {
+            "bytes": 454,
+            "sha256": "3736a245ef179347ead12f7409dcc48863d325a3c6c6b92504e768d3769df9f2",
+            "git_blob_sha1": "bc0a4d0aa176476f62d10bd3fd9e05451e16e658"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/episode_manifest.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/episode_manifest.json",
+          "hashes": {
+            "bytes": 3604,
+            "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+            "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/control_trace.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/control_trace.jsonl",
+          "hashes": {
+            "bytes": 8203096,
+            "sha256": "403a335d55c033259089a0cf3811a99bb84ba67cd7123d5089071a42ebf6e0ad",
+            "git_blob_sha1": "d827c473dc7fe5d0433f93ae412522b2d6424ae6"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/frozen_heuristic.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/frozen_heuristic.json",
+          "hashes": {
+            "bytes": 464,
+            "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+            "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/head_depth_first.npy": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/head_depth_first.npy",
+          "hashes": {
+            "bytes": 36992,
+            "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+            "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_gate/depth_calibration.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/depth_calibration.json",
+          "hashes": {
+            "bytes": 401,
+            "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+            "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_gate_audit.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate_audit.json",
+          "hashes": {
+            "bytes": 10397,
+            "sha256": "80f59b60e5f0fc3d54a4c3ad3d8e5e1adcaefd076d71cf23f3ced5c81b3425eb",
+            "git_blob_sha1": "dfeb944f0cc400bcbf5fa67cc03f1de3c60cf2ef"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/real_simulator_g3.mp4": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/real_simulator_g3.mp4",
+          "hashes": {
+            "bytes": 122203,
+            "sha256": "33759b3ca0b6e2c02664452a69c96559e91871bcc115d5b80e20820f5e0468d9",
+            "git_blob_sha1": "2bcfb7b19f4e422f5e50246ca0a849deb99ebb72"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/frames.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/frames.jsonl",
+          "hashes": {
+            "bytes": 101294,
+            "sha256": "fadbbf547e863e3a108cffdc1bf90c11068cefdf1c847817d82bab5c234c8632",
+            "git_blob_sha1": "9e42fdc6d1ee1b710269f4765b7f74f8914b9d6d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/run_status.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/run_status.json",
+          "hashes": {
+            "bytes": 2378,
+            "sha256": "fc59326e24defaa01288b72e4e78362e5c74891f9de9a60d0e2e88d8c5d82a4d",
+            "git_blob_sha1": "536b918138cc6575d341b4967ba7661e0f20eadb"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/config.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/config.json",
+          "hashes": {
+            "bytes": 451,
+            "sha256": "22c6e7de23029259eea4d2e822ed831b31ecc61b2da1ecdc6bbb27d7d36d3547",
+            "git_blob_sha1": "ddd80728cc343b2d4eca045e571fe2f7956dbf16"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/episode_manifest.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/episode_manifest.json",
+          "hashes": {
+            "bytes": 3604,
+            "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+            "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/control_trace.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/control_trace.jsonl",
+          "hashes": {
+            "bytes": 7760160,
+            "sha256": "6220b3ae4e248c4d6712c7677cd0ff7974d6777de0f6fa1873bf690a98c3f9a5",
+            "git_blob_sha1": "3be80302da17bed3f6056c0a2a8b2c8c07bd18bb"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/frozen_heuristic.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/frozen_heuristic.json",
+          "hashes": {
+            "bytes": 464,
+            "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+            "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/head_depth_first.npy": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/head_depth_first.npy",
+          "hashes": {
+            "bytes": 36992,
+            "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+            "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/depth_calibration.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/depth_calibration.json",
+          "hashes": {
+            "bytes": 401,
+            "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+            "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat_audit.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat_audit.json",
+          "hashes": {
+            "bytes": 10248,
+            "sha256": "94ecbc847d992824ce1096a6f23a86b75650bad2d036ad41b7a612c30265cd56",
+            "git_blob_sha1": "ddb5e1da774307d0e85c7171a753cfcb42d75d14"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_none/real_simulator_g3.mp4": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/real_simulator_g3.mp4",
+          "hashes": {
+            "bytes": 38415,
+            "sha256": "c69cc409c2954643c6e6e531c7cd15298edb915190b6bef0c27e2ddc7c90b163",
+            "git_blob_sha1": "3aa8eba255abf6d5d2354ee7eafb02e0fece795c"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_none/frames.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/frames.jsonl",
+          "hashes": {
+            "bytes": 27937,
+            "sha256": "52dfbab890defc92aae7c9a41087c9940e729e014efce46688525425c035fb4c",
+            "git_blob_sha1": "f0bf5d7e79083aa6b1ba53e013ec777a6bb52699"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_none/run_status.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/run_status.json",
+          "hashes": {
+            "bytes": 2355,
+            "sha256": "e05304f9262f149e582c9c6720b0db6bf0204c0b1c0f63f25854cca8d03452f0",
+            "git_blob_sha1": "881fabfca8ea45e0fa58d9f5099512cf80157b90"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_none/config.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/config.json",
+          "hashes": {
+            "bytes": 443,
+            "sha256": "9462055b4b02e319735a1716ad74788a7171dc5d3653f8ea9362c99d3642fc71",
+            "git_blob_sha1": "53f122af38125d5a59de1f3681d3e6b599cd5ece"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_none/episode_manifest.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/episode_manifest.json",
+          "hashes": {
+            "bytes": 3604,
+            "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+            "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_none/control_trace.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/control_trace.jsonl",
+          "hashes": {
+            "bytes": 2040351,
+            "sha256": "8ffcb895703cf8ca0ddbb132b1e7112c5bb085677d390c4cb0769993f92e12e2",
+            "git_blob_sha1": "034139b86b89e2f59bbd64353062b9c63b8c5705"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_none/frozen_heuristic.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/frozen_heuristic.json",
+          "hashes": {
+            "bytes": 464,
+            "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+            "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_none/head_depth_first.npy": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/head_depth_first.npy",
+          "hashes": {
+            "bytes": 36992,
+            "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+            "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_none/depth_calibration.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/depth_calibration.json",
+          "hashes": {
+            "bytes": 401,
+            "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+            "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_none_audit.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none_audit.json",
+          "hashes": {
+            "bytes": 10000,
+            "sha256": "604cca47abad117de355f18f055da8ebf187f75b96c5afcfeb454cfaeda9ed25",
+            "git_blob_sha1": "12976f40de3992ad7320d86a2ff00069f692745f"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_gate/real_simulator_g3.mp4": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/real_simulator_g3.mp4",
+          "hashes": {
+            "bytes": 116748,
+            "sha256": "a6a11e241c49820659dfe06e9f37b4a1196c5b8a2ec856963805222df205ef72",
+            "git_blob_sha1": "ce58a247922a5542d6e4be17955d8c590af884aa"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_gate/frames.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/frames.jsonl",
+          "hashes": {
+            "bytes": 94332,
+            "sha256": "4014ce82adbddc7665ad45885fac0a0a172992d094719abe62a57ac6e8aac2be",
+            "git_blob_sha1": "938fcc946baa692fb4e3c9119194ea5a7d66a829"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_gate/run_status.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/run_status.json",
+          "hashes": {
+            "bytes": 2392,
+            "sha256": "cb788f587915e43f6303ce3a8871a3b501d66c1f5bb7c58bada411b35d61473b",
+            "git_blob_sha1": "6c546416192fceec1a9f1e6e8a42f48ebbd56867"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_gate/config.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/config.json",
+          "hashes": {
+            "bytes": 453,
+            "sha256": "348b517a8c9395cea26e8bebf358c8eb31fc7dde864636ea7b589d6f9bfac557",
+            "git_blob_sha1": "30389dd4b1bd3abed6246b6d276ad570bc33664d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_gate/episode_manifest.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/episode_manifest.json",
+          "hashes": {
+            "bytes": 3604,
+            "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+            "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_gate/control_trace.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/control_trace.jsonl",
+          "hashes": {
+            "bytes": 7429946,
+            "sha256": "7888b1e5ec60dbd7e9a51bd6cddcac1e8ec7df5ef237c89855589a3de85eee38",
+            "git_blob_sha1": "1d248925c380b2d5baba0817ac67464a55be9397"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_gate/frozen_heuristic.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/frozen_heuristic.json",
+          "hashes": {
+            "bytes": 464,
+            "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+            "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_gate/head_depth_first.npy": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/head_depth_first.npy",
+          "hashes": {
+            "bytes": 36992,
+            "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+            "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_gate/depth_calibration.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/depth_calibration.json",
+          "hashes": {
+            "bytes": 401,
+            "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+            "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_gate_audit.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate_audit.json",
+          "hashes": {
+            "bytes": 10411,
+            "sha256": "07e81c65f75da760a10e61d3919eb4db75cfce24aabd21446e89da4e82d82651",
+            "git_blob_sha1": "a3b1e082eae28f76e2d56d924726ebeabb9fbdd0"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_inverse/real_simulator_g3.mp4": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/real_simulator_g3.mp4",
+          "hashes": {
+            "bytes": 122166,
+            "sha256": "cb5870f6c484f24872b3c595dde0bfb05fa26b172e38b8727577d9f993b4c2bf",
+            "git_blob_sha1": "ec85a19c1e8deed1faa89abbbe55315a445ae0c6"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_inverse/frames.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/frames.jsonl",
+          "hashes": {
+            "bytes": 104804,
+            "sha256": "7074599a950e09c98ee20f8cf9c9936c6747c84dcf96864380cefc5583324a87",
+            "git_blob_sha1": "8f7699b2b794ca4746ca45ee3bb1927a559ff9e6"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_inverse/run_status.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/run_status.json",
+          "hashes": {
+            "bytes": 2384,
+            "sha256": "ea2db049c693c69c87f391530297bc520e3174bae0c85bc1ba7bfa63d240ebd4",
+            "git_blob_sha1": "094c14dde44b36e1c617ab7abbf2182b0af32f32"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_inverse/config.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/config.json",
+          "hashes": {
+            "bytes": 459,
+            "sha256": "7817bd89cb8ed5d3b64f42295d84739901b2d05d3212b7bef56142a0106665f2",
+            "git_blob_sha1": "b3c6898eda0cff9c057f8cf5ff34da9bc3ab80c6"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_inverse/episode_manifest.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/episode_manifest.json",
+          "hashes": {
+            "bytes": 3604,
+            "sha256": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+            "git_blob_sha1": "f10bf94280b1b97ef924c75b8af7c7a25399f085"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_inverse/control_trace.jsonl": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/control_trace.jsonl",
+          "hashes": {
+            "bytes": 10385191,
+            "sha256": "6c56c682232ed79a2fa351a9878343ff0b2401c8a7a5cc5448dbd93d053e9d95",
+            "git_blob_sha1": "737117f1528def0b6bfc0873bcaef15678cffe38"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_inverse/frozen_heuristic.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/frozen_heuristic.json",
+          "hashes": {
+            "bytes": 464,
+            "sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+            "git_blob_sha1": "8c5bedfe2eb6d8eb5272584fd181d476bf11f78d"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_inverse/head_depth_first.npy": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/head_depth_first.npy",
+          "hashes": {
+            "bytes": 36992,
+            "sha256": "711d57d3cd1131afcfd2fb1f85aada88bb5c0845773437861d977e99597b1839",
+            "git_blob_sha1": "a067c2f45e91e0e65bc0d6ec7f50aaa81989599f"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_inverse/depth_calibration.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/depth_calibration.json",
+          "hashes": {
+            "bytes": 401,
+            "sha256": "7bde84b0e3efa13a92589140c2f66c370cc8c062c9690b2942ccc144b6db59f1",
+            "git_blob_sha1": "b2b6b560ea89292da0f742d082d480ac18b04adf"
+          }
+        },
+        "results/g3_screen_20261129T035505Z_2183bc/severe_inverse_audit.json": {
+          "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse_audit.json",
+          "hashes": {
+            "bytes": 10481,
+            "sha256": "193ea0021869b719d69f4c81c166ceb79b4453caad6b7eadfe51c4b2fca42ac5",
+            "git_blob_sha1": "731c7058a39b1b9fa72a39fbacd9550e07a393fb"
+          }
+        }
+      },
+      "every_consumed_evidence_file_matches_published_git_blob": true
+    }
+  },
+  "outputs": [
+    {
+      "filename": "g3_screen_overview.mp4",
+      "arms_in_display_order": [
+        "healthy_none",
+        "healthy_gate",
+        "healthy_none_repeat",
+        "moderate_none",
+        "moderate_gate",
+        "moderate_none_repeat",
+        "severe_none",
+        "severe_gate",
+        "severe_inverse"
+      ],
+      "hashes": {
+        "bytes": 1423531,
+        "sha256": "20c950eff4e13d7c6163124ba0d8f0686070fb9e8d797a68e59f73c9c0c32616",
+        "git_blob_sha1": "c04a7fe681e4dd9b883f412a9a9cf37356011070"
+      },
+      "dimensions": [
+        960,
+        1196
+      ],
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 960,
+            "height": 1196,
+            "coded_width": 960,
+            "coded_height": 1196,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "240:299",
+            "pix_fmt": "yuv420p",
+            "level": 32,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "10/1",
+            "avg_frame_rate": "10/1",
+            "time_base": "1/10240",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 245760,
+            "duration": "24.000000",
+            "bit_rate": "473228",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "240",
+            "extradata_size": 47,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_overview.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "24.000000",
+          "size": "1423531",
+          "bit_rate": "474510",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "title": "G3 actual simulation development screen - one seed",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "decode": {
+        "exit_code": 0,
+        "errors": ""
+      },
+      "ffmpeg_argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/real_simulator_g3.mp4",
+        "-filter_complex_script",
+        "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_overview_filter.txt",
+        "-map",
+        "[v]",
+        "-an",
+        "-r",
+        "10",
+        "-frames:v",
+        "240",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-threads",
+        "4",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-metadata",
+        "title=G3 actual simulation development screen - one seed",
+        "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_overview.mp4"
+      ],
+      "filter_graph": "g3_screen_overview_filter.txt",
+      "previews": [
+        {
+          "frame": 0,
+          "nominal_simulation_time_s": 0.0,
+          "filename": "g3_screen_overview_frame_000.png",
+          "hashes": {
+            "bytes": 416148,
+            "sha256": "78498227310570a77fa8c7642c91be336977a02388f0cd798b60e1cdca17e2c9",
+            "git_blob_sha1": "c13673d98aa86a9f9de5949c7df97326c77f9cc7"
+          }
+        },
+        {
+          "frame": 40,
+          "nominal_simulation_time_s": 4.0,
+          "filename": "g3_screen_overview_frame_040.png",
+          "hashes": {
+            "bytes": 477753,
+            "sha256": "ceff2b66ad5d3cea6c948768c59e881a50fec6a8eb8b06431753e2dcb5ecd294",
+            "git_blob_sha1": "699a42a93c5837742696cdc4b0356996ba2265cc"
+          }
+        },
+        {
+          "frame": 63,
+          "nominal_simulation_time_s": 6.3,
+          "filename": "g3_screen_overview_frame_063.png",
+          "hashes": {
+            "bytes": 497774,
+            "sha256": "d600fded8f5610a735b6d8b5f0027153c57383792ed3c2e92f100290d364c825",
+            "git_blob_sha1": "63e3e052e93fdfcff25b96148f72a18a0662f920"
+          }
+        },
+        {
+          "frame": 100,
+          "nominal_simulation_time_s": 10.0,
+          "filename": "g3_screen_overview_frame_100.png",
+          "hashes": {
+            "bytes": 500373,
+            "sha256": "21d77a1266c7e4d4ccf7793ffd5f59121bd2a7561d21532cb925a4c36e7513ee",
+            "git_blob_sha1": "dfa60134a3e1fc3ee283e7e421d3a3fee43b729b"
+          }
+        },
+        {
+          "frame": 180,
+          "nominal_simulation_time_s": 18.0,
+          "filename": "g3_screen_overview_frame_180.png",
+          "hashes": {
+            "bytes": 520162,
+            "sha256": "d17f63c094f283b982e413766d7c3089d915f1e7b8567e442592ee1726cfef0b",
+            "git_blob_sha1": "38066fcfacf7656bfc3df3581a481cdf77070321"
+          }
+        },
+        {
+          "frame": 217,
+          "nominal_simulation_time_s": 21.7,
+          "filename": "g3_screen_overview_frame_217.png",
+          "hashes": {
+            "bytes": 531902,
+            "sha256": "d6d00ef49f65dc9b1abf5e7902cbd1b27fd1c25685d7c5d3a72dca921ec9a2ed",
+            "git_blob_sha1": "67b3dfe9ada1f3275e1b7308017813f6f49b5c68"
+          }
+        },
+        {
+          "frame": 231,
+          "nominal_simulation_time_s": 23.1,
+          "filename": "g3_screen_overview_frame_231.png",
+          "hashes": {
+            "bytes": 540290,
+            "sha256": "6a2206fd48e55888caa40fc7d5140e1de39d1089bd772d5339623a6c04ac5463",
+            "git_blob_sha1": "3e31746b9cadd70ab74f83e0bdf7cf0e0920ec6c"
+          }
+        },
+        {
+          "frame": 234,
+          "nominal_simulation_time_s": 23.4,
+          "filename": "g3_screen_overview_frame_234.png",
+          "hashes": {
+            "bytes": 544657,
+            "sha256": "c7b53c628af7a559fe54d7b5839e9b5809d0cd76a0ca2701955e1ac1e6e09133",
+            "git_blob_sha1": "cf9dd469238049820cac467655997595d3229570"
+          }
+        },
+        {
+          "frame": 239,
+          "nominal_simulation_time_s": 23.9,
+          "filename": "g3_screen_overview_frame_239.png",
+          "hashes": {
+            "bytes": 543715,
+            "sha256": "85ffaac02d6008d76a543115b76ac59c439bc0c70710dc2e614aa46e41ce3755",
+            "git_blob_sha1": "69abbe9b43262ed29e15c4ac89d39f5c2a808876"
+          }
+        }
+      ]
+    },
+    {
+      "filename": "g3_screen_healthy.mp4",
+      "arms_in_display_order": [
+        "healthy_none",
+        "healthy_gate",
+        "healthy_none_repeat"
+      ],
+      "hashes": {
+        "bytes": 801571,
+        "sha256": "54dd6589e0c44e6f034e93f8efe1c64cba3c8bd4a3d2cdf5bebebfc0a2b400c2",
+        "git_blob_sha1": "789820085112d5e4cf1c6aa3a43ab0b783fad37d"
+      },
+      "dimensions": [
+        1248,
+        680
+      ],
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1248,
+            "height": 680,
+            "coded_width": 1248,
+            "coded_height": 680,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "156:85",
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "10/1",
+            "avg_frame_rate": "10/1",
+            "time_base": "1/10240",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 245760,
+            "duration": "24.000000",
+            "bit_rate": "265916",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "240",
+            "extradata_size": 48,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_healthy.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "24.000000",
+          "size": "801571",
+          "bit_rate": "267190",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "title": "G3 actual simulation development screen - one seed",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "decode": {
+        "exit_code": 0,
+        "errors": ""
+      },
+      "ffmpeg_argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_gate/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/healthy_none_repeat/real_simulator_g3.mp4",
+        "-filter_complex_script",
+        "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_healthy_filter.txt",
+        "-map",
+        "[v]",
+        "-an",
+        "-r",
+        "10",
+        "-frames:v",
+        "240",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-threads",
+        "4",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-metadata",
+        "title=G3 actual simulation development screen - one seed",
+        "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_healthy.mp4"
+      ],
+      "filter_graph": "g3_screen_healthy_filter.txt",
+      "previews": [
+        {
+          "frame": 0,
+          "nominal_simulation_time_s": 0.0,
+          "filename": "g3_screen_healthy_frame_000.png",
+          "hashes": {
+            "bytes": 279224,
+            "sha256": "6dd75e8074ac920ab56c4137e46c6abe87276cf45e17dffe4c1da74239a4eac9",
+            "git_blob_sha1": "6e8f06e324face7bd14b9ed9c68fe71de0daede4"
+          }
+        },
+        {
+          "frame": 40,
+          "nominal_simulation_time_s": 4.0,
+          "filename": "g3_screen_healthy_frame_040.png",
+          "hashes": {
+            "bytes": 317188,
+            "sha256": "c6fe042cb9e297f6842047227aea391d9e98239721933fbe761440d78ccfca60",
+            "git_blob_sha1": "bcf2150aa06291365c846c8c512803749c884d62"
+          }
+        },
+        {
+          "frame": 100,
+          "nominal_simulation_time_s": 10.0,
+          "filename": "g3_screen_healthy_frame_100.png",
+          "hashes": {
+            "bytes": 323163,
+            "sha256": "adc20d86ffffb8428e6551dddde4053df786a58d306b1ee2f2dd153d53fa20eb",
+            "git_blob_sha1": "ce8978eef443e950d5ca14673347d11c01e97cf0"
+          }
+        },
+        {
+          "frame": 180,
+          "nominal_simulation_time_s": 18.0,
+          "filename": "g3_screen_healthy_frame_180.png",
+          "hashes": {
+            "bytes": 334986,
+            "sha256": "17baae6bd85d69758dc810fec614cbadd2f13c87f5e62a92f69f94c786e59fc1",
+            "git_blob_sha1": "26d014986959ad169d02114aede71c16f89dcb83"
+          }
+        },
+        {
+          "frame": 239,
+          "nominal_simulation_time_s": 23.9,
+          "filename": "g3_screen_healthy_frame_239.png",
+          "hashes": {
+            "bytes": 334205,
+            "sha256": "9c0c93cdeb12763e1b092703647c7bdd642e35c8f37faf2d46d9a8c49ca9bf06",
+            "git_blob_sha1": "fb4aed35b79d543a71c2c28ea3e71763c3709896"
+          }
+        }
+      ]
+    },
+    {
+      "filename": "g3_screen_moderate.mp4",
+      "arms_in_display_order": [
+        "moderate_none",
+        "moderate_gate",
+        "moderate_none_repeat"
+      ],
+      "hashes": {
+        "bytes": 828842,
+        "sha256": "3e940d44a51f84c92d392dd6911f5a86b72049e794cf56d1994db7635c149ff0",
+        "git_blob_sha1": "2903a7d64bca43c82a643d9bef39ffc72d8de88b"
+      },
+      "dimensions": [
+        1248,
+        680
+      ],
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1248,
+            "height": 680,
+            "coded_width": 1248,
+            "coded_height": 680,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "156:85",
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "10/1",
+            "avg_frame_rate": "10/1",
+            "time_base": "1/10240",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 245760,
+            "duration": "24.000000",
+            "bit_rate": "275006",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "240",
+            "extradata_size": 48,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_moderate.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "24.000000",
+          "size": "828842",
+          "bit_rate": "276280",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "title": "G3 actual simulation development screen - one seed",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "decode": {
+        "exit_code": 0,
+        "errors": ""
+      },
+      "ffmpeg_argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_gate/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/moderate_none_repeat/real_simulator_g3.mp4",
+        "-filter_complex_script",
+        "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_moderate_filter.txt",
+        "-map",
+        "[v]",
+        "-an",
+        "-r",
+        "10",
+        "-frames:v",
+        "240",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-threads",
+        "4",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-metadata",
+        "title=G3 actual simulation development screen - one seed",
+        "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_moderate.mp4"
+      ],
+      "filter_graph": "g3_screen_moderate_filter.txt",
+      "previews": [
+        {
+          "frame": 0,
+          "nominal_simulation_time_s": 0.0,
+          "filename": "g3_screen_moderate_frame_000.png",
+          "hashes": {
+            "bytes": 284534,
+            "sha256": "e8c0e5b3c87af7113e5b526879743e185e1c7f756752145687033937376a39fb",
+            "git_blob_sha1": "5f04d5527a72994925ccd27775525982f3087ba2"
+          }
+        },
+        {
+          "frame": 40,
+          "nominal_simulation_time_s": 4.0,
+          "filename": "g3_screen_moderate_frame_040.png",
+          "hashes": {
+            "bytes": 323556,
+            "sha256": "189ca73a7f6ba208b46f9b962b4cfe1cd148247fbff788258bcf37dc8726994b",
+            "git_blob_sha1": "ba1df635a11d8a4d77bf4fea555aeba00ca771fe"
+          }
+        },
+        {
+          "frame": 100,
+          "nominal_simulation_time_s": 10.0,
+          "filename": "g3_screen_moderate_frame_100.png",
+          "hashes": {
+            "bytes": 329993,
+            "sha256": "04720192ecb181405a09cc0d47749ec3e37c7d749ab028e0701ef9647013aa6a",
+            "git_blob_sha1": "21ce12696c01e3fcd01f440510b13e422aa15fac"
+          }
+        },
+        {
+          "frame": 180,
+          "nominal_simulation_time_s": 18.0,
+          "filename": "g3_screen_moderate_frame_180.png",
+          "hashes": {
+            "bytes": 344422,
+            "sha256": "cc6cac2b474a90cc23ecbdecd2799e8cf9e5cf7c77231e91316d6927ea9b740a",
+            "git_blob_sha1": "edb7426aab4f2c26af4288697a1c932b99b4b627"
+          }
+        },
+        {
+          "frame": 231,
+          "nominal_simulation_time_s": 23.1,
+          "filename": "g3_screen_moderate_frame_231.png",
+          "hashes": {
+            "bytes": 357320,
+            "sha256": "3534a7f59f5fb67b3ae88a3000e75833fd3ba87ea298ff52b499e1e82454b99b",
+            "git_blob_sha1": "dce22dc8f438809e610734c44bc9a7ebcb0c8779"
+          }
+        },
+        {
+          "frame": 234,
+          "nominal_simulation_time_s": 23.4,
+          "filename": "g3_screen_moderate_frame_234.png",
+          "hashes": {
+            "bytes": 365748,
+            "sha256": "aecbf9cad645af7587d0d19cd30e5fb43443077930d0f95c6813a89c60ce7606",
+            "git_blob_sha1": "39304f32ade6a86bde5e50b038031697818ab577"
+          }
+        },
+        {
+          "frame": 239,
+          "nominal_simulation_time_s": 23.9,
+          "filename": "g3_screen_moderate_frame_239.png",
+          "hashes": {
+            "bytes": 365915,
+            "sha256": "698338b1a13eccd51492cee40a301bb06d40e80b0f86b86157ebbac928ce52ce",
+            "git_blob_sha1": "ba1bd97c36f9494cf99c58f1a3c100d110083407"
+          }
+        }
+      ]
+    },
+    {
+      "filename": "g3_screen_severe.mp4",
+      "arms_in_display_order": [
+        "severe_none",
+        "severe_gate",
+        "severe_inverse"
+      ],
+      "hashes": {
+        "bytes": 663449,
+        "sha256": "446696005ab329b7b4ffe463a1dbd2eadc7fee4e9c2034a121024c683ea28abc",
+        "git_blob_sha1": "85013a198a0e9e096d382711d8460d080c22537f"
+      },
+      "dimensions": [
+        1248,
+        680
+      ],
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 1248,
+            "height": 680,
+            "coded_width": 1248,
+            "coded_height": 680,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "156:85",
+            "pix_fmt": "yuv420p",
+            "level": 31,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "10/1",
+            "avg_frame_rate": "10/1",
+            "time_base": "1/10240",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 245760,
+            "duration": "24.000000",
+            "bit_rate": "219875",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "240",
+            "extradata_size": 48,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc61.19.101 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_severe.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "24.000000",
+          "size": "663449",
+          "bit_rate": "221149",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "title": "G3 actual simulation development screen - one seed",
+            "encoder": "Lavf61.7.103"
+          }
+        }
+      },
+      "decode": {
+        "exit_code": 0,
+        "errors": ""
+      },
+      "ffmpeg_argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-filter_complex_threads",
+        "1",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_none/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_gate/real_simulator_g3.mp4",
+        "-i",
+        "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/severe_inverse/real_simulator_g3.mp4",
+        "-filter_complex_script",
+        "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_severe_filter.txt",
+        "-map",
+        "[v]",
+        "-an",
+        "-r",
+        "10",
+        "-frames:v",
+        "240",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "medium",
+        "-crf",
+        "20",
+        "-threads",
+        "4",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        "-metadata",
+        "title=G3 actual simulation development screen - one seed",
+        "/workspace/scratch/5f02f5c79b12/audit_work/g3_screen_video/g3_screen_severe.mp4"
+      ],
+      "filter_graph": "g3_screen_severe_filter.txt",
+      "previews": [
+        {
+          "frame": 0,
+          "nominal_simulation_time_s": 0.0,
+          "filename": "g3_screen_severe_frame_000.png",
+          "hashes": {
+            "bytes": 290625,
+            "sha256": "2e3464bdc10b342a356bb4100227d62622f038a653f48656e552f359a593f655",
+            "git_blob_sha1": "27f0df72f0af9addb0959e6e2dc5b35ad1027757"
+          }
+        },
+        {
+          "frame": 40,
+          "nominal_simulation_time_s": 4.0,
+          "filename": "g3_screen_severe_frame_040.png",
+          "hashes": {
+            "bytes": 323592,
+            "sha256": "20418fc8bbdc942a01eb89289ac460f85c705d7fce48e36ee6da891e2283692d",
+            "git_blob_sha1": "81c76fd235b66c1cc1b209f56b76d32670993abe"
+          }
+        },
+        {
+          "frame": 63,
+          "nominal_simulation_time_s": 6.3,
+          "filename": "g3_screen_severe_frame_063.png",
+          "hashes": {
+            "bytes": 340494,
+            "sha256": "af41fc74f02e40bbdd746ca1c20dfb425a2ea4f5c020c0ab6a2c685cdf0d4a1f",
+            "git_blob_sha1": "f563ff99283c1b343c81039abaad7b7aa49104c9"
+          }
+        },
+        {
+          "frame": 100,
+          "nominal_simulation_time_s": 10.0,
+          "filename": "g3_screen_severe_frame_100.png",
+          "hashes": {
+            "bytes": 343517,
+            "sha256": "65f69a265f4e218140ec8a462e8fc35d95b6ec6c05a60656e8310b8bc245b7b8",
+            "git_blob_sha1": "e31a4e1cab2f4323d410d4fff1dded4a3c425516"
+          }
+        },
+        {
+          "frame": 180,
+          "nominal_simulation_time_s": 18.0,
+          "filename": "g3_screen_severe_frame_180.png",
+          "hashes": {
+            "bytes": 356746,
+            "sha256": "9b574ca3ee5b2a5df42db369a446d62276aac1c9507de1ccf3a0de497bbca7f3",
+            "git_blob_sha1": "554cc9f98ea1e07302f9c18acc10c9c4cdcf4c5a"
+          }
+        },
+        {
+          "frame": 217,
+          "nominal_simulation_time_s": 21.7,
+          "filename": "g3_screen_severe_frame_217.png",
+          "hashes": {
+            "bytes": 364649,
+            "sha256": "b6137af4df2a9963c628824864df5ae47e5a36e3f48baa2525887ece3ec1a7e7",
+            "git_blob_sha1": "0ac7f6935f0cd9610bbd3cfa1cb1709e5707e55b"
+          }
+        },
+        {
+          "frame": 239,
+          "nominal_simulation_time_s": 23.9,
+          "filename": "g3_screen_severe_frame_239.png",
+          "hashes": {
+            "bytes": 365220,
+            "sha256": "9970873c7cde67606f131888f823278f4870ca22a1e0009e712ba0c9b4d89d0e",
+            "git_blob_sha1": "5f9d9d24ee1a883d576e17b1b9674f2df3e6d251"
+          }
+        }
+      ]
+    }
+  ],
+  "ffmpeg_version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "script_hashes": {
+    "bytes": 25283,
+    "sha256": "235b39c18c1e04eb354b0482216c1e5be2a219ada2bbecd3b840d5ca219386b9",
+    "git_blob_sha1": "bb79a4070c010d3c6be95fc599a62705f5072aa8"
+  },
+  "visual_review": {
+    "status": "COMPLETE",
+    "report": "g3_screen_video_visual_review.json",
+    "sha256": "e4517126e562652b1fe5811abf2ccca493628171bec60f932c608917065cd703",
+    "reviewed_frame_count": 12,
+    "findings": [
+      "The overview includes all nine arms in the declared healthy/moderate/severe grouping; repeats are labeled.",
+      "Static outcomes explicitly say Final log, matching archived outcomes rather than the currently displayed instant.",
+      "At each of four hold boundaries, the final original frame has no hold marker and the immediately next frame is marked FINAL FRAME HELD with its logged outcome.",
+      "Healthy comparisons contain no padding; all three source clips have 240 frames.",
+      "The severe correction-off marker is FALL FLAG / TERMINATED; no later settled physical-fall frame is synthesized or inferred.",
+      "The original 10 fps clock and scheduled gain phase labels are legible; held panels do not resume physics.",
+      "Source/result pins, one-seed limitation, approximate pairing, configured contact scope, and pre/post-step sampling distinction remain visible.",
+      "No observed title, outcome, or footer text overflow in the reviewed images."
+    ]
+  }
+}
