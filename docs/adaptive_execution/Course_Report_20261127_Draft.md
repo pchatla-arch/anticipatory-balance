@@ -1,18 +1,18 @@
 # Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution
 
 
-**Draft course research report — evidence cutoff November 26, 2026 (Pacific)**  
-**Prasuna Chatla**  
-Stanford University · AA228/CS238  
-*Status: S0/S1a actuator GPU evidence verified; healthy G2c navigation and one paired G3 actuator-fault navigation development trial completed and independently audited. Full multi-seed obstacle study remains unexecuted.*
+**Draft course research report — evidence audit updated November 28, 2026 (Pacific)**
+**Prasuna Chatla**
+Stanford University · AA228/CS238
+*Status: S1b analysis complete: all 32 GPU S1a episodes and 864 frozen CPU records audited. Healthy G2c and one paired G3 navigation trial remain development evidence. Nine-episode instrumented screen prepared but not run; multi-seed navigation and final submission remain open.*
 
-**Current project plan and review record:** [Consolidated handoff](PROJECT_PLAN_AND_REVIEW_HANDOFF.md). This draft includes the November 26 raw-trace correction to the earlier distance-cost interpretation; final figures, references, PDF and author review remain open.
+**Current project plan and review record:** [Consolidated handoff](PROJECT_PLAN_AND_REVIEW_HANDOFF.md). The [November 28 S1b audit](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md) adds complete trace reconstruction, phase figures, sustained-withdrawal diagnostics and the frozen CPU benchmark. The [next-run guide](G3_SCREEN_READINESS_20261128.md) records the prepared experiment. Final references, PDF and author review remain open.
 
 **Research focus:** A frozen humanoid locomotion policy follows a depth-perceived obstacle route while an online actuator-execution layer compensates for hidden servo-gain changes. The reported contribution is system integration plus a limited empirical evaluation, not a newly trained VLA or a general safety guarantee.
 
 ## Abstract
 
-A frozen humanoid walking controller can lose velocity-tracking accuracy when actuator response differs from the nominal simulator model. Online adaptation can compensate by estimating servo gain from causal command/position/effort telemetry and applying a bounded target correction. However, the same residual measurements may also be explained by effort-sensor miscalibration or passive losses, creating an identification problem. This study evaluates a frozen Unitree G1 PPO walker in MuJoCo/JAX with hidden proportional-servo gain faults, delayed/noisy telemetry, healthy controls and an unannounced return to nominal gain. The already completed S0 smoke and S1a long-horizon development experiments comprise 12 and 32 paired GPU episodes, respectively. Under a 30% gain reduction, the heuristic-gated adapter reduced mean post-onset velocity tracking loss from 0.0855 to 0.0383 (55.2%). Recorded forward distance also decreased from 3.62 m to 2.44 m, but subsequent raw-trace analysis showed that some extra uncorrected distance was unwanted motion during commanded stops; the decrease is not an established locomotion cost. After gain restoration it withdrew within 5–6 control ticks in both observed episodes; an ungated estimated inverse failed to withdraw in both. Under a healthy plant with effort telemetry scaled by 0.8, the heuristic made unnecessary corrections and increased velocity loss. Results reveal inconsistent stopping, imperfect intervention selectivity, and an observability limitation; they do not establish general safety or task-level locomotion superiority. A separate head-depth navigation study established real G1 cylinder contacts and one healthy nominal goal-reaching detour with static depth-map memory and zero recorded cylinder-contact events; a subsequently executed single-seed G3 fault-navigation pilot reached the goal both with correction disabled and with the frozen heuristic. This establishes integration feasibility but does not support general task-level superiority.
+A frozen humanoid walking controller can lose velocity-tracking accuracy when actuator response differs from the nominal simulator model. Online adaptation can compensate by estimating servo gain from causal command/position/effort telemetry and applying a bounded target correction. However, the same residual measurements may also be explained by effort-sensor miscalibration or passive losses, creating an identification problem. This study evaluates a frozen Unitree G1 PPO walker in MuJoCo/JAX with hidden proportional-servo gain faults, delayed/noisy telemetry, healthy controls and an unannounced return to nominal gain. The already completed S0 smoke and S1a long-horizon development experiments comprise 12 and 32 paired GPU episodes, respectively. Under a 30% gain reduction, the heuristic-gated adapter reduced mean post-onset velocity tracking loss from 0.0855 to 0.0383 (55.2%). Recorded forward distance also decreased from 3.62 m to 2.44 m, but subsequent raw-trace analysis showed that some extra uncorrected distance was unwanted motion during commanded stops; the decrease is not an established locomotion cost. After restoration, the heuristic first crossed below the correction threshold at 5–6 ticks, but later reactivated; this first crossing does not establish sustained withdrawal. The ungated inverse never crossed below the threshold in either episode. Under a healthy plant with effort telemetry scaled by 0.8, the heuristic made unnecessary corrections and increased velocity loss. An independently audited frozen CPU benchmark adds 864 development episode records across nine families, three telemetry presets and four methods. At gain 0.55 under declared telemetry, the heuristic records 6/8 falls while the bounded inverse and oracle each record 0/8. Results reveal a selectivity-versus-response trade-off, inconsistent stopping and an observability limitation; they do not establish general safety or task-level locomotion superiority. A separate head-depth navigation study established real G1 cylinder contacts and one healthy nominal goal-reaching detour with static depth-map memory and zero recorded cylinder-contact events; a subsequently executed single-seed G3 fault-navigation pilot reached the goal both with correction disabled and with the frozen heuristic. This establishes integration feasibility but does not support general task-level superiority.
 
 ## 1. Problem definition
 
@@ -50,7 +50,7 @@ $$
 \widetilde\tau_{t,j}\approx s_jg_{t,j}K_{p,j}(u_{t,j}-q_{t,j}).
 $$
 
-A single effort channel often identifies only the **product** $s_jg_{t,j}$; it cannot in general distinguish actuator-gain degradation from sensor-scale shift without independent information or sufficiently informative excitation. A selective controller must sometimes abstain.
+A single effort channel often identifies only the **product** $s_jg_{t,j}$; it cannot in general distinguish actuator-gain degradation from sensor-scale shift without independent information or a richer identifiable model. More excitation within this scalar regression alone does not separate the two factors. A selective controller must sometimes abstain, but the severe-fault results also show the cost of withholding needed correction.
 
 ## 3. Experiments and protocol
 
@@ -60,7 +60,7 @@ The S0 smoke validated the pinned G1 checkpoint, CUDA JAX closed-loop execution,
 
 **Methods:** no target correction; privileged true-gain oracle; estimated inverse; and the frozen heuristic gate. The scenario IDs and sensor noise draws are paired across methods within each family; the gain and restoration labels remain hidden from the practical controllers. Physics was evaluated using the pinned MuJoCo 3.16.0 and JAX 0.12.0.1 on a Secure RTX A6000, with the verified nominal PPO checkpoint tree hash.
 
-**Metrics:** post-onset capped planar-velocity squared tracking loss, forward progress projected onto body heading during the exposure window, mean absolute corrective offset while the physical plant is healthy, gain-estimation error (evaluation only), physical falls, correction-bound violations and restoration withdrawal. A corrected offset is withdrawn once every actuator is below the declared 0.01-rad threshold. The reporting denominator distinguishes scheduled restoration, restoration reached and successful withdrawal.
+**Metrics:** post-onset capped planar-velocity squared tracking loss, forward progress projected onto body heading during the exposure window, mean absolute corrective offset while the physical plant is healthy, gain-estimation error (evaluation only), physical falls, correction-bound violations and restoration withdrawal. The original withdrawal metric is the first tick at which every effective actuator offset is below 0.01 rad. It does not require a quiet interval. The retrospective S1b audit additionally checks ten consecutive quiet ticks, online confirmation time, and recurrence. The reporting denominator distinguishes scheduled restoration, restoration reached and observed withdrawal.
 
 The source/data identifiers are retained in the evidence section. All results shown here are development experiments, not an untouched held-out sample. The separate original WP2.2 scientific attempt is not replayed or merged into these results.
 
@@ -87,13 +87,31 @@ Each cell below contains **two paired scenarios**; values are means computed fro
 | | Estimated inverse | 0.031381 | 1.641541 | 0.107939 |
 | | Heuristic gate | 0.031044 | 1.660157 | 0.043697 |
 
-**Fault compensation and stopping behavior.** The heuristic reduces gain-fault loss by about 55.2% versus correction-off. Its lower recorded forward distance is not an established performance penalty: `progress_m` accumulates heading-projected displacement over observed post-onset ticks, including commanded stops. In the 75-tick stop segment, the two uncorrected gain-fault scenarios average 0.329 and 0.349 m/s forward velocity despite a zero command; the heuristic averages 0.054 and 0.274 m/s, and the oracle 0.073 and 0.122 m/s. Some extra uncorrected distance therefore reflects unwanted motion. The heuristic's second stopping case remains poor. The [four-cell NPZ audit](review_audits/2026-11-26/s1a_segment_audit.json) covers eight episodes, while the CSV inventory covers all 32. **Lower velocity loss alone is not proof of improved navigation success.**
+**Fault compensation and stopping behavior.** The heuristic reduces gain-fault loss by about 55.2% versus correction-off. Its lower recorded forward distance is not an established performance penalty: `progress_m` accumulates heading-projected displacement over observed post-onset ticks, including commanded stops. In the 75-tick stop segment, the two uncorrected gain-fault scenarios average 0.329 and 0.349 m/s forward velocity despite a zero command; the heuristic averages 0.054 and 0.274 m/s, and the oracle 0.073 and 0.122 m/s. Some extra uncorrected distance therefore reflects unwanted motion. The heuristic's second stopping case remains poor. The [complete NPZ audit](review_audits/2026-11-28/s1b_all32_audit.json) covers all 32 episodes in 16 trace cells and reconstructs the recorded metrics within 2.39 × 10⁻⁷. The loss improvement includes turning (28.6%), stopping (42.9%) and resuming (28.4%). **Lower velocity loss alone is not proof of improved navigation success.**
 
-**Restoration behavior.** Both restoration episodes reached the unannounced healthy return. The heuristic withdrew below 0.01 rad in 5 and 6 steps (median 5.5, or 110 ms); the ungated estimated inverse withdrew in 0/2 and kept applying offsets. An inactive no-correction arm is not an adaptive withdrawal baseline.
+**Restoration behavior.** Both restoration episodes reached the unannounced healthy return. The heuristic first crossed below 0.01 rad in 5 and 6 steps (median 5.5, or 110 ms). The first ten-tick quiet intervals began at 12 and 31 ticks after restoration; they could be confirmed online at 21 and 40 ticks (0.42 and 0.80 s). One scenario later exceeded the threshold again at +161 ticks. These are transient-release observations, not permanent withdrawal. The ungated estimated inverse crossed below the threshold in 0/2 and kept applying offsets. An inactive no-correction arm is not an adaptive withdrawal baseline.
 
 **Sensor confounding.** A 0.8 torque-scale perturbation at healthy actuator gain increased the heuristic's mean tracking loss from 0.026801 (none) to 0.031044 while causing 0.043697 rad mean unnecessary correction. The inverse method's unnecessary correction reached 0.107939 rad. This is a negative result indicating that effort-channel model mismatch can trigger the adaptation logic itself.
 
 **Safety and statistical scope.** The 32 measured S1a episodes recorded no falls and no reported control-bound violations. Two paired episodes per cell are insufficient to estimate rare-failure rates, generalize to unseen gait regimes or claim physical-robot safety. Bootstrap intervals obtained from two points should not be treated as meaningful population confidence intervals.
+
+### 4.1 Frozen CPU benchmark: the selectivity and recovery trade-off
+
+The separate [frozen CPU v1 dataset](https://github.com/pchatla-arch/anticipatory-balance/tree/be29666cd6d66323c5e667dff8261b33343f063b/results/bench_dev_cpu_v1_frozen) contains 864 episode records: nine scenario families × three telemetry presets × four methods × eight paired scenarios. The [independent reconstruction](review_audits/2026-11-28/cpu_v1_864_audit.json) exactly reproduces all 108 summary cells. These records reuse 72 family/scenario keys across methods and presets; they are not 864 independent scenarios. They are not pooled with the GPU screen.
+
+| Condition | No correction | Bounded inverse | Heuristic gate | Oracle |
+| --- | ---: | ---: | ---: | ---: |
+| Gain 0.70, declared: planar tracking loss | 0.073420 | 0.029546 | 0.032183 | 0.028284 |
+| Gain 0.55, declared: falls | 8/8 | 0/8 | 6/8 | 0/8 |
+| Gain 0.55, exact: falls | 8/8 | 0/8 | 3/8 | 0/8 |
+| Gain 0.55, noisy zero-latency: falls | 8/8 | 0/8 | 4/8 | 0/8 |
+| Gain 0.70, stale telemetry: loss | 0.057043 | 0.031745 | 0.057043 | 0.030041 |
+
+In the first 20 post-onset ticks of the declared severe-fault traces, the heuristic applies correction in only 0.78% of leg-actuator decisions; residual and age checks reject 54.17% and 35.00%, respectively. These descriptive traces suggest that gate withholding during transients contributes to poor recovery. A controlled ablation is needed to establish causality. The inverse's severe-fault recovery does not make it universally preferable: it applies substantially larger unnecessary offsets to healthy or sensor-confounded actuators. Neither practical method dominates all conditions.
+
+![Audited GPU command-phase and restoration behavior](review_audits/2026-11-28/figures/s1b_gpu_phases.png)
+
+![Frozen CPU severe-fault and false-intervention results](review_audits/2026-11-28/figures/s1b_cpu_limitations.png)
 
 ## 5. Implementation and evidence audit
 
@@ -154,7 +172,7 @@ The primary limitation is observability. A healthy plant with a scaled effort se
 
 ## 8. Conclusion
 
-Frozen-policy actuator correction was demonstrated in a G1 simulator with audited GPU data. Heuristic gating improved the chosen velocity-loss metric under a 30% gain reduction and withdrew after hidden restoration in both observed S1a return scenarios. Raw stop-phase traces correct the earlier interpretation of shorter distance as a locomotion penalty: uncorrected distance included unwanted motion, while the heuristic's stopping benefit was inconsistent. Effort-sensor calibration errors still triggered harmful adaptation. One healthy navigation rollout and one faulted pair demonstrate system integration; both faulted arms reached the goal. These observations support execution-layer and navigation feasibility, with unresolved selectivity, observability and replication requirements.
+Frozen-policy actuator correction was demonstrated in a G1 simulator with audited GPU data. Heuristic gating improved the chosen velocity-loss metric under a 30% gain reduction and briefly crossed below its correction threshold after restoration in both observed S1a return scenarios; recurrent offsets prevent a claim of permanent withdrawal. Raw stop-phase traces correct the earlier interpretation of shorter distance as a locomotion penalty: uncorrected distance included unwanted motion, while the heuristic's stopping benefit was inconsistent. Effort-sensor calibration errors still triggered harmful adaptation. The frozen CPU benchmark shows a further limitation: at severe gain reduction, gating loses recovery achieved by the bounded inverse, especially with delayed telemetry. One healthy navigation rollout and one faulted pair demonstrate system integration; both faulted arms reached the goal. These observations support execution-layer and navigation feasibility, with unresolved selectivity, observability and replication requirements.
 
 ## AI-use disclosure — draft for author verification
 

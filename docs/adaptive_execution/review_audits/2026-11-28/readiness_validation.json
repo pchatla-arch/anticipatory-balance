@@ -1,0 +1,34 @@
+{
+  "kind": "CPU_ENGINEERING_READINESS_NOT_GPU_PHYSICS",
+  "source_parent": "98b55e65bf806ec150c1a4078f347669e85c3642",
+  "date_pacific": "2026-11-28",
+  "tests": 111,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "reported_subtests": 9,
+  "packages": {
+    "python": "3.12.14",
+    "jax": "0.12.0.1",
+    "jaxlib": "0.12.0.1",
+    "mujoco": "3.16.0",
+    "numpy": "2.3.5"
+  },
+  "test_files": [
+    "test_g1_pod_supervisor.py",
+    "test_g1_pod_ownership.py",
+    "test_g1_github_auth.py",
+    "test_g1_detached_run.py",
+    "test_g1_static_cylinder.py",
+    "test_obstacle_depth.py",
+    "test_g2c_static_memory_replay.py",
+    "test_g3_single_causal_adapter.py",
+    "test_g3_navigation_evidence.py",
+    "test_g3_instrumented_audit.py",
+    "test_g3_screen.py",
+    "test_g3_screen_lifecycle.py",
+    "test_g3_paired_audit.py"
+  ],
+  "limits": "Mocked launch lifecycle and CPU array tests. Static physical fixture is not G1 locomotion. New9episode navigation screen not run. No new pod.",
+  "junit_reported_test_total_including_subtests": 120
+}

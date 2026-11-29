@@ -2,10 +2,12 @@
 
 ## Project plan, evidence, and independent review handoff
 
-**Author:** Prasuna Chatla · Stanford AA228/CS238  
-**Updated:** November 26, 2026, Pacific (November 27 UTC in run filenames)  
-**Project:** [PR #51][pr] · code branch `oaa/g1-obstacle-demo-prototype-20261126` · evidence branch `foresight/experiment-results`  
+**Author:** Prasuna Chatla · Stanford AA228/CS238
+**Updated:** November 26, 2026, Pacific (November 27 UTC in run filenames)
+**Project:** [PR #51][pr] · code branch `oaa/g1-obstacle-demo-prototype-20261126` · evidence branch `foresight/experiment-results`
 **Baseline examined for this handoff:** [79a82e6][source-snapshot]. Each experiment below has its own immutable code and result revision.
+
+**November 28 update:** [Completed S1b analysis, corrected stage table, authentic comparison video and next-screen readiness](G3_SCREEN_READINESS_20261128.md). All 32 GPU traces and 864 CPU records are audited; full-rate measurement/independent auditing and a nine-episode screen are prepared with 111 passing CPU tests. No new physics or pod. Earlier experiment proposals below remain dated records; the original 72-row study is still unexecuted.
 
 **Start here.** The title above is the agreed title. The intended deliverable is a coherent, reproducible project connecting perception-guided navigation, a frozen humanoid locomotion policy, and adaptive execution under actuator uncertainty. The current evidence includes completed actuator experiments, a failed navigation pilot, a successful healthy navigation rollout, and one faulted navigation comparison. The original 72-episode navigation study, a convincing multi-seed reliability result, and the final submission package are unfinished.
 
@@ -102,7 +104,7 @@ Raw NPZ traces confirm the stop problem. During ticks 200–274, commanded forwa
 
 Thus some extra uncorrected distance is unwanted continued motion. The heuristic improves stopping much more in the first scenario than in the second; its performance is inconsistent. Shorter distance alone proves neither a penalty nor better navigation. The [reproduction script](../../scripts/reanalyze_s1a_segments.py) and [audit JSON](review_audits/2026-11-26/s1a_segment_audit.json) record phase definitions, source blobs, and loss checks. The new NPZ audit covers eight episodes across four cells: healthy/none and gain-0.70/{none, oracle, heuristic}. Their saved per-tick losses reproduce CSV values within approximately 7.5×10⁻⁹; the separate CSV inventory covers all 32 rows. No new physics was run.
 
-The return experiment establishes a limited withdrawal observation: heuristic 2/2, median 5.5 ticks (110 ms), versus estimated inverse 0/2. It does not supply missing G3 withdrawal traces. Under sensor scaling, mean unnecessary heuristic offset is 0.043697 rad; the inverse reaches 0.107939 rad. Effort-only adaptation cannot assume that sensor-scale error and physical gain loss are distinguishable. A proposed abstention method needs new evidence before it can be claimed as a solution.
+The return experiment establishes a limited **first-crossing** observation: heuristic 2/2, median 5.5 ticks (110 ms), versus estimated inverse 0/2. The November 28 full-trace audit finds later reactivation; online ten-tick quiet confirmation occurs at 21/40 ticks, so the earlier statistic is not sustained withdrawal. It does not supply missing G3 withdrawal traces. Under sensor scaling, mean unnecessary heuristic offset is 0.043697 rad; the inverse reaches 0.107939 rad. Effort-only adaptation cannot assume that sensor-scale error and physical gain loss are distinguishable. A proposed abstention method needs new evidence before it can be claimed as a solution.
 
 ## 5. Navigation results and their limits
 

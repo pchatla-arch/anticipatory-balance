@@ -34,8 +34,12 @@ def frozen_heuristic_configs(record):
 
 
 class SingleCausalAdapter:
-    def __init__(self, env, frozen_record, seed, telemetry=S.DECLARED):
+    def __init__(self, env, frozen_record, seed, telemetry=S.DECLARED,
+                 method="heuristic_gate"):
+        if method not in ("heuristic_gate", "estimated_inverse"):
+            raise ValueError("unknown causal adapter method")
         self.env = env
+        self.method = method
         self.telemetry = telemetry
         self.seed = int(seed)
         self.rls_config, self.heuristic_config = frozen_heuristic_configs(frozen_record)
@@ -59,15 +63,26 @@ class SingleCausalAdapter:
             for j in range(RELEASE_PER_STEP):
                 one = jax.tree_util.tree_map(lambda x: x[j], due)
                 rls = E.rls_update(rls, one, mask[j], kp, rls_cfg)
-            return rls, queue
+            # Return observer-only packet metadata after the same causal update.
+            # It is never fed back to the controller as privileged labels.
+            return rls, queue, packet, due, mask
 
         @jax.jit
         def choose(rls, reference, now_step):
-            return E.heuristic_gate(rls, reference, now_step, env.dt, h_cfg)
+            gated, gate_reason = E.heuristic_gate(
+                rls, reference, now_step, env.dt, h_cfg)
+            if method == "estimated_inverse":
+                desired = E.estimated_inverse(rls, reference, now_step, env.dt)
+                reason = jp.full(gate_reason.shape, E.REASON_APPLY, jp.int32)
+            else:
+                desired, reason = gated, gate_reason
+            return desired, reason, gate_reason
 
         self._update = update
         self._choose = choose
         self.last_reason = None
+        self.last_gate_reason = None
+        self.last_delivery = None
 
     def requested_offset(self, nominal_policy_action, step):
         """Generate a bounded *request* using no injected physics/scene truth."""
@@ -77,8 +92,10 @@ class SingleCausalAdapter:
                              jp.clip(nominal, env._adaptive_ctrl_range[:, 0],
                                      env._adaptive_ctrl_range[:, 1]),
                              nominal)
-        offset, reason = self._choose(self.rls, reference, jp.int32(step))
+        offset, reason, gate_reason = self._choose(
+            self.rls, reference, jp.int32(step))
         self.last_reason = reason
+        self.last_gate_reason = gate_reason
         return offset
 
     def assimilate_captured(self, resulting_info, step):
@@ -94,8 +111,20 @@ class SingleCausalAdapter:
         if not expected.issubset(exact):
             raise ValueError("missing source-aligned telemetry fields")
         rng = jax.random.fold_in(jax.random.PRNGKey(self.seed), jp.uint32(step))
-        self.rls, self.queue = self._update(
+        self.rls, self.queue, packet, due, mask = self._update(
             self.rls, self.queue, exact, jp.int32(step), rng)
+        self.last_delivery = {
+            "capture_source_step": packet.source_step,
+            "capture_arrival_step": packet.arrival_step,
+            "source_steps": due.source_step,
+            "arrival_steps": due.arrival_step,
+            "release_mask": mask,
+            "release_step": int(step),
+            # Capture t occurs after action t. Even a zero-delay packet
+            # processed here first becomes available to decision t+1.
+            "decision_usable_from_tick": int(step) + 1,
+            "released_valid_joints": due.valid,
+        }
 
     def evidence(self):
         """Report estimator status without exposing injected gain labels."""

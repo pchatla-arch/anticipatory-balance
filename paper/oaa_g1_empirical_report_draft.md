@@ -1,11 +1,11 @@
 # Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution
-**Prasuna Chatla — Stanford University**  
-AA228/CS238 empirical paper working draft, 26 November 2026  
-**Status: auxiliary actuator-adaptation analysis based on S0/S1a GPU data. For the current integrated navigation and G3 evidence, see the primary Course_Report_20261127_Draft.md.**
+**Prasuna Chatla — Stanford University**
+AA228/CS238 empirical paper working draft, 26 November 2026
+**Status: auxiliary historical draft, corrected November 28. Use the [primary course report](../docs/adaptive_execution/Course_Report_20261127_Draft.md) and [complete S1b audit](../docs/adaptive_execution/review_audits/2026-11-28/S1B_ANALYSIS_20261128.md) for the 864-record CPU benchmark, corrected restoration behavior and integrated navigation evidence.**
 
 ## Abstract
 
-A frozen reinforcement-learned humanoid walking policy may suffer tracking errors when position-controlled actuators drift from their nominal servo gains. A causal adaptation module using delayed, noisy target, joint-position and effort packets can estimate changes and request bounded target offsets without retraining the walking policy. This study compares correction disabled, a privileged inverse-gain oracle, an ungated estimated inverse, and a confidence-like heuristic gate in a simulated Unitree G1. The full 32-episode development screen covers healthy operation, 30% gain reduction, unannounced gain restoration and a false effort-scale sensor fault. On the gain-reduction family, the heuristic reduces planar-velocity tracking loss from 0.08552 to 0.03833 (55.2%), but also reduces heading-projected progress from 3.62 m to 2.44 m (32.6%). It withdraws correction after return to normal in both tested episodes, whereas the ungated inverse persists in both. Under a nuisance effort-scale error, the heuristic introduces unnecessary correction and performs worse than no adaptation. These results demonstrate feasibility and important identifiability and metric-design limitations; they do not demonstrate generalizable safety, physical robot performance or obstacle avoidance.
+A frozen reinforcement-learned humanoid walking policy may suffer tracking errors when position-controlled actuators drift from their nominal servo gains. A causal adaptation module using delayed, noisy target, joint-position and effort packets can estimate changes and request bounded target offsets without retraining the walking policy. This study compares correction disabled, a privileged inverse-gain oracle, an ungated estimated inverse, and a confidence-like heuristic gate in a simulated Unitree G1. The full 32-episode development screen covers healthy operation, 30% gain reduction, unannounced gain restoration and a false effort-scale sensor fault. On the gain-reduction family, the heuristic reduces planar-velocity tracking loss from 0.08552 to 0.03833 (55.2%), while recorded heading-projected distance decreases from 3.62 m to 2.44 m. Raw traces show that some extra uncorrected travel is failure to stop, so this is not an established locomotion penalty. It first crosses below its correction threshold after restoration in both tested episodes but later reactivates; the ungated inverse never crosses below the threshold. Under a nuisance effort-scale error, the heuristic introduces unnecessary correction and performs worse than no adaptation. These results demonstrate feasibility and important identifiability and metric-design limitations; they do not demonstrate generalizable safety, physical robot performance or obstacle avoidance.
 
 ## Problem and formulation
 
@@ -36,14 +36,14 @@ The frozen nominal G1 PPO checkpoint has tree SHA-256 14bd6650f06c4e3171b6e2d240
 
 ### S1a: 30% leg-servo gain reduction
 
-| Method | Velocity tracking loss ↓ | Forward progress (m) ↑ | Falls |
+| Method | Velocity tracking loss ↓ | Recorded forward distance (m) | Falls |
 |---|---:|---:|---:|
 | Correction disabled | 0.085517 | 3.621946 | 0/2 |
 | Privileged inverse oracle | 0.028719 | 2.220856 | 0/2 |
 | Ungated estimated inverse | 0.031378 | 2.228384 | 0/2 |
 | Frozen heuristic gate | 0.038328 | 2.440928 | 0/2 |
 
-The heuristic reduces tracking loss by 55.2% relative to no correction while reducing forward progress by 32.6%. The privileged oracle also trades progress for lower loss. The measures do not establish improved task completion; progress is heading-projected displacement over the post-onset interval, not arrival at a destination. Command-exposure, gait-speed and progress-matched controls are necessary before claiming a task-level benefit.
+The heuristic reduces tracking loss by 55.2% relative to no correction. Lower recorded distance in the heuristic and oracle arms includes less unwanted motion during commanded stops and must not be interpreted as an established progress cost. The measures do not establish improved task completion; progress is heading-projected displacement over the post-onset interval, not arrival at a destination. Command-exposure, gait-speed and progress-matched controls are necessary before claiming a task-level benefit.
 
 ### S1a: return-to-healthy experiment
 
@@ -54,7 +54,7 @@ The heuristic reduces tracking loss by 55.2% relative to no correction while red
 | Ungated inverse | 0.031503 | 2.114995 | 0/2 |
 | Heuristic gate | 0.036317 | 2.258562 | 2/2, median 5.5 ticks |
 
-A 5.5-tick median at 50 Hz corresponds to 110 ms. The denominator matters: there were two observed restoration events per method, not an independently powered population sample. An ungated inverse tracked velocity slightly better but failed to return its offset to zero in either observed episode.
+A 5.5-tick median at 50 Hz corresponds to 110 ms for the first threshold crossing only. The first ten-tick quiet intervals begin at 12/31 ticks and are confirmed online at 21/40 ticks; one later threshold violation occurs at +161 ticks. Thus the table does not establish sustained or permanent withdrawal. The denominator matters: there were two observed restoration events per method, not an independently powered population sample. An ungated inverse tracked velocity slightly better but failed to return its offset to zero in either observed episode.
 
 ### S1a: sensor-scale confound
 
@@ -68,7 +68,7 @@ The next controlled evaluation should pair task progress and velocity loss for e
 
 ## Physical-obstacle demonstration boundary
 
-A stationary cylinder has been added to the real G1 MuJoCo model. An evaluation-only forced-overlap experiment verified four explicit physical contact pairs; zero cylinder contacts existed in the start pose. Head-camera rendered depth, nonprivileged detection and a conservative waypoint planner are separate prototype components. A head-camera pilot is underway; it must pass actual rendering, confidence and stale-frame constraints, collision measurement, route completion and real-frame video encoding before any physical obstacle-avoidance success is reported. The simulator root pose is an explicitly privileged localization assumption, not real-world autonomous localization. No VLA training or hardware deployment has occurred.
+A stationary cylinder has been added to the real G1 MuJoCo model. An evaluation-only forced-overlap experiment verified four explicit physical contact pairs; zero cylinder contacts existed in the start pose. Head-camera rendered depth, nonprivileged detection and a conservative waypoint planner are separate prototype components. A healthy depth-guided route and one faulted correction-off/heuristic pair have since completed, with actual simulator videos. The paired result remains one development seed and both arms succeed; the primary report gives the current evidence and limitations. The simulator root pose is an explicitly privileged localization assumption, not real-world autonomous localization. No VLA training or hardware deployment has occurred.
 
 ## Reproducibility and limitations
 

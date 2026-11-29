@@ -93,6 +93,54 @@ class CausalAdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"unexpected"):
             frozen_heuristic_configs({"rls":{}, "adaptive_gain_truth":.7})
 
+    def test_packet_trace_records_actual_release_and_next_usable_decision(self):
+        adapter = SingleCausalAdapter(StubG1(), self.config(), seed=4,
+                                      telemetry=self.telemetry())
+        adapter.assimilate_captured(exact_packet(.7), 0)
+        self.assertFalse(bool(jp.any(adapter.last_delivery["release_mask"])))
+        self.assertEqual(int(adapter.last_delivery["capture_arrival_step"]), 1)
+        self.assertTrue(bool(jp.all(adapter.rls.last_source_step == -1)))
+        adapter.assimilate_captured(exact_packet(.7), 1)
+        packet = adapter.last_delivery
+        self.assertTrue(bool(packet["release_mask"][0]))
+        self.assertEqual(int(packet["source_steps"][0]), 0)
+        self.assertEqual(int(packet["arrival_steps"][0]), 1)
+        self.assertEqual(packet["release_step"], 1)
+        self.assertEqual(packet["decision_usable_from_tick"], 2)
+        self.assertTrue(bool(jp.all(adapter.rls.last_source_step == 0)))
+
+    def test_inverse_uses_same_estimator_packets_but_does_not_apply_gate(self):
+        config = self.config()
+        config["heuristic"]["min_samples"] = 99
+        gate = SingleCausalAdapter(StubG1(), config, seed=5,
+                                   telemetry=self.telemetry())
+        inverse = SingleCausalAdapter(StubG1(), config, seed=5,
+                                      telemetry=self.telemetry(), method="estimated_inverse")
+        for t in range(7):
+            gate.assimilate_captured(exact_packet(.55), t)
+            inverse.assimilate_captured(exact_packet(.55), t)
+        np.testing.assert_array_equal(gate.rls.g_hat, inverse.rls.g_hat)
+        np.testing.assert_array_equal(gate.last_delivery["source_steps"],
+                                      inverse.last_delivery["source_steps"])
+        action = jp.ones((3,), jp.float32)
+        self.assertEqual(float(jp.max(jp.abs(gate.requested_offset(action, 7)))), 0.0)
+        self.assertGreater(float(jp.max(jp.abs(inverse.requested_offset(action, 7)))), .2)
+        # The evaluator/environment applies unchanged common limits afterwards.
+        self.assertTrue(bool(jp.all(inverse.last_reason == 0)))
+        self.assertTrue(bool(jp.all(inverse.last_gate_reason != 0)))
+
+    def test_plant_truth_fields_do_not_change_observer_or_decisions(self):
+        a = SingleCausalAdapter(StubG1(), self.config(), seed=6, telemetry=self.telemetry())
+        b = SingleCausalAdapter(StubG1(), self.config(), seed=6, telemetry=self.telemetry())
+        for t in range(7):
+            a.assimilate_captured(exact_packet(.7), t)
+            b.assimilate_captured(dict(exact_packet(.7), adaptive_gain=0.1,
+                                       adaptive_onset_step=-200,
+                                       true_obstacle_xy=(3.0, 4.0)), t)
+        np.testing.assert_array_equal(a.rls.g_hat, b.rls.g_hat)
+        np.testing.assert_array_equal(a.requested_offset(jp.ones(3), 7),
+                                      b.requested_offset(jp.ones(3), 7))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,25 @@
-# Foresight: latency-aware anticipatory bracing for a humanoid
+# Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution
+
+**Prasuna Chatla · Stanford AA228/CS238 · Simulation study**
+
+A frozen Unitree G1 PPO walker follows a route from rendered head-camera depth while a causal execution adapter estimates actuator gain and requests bounded target corrections.
+
+**Current update — November 28, 2026:** S1b analysis is complete across 32 GPU development episodes and 864 frozen CPU records. The existing navigation evidence is one healthy detour and one faulted correction-off/heuristic pair. A new nine-episode instrumented screen is prepared and CPU-tested, but not yet run. The original 72-episode study and final submission remain open.
+
+- [Analysis, current stages and next pod run](docs/adaptive_execution/G3_SCREEN_READINESS_20261128.md)
+- [Complete S1b report and figures](docs/adaptive_execution/review_audits/2026-11-28/S1B_ANALYSIS_20261128.md)
+- [Authentic paired simulator video](docs/adaptive_execution/review_audits/2026-11-28/video/g3_development_comparison.mp4)
+- [Updated course manuscript](docs/adaptive_execution/Course_Report_20261127_Draft.md)
+- [Project plan and independent-review handoff](docs/adaptive_execution/PROJECT_PLAN_AND_REVIEW_HANDOFF.md)
+
+The controller improves moderate-fault command tracking but remains vulnerable to effort-scale confounding, severe faults and stale telemetry. “Reliable” states the research objective; current results do not establish broad navigation reliability or hardware safety.
+
+---
+
+## Earlier project: Foresight — latency-aware anticipatory bracing
+
+The following section preserves the earlier bracing project and its dated experiment record.
+
 
 **When should a walking humanoid interrupt locomotion to brace for an impact it can see only
 late, noisily, and without knowing how heavy the object is?**
