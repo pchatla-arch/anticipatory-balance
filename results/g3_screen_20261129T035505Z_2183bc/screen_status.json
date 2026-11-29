@@ -1,12 +1,19 @@
 {
-  "attempted_episodes": [],
-  "completed_episodes": [],
+  "attempted_episodes": [
+    "healthy_none"
+  ],
+  "completed_episodes": [
+    "healthy_none"
+  ],
+  "current_arm": "healthy_none",
   "expected_episodes": 9,
-  "last_publication_sha": null,
+  "github_write_probe_sha": "e41bc48bb80cf6e7b7a8a8ac524a1e780d815417",
+  "heartbeat_utc": "2026-11-29T03:56:28.036511+00:00",
+  "last_publication_sha": "6fce4bf6d9e736fae93148edbf6942db98d4b7d4",
   "original_72_episode_study": "NOT_EXECUTED",
   "run_id": "20261129T035505Z_2183bc",
   "source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
   "split": "dev",
-  "stage": "preflight",
+  "stage": "episode",
   "started_utc": "2026-11-29T03:55:05.345471+00:00"
 }
