@@ -2,11 +2,11 @@
   "schema_version": 1,
   "status": "layout_render_only; scientific claims come from input",
   "input": "/workspace/scratch/82cb3f414dd9/anticipatory-balance/docs/adaptive_execution/Course_Report_20261127_Draft.md",
-  "input_sha256": "453ccc4d14cefd3891c263f982b18ec39b916ebaac71f7a57b682714cd7a5645",
+  "input_sha256": "ef101d7abe4ba8cc259eed4f9f043b3dc3d1ea40c93b6c12a4e82a25da8d6466",
   "output": "/workspace/scratch/82cb3f414dd9/anticipatory-balance/docs/adaptive_execution/Course_Report_20261128_Review.pdf",
-  "output_sha256": "e01fc471163e6d4dc064f68cbab4d161661c58b6a91200ddad1093ff191c6b8a",
+  "output_sha256": "5e64832a178c216926653b3d95b94f96f8888a5dbc641bc5bfc5590496641fe6",
   "resource_root": "/workspace/scratch/82cb3f414dd9/anticipatory-balance/docs/adaptive_execution",
-  "link_base_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/",
+  "link_base_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/",
   "pandoc_api_version": [
     1,
     23,
@@ -412,6 +412,28 @@
           "Primary MSE (m\u00b2/s\u00b2)"
         ]
       ]
+    },
+    {
+      "rows": 8,
+      "header_rows": 1,
+      "columns": 5,
+      "widths_pt": [
+        123.83999999999999,
+        103.2,
+        82.56,
+        98.04,
+        108.36
+      ],
+      "body_font_size_pt": 8.6,
+      "headers": [
+        [
+          "Seed-44 condition / correction",
+          "Outcome",
+          "Control ticks",
+          "Window ticks / 700",
+          "Primary MSE (m\u00b2/s\u00b2)"
+        ]
+      ]
     }
   ],
   "figures": [
@@ -485,27 +507,27 @@
   "links": [
     {
       "source": "EXPERIMENT_TRACKER.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/EXPERIMENT_TRACKER.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/EXPERIMENT_TRACKER.md"
     },
     {
       "source": "review_audits/2026-11-28/S1B_ANALYSIS_20261128.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/S1B_ANALYSIS_20261128.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/S1B_ANALYSIS_20261128.md"
     },
     {
       "source": "review_audits/2026-11-28/BENCH_TEST_GATE_DIAGNOSTIC_AUDIT.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/BENCH_TEST_GATE_DIAGNOSTIC_AUDIT.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/BENCH_TEST_GATE_DIAGNOSTIC_AUDIT.md"
     },
     {
       "source": "review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md"
     },
     {
       "source": "review_audits/2026-11-29/g3_b2/audit.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-29/g3_b2/audit.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-29/g3_b2/audit.md"
     },
     {
       "source": "review_audits/2026-11-28/s1b_all32_audit.json",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/s1b_all32_audit.json"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/s1b_all32_audit.json"
     },
     {
       "source": "https://github.com/pchatla-arch/anticipatory-balance/tree/be29666cd6d66323c5e667dff8261b33343f063b/results/bench_dev_cpu_v1_frozen",
@@ -513,7 +535,7 @@
     },
     {
       "source": "review_audits/2026-11-28/cpu_v1_864_audit.json",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/cpu_v1_864_audit.json"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/cpu_v1_864_audit.json"
     },
     {
       "source": "https://github.com/pchatla-arch/anticipatory-balance/issues/53#issuecomment-7250183693",
@@ -529,7 +551,7 @@
     },
     {
       "source": "review_audits/2026-11-28/bench_test_gate_diagnostic_audit.json",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/bench_test_gate_diagnostic_audit.json"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/bench_test_gate_diagnostic_audit.json"
     },
     {
       "source": "https://github.com/pchatla-arch/anticipatory-balance/tree/70d919c489b16dfd5a32c969f5aaccaf1683b550/results/diag_gate_rules_dev_cpu_v1",
@@ -537,7 +559,7 @@
     },
     {
       "source": "review_audits/2026-11-28/BENCH_TEST_GATE_DIAGNOSTIC_AUDIT.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/BENCH_TEST_GATE_DIAGNOSTIC_AUDIT.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/BENCH_TEST_GATE_DIAGNOSTIC_AUDIT.md"
     },
     {
       "source": "https://github.com/pchatla-arch/anticipatory-balance/tree/foresight/experiment-results/results/g1_course_dev_20261127T024308Z_104a34",
@@ -549,31 +571,31 @@
     },
     {
       "source": "review_audits/2026-11-28/S1B_ANALYSIS_20261128.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/S1B_ANALYSIS_20261128.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/S1B_ANALYSIS_20261128.md"
     },
     {
       "source": "EXPERIMENT_TRACKER.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/EXPERIMENT_TRACKER.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/EXPERIMENT_TRACKER.md"
     },
     {
       "source": "PROJECT_PLAN_AND_REVIEW_HANDOFF.md#3-experiment-inventory",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/PROJECT_PLAN_AND_REVIEW_HANDOFF.md#3-experiment-inventory"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/PROJECT_PLAN_AND_REVIEW_HANDOFF.md#3-experiment-inventory"
     },
     {
       "source": "G3_INSTRUMENTED_SCREEN_20261128.json",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/G3_INSTRUMENTED_SCREEN_20261128.json"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/G3_INSTRUMENTED_SCREEN_20261128.json"
     },
     {
       "source": "review_audits/2026-11-28/g3_screen/b2_eligibility_readback.csv",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/b2_eligibility_readback.csv"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/b2_eligibility_readback.csv"
     },
     {
       "source": "review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md"
     },
     {
       "source": "review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md"
     },
     {
       "source": "https://github.com/pchatla-arch/anticipatory-balance/tree/756b9c97887a0c97301f8fc227c9c4c25e2c5254/results/g3_screen_20261129T035505Z_2183bc",
@@ -585,23 +607,23 @@
     },
     {
       "source": "gpu_ledger.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/gpu_ledger.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/gpu_ledger.md"
     },
     {
       "source": "review_audits/2026-11-28/g3_screen/video/README.md",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/video/README.md"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/video/README.md"
     },
     {
       "source": "review_audits/2026-11-29/g3_b2/attempt2_full_readback.json",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-29/g3_b2/attempt2_full_readback.json"
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-29/g3_b2/attempt2_full_readback.json"
     },
     {
-      "source": "https://github.com/pchatla-arch/anticipatory-balance/tree/ff30e2183f840da2f9a246ef11966b858f4b118e/results/g3_b2_20261129T195331Z_2da9b7",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/tree/ff30e2183f840da2f9a246ef11966b858f4b118e/results/g3_b2_20261129T195331Z_2da9b7"
+      "source": "https://github.com/pchatla-arch/anticipatory-balance/tree/0bf477581c83ad6fd596921774a067a516f8ef0c/results/g3_b2_20261129T195331Z_2da9b7",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/tree/0bf477581c83ad6fd596921774a067a516f8ef0c/results/g3_b2_20261129T195331Z_2da9b7"
     },
     {
-      "source": "review_audits/2026-11-29/g3_b2/attempt3_partial_ff30e21.json",
-      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/review_audits/2026-11-29/g3_b2/attempt3_partial_ff30e21.json"
+      "source": "review_audits/2026-11-29/g3_b2/attempt3_seed44_0bf4775.json",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/review_audits/2026-11-29/g3_b2/attempt3_seed44_0bf4775.json"
     },
     {
       "source": "https://doi.org/10.1109/IROS.2012.6386109",
@@ -751,7 +773,7 @@
     },
     {
       "title": "7. Limitations and next research direction",
-      "page": 17,
+      "page": 18,
       "level": 0
     },
     {
@@ -761,12 +783,12 @@
     },
     {
       "title": "AI-use disclosure - draft for author verification",
-      "page": 18,
+      "page": 19,
       "level": 0
     },
     {
       "title": "References",
-      "page": 18,
+      "page": 19,
       "level": 0
     }
   ],

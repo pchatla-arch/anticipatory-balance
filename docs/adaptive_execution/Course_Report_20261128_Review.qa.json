@@ -1,15 +1,15 @@
 {
   "schema_version": 2,
   "status": "PASS",
-  "observed_utc": "2026-11-29T20:13:41.171811+00:00",
-  "source_commit": "41d171f3da87094edf176e85f73e3b486b0447cc",
-  "source_manuscript_sha256": "453ccc4d14cefd3891c263f982b18ec39b916ebaac71f7a57b682714cd7a5645",
-  "pdf_sha256": "e01fc471163e6d4dc064f68cbab4d161661c58b6a91200ddad1093ff191c6b8a",
-  "render_manifest_sha256": "87b516fed2433da282659c47cef98b31c27993879b346ed117714a7a493e1fe7",
+  "observed_utc": "2026-11-29T20:25:12.375780+00:00",
+  "source_commit": "81578f17fe178ffc13c7413825a3be2d8f697584",
+  "source_manuscript_sha256": "ef101d7abe4ba8cc259eed4f9f043b3dc3d1ea40c93b6c12a4e82a25da8d6466",
+  "pdf_sha256": "5e64832a178c216926653b3d95b94f96f8888a5dbc641bc5bfc5590496641fe6",
+  "render_manifest_sha256": "7bd32438ba05be0aa73bf6d625fe169b10322e6d9a0c1240522f93cce4ff9e56",
   "page_count": 19,
   "math_expressions": 19,
   "display_math_expressions": 5,
-  "tables": 6,
+  "tables": 7,
   "figures": 6,
   "references": 8,
   "geometry_errors": [],
@@ -26,16 +26,26 @@
       "goal": 6,
       "fall": 1
     },
-    "amended_records": 2,
-    "amended_ticks": 2141,
-    "amended_eligible": 2,
-    "all_eight_published_primary_values_match_pdf_at_eight_decimal_places": true,
+    "amended_records": 7,
+    "amended_ticks": 6396,
+    "amended_eligible": 5,
     "primary_values_are_not_pooled_across_cohorts": true,
     "closed_allocation_posted_gpu_usd": 3.420181778492406,
     "closed_allocation_seconds": 17545.903,
-    "billing_readiness_blob_unchanged": "ce9606aa3ff267c405b31073389d7b0efa32f8e9"
+    "billing_readiness_blob_unchanged": "ce9606aa3ff267c405b31073389d7b0efa32f8e9",
+    "amended_results_revision": "0bf477581c83ad6fd596921774a067a516f8ef0c",
+    "amended_outcomes": {
+      "goal": 5,
+      "fall": 2
+    },
+    "amended_severe_incomplete_windows": {
+      "none": 87,
+      "gate": 107
+    },
+    "all_eleven_primary_values_match_pdf_at_eight_decimal_places": true,
+    "no_primary_for_two_amended_severe_falls": true
   },
-  "immutable_link_base": "https://github.com/pchatla-arch/anticipatory-balance/blob/41d171f3da87094edf176e85f73e3b486b0447cc/docs/adaptive_execution/",
+  "immutable_link_base": "https://github.com/pchatla-arch/anticipatory-balance/blob/81578f17fe178ffc13c7413825a3be2d8f697584/docs/adaptive_execution/",
   "expected_unique_uri_targets": 37,
   "pdf_unique_uri_targets": 37,
   "link_targets_verified": true,
@@ -290,179 +300,281 @@
   "final_page_pixel_checks": [
     {
       "page": 1,
+      "rgb_sha256": "eae7cdde3e9aa19665195a416b2c3827d7284f4138bf32d81ec9d051ed388ef8",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "ea86f29309f12d99b6eac4f7f9529f123807aac48338b6395642cfb0514ca74b",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "direct visual review of changed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 2,
+      "rgb_sha256": "815cf9c1caffff1a634f002a8cabf5f2ac835a973f97c167c5b1931a5db2488b",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "815cf9c1caffff1a634f002a8cabf5f2ac835a973f97c167c5b1931a5db2488b",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 3,
+      "rgb_sha256": "d52ecc028b6b2b80a79d5aaadc0d1e20e466d618faf26c7693832fb0d16c92f3",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "d52ecc028b6b2b80a79d5aaadc0d1e20e466d618faf26c7693832fb0d16c92f3",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 4,
+      "rgb_sha256": "46260cb1313337c8f9501dfb46c06d0448b760d684845641f649185715bbc672",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "46260cb1313337c8f9501dfb46c06d0448b760d684845641f649185715bbc672",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 5,
+      "rgb_sha256": "426730e114b275875c390dc8f3111b73e43bc83439cb84b7a201cbf704a27f3c",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "426730e114b275875c390dc8f3111b73e43bc83439cb84b7a201cbf704a27f3c",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 6,
+      "rgb_sha256": "2b27cf06ef8850d98426e6ed77b6811dc55dd4008068556ad0e636d258a5317c",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "2b27cf06ef8850d98426e6ed77b6811dc55dd4008068556ad0e636d258a5317c",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 7,
+      "rgb_sha256": "e68b73dd693176e6bb4e97839595c427374bbba73078495819d4eb21ede7bb88",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "e68b73dd693176e6bb4e97839595c427374bbba73078495819d4eb21ede7bb88",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 8,
+      "rgb_sha256": "871adec3e245d9bbcb4c96b549a042b75d4b9174c8cc24364f64188dfabc0129",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "871adec3e245d9bbcb4c96b549a042b75d4b9174c8cc24364f64188dfabc0129",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 9,
+      "rgb_sha256": "e9fefd969c93d21ae880dbfd6ae41968ab8fd239c95f7a5cf1f43f66c1f75e53",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "e9fefd969c93d21ae880dbfd6ae41968ab8fd239c95f7a5cf1f43f66c1f75e53",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 10,
+      "rgb_sha256": "59fd670d006e1e3181b59637b2e6d9c21057064073ad2a2a43b0cfa926eadaa4",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "59fd670d006e1e3181b59637b2e6d9c21057064073ad2a2a43b0cfa926eadaa4",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 11,
+      "rgb_sha256": "6f7030c5618cb10634f650743545863b28be64fc0b04df8c52dbbb083ed25a1b",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "6f7030c5618cb10634f650743545863b28be64fc0b04df8c52dbbb083ed25a1b",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 12,
+      "rgb_sha256": "b0246cb7bebc9eadaea55de639bd522861e721def4fff170ab453c2896022c2d",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "b0246cb7bebc9eadaea55de639bd522861e721def4fff170ab453c2896022c2d",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 13,
+      "rgb_sha256": "f0c6ae1ff4497bf01c5b48e8bd54447ff05a51e7041c59d02ed435dae1a1883f",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "f0c6ae1ff4497bf01c5b48e8bd54447ff05a51e7041c59d02ed435dae1a1883f",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 14,
+      "rgb_sha256": "9e09fa4f2091e8173636b6ca846b17f296a200ded01821bfc0d91d92c72c0a1c",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "9e09fa4f2091e8173636b6ca846b17f296a200ded01821bfc0d91d92c72c0a1c",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 15,
+      "rgb_sha256": "7b6c7a23ff1b20c01b05d618321af58db4f031aac63b3e9fbbec7b9e2e81a776",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "7b6c7a23ff1b20c01b05d618321af58db4f031aac63b3e9fbbec7b9e2e81a776",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 16,
+      "rgb_sha256": "3c70acb63beb4338a1e6b9468ef970ffb9377acc48ad5ac931c702303d4d32e4",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "3c70acb63beb4338a1e6b9468ef970ffb9377acc48ad5ac931c702303d4d32e4",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "pixel-identical to previously directly reviewed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 17,
+      "rgb_sha256": "4e2599fdd9ba8b6be9c0d51ac28ac2f2aaf50f432bef04c4ce04aee4cf6132d8",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "8b317fbc4c44dfbc15fb2a1a180286051c8c20c11555d0c0847865e21b4521a6",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "direct visual review of changed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 18,
+      "rgb_sha256": "9810fc7d6e9f791f42ec5d97bdc1e69ec265735eff2ea7da97fab8eb87a268ae",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "33c5108ba3bc64240fa8367018201b8f2fd0dfef63b553206cd4c56c91da1182",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "direct visual review of changed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     },
     {
       "page": 19,
+      "rgb_sha256": "53d2ad27fb9ebe8b55ecdf6bdf3cdbfaa3c954247111b0fd72db1c9d463e25bd",
       "size": [
         935,
         1210
       ],
-      "rgb_sha256": "535f0a00e2b76b70df22b441a9c24f89f33a1fcbf8fbd93c05733b9cc9d87f9f",
-      "identical_to_visually_reviewed_page": true
+      "visual_validation": "direct visual review of changed page",
+      "final_immutable_link_rebuild_pixel_identical": true
     }
   ],
   "limitations": [
-    "Current amended-cohort paper snapshot contains only two healthy seed-44 records; later results require a separate readback.",
-    "Original B2 has only one eligible seed per populated tracking cell; no population interval is claimed.",
-    "Course review document; final course submission format is not claimed."
-  ]
+    "Amended-cohort fixed review cutoff is 0bf477581c83ad6fd596921774a067a516f8ef0c at November29 12:16:06PT: one complete seed,7/35records.",
+    "Five amended eligible primaries and six original-cohort eligible primaries are reported separately; no pooled estimate or severe amended primary difference.",
+    "Course research review document; final course submission format is not claimed."
+  ],
+  "changed_page_visual_review": {
+    "schema_version": 1,
+    "reviewer": "b2_protocol_review",
+    "reviewed_utc": "2026-11-29T20:23:48.155821+00:00",
+    "result_cutoff": "0bf4775",
+    "method": "Each changed page was explicitly opened with view_image; PNG and decoded RGB hashes checked unchanged across review.",
+    "reviewed_pages": [
+      1,
+      17,
+      18,
+      19
+    ],
+    "total_pdf_pages": 19,
+    "all_reviewed_pages_pass": true,
+    "blocking_defects": [],
+    "unchanged_pages": "Pages2–16 reuse prior visual QA after root verifies rendered RGB identity.",
+    "pages": [
+      {
+        "page": 1,
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_review_seed44/pages/page-01.png",
+        "png_sha256": "5f0c4dad33ecb8bc8083b98c37c38022a5b726dbe191c939385463bc5dd3d83a",
+        "rgb_sha256": "eae7cdde3e9aa19665195a416b2c3827d7284f4138bf32d81ec9d051ed388ef8",
+        "rgb_hash_definition": "SHA-256 of Pillow Image.open(path).convert(\"RGB\").tobytes()",
+        "width": 935,
+        "height": 1210,
+        "status": "pass",
+        "findings": [
+          "Title, status and complete abstract fit inside margins with no clipping or overlap.",
+          "The original 32-record cohort and new first complete seed are distinguished.",
+          "Abstract explicitly retains severe-gate fall and inverse goal on the amended cohort first seed, with four seeds still pending.",
+          "Timeout-independent primary eligibility and reliability-as-objective qualifications remain visible."
+        ]
+      },
+      {
+        "page": 17,
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_review_seed44/pages/page-17.png",
+        "png_sha256": "7474f999c45d27a83347bd8362ce737144933c29fab6be8e1aa1c28aab5a45da",
+        "rgb_sha256": "4e2599fdd9ba8b6be9c0d51ac28ac2f2aaf50f432bef04c4ce04aee4cf6132d8",
+        "rgb_hash_definition": "SHA-256 of Pillow Image.open(path).convert(\"RGB\").tobytes()",
+        "width": 935,
+        "height": 1210,
+        "status": "pass",
+        "findings": [
+          "New seven-row seed-44 table is complete and legible; all five columns and units fit.",
+          "The severe off and heuristic rows both show Fall with incomplete 87/700 and 107/700 windows and no primary.",
+          "Inverse row shows Goal, 1322 control ticks and complete eligible window; five goals, two falls, 6396 total ticks and five eligible windows are explicit.",
+          "Scope remains one amended-cohort seed, separate from original seed 13; remaining 28 records are missing at fixed cutoff.",
+          "No clipped text, overlap, isolated heading or single-line orphan observed."
+        ]
+      },
+      {
+        "page": 18,
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_review_seed44/pages/page-18.png",
+        "png_sha256": "f9492417c5279b8c93141d7a40b8135c7b142fd4e17d7bc9869a12afb728dec6",
+        "rgb_sha256": "9810fc7d6e9f791f42ec5d97bdc1e69ec265735eff2ea7da97fab8eb87a268ae",
+        "rgb_hash_definition": "SHA-256 of Pillow Image.open(path).convert(\"RGB\").tobytes()",
+        "width": 935,
+        "height": 1210,
+        "status": "pass",
+        "findings": [
+          "Limitations and conclusion repeat the new severe-gate failure without making a multi-seed or arbitrary-heading reliability claim.",
+          "Original and amended cohorts remain distinct, and all four remaining amended seeds are explicitly pending.",
+          "Both sections fit without clipping, overlaps or isolated headings."
+        ]
+      },
+      {
+        "page": 19,
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_review_seed44/pages/page-19.png",
+        "png_sha256": "d469643089804b071a0203884c717a8c624bda11444faecb58ad8f59f2d5e866",
+        "rgb_sha256": "53d2ad27fb9ebe8b55ecdf6bdf3cdbfaa3c954247111b0fd72db1c9d463e25bd",
+        "rgb_hash_definition": "SHA-256 of Pillow Image.open(path).convert(\"RGB\").tobytes()",
+        "width": 935,
+        "height": 1210,
+        "status": "pass",
+        "findings": [
+          "Tool-by-tool AI-use paragraph remains fully legible.",
+          "All eight references fit on the page with readable links and commit labels.",
+          "No clipped entries, overlaps, single-line orphans or isolated headings observed."
+        ]
+      }
+    ],
+    "final_immutable_link_rebuild": "Root will verify rendered pixel identity after final link-base rebuild."
+  }
 }
