@@ -1,17 +1,17 @@
 {
-  "schema_version": 1,
-  "completed_utc": "2026-11-29T04:54:32.429524+00:00",
+  "schema_version": 2,
+  "completed_utc": "2026-11-29T05:59:39.728031+00:00",
   "status": "review_pdf_render_and_all_page_qa_passed",
-  "source_commit": "c69f37258cd56029390f405816f873034b84b967",
+  "source_commit": "38caf1db6df523ced48953ae9069b7376c42fd96",
   "manuscript_path_in_repository": "docs/adaptive_execution/Course_Report_20261127_Draft.md",
-  "manuscript_sha256": "eae03b4acaf769839d7a32cb0c526f38e1cb47462eebfcc7230c4ff903214e14",
+  "manuscript_sha256": "c2841f7f8eb71416726e3c866282e6e1f0bb67a599374cef0dcad705c710db6d",
   "manuscript_bytes_match_immutable_commit": true,
   "pdf_filename": "Course_Report_20261128_Review.pdf",
-  "pdf_sha256": "f17fc14f0c1a9b7ed31b77f82f6dac52ea1e1d72344cf94cca25a91bd19f8f52",
-  "render_manifest_sha256": "abd9ba4a58b6a30ea516c8cf527da59affaf22a18230c42be11fd92e33098726",
+  "pdf_sha256": "b25e6d3ef1d7c122a2b6a34b6d6582a512203bd8435a57b02327d860dce3f6cc",
+  "render_manifest_sha256": "a6d63b2e7f1fe46755807c2ef18e1bbea0216796d91ac4038fa5cf450516a7d4",
   "renderer_sha256": "3fe1cbf4effa48f6077da83b46499a5852f3631c9f9b265e12f434ded8eb6062",
   "manuscript_modified_by_render_or_qa": false,
-  "page_count": 14,
+  "page_count": 16,
   "content_qa": {
     "pass": true,
     "all_nine_table_cells": [
@@ -22,10 +22,10 @@
           "Timeout",
           "24.00",
           "0.407",
-          "0.1045\u2020",
-          "No"
+          "0.1045",
+          "Yes"
         ],
-        "matches_independent_csv": true
+        "matches_independent_readback": true
       },
       {
         "episode_id": "healthy_gate",
@@ -34,10 +34,10 @@
           "Timeout",
           "24.00",
           "0.506",
-          "0.1043\u2020",
-          "No"
+          "0.1043",
+          "Yes"
         ],
-        "matches_independent_csv": true
+        "matches_independent_readback": true
       },
       {
         "episode_id": "moderate_none",
@@ -49,7 +49,7 @@
           "0.1496",
           "Yes"
         ],
-        "matches_independent_csv": true
+        "matches_independent_readback": true
       },
       {
         "episode_id": "moderate_gate",
@@ -58,10 +58,10 @@
           "Timeout",
           "24.00",
           "0.371",
-          "0.1297\u2020",
-          "No"
+          "0.1297",
+          "Yes"
         ],
-        "matches_independent_csv": true
+        "matches_independent_readback": true
       },
       {
         "episode_id": "severe_none",
@@ -73,7 +73,7 @@
           "1.1091\u2021",
           "No"
         ],
-        "matches_independent_csv": true
+        "matches_independent_readback": true
       },
       {
         "episode_id": "severe_gate",
@@ -85,7 +85,7 @@
           "0.2186",
           "Yes"
         ],
-        "matches_independent_csv": true
+        "matches_independent_readback": true
       },
       {
         "episode_id": "severe_inverse",
@@ -94,10 +94,10 @@
           "Timeout",
           "24.00",
           "0.647",
-          "0.1446\u2020",
-          "No"
+          "0.1446",
+          "Yes"
         ],
-        "matches_independent_csv": true
+        "matches_independent_readback": true
       },
       {
         "episode_id": "healthy_none_repeat",
@@ -106,10 +106,10 @@
           "Timeout",
           "24.00",
           "0.376",
-          "0.1040\u2020",
-          "No"
+          "0.1040",
+          "Yes"
         ],
-        "matches_independent_csv": true
+        "matches_independent_readback": true
       },
       {
         "episode_id": "moderate_none_repeat",
@@ -121,39 +121,32 @@
           "0.1479",
           "Yes"
         ],
-        "matches_independent_csv": true
+        "matches_independent_readback": true
       }
     ],
-    "table_cell_count_checked_against_independent_csv": 54,
-    "evidence_csv_sha256": "a57a4b412731448d3612c8168002b030ecfd47e1c2f6eb9d22d5c9a681b409eb",
-    "corrected_audit_sha256": "7b3ee48a7cfae48672279f7a045c08c4748682239e81b2d881e1bb8f0667d7bf",
-    "outcome_counts": {
-      "environment_fall_flag": 1,
-      "episodes_with_contact": 0,
-      "goal_reached": 3,
-      "nonfinite_episodes": 0,
-      "primary_eligible": 3,
-      "timeout": 5
-    },
-    "independent_seed_count": 1,
-    "pending_markers": [],
+    "table_cell_count_checked_against_independent_readback": 54,
+    "screen_readback_sha256": "b125a8d8cbbe0e2bcf2f39e7354e62cd3082eadcfa0931dfcb1938224d9094a2",
+    "primary_eligible": 8,
+    "timeout_eligible": 5,
+    "fall_window_incomplete": 1,
+    "held_out_and_diagnostic_audit_sha256": "2168df5795aefbbc182b8c7be89e23fdae7d80e317275757cce740eacc92b46b",
+    "held_out_summary_cells": 48,
+    "diagnostic_summary_cells": 16,
     "math_expression_count": 19,
     "display_math_count": 5,
-    "all_math_source_expressions_match_pandoc_ast": true,
     "equation_assets_sha256_verified": true,
     "figure_count": 5,
     "figure_assets_sha256_verified": true,
     "minimum_figure_effective_dpi": 300.41860465116275,
-    "table_count": 3,
-    "bibliography_entries": 5,
-    "required_scope_and_author_verification_statements_present": true,
-    "missing_or_replacement_glyphs": [],
+    "table_count": 5,
+    "bibliography_entries": 7,
     "relative_links_use_immutable_source_commit": true,
-    "relative_link_count": 11,
-    "source_link_count": 22,
-    "pdf_uri_annotation_count": 23,
+    "all_relative_linked_files_exist": true,
     "pdf_uri_targets_match_render_manifest": true,
-    "all_relative_linked_files_exist": true
+    "uri_annotation_count": 45,
+    "abstract_leads_with_n8_and_held_out_split": true,
+    "ai_tools_named_individually": true,
+    "B6_attributed_compute_total_present": true
   },
   "geometry_qa": {
     "pass": true,
@@ -173,200 +166,372 @@
     "pages": [
       {
         "page": 1,
-        "word_count": 409,
-        "body_last_y_pt": 634.57,
+        "word_count": 416,
+        "body_last_y_pt": 630.43896484375,
         "rendered_image_count": 0
       },
       {
         "page": 2,
         "word_count": 442,
-        "body_last_y_pt": 704.2,
+        "body_last_y_pt": 704.1983642578125,
         "rendered_image_count": 13
       },
       {
         "page": 3,
-        "word_count": 487,
-        "body_last_y_pt": 685.62,
+        "word_count": 514,
+        "body_last_y_pt": 699.3740844726562,
         "rendered_image_count": 6
       },
       {
         "page": 4,
         "word_count": 329,
-        "body_last_y_pt": 716.74,
+        "body_last_y_pt": 716.7431640625,
         "rendered_image_count": 0
       },
       {
         "page": 5,
-        "word_count": 338,
-        "body_last_y_pt": 534.24,
+        "word_count": 334,
+        "body_last_y_pt": 536.8385620117188,
         "rendered_image_count": 0
       },
       {
         "page": 6,
         "word_count": 20,
-        "body_last_y_pt": 434.63,
+        "body_last_y_pt": 434.6280212402344,
         "rendered_image_count": 1
       },
       {
         "page": 7,
-        "word_count": 124,
-        "body_last_y_pt": 669.56,
+        "word_count": 165,
+        "body_last_y_pt": 723.9242553710938,
         "rendered_image_count": 1
       },
       {
         "page": 8,
-        "word_count": 251,
-        "body_last_y_pt": 335.91,
+        "word_count": 444,
+        "body_last_y_pt": 704.7285766601562,
         "rendered_image_count": 0
       },
       {
         "page": 9,
-        "word_count": 243,
-        "body_last_y_pt": 722.68,
-        "rendered_image_count": 1
+        "word_count": 251,
+        "body_last_y_pt": 335.9092102050781,
+        "rendered_image_count": 0
       },
       {
         "page": 10,
-        "word_count": 489,
-        "body_last_y_pt": 721.59,
-        "rendered_image_count": 0
+        "word_count": 243,
+        "body_last_y_pt": 722.6755981445312,
+        "rendered_image_count": 1
       },
       {
         "page": 11,
-        "word_count": 430,
-        "body_last_y_pt": 690.94,
-        "rendered_image_count": 1
-      },
-      {
-        "page": 12,
-        "word_count": 198,
-        "body_last_y_pt": 726.03,
-        "rendered_image_count": 1
-      },
-      {
-        "page": 13,
-        "word_count": 501,
-        "body_last_y_pt": 708.11,
+        "word_count": 519,
+        "body_last_y_pt": 730.7977294921875,
         "rendered_image_count": 0
       },
       {
+        "page": 12,
+        "word_count": 638,
+        "body_last_y_pt": 705.3320922851562,
+        "rendered_image_count": 0
+      },
+      {
+        "page": 13,
+        "word_count": 51,
+        "body_last_y_pt": 292.3260498046875,
+        "rendered_image_count": 1
+      },
+      {
         "page": 14,
-        "word_count": 133,
-        "body_last_y_pt": 235.7,
+        "word_count": 203,
+        "body_last_y_pt": 726.0252075195312,
+        "rendered_image_count": 1
+      },
+      {
+        "page": 15,
+        "word_count": 554,
+        "body_last_y_pt": 689.5498657226562,
+        "rendered_image_count": 0
+      },
+      {
+        "page": 16,
+        "word_count": 521,
+        "body_last_y_pt": 722.6668090820312,
         "rendered_image_count": 0
       }
     ]
   },
   "visual_qa": {
     "pass": true,
-    "method": "Poppler page rasterization followed by visual inspection of every page",
+    "method": "All sixteen pages visually inspected; final immutable-link annotation rebuild verified pixel-identical for every page",
     "raster_dpi": 110,
-    "pages_inspected": 14,
+    "pages_inspected": 16,
+    "original_visually_reviewed_pdf_sha256": "e0700646a12c70d662a6d9844ebb9819874fe9e4d1b9631ac151384676ba0071",
+    "annotation_only_rebuild_all_pixel_hashes_match": true,
     "pages": [
       {
         "page": 1,
-        "image_sha256": "a5c3ce9a34577695992a2c8237dd09e40744e11ea6a19802d557cd48ecffdce5",
-        "inspected": true,
-        "pass": true,
-        "note": "Title, metadata, abstract and explicit reliability limitation fit cleanly; no clipping."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-01.png",
+        "image_sha256": "2eee352585dcf5cf59cdf4fb650ae4c2c761d6d86a350efd9a05ec78e7de2588",
+        "rgb_pixel_sha256": "8b6c96fee5bae4335d4e6424552d254ec0749063388d54021a031abb953b3893",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Title, author, status and evidence-package text fit without collision.",
+          "Abstract visibly leads with n = 8-per-cell CPU bench and prespecified held-out test split.",
+          "Held-out 5/8, 3/8, 1/8 gate falls and diagnostic 6/8 to 1/8 to 0/8 are legible; citations [6] and [7] visible.",
+          "Healthy 1200-tick truncation, timeout eligibility and reliability-as-objective qualification are explicit."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 2,
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-02.png",
         "image_sha256": "d7833d0cf324d61769a07da2547cb2ae51cf8054be73772f54958cc26df2721d",
-        "inspected": true,
-        "pass": true,
-        "note": "Methods and inline/display math readable; causal subscript/extrapolation preserved."
+        "rgb_pixel_sha256": "815cf9c1caffff1a634f002a8cabf5f2ac835a973f97c167c5b1931a5db2488b",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Problem and architecture prose is readable with intact equation glyphs, subscripts and superscripts.",
+          "Equations, paragraph spacing and footer remain separated; no clipping observed."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 3,
-        "image_sha256": "2847aecb77718e229c2098c8aa3d2dead5161b319e70e26385e06e441f99fa04",
-        "inspected": true,
-        "pass": true,
-        "note": "Bound equations, zero-vector caveat, identifiability equation and protocol readable."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-03.png",
+        "image_sha256": "9b46c057917b3f77df59ee70b3e89d30497ad1626dbf2b0e3aa474fb0e584c67",
+        "rgb_pixel_sha256": "d52ecc028b6b2b80a79d5aaadc0d1e20e466d618faf26c7693832fb0d16c92f3",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Offset-bound and effort-confounding equations render cleanly.",
+          "Experiment/protocol prose and bullet-like labeled paragraphs fit; continuation into following section is coherent."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 4,
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-04.png",
         "image_sha256": "435ff840a56e4639f83e61c50a32984bb6496d214ad7dc4e53a54d8fcb9d4858",
-        "inspected": true,
-        "pass": true,
-        "note": "Complete 16-row historical GPU results table readable; continuation paragraph is clean."
+        "rgb_pixel_sha256": "46260cb1313337c8f9501dfb46c06d0448b760d684845641f649185715bbc672",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "GPU results table has readable six-column headers and aligned numerical cells.",
+          "Correction-off overspeed/stop-drift interpretation is explicit; no tracking-versus-progress trade-off claim.",
+          "Final restoration paragraph continues onto page 5 without clipping."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 5,
-        "image_sha256": "e59bc19a76d80614c1de481c0177324f2189d82596baa508ab28c92928a81bff",
-        "inspected": true,
-        "pass": true,
-        "note": "Restoration continuation, sensor confound and complete CPU table readable."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-05.png",
+        "image_sha256": "c5224f4b962d1c55c4eb500af1b3f154c601a523c32556da59c2f8e2e348ca3a",
+        "rgb_pixel_sha256": "426730e114b275875c390dc8f3111b73e43bc83439cb84b7a201cbf704a27f3c",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Continuation of restoration paragraph is intact.",
+          "Frozen CPU benchmark table shows n = 8 fall denominators and full labels.",
+          "Completed gate-rule diagnostic is linked to issue #53 and Section 4.3; lower margin is clear."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 6,
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-06.png",
         "image_sha256": "99e203110ac077115448790d0703464289fe6fb873a69bcac1b84cd0257c1d99",
-        "inspected": true,
-        "pass": true,
-        "note": "Full-width GPU phase/restoration figure and caption clear; whitespace preserves figure labels."
+        "rgb_pixel_sha256": "2b27cf06ef8850d98426e6ed77b6811dc55dd4008068556ad0e636d258a5317c",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Figure 1 renders all three panels, legends, axis labels and caption without overlap.",
+          "Small plot annotations remain legible at review resolution; whitespace below figure is nonblocking."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 7,
-        "image_sha256": "ddee0cd61e4654c71d2389f97b8a8d7b161354e665bd62e9b71ab8fe14a2f6a4",
-        "inspected": true,
-        "pass": true,
-        "note": "CPU limitations figure, caption and evidence links clear; no overlap."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-07.png",
+        "image_sha256": "8974f24f9abd25fa73f4c9a2a5e549667db9c5711c5e7357b25c71de76a6df78",
+        "rgb_pixel_sha256": "e68b73dd693176e6bb4e97839595c427374bbba73078495819d4eb21ede7bb88",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Figure 2 four-panel CPU limitations chart is sharp and internally aligned.",
+          "Section 4.2 and test-split provenance are readable.",
+          "Held-out table contains the requested 5/8, 3/8, 1/8 gate falls and zero inverse/oracle falls; no table clipping."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 8,
-        "image_sha256": "86b5d51a15f80957a5b1566bb1f7c9ca9786cedb3b979507cc6c6f6bd0ce46fa",
-        "inspected": true,
-        "pass": true,
-        "note": "Navigation integration prose clean; whitespace before architecture retained to preserve label size."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-08.png",
+        "image_sha256": "464ef9666578ea982b2595f8fa7743555c9654831dbbe5a23c07d5236a65b206",
+        "rgb_pixel_sha256": "871adec3e245d9bbcb4c96b549a042b75d4b9174c8cc24364f64188dfabc0129",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Section 4.3 D4 diagnostic table renders six readable columns.",
+          "Frozen, age-disabled, residual-disabled and both-disabled rows show 6/8, 3/8, 1/8 and 0/8 declared falls.",
+          "Explanation states post-hoc diagnostic scope and retains the frozen evaluated heuristic.",
+          "Evidence bullets and links fit inside page margins."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 9,
-        "image_sha256": "7c0201ec83a4544e913d87335e5ff208a6bd517e84ca903f295161ecc5ff72e0",
-        "inspected": true,
-        "pass": true,
-        "note": "Architecture, caption and frozen protocol readable; figure bounds and timing labels checked."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-09.png",
+        "image_sha256": "d7d79363eb4d3a71874858a098a14cad9e0a30cf8c8c27624d4a115f898f6b24",
+        "rgb_pixel_sha256": "e9fefd969c93d21ae880dbfd6ae41968ab8fd239c95f7a5cf1f43f66c1f75e53",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Navigation integration history and simulator/input limitations are readable.",
+          "No clipping; substantial lower-page whitespace results from following full architecture figure."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 10,
-        "image_sha256": "c8848f6954262923eff39c4b5df03e9b9ef1fb0dfd95bc3265a04f5be597cf2b",
-        "inspected": true,
-        "pass": true,
-        "note": "Primary eligibility prose and all nine outcome rows readable; dagger/short-window footnotes intact."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-10.png",
+        "image_sha256": "c8933c8b568bcdd2bce4d0cae4b9a383ce8909eb936644affd09097879bb7599",
+        "rgb_pixel_sha256": "59fd670d006e1e3181b59637b2e6d9c21057064073ad2a2a43b0cfa926eadaa4",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Architecture diagram boxes, arrows, timing labels and caption are readable and uncut.",
+          "Frozen nine-episode protocol text and [200,900) timing are intact."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 11,
-        "image_sha256": "b81761ccf4b31f9b251c773e0794fd865094879034d37875381bf51cdc0d3c87",
-        "inspected": true,
-        "pass": true,
-        "note": "Repeat, false-intervention and withdrawal text plus trajectory figure/caption clean."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-11.png",
+        "image_sha256": "c939d76c168399918944e60f1099bbbfee622f236330067bca568d0c18a59353",
+        "rgb_pixel_sha256": "6f7030c5618cb10634f650743545863b28be64fc0b04df8c52dbbb083ed25a1b",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Primary eligibility text clearly says timeout does not withhold a complete valid window.",
+          "Outcome table shows exactly eight Yes and one No B2 eligibility entries.",
+          "The severe correction-off 111/700-tick diagnostic is labeled ineligible rather than comparable primary.",
+          "1200-tick horizon explanation appears directly below the table; text remains inside page margins."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 12,
-        "image_sha256": "5948a55cd2d305a6ee51409114ab949faebd52afde0be41999922d81c198c3ed",
-        "inspected": true,
-        "pass": true,
-        "note": "Three-panel outcome/phase/correction figure, caption and provenance text readable."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-12.png",
+        "image_sha256": "a9bfde95333d085bd5ad305d0fcd2d419ebd98287859216decef6cb8e165f991",
+        "rgb_pixel_sha256": "b0246cb7bebc9eadaea55de639bd522861e721def4fff170ab453c2896022c2d",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Command-tracking section explicitly attributes faster arrival to overspeed and rejects better-navigation/progress-penalty inference.",
+          "Replay variability, terminal approach, healthy false intervention and recovery recurrence are readable.",
+          "Offset/slew qualification is intact; no overlap with footer."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 13,
-        "image_sha256": "c9d33d2dd2d35bd9a7f804c7ef6d4fd1058eda3ebee6d862c14549cfdea4b95f",
-        "inspected": true,
-        "pass": true,
-        "note": "Provider estimate, limitations, conclusion and author-verification disclosure readable."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-13.png",
+        "image_sha256": "60c2bc0a086e7dd0c16cd4ba303c37b65d060c19c463081cfc90a87e95049211",
+        "rgb_pixel_sha256": "f0c6ae1ff4497bf01c5b48e8bd54447ff05a51e7041c59d02ed435dae1a1883f",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Figure 4 displays all three trajectory panels and legends with readable axes and caption.",
+          "No plot or caption clipping; intentional figure-page whitespace is nonblocking."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       },
       {
         "page": 14,
-        "image_sha256": "a1f8513fdc588572d8fb7b47c3d9dc99df84ed7c5ae2293f9ca1e226b9265bc1",
-        "inspected": true,
-        "pass": true,
-        "note": "All five bibliography entries and links fit cleanly; references intentionally on own page."
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-14.png",
+        "image_sha256": "9d193c35cdb81ab01a2c01b6613c2087064c6bb425384e86b8a633483631a4d2",
+        "rgb_pixel_sha256": "9e09fa4f2091e8173636b6ca846b17f296a200ded01821bfc0d91d92c72c0a1c",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "New Figure 5 explicitly states retrospective B2 rule: 8/9 primary windows, including all five timeouts.",
+          "No timeout-withholding label remains in the figure.",
+          "Only the severe correction-off incomplete window is hatched and marked No primary / 111/700 ticks / diagnostic only.",
+          "Outcome, tracking and correction panels and their caption are clear.",
+          "Reproducibility paragraph continues coherently onto page 15."
+        ],
+        "final_annotation_rebuild_pixel_match": true
+      },
+      {
+        "page": 15,
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-15.png",
+        "image_sha256": "46ed5c22a1e9d53f0e05f9bcbe0c7c07963814ed8468b2e543ad1f593b6509a1",
+        "rgb_pixel_sha256": "eaedf31a8b5af747617042a77f2f486c33cb4c7bfb260dc41ca578760a7f9b7e",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Provider-closeout continuation and compute-accounting paragraph are legible.",
+          "Compute section distinguishes posted project totals, preflight-failure estimate, wider account total and pending active B2 charges.",
+          "B6 missing-row requirement is described as resolved without claiming final active-batch cost.",
+          "Limitations retain one-seed/horizon scope; B2 follow-up is separately registered, user-operated and has no claimed results."
+        ],
+        "final_annotation_rebuild_pixel_match": true
+      },
+      {
+        "page": 16,
+        "image_path": "/workspace/scratch/82cb3f414dd9/pdf_final/verified_pages/page-16.png",
+        "image_sha256": "d2742ff9fa0bcca0af79d98496a3621b423d9aeb20ae4b8c67d9a550a1fb21e3",
+        "rgb_pixel_sha256": "5f58e7f5ceeb6a4093d24e93eeef314137dec35aa997e53370e1381003ecd87c",
+        "width_px": 935,
+        "height_px": 1210,
+        "visually_inspected": true,
+        "status": "PASS",
+        "notes": [
+          "Conclusion leads with n = 8 bench/test evidence and reiterates reliability as objective.",
+          "AI-use disclosure names ChatGPT and Claude Code separately and assigns specific roles to each.",
+          "Disclosure distinguishes simulator measurements from generated imagery and identifies author responsibility.",
+          "All seven numbered references are present, readable and above the footer; held-out and D4 records are references [6] and [7]."
+        ],
+        "final_annotation_rebuild_pixel_match": true
       }
     ]
   },
   "limitations": [
-    "This receipt approves review-document rendering and recorded content cross-checks; it is not author submission approval or independent external peer review.",
-    "Equations are embedded as 450 dpi raster assets; exact original TeX is retained in the source Markdown and render manifest.",
-    "Figure labels are raster content; all five figures were visually inspected and are embedded at at least 300 effective dpi.",
-    "External absolute URLs are preserved from the source. Two historical result-folder URLs use a named results branch; their experiment IDs and source/publication commits remain recorded in the manuscript. Relative document and evidence links use the immutable manuscript commit."
+    "Review-document QA is not author submission approval or external human peer review.",
+    "Equations are embedded raster assets; original TeX remains in the Markdown and render manifest.",
+    "Active G3-B2 terminal provider status, full-batch readback and final cost remain pending."
   ]
 }
