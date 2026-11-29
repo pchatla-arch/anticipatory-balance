@@ -1,0 +1,27 @@
+{
+  "candidate_ground_pixel_counts": [
+    {
+      "count": 4262,
+      "flip": false,
+      "ray": false
+    },
+    {
+      "count": 0,
+      "flip": true,
+      "ray": false
+    },
+    {
+      "count": 103,
+      "flip": false,
+      "ray": true
+    },
+    {
+      "count": 28,
+      "flip": true,
+      "ray": true
+    }
+  ],
+  "depth_is_ray": false,
+  "flip_rows": false,
+  "ground_pixels": 4262
+}
