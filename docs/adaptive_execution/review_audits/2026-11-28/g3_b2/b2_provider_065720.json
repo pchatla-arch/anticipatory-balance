@@ -1,0 +1,39 @@
+{
+  "observation": "2026-11-29 ~06:57 UTC (Nov 28 ~22:57 PT); provider uptime at GET is 4665 s",
+  "active": {
+    "id": "wr7licaa7v04qh",
+    "status": "RUNNING",
+    "startedAt": "2026-11-29T05:39:24.283Z",
+    "rate": 0.69,
+    "uptime_s": 4665,
+    "gpu_util_pct": 44,
+    "estimated_total_gpu": 0.894125,
+    "posted_gpu": 0.22789281606674194,
+    "posted_disk": 0.002314814832061529
+  },
+  "prior": [
+    {
+      "id": "li3vme0rdz31kd",
+      "status": "EXITED",
+      "posted_gpu": 0.07895505987107754,
+      "posted_disk": 0.0005787037080153823
+    },
+    {
+      "id": "0wo9zsts8vtp0x",
+      "status": "EXITED",
+      "posted_gpu": 0.5818332992494106,
+      "posted_disk": 0.005787037080153823
+    }
+  ],
+  "billing_query": {
+    "startTime": "2026-11-20T00:00:00Z",
+    "endTime": "2026-11-30T00:00:00Z",
+    "bucketSize": "day",
+    "recordCount": 24,
+    "hasNextPage": false,
+    "account_gpu": 3.8655970117542893,
+    "account_disk": 0.033564815181307495
+  },
+  "attributed_posted_gpu_including_partial": 1.871444382937625,
+  "note": "Active posted charge is partial and not added to elapsed-time estimate. B6 historical reconciliation resolved. No stop or other pod operation."
+}
