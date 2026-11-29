@@ -123,7 +123,7 @@ def parse_args(argv=None):
     parser.add_argument("--heuristic-json", type=Path, required=True,
                         help="Frozen RLS/gate record, also used by correction-off's shadow observer")
     args = parser.parse_args(argv)
-    if not (200 <= args.steps <= 1200 and 48 <= args.depth_res <= 160
+    if not (200 <= args.steps <= 1600 and 48 <= args.depth_res <= 160
             and args.capture_every in (2, 5, 10)
             and 4.0 <= args.goal_x <= 7.0
             and 2.3 <= args.obstacle_x <= 3.5
