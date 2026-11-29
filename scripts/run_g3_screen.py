@@ -373,6 +373,11 @@ def worker(run, deadline):
                     run / "cuda.log", deadline, env)
         if R.checkpoint_digest(ROOT / "checkpoints/nominal_s1/000202342400") != manifest["checkpoint_tree_sha256"]:
             raise RuntimeError("Checkpoint changed")
+        # Start-pose guard (G3-B2 attempt 2): a seed whose randomized start faces away from the course
+        # ends at tick 29 without physics. Refuse before the first episode rather than after 35 compiles.
+        run_command([str(python), str(ROOT / "scripts/check_g3_start_poses.py"), "--plan", str(PLAN),
+                     "--out", str(run / "start_poses.json")], run / "start_poses.log", deadline, env,
+                    maximum_seconds=10 * 60)
         auditor = load_module("g3_independent_audit", ROOT / "scripts/audit_g3_instrumented.py")
         for arm in manifest["arms"]:
             # A failure/timeout in one valid physical episode is data, not an
@@ -548,9 +553,49 @@ def launch(args):
             raise
 
 
+def abort(args):
+    """Stop the active run's worker and monitor. The pod keeps running unless --stop-pod is given, so a
+    corrected plan can be relaunched on it. Writes abort_receipt.json into the run directory."""
+    active = OUTPUT / "active.json"
+    if not active.exists():
+        raise RuntimeError("No active run recorded under " + str(OUTPUT))
+    record = json.loads(active.read_text())
+    run = Path(record["run"])
+    ready = json.loads((run / "monitor_ready.json").read_text()) if (run / "monitor_ready.json").is_file() else {}
+    pids = [ready.get("monitor_pid"), record.get("pid")]
+    killed = []
+    for pid in [p for p in pids if p]:
+        try:
+            os.killpg(int(pid), signal.SIGTERM)
+            killed.append(int(pid))
+        except ProcessLookupError:
+            try:
+                os.kill(int(pid), signal.SIGTERM)
+                killed.append(int(pid))
+            except ProcessLookupError:
+                pass
+    time.sleep(3)
+    for pid in killed:
+        if process_start_ticks(pid) is not None:
+            try:
+                os.killpg(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+    atomic_json(run / "abort_receipt.json", {"aborted_utc": now(), "killed_pids": killed,
+                                             "reason": args.reason, "pod_stopped_by_abort": bool(args.stop_pod)})
+    if args.stop_pod:
+        receipt = json.loads((run / "launch_receipt.json").read_text())
+        R.stop_pod(receipt["pod_id"], (R.SECRETS / "runpod").read_text().strip())
+    print(json.dumps({"run": str(run), "killed_pids": killed, "pod_stopped": bool(args.stop_pod),
+                      "note": "episodes already published stay on the results branch; relaunch creates a new run"}, indent=2))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
+    stop = sub.add_parser("abort", help="stop the active run's worker and monitor (pod keeps running unless --stop-pod)")
+    stop.add_argument("--reason", default="operator abort")
+    stop.add_argument("--stop-pod", action="store_true")
     prep = sub.add_parser("plan", help="CPU-only validation and command preview")
     prep.add_argument("--out", type=Path)
     prep.add_argument("--plan", type=Path, default=None, help="registered plan JSON (default: the nine-episode screen)")
@@ -578,6 +623,9 @@ def main(argv=None):
         if args.out:
             atomic_json(args.out, preview)
         print(json.dumps(preview, indent=2))
+        return 0
+    if args.mode == "abort":
+        abort(args)
         return 0
     if args.mode == "launch":
         launch(args)

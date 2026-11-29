@@ -493,7 +493,8 @@
     "withdrawal_hold_ticks": 10,
     "attempt_log": [
       "Attempt 1, 2026-11-29T05:35Z: aborted by the launcher before any episode (the screen's unit tests were run against the B2 plan and asserted nine arms); pod stopped by the worker after about five minutes; no physics ran. Fixed in the launcher (tests run against the screen plan).",
-      "Attempt 2, 2026-11-29T05:42Z (run 20261129T054246Z_29878b, pod wr7licaa7v04qh, A6000): launched cleanly; the first four episodes (seed 11) ended at tick 29 with stop_no_confirmed_depth_obstacle because seed 11 starts facing away from the course (yaw -2.54 rad); worker and monitor killed by the operator at Claude's request; no physics result; seeds replaced by the seed-selection rule above."
+      "Attempt 2, 2026-11-29T05:42Z (run 20261129T054246Z_29878b, pod wr7licaa7v04qh, A6000): launched cleanly, but seeds 11-15 all start facing away from the course (initial bearings 2.66, -1.79, -0.93, 2.80, 2.40 rad), so every episode ended at tick 29 with stop_no_confirmed_depth_obstacle after about 4.4 minutes of compilation; the operator kill did not happen, the worker ran 32 such null episodes (about 2.5 h, no physics) until an operator checkout changed the source and the pre-episode integrity check stopped it at 08:13 UTC; the worker then stopped the pod. Fixes: seeds chosen by the initial-heading rule; a start-pose guard in the worker before the first episode (scripts/check_g3_start_poses.py); an `abort` subcommand in the launcher. The 32 null episodes stay on the results branch under that run id and are not part of G3-B2's data.",
+      "Attempt 3: planned for Sunday Nov 29 morning PT on the resumed pod or a fresh Secure A6000, source 'oaa/claude-g3-b2-protocol' at the sha recorded in the launch comment."
     ]
   },
   "control_inputs": "Rendered metric head depth, disclosed simulator pose/camera extrinsics, frozen PPO and causal delayed DECLARED telemetry. True gain, fault labels and obstacle coordinates are evaluator-only.",
@@ -507,7 +508,7 @@
     "maximum_new_compute_usd": 4.5,
     "accounting": "Prasuna's Nov 28 21:18 PT ruling: use the remaining credit and she covers additional budget. Receipt-matched project spend before this batch $1.56 (Nov 27 receipts $0.98 plus the screen's $0.58); ChatGPT's conservative account-wide figure $3.61. This batch may exceed the earlier $4.44 figure under the conservative accounting; it is authorized under the ruling above.",
     "sessions": "One session with the 240-minute ceiling; if the operator prefers two sessions, split by seed (11-13, then 14-15), each with its own manifest and provider stop.",
-    "cumulative_cap_usd": 8.0,
+    "cumulative_cap_usd": 10.0,
     "cumulative_cap_hours": 10.0,
     "authorized_hardware": [
       [
@@ -528,7 +529,7 @@
       12
     ],
     "publish_total_mb": 1200,
-    "cap_note": "cumulative_cap_usd 7.00 / 10 h encodes Prasuna's Nov 28 21:18 PT ruling (use the remaining credit; additional budget covered) against the launcher's conservative account-wide prior ($3.02 in the Nov 28 receipt, $3.61 after the screen); the per-batch limit stays maximum_new_compute_usd 2.90 and wall_ceiling_minutes 240.",
+    "cap_note": "cumulative_cap_usd 10.00 / 10 h encodes Prasuna's Nov 28 21:18 PT ruling (use the remaining credit; additional budget covered) against the launcher's conservative account-wide prior, which after attempts 1-2 is about $5.5 ($3.02 in the Nov 28 receipt + about $0.10 for attempt 1 on the Ada + about $1.76 for attempt 2's 2.5 h on the A6000); the per-batch limits stay maximum_new_compute_usd 4.50 and wall_ceiling_minutes 240. Receipt-matched project spend before attempt 3 is about $3.42 ($0.98 Nov 27 receipts + $0.58 screen + $1.86 attempts 1-2).",
     "rate_note": "the first launch (05:35 UTC, run 20261129T053521Z_d8c32e, pod li3vme0rdz31kd) landed on a Secure RTX 6000 Ada at $1.09/h; 240 minutes at that rate is $4.36, so the new-compute limit is 4.50 and the cumulative cap 8.00 against the launcher's $3.02 prior. At the A6000 rate ($0.69/h) 240 minutes is $2.76."
   },
   "stop": "Provider-side max-runtime/auto-stop set before launch; pod-side monitor plus provider stop requests on completion, failure and deadline; execution owner independently checks provider EXITED and posts the receipt and the ledger row.",
