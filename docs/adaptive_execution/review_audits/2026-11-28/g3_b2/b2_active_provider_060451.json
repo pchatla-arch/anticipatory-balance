@@ -1,0 +1,11 @@
+{
+  "pod_id": "wr7licaa7v04qh",
+  "provider_status": "RUNNING",
+  "started_at": "2026-11-29T05:39:24.283Z",
+  "observation_request_utc": "2026-11-29 06:04:49 UTC",
+  "observation_received_utc": "2026-11-29 06:04:51 UTC",
+  "source": "Authenticated RunPod get_pod; read-only; no pod mutations",
+  "results_revision": "caef38f37856a1d1a574d3e88eda5fd5857690ab",
+  "run_path": "results/g3_b2_20261129T054246Z_29878b",
+  "note": "Partial evidence only: four of 35 records published. Final EXITED, full-batch readback and billing are pending. Prasuna operates the pod. G3_BILLING_READINESS remains unchanged."
+}
