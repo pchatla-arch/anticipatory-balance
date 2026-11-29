@@ -356,11 +356,15 @@ def worker(run, deadline):
                    JAX_DEFAULT_MATMUL_PRECISION="highest", JAX_ENABLE_X64="false",
                    XLA_PYTHON_CLIENT_PREALLOCATE="false")
         run_command(["bash", "scripts/g1_demo_preflight.sh"], run / "preflight.log", deadline, env)
+        # The test modules assert the registered nine-episode screen; run them against that plan
+        # whatever plan this worker executes (the executed plan was validated at launch and its
+        # hash is checked before every episode).
+        test_env = dict(env, G3_PLAN=str(SCREEN_PLAN))
         for pattern in ("test_g3_single_causal_adapter.py", "test_g3_navigation_evidence.py",
                         "test_g3_instrumented_audit.py", "test_g3_screen.py",
                         "test_g3_screen_lifecycle.py"):
             run_command([str(python), "-m", "unittest", "discover", "-s", "tests",
-                         "-p", pattern, "-v"], run / "new_tests.log", deadline, env)
+                         "-p", pattern, "-v"], run / "new_tests.log", deadline, test_env)
         run_command([str(python), "-c",
                      "import jax,mujoco; assert jax.__version__=='0.12.0.1'; "
                      "assert mujoco.__version__=='3.16.0'; "

@@ -490,7 +490,10 @@
     "decision_rule": "Nothing here selects or tunes a method. All completed episodes are reported. The batch supports at most: 'inside the navigation task, on n of 5 seeds, cell X fell / completed / tracked with error Y.'",
     "offset_epsilon_rad": 0.0001,
     "withdrawal_threshold_rad": 0.01,
-    "withdrawal_hold_ticks": 10
+    "withdrawal_hold_ticks": 10,
+    "attempt_log": [
+      "Attempt 1, 2026-11-29T05:35Z: aborted by the launcher before any episode (the screen's unit tests were run against the B2 plan and asserted nine arms); pod stopped by the worker after about five minutes; no physics ran. Fixed in the launcher (tests run against the screen plan)."
+    ]
   },
   "control_inputs": "Rendered metric head depth, disclosed simulator pose/camera extrinsics, frozen PPO and causal delayed DECLARED telemetry. True gain, fault labels and obstacle coordinates are evaluator-only.",
   "frozen_changes": "No gate/estimator retuning or locomotion retraining. Correction request limits remain amplitude 0.20 rad and slew 2.0 rad/s before control-range clipping; the motor target itself is not slew-bounded (screen: effective offset slew up to 7.5 rad/s), which the paper states.",
@@ -500,10 +503,10 @@
     "expected_minutes": "about 205 of compute (30 full episodes at about 6.6 min each at 1600 ticks, five early-fall episodes at about 1.5 min) plus setup and publication",
     "wall_ceiling_minutes": 240,
     "launch_stop_minutes": 225,
-    "maximum_new_compute_usd": 2.9,
+    "maximum_new_compute_usd": 4.5,
     "accounting": "Prasuna's Nov 28 21:18 PT ruling: use the remaining credit and she covers additional budget. Receipt-matched project spend before this batch $1.56 (Nov 27 receipts $0.98 plus the screen's $0.58); ChatGPT's conservative account-wide figure $3.61. This batch may exceed the earlier $4.44 figure under the conservative accounting; it is authorized under the ruling above.",
     "sessions": "One session with the 240-minute ceiling; if the operator prefers two sessions, split by seed (11-13, then 14-15), each with its own manifest and provider stop.",
-    "cumulative_cap_usd": 7.0,
+    "cumulative_cap_usd": 8.0,
     "cumulative_cap_hours": 10.0,
     "authorized_hardware": [
       [
@@ -524,7 +527,8 @@
       12
     ],
     "publish_total_mb": 1200,
-    "cap_note": "cumulative_cap_usd 7.00 / 10 h encodes Prasuna's Nov 28 21:18 PT ruling (use the remaining credit; additional budget covered) against the launcher's conservative account-wide prior ($3.02 in the Nov 28 receipt, $3.61 after the screen); the per-batch limit stays maximum_new_compute_usd 2.90 and wall_ceiling_minutes 240."
+    "cap_note": "cumulative_cap_usd 7.00 / 10 h encodes Prasuna's Nov 28 21:18 PT ruling (use the remaining credit; additional budget covered) against the launcher's conservative account-wide prior ($3.02 in the Nov 28 receipt, $3.61 after the screen); the per-batch limit stays maximum_new_compute_usd 2.90 and wall_ceiling_minutes 240.",
+    "rate_note": "the first launch (05:35 UTC, run 20261129T053521Z_d8c32e, pod li3vme0rdz31kd) landed on a Secure RTX 6000 Ada at $1.09/h; 240 minutes at that rate is $4.36, so the new-compute limit is 4.50 and the cumulative cap 8.00 against the launcher's $3.02 prior. At the A6000 rate ($0.69/h) 240 minutes is $2.76."
   },
   "stop": "Provider-side max-runtime/auto-stop set before launch; pod-side monitor plus provider stop requests on completion, failure and deadline; execution owner independently checks provider EXITED and posts the receipt and the ledger row.",
   "publication": "Publish execution manifest before physics and all raw artifacts after each episode to foresight/experiment-results; archive all failures; verify pushed revision and manifest readback.",
