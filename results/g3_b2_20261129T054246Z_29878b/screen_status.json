@@ -68,14 +68,22 @@
     "s15_moderate_gate"
   ],
   "current_arm": "s15_moderate_gate",
+  "error": "Source, frozen heuristic or plan changed before episode",
+  "error_type": "RuntimeError",
   "expected_episodes": 35,
+  "finished_utc": "2026-11-29T08:13:48.314255+00:00",
   "github_write_probe_sha": "5df87d37d180446bff168d7e99f42869ab0d8a41",
   "heartbeat_utc": "2026-11-29T08:09:20.137320+00:00",
-  "last_publication_sha": "b479e96294d0715dc31c174915b059d7a4717851",
+  "last_publication_sha": "9da62467a54f427f719e1d0a7abe1212c431be85",
   "original_72_episode_study": "NOT_EXECUTED",
   "run_id": "20261129T054246Z_29878b",
   "source_commit": "b1270707e951c903be8a5f9e66dfdf85139dc4c6",
   "split": "dev",
-  "stage": "episode",
-  "started_utc": "2026-11-29T05:42:46.704163+00:00"
+  "stage": "FAILED_OR_PARTIAL",
+  "started_utc": "2026-11-29T05:42:46.704163+00:00",
+  "unexecuted_episodes": [
+    "s15_severe_none",
+    "s15_severe_gate",
+    "s15_severe_inverse"
+  ]
 }
