@@ -2,6 +2,8 @@
 
 The Markdown source is `../Course_Report_20261127_Draft.md`; the delivery is `../Course_Report_20261128_Review.pdf`. It is a review draft with measured development scope, not a claim of final course submission or general reliability.
 
+The delivered [render manifest](../Course_Report_20261128_Review.render.json) and [final content/layout QA receipt](../Course_Report_20261128_Review.qa.json) identify the exact manuscript and PDF hashes. The manuscript/assets source is `c69f37258cd56029390f405816f873034b84b967`. All 14 pages were visually checked; all 54 cells in the nine-arm table match the independent CSV.
+
 `build_review_pdf.py` uses the installed Pandoc JSON AST parser, ReportLab, Matplotlib mathtext and Noto/DejaVu fonts. It does not install software, fetch remote images or require a TeX engine. Python, Pandoc, those Python packages/fonts and Poppler for page QA must be available in the reproduction environment.
 
 From the repository root:

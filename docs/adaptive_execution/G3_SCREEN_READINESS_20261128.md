@@ -55,18 +55,35 @@ The complete post-stop inventory returned 34 pods, all EXITED. Using the previou
 
 ## 4. Reproduce the analysis without a GPU
 
-Use the published source and a separate checkout of immutable scientific results. The original two analysis commits must be available locally; do not use a shallow checkout that omits the corrected auditor revision.
+The CPU analysis requires Python with NumPy/Matplotlib, Git and ffmpeg/ffprobe. Use fresh directories for the source and data checkouts. These commands pin the same summarizer, corrected auditor and scientific evidence used for the delivered analysis:
 
 ```bash
-git fetch origin oaa/s1b-analysis-s3-readiness-20261128
-git fetch origin 756b9c97887a0c97301f8fc227c9c4c25e2c5254
+git clone --depth 1 --single-branch \
+  --branch oaa/s1b-analysis-s3-readiness-20261128 \
+  https://github.com/pchatla-arch/anticipatory-balance.git \
+  /workspace/anticipatory-balance-analysis
+git -C /workspace/anticipatory-balance-analysis fetch --depth 1 origin \
+  41a7cda7521118d5c568f3f3feeb5889d494f6f4 \
+  b0abafeae365b87a61784c8793dfed7302e01a57
+git -C /workspace/anticipatory-balance-analysis checkout --detach \
+  41a7cda7521118d5c568f3f3feeb5889d494f6f4
+
+git clone --depth 1 --single-branch --branch foresight/experiment-results \
+  https://github.com/pchatla-arch/anticipatory-balance.git \
+  /workspace/anticipatory-balance-results
+git -C /workspace/anticipatory-balance-results fetch --depth 1 origin \
+  756b9c97887a0c97301f8fc227c9c4c25e2c5254
+git -C /workspace/anticipatory-balance-results checkout --detach \
+  756b9c97887a0c97301f8fc227c9c4c25e2c5254
+
+python /workspace/anticipatory-balance-analysis/scripts/summarize_g3_screen.py \
+  --manifest /workspace/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/execution_manifest.json \
+  --results-root /workspace/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc \
+  --results-commit 756b9c97887a0c97301f8fc227c9c4c25e2c5254 \
+  --out /workspace/g3_screen_reanalysis
 ```
 
-With the data checkout under `/workspace/anticipatory-balance-results`, run from the source repository and choose a new output directory:
-
-```bash
-python scripts/summarize_g3_screen.py   --manifest /workspace/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/execution_manifest.json   --results-root /workspace/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc   --results-commit 756b9c97887a0c97301f8fc227c9c4c25e2c5254   --out /workspace/g3_screen_reanalysis
-```
+The output directory must be new or empty. A private repository requires the reader's own existing GitHub access; no credential belongs in the commands or saved files.
 
 The script refuses incomplete or invalid input, preserves original evidence and emits the corrected audit, all-nine CSV, retrospective diagnostics and figures. Video and architecture reproduction commands accompany those deliverables. The original launch command remains in the runtime revision and frozen manifest; another GPU run is not needed to reproduce this analysis.
 

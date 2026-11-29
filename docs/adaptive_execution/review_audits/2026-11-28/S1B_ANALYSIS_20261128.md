@@ -7,6 +7,8 @@
 
 **Decision:** S1b's analysis can be marked complete. The earlier “tracking improves at the expense of progress” interpretation is not supported by the recorded metric. The controller improves commanded motion at gain 0.70, including reducing unwanted motion during stops. Its remaining weaknesses are substantive: false correction under effort-sensor scaling, intermittent correction after restoration, poor severe-fault recovery, and loss of adaptation when packets are stale. These weaknesses remain open method-validation issues.
 
+**Subsequent execution update:** The nine-episode instrumented screen proposed below has now completed. See the [independent navigation analysis](g3_screen/G3_SCREEN_ANALYSIS_20261128.md), [actual videos](g3_screen/video/README.md) and [review PDF](../../Course_Report_20261128_Review.pdf). The S1b findings and frozen source data in this report are unchanged.
+
 ## 1. Evidence and audit coverage
 
 The GPU result consists of **32 episode records, 16 trace files, four scenario families, four methods, and two paired scenario IDs per family**, each with 400 control ticks. The new audit reconstructs loss from logged command and measured velocity, then checks reported post-onset loss, healthy-plant intervention, average effective correction, maximum bounded correction, slew, and first withdrawal. Every checked quantity agrees within **2.39 × 10⁻⁷**. The largest loss-only difference is below 10⁻⁷. No fall or nonfinite event is recorded in these 32 episodes. This is a small development sample, not a reliability or hardware-safety result. [GPU raw data][gpu]
@@ -95,7 +97,7 @@ The CPU presets are recorded at two source revisions: `d756c37...` for declared 
 
 ## 5. Immediate experimental implications
 
-The prepared next experiment is the [nine-episode instrumented development screen](../../G3_INSTRUMENTED_SCREEN_20261128.json): healthy/no-correction and healthy/heuristic; gain 0.70/no-correction and gain 0.70/heuristic; gain 0.55/no-correction, gain 0.55/heuristic and gain 0.55/bounded-inverse; plus repeated healthy and gain-0.70 correction-off controls. It uses one new development seed and restoration in the faulted cases. The severe-fault comparison tests whether the CPU limitation appears in navigation without changing the gate. This is a diagnostic screen; it will not establish reliability or solve sensor-scale ambiguity.
+The pre-launch proposal, subsequently executed, is the [nine-episode instrumented development screen](../../G3_INSTRUMENTED_SCREEN_20261128.json): healthy/no-correction and healthy/heuristic; gain 0.70/no-correction and gain 0.70/heuristic; gain 0.55/no-correction, gain 0.55/heuristic and gain 0.55/bounded-inverse; plus repeated healthy and gain-0.70 correction-off controls. It uses one new development seed and restoration in the faulted cases. The severe-fault comparison tests whether the CPU limitation appears in navigation without changing the gate. This is a diagnostic screen; it will not establish reliability or solve sensor-scale ambiguity.
 
 1. Freeze the current heuristic and common source, checkpoint, sensor, planner, scene, and episode limits. Record an explicit seed list and run order before physics. Keep every run and failed attempt.
 2. Add tick-level commands, local forward/lateral velocity and yaw rate, estimated gain, raw requested and effective offsets, packet source/release time and age, full configured contacts, fall flags, and explicit termination reasons. Evaluation-only fault labels must not enter the practical controller.

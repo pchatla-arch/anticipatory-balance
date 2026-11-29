@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "status": "layout_render_only; scientific claims come from input",
+  "input": "/workspace/scratch/5f02f5c79b12/anticipatory-balance/docs/adaptive_execution/Course_Report_20261127_Draft.md",
+  "input_sha256": "eae03b4acaf769839d7a32cb0c526f38e1cb47462eebfcc7230c4ff903214e14",
+  "output": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/Course_Report_20261128_Review.pdf",
+  "output_sha256": "f17fc14f0c1a9b7ed31b77f82f6dac52ea1e1d72344cf94cca25a91bd19f8f52",
+  "resource_root": "/workspace/scratch/5f02f5c79b12/anticipatory-balance/docs/adaptive_execution",
+  "link_base_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/",
+  "pandoc_api_version": [
+    1,
+    23,
+    1
+  ],
+  "renderer_versions": {
+    "python": "3.12.14",
+    "reportlab": "4.4.9",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5"
+  },
+  "page_count": 14,
+  "page_size_pt": [
+    612.0,
+    792.0
+  ],
+  "body_font_size_pt": 10.1,
+  "body_leading_pt": 13.736,
+  "fonts": {
+    "ReviewSerif": "/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf",
+    "ReviewSerif-Bold": "/usr/share/fonts/truetype/noto/NotoSerif-Bold.ttf",
+    "ReviewSerif-Italic": "/usr/share/fonts/truetype/noto/NotoSerif-Italic.ttf",
+    "ReviewSerif-BoldItalic": "/usr/share/fonts/truetype/noto/NotoSerif-BoldItalic.ttf",
+    "ReviewSans": "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+    "ReviewSans-Bold": "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+    "ReviewSans-Italic": "/usr/share/fonts/truetype/noto/NotoSans-Italic.ttf",
+    "ReviewSans-BoldItalic": "/usr/share/fonts/truetype/noto/NotoSans-BoldItalic.ttf",
+    "ReviewMono": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
+    "ReviewMono-Bold": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+    "ReviewMono-Italic": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Oblique.ttf",
+    "ReviewMono-BoldItalic": "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-BoldOblique.ttf",
+    "ReviewSymbols": "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+  },
+  "math_count": 19,
+  "display_math_count": 5,
+  "math": [
+    {
+      "source": "u_t^{\\mathrm{nom}}",
+      "normalized": "u_t^{\\mathrm{nom}}",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_cfc3591fcfa5ae73cdf6.png",
+      "asset_sha256": "cdc0dff5dd4cbf9acac8edf137005c3fc8de1b469e7afb73324f93fccf444e48",
+      "width_pt": 18.72,
+      "height_pt": 10.24,
+      "descent_pt": 3.0879999999999996
+    },
+    {
+      "source": "q_t",
+      "normalized": "q_t",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_729c103492ea7afac55a.png",
+      "asset_sha256": "98abfa04b61fb2613e075eac584993d57015e8dcd641d1e059e35a6a69f6e5f0",
+      "width_pt": 7.52,
+      "height_pt": 7.2,
+      "descent_pt": 2.4
+    },
+    {
+      "source": "K_{p,j}",
+      "normalized": "K_{p,j}",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_68d02b8b33b1127bad99.png",
+      "asset_sha256": "a2c47c3fd895a79026ad937017280088d5c67b1e33c7f862916df9e9053bdc11",
+      "width_pt": 15.52,
+      "height_pt": 10.4,
+      "descent_pt": 3.104
+    },
+    {
+      "source": "\n\\tau_{t,j}^{\\mathrm{plant}}\\approx g_{t,j}K_{p,j}(u_{t,j}-q_{t,j}) + \\tau_{t,j}^{\\mathrm{other}},\n",
+      "normalized": "\\tau_{t,j}^{\\mathrm{plant}}\\approx g_{t,j}K_{p,j}(u_{t,j}-q_{t,j}) + \\tau_{t,j}^{\\mathrm{other}},",
+      "display": true,
+      "font_size_pt": 12.0,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_46526c70880cde757224.png",
+      "asset_sha256": "d8ea80e7141d9eb10530a3bd3f02a881c9112264f9d2071fcae25ced690d621f",
+      "width_pt": 154.08,
+      "height_pt": 17.28,
+      "descent_pt": 5.248
+    },
+    {
+      "source": "g_{t,j}",
+      "normalized": "g_{t,j}",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_3e482f4efe85efabf7ae.png",
+      "asset_sha256": "26d965df234572096f4efa6d60576ba74035157e9eac483a97a45faf10b4e506",
+      "width_pt": 12.16,
+      "height_pt": 8.0,
+      "descent_pt": 3.104
+    },
+    {
+      "source": "s<t",
+      "normalized": "s<t",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_b0bd5f7e7f07d4e5444a.png",
+      "asset_sha256": "458128b56658a111b50a3cde9f3952d816b6cb4e6d2ea72acbbbb6d684ce8a7b",
+      "width_pt": 17.12,
+      "height_pt": 6.56,
+      "descent_pt": 0.5625
+    },
+    {
+      "source": "\nr_{t,j}=\\operatorname{clip}_{\\mathcal U_j}(u_{t,j}^{\\mathrm{nom}}),\\qquad\n\\widehat q_{t\\mid<t,j}=\\widetilde q_{s,j}+(t-s)\\Delta t\\,\\widetilde{\\dot q}_{s,j},\n",
+      "normalized": "r_{t,j}=\\operatorname{clip}_{\\mathcal{U}_j}(u_{t,j}^{\\mathrm{nom}}),\\qquad \\widehat q_{t\\mid<t,j}=\\widetilde q_{s,j}+(t-s)\\Delta t\\,\\widetilde{\\dot q}_{s,j},",
+      "display": true,
+      "font_size_pt": 12.0,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_91fd9f46c687a705d232.png",
+      "asset_sha256": "c03ae493bed36e1fc8349f13ad5b3163ea7f2ae879982881006da9deeb2912d7",
+      "width_pt": 234.24,
+      "height_pt": 16.96,
+      "descent_pt": 5.248
+    },
+    {
+      "source": "\n\\delta_{t,j}^{\\mathrm{raw}} =\n\\left(\\frac{1}{\\widehat g_{t,j}}-1\\right)\n\\big(r_{t,j}-\\widehat q_{t\\mid<t,j}\\big).\n",
+      "normalized": "\\delta_{t,j}^{\\mathrm{raw}} = \\left(\\frac{1}{\\widehat g_{t,j}}-1\\right) \\left(r_{t,j}-\\widehat q_{t\\mid<t,j}\\right).",
+      "display": true,
+      "font_size_pt": 12.0,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_0549c72f85cb3263f4e9.png",
+      "asset_sha256": "efa4c0f87bdb1015484d1c49d9535a92231cf505f02aaa863158503ef7aa3960",
+      "width_pt": 139.36,
+      "height_pt": 18.88,
+      "descent_pt": 7.960799999999999
+    },
+    {
+      "source": "t",
+      "normalized": "t",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_62cde2d23233ec952297.png",
+      "asset_sha256": "cfdca6cda936314079b93c52aa239aa5806242568e82ce55bfe135ad9af3fb4d",
+      "width_pt": 3.36,
+      "height_pt": 6.24,
+      "descent_pt": 0.4
+    },
+    {
+      "source": "t+1",
+      "normalized": "t+1",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_80857fe3145c461788ac.png",
+      "asset_sha256": "51a274bff31c41986a705c261e0725e1e64ffecf1e10047808247bdbf3335b62",
+      "width_pt": 16.96,
+      "height_pt": 7.84,
+      "descent_pt": 0.72
+    },
+    {
+      "source": "\\phi_s=\\widetilde z_s-\\widetilde q_s",
+      "normalized": "\\phi_s=\\widetilde z_s-\\widetilde q_s",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_d68bf39f4f3d9c506e51.png",
+      "asset_sha256": "c933a01acc6b94a90e64e594794d48d0a9fa1c66cda8c7c2278f60645d45a852",
+      "width_pt": 44.64,
+      "height_pt": 9.76,
+      "descent_pt": 2.4
+    },
+    {
+      "source": "y_s=\\widetilde\\tau_s/K_p",
+      "normalized": "y_s=\\widetilde\\tau_s/K_p",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_9092cbce8edb183704b2.png",
+      "asset_sha256": "1ce598727b36103669e7601e1982fdcf972e0bf71566aed0e49140399b815c0e",
+      "width_pt": 38.56,
+      "height_pt": 10.4,
+      "descent_pt": 3.104
+    },
+    {
+      "source": "[0.2,1.5]",
+      "normalized": "[0.2,1.5]",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_6f782f2f66dacc435028.png",
+      "asset_sha256": "a71de1f08bf5fa4490fe254de82838b14f80a848dcd825ad7ef7dc63d62d232c",
+      "width_pt": 35.52,
+      "height_pt": 9.28,
+      "descent_pt": 1.92
+    },
+    {
+      "source": "\n|\\delta^b_{t,j}|\\leq 0.20\\ \\mathrm{rad},\\qquad\n|\\delta^b_{t,j}-\\delta^b_{t-1,j}|\\leq (2.0\\ \\mathrm{rad/s})\\Delta t.\n",
+      "normalized": "|\\delta^b_{t,j}|\\leq 0.20\\ \\mathrm{rad},\\qquad |\\delta^b_{t,j}-\\delta^b_{t-1,j}|\\leq (2.0\\ \\mathrm{rad/s})\\Delta t.",
+      "display": true,
+      "font_size_pt": 12.0,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_270200a298852317679d.png",
+      "asset_sha256": "cf3dff694142cdb7f83bdc1e1feb437850c298efb20927dc5ea4fc7a46fee066",
+      "width_pt": 224.16,
+      "height_pt": 15.68,
+      "descent_pt": 5.248000000000002
+    },
+    {
+      "source": "u_{t,j}=\\operatorname{clip}_{\\mathcal U_j}(r_{t,j}+\\delta^b_{t,j})",
+      "normalized": "u_{t,j}=\\operatorname{clip}_{\\mathcal{U}_j}(r_{t,j}+\\delta^b_{t,j})",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_002e28a41d3ccf9f66e5.png",
+      "asset_sha256": "8087ad768d96f6663e3f5985f83e3755cd99bee57753d2483febf088c1a2a977",
+      "width_pt": 85.6,
+      "height_pt": 13.44,
+      "descent_pt": 4.4575
+    },
+    {
+      "source": "u_{t,j}-r_{t,j}",
+      "normalized": "u_{t,j}-r_{t,j}",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_04ec28aa12e3fe972b93.png",
+      "asset_sha256": "de067ccce13e743c9de1be2e9e96e7b1297162e62ee8f58ee8c88d9056a7d0eb",
+      "width_pt": 33.12,
+      "height_pt": 8.16,
+      "descent_pt": 3.104
+    },
+    {
+      "source": "s_j",
+      "normalized": "s_j",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_3b9165c08344280335fe.png",
+      "asset_sha256": "3f1718fdaf58c8fa5edd4ed798c4abced98c44318010709c0ddb2d2146082158",
+      "width_pt": 6.24,
+      "height_pt": 8.0,
+      "descent_pt": 3.104
+    },
+    {
+      "source": "\n\\widetilde\\tau_{t,j}\\approx s_jg_{t,j}K_{p,j}(u_{t,j}-q_{t,j}).\n",
+      "normalized": "\\widetilde\\tau_{t,j}\\approx s_jg_{t,j}K_{p,j}(u_{t,j}-q_{t,j}).",
+      "display": true,
+      "font_size_pt": 12.0,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_b60b730aeb328df8238f.png",
+      "asset_sha256": "ca80cacd2fd045135f42fe3ed9309023b46063773b04af2f4041ab4d5fe72695",
+      "width_pt": 117.12,
+      "height_pt": 12.48,
+      "descent_pt": 3.664000000000001
+    },
+    {
+      "source": "s_jg_{t,j}",
+      "normalized": "s_jg_{t,j}",
+      "display": false,
+      "font_size_pt": 10.1,
+      "dpi": 450,
+      "asset": "/workspace/scratch/5f02f5c79b12/audit_work/paper/output/pdf/render_assets/Course_Report_20261128_Review/math_95c7f8d66ff47e6f9dcc.png",
+      "asset_sha256": "2bc4976ebf6e9caf69fc1bca4c0b548fe8c645e66274da154b3861c940b60bd2",
+      "width_pt": 18.56,
+      "height_pt": 8.0,
+      "descent_pt": 3.104
+    }
+  ],
+  "tables": [
+    {
+      "rows": 17,
+      "header_rows": 1,
+      "columns": 5,
+      "widths_pt": [
+        123.83999999999999,
+        103.2,
+        82.56,
+        98.04,
+        108.36
+      ],
+      "body_font_size_pt": 8.6,
+      "headers": [
+        [
+          "Plant/sensor condition",
+          "Controller",
+          "Tracking loss \u2193",
+          "Forward progress (m)",
+          "Healthy-plant correction (rad)"
+        ]
+      ]
+    },
+    {
+      "rows": 6,
+      "header_rows": 1,
+      "columns": 5,
+      "widths_pt": [
+        201.24,
+        78.69,
+        78.69,
+        78.69,
+        78.69
+      ],
+      "body_font_size_pt": 8.6,
+      "headers": [
+        [
+          "Condition",
+          "No correction",
+          "Bounded inverse",
+          "Heuristic gate",
+          "Oracle"
+        ]
+      ]
+    },
+    {
+      "rows": 10,
+      "header_rows": 1,
+      "columns": 6,
+      "widths_pt": [
+        116.02366863905327,
+        116.02366863905327,
+        61.06508875739645,
+        61.06508875739645,
+        100.75739644970415,
+        61.06508875739645
+      ],
+      "body_font_size_pt": 8.0,
+      "headers": [
+        [
+          "Condition / correction",
+          "Outcome",
+          "Observed (s)",
+          "Goal distance (m)",
+          "Window RMSE (m/s)",
+          "Primary eligible"
+        ]
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "number": 1,
+      "source": "/workspace/scratch/5f02f5c79b12/anticipatory-balance/docs/adaptive_execution/review_audits/2026-11-28/figures/s1b_gpu_phases.png",
+      "sha256": "5fc9b7dc10c9882d6ea23181d8fde9faf1a6887bf8ea6a4c6ec7c73c010b63d7",
+      "caption": "Audited GPU command-phase and restoration behavior",
+      "pixel_width": 2196,
+      "pixel_height": 1530,
+      "display_width_pt": 516.0,
+      "display_height_pt": 359.5081967213115,
+      "effective_dpi": 306.41860465116275
+    },
+    {
+      "number": 2,
+      "source": "/workspace/scratch/5f02f5c79b12/anticipatory-balance/docs/adaptive_execution/review_audits/2026-11-28/figures/s1b_cpu_limitations.png",
+      "sha256": "d692f6604bef078a689c3946f25fa769eee13ad8595c632d06123240a2b6763c",
+      "caption": "Frozen CPU severe-fault and false-intervention results",
+      "pixel_width": 2153,
+      "pixel_height": 1639,
+      "display_width_pt": 516.0,
+      "display_height_pt": 392.8118903855086,
+      "effective_dpi": 300.41860465116275
+    },
+    {
+      "number": 3,
+      "source": "/workspace/scratch/5f02f5c79b12/anticipatory-balance/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/figures/g3_implemented_architecture.png",
+      "sha256": "2d0f6dee07d2acda725106216ffb948c94350a56ec5fc27287d28ee723833a08",
+      "caption": "Implemented navigation and adaptive-execution architecture. Depth runs at 10 Hz; navigation, the frozen PPO actor and correction run at 50 Hz. Simulator pose and camera extrinsics aid navigation. True labels are used only for physics/scene setup and evaluation. Corrective-offset bounds precede final actuator-range clipping.",
+      "pixel_width": 2880,
+      "pixel_height": 2235,
+      "display_width_pt": 516.0,
+      "display_height_pt": 400.4375,
+      "effective_dpi": 401.86046511627904
+    },
+    {
+      "number": 4,
+      "source": "/workspace/scratch/5f02f5c79b12/anticipatory-balance/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/figures/trajectories.png",
+      "sha256": "acde32c4616d2194fba67972a48695460ec31b61325c31c9deb7ed6d5b577cb9",
+      "caption": "All nine observed navigation trajectories, grouped by actuator condition. The two repeats use the same seed and controller; they are replay checks rather than additional independent scenario seeds. Endpoints include task failures and the severe correction-off termination.",
+      "pixel_width": 2160,
+      "pixel_height": 810,
+      "display_width_pt": 516.0,
+      "display_height_pt": 193.5,
+      "effective_dpi": 301.39534883720927
+    },
+    {
+      "number": 5,
+      "source": "/workspace/scratch/5f02f5c79b12/anticipatory-balance/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/figures/outcome_phase_diagnostics.png",
+      "sha256": "2ad2e001b87caba77ea59fc37fb7e767cf3d1678cae5654b72af4e93dc60bc10",
+      "caption": "Task outcomes and phase-level forward tracking diagnostics for the complete screen. Errors from failed arms are diagnostic rather than eligible primary values. The severe correction-off trace ends after 111 fault ticks; its truncated error must not be ranked against full-window errors.",
+      "pixel_width": 2160,
+      "pixel_height": 1800,
+      "display_width_pt": 516.0,
+      "display_height_pt": 430.0,
+      "effective_dpi": 301.39534883720927
+    }
+  ],
+  "links": [
+    {
+      "source": "G3_SCREEN_READINESS_20261128.md",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/G3_SCREEN_READINESS_20261128.md"
+    },
+    {
+      "source": "review_audits/2026-11-28/S1B_ANALYSIS_20261128.md",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/review_audits/2026-11-28/S1B_ANALYSIS_20261128.md"
+    },
+    {
+      "source": "review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md"
+    },
+    {
+      "source": "review_audits/2026-11-28/s1b_all32_audit.json",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/review_audits/2026-11-28/s1b_all32_audit.json"
+    },
+    {
+      "source": "https://github.com/pchatla-arch/anticipatory-balance/tree/be29666cd6d66323c5e667dff8261b33343f063b/results/bench_dev_cpu_v1_frozen",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/tree/be29666cd6d66323c5e667dff8261b33343f063b/results/bench_dev_cpu_v1_frozen"
+    },
+    {
+      "source": "review_audits/2026-11-28/cpu_v1_864_audit.json",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/review_audits/2026-11-28/cpu_v1_864_audit.json"
+    },
+    {
+      "source": "https://github.com/pchatla-arch/anticipatory-balance/tree/foresight/experiment-results/results/g1_course_dev_20261127T024308Z_104a34",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/tree/foresight/experiment-results/results/g1_course_dev_20261127T024308Z_104a34"
+    },
+    {
+      "source": "https://github.com/pchatla-arch/anticipatory-balance/tree/foresight/experiment-results/results/g1_course_dev_20261127T032240Z_5fc7dd",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/tree/foresight/experiment-results/results/g1_course_dev_20261127T032240Z_5fc7dd"
+    },
+    {
+      "source": "S1b_raw_data_diagnosis.md",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/S1b_raw_data_diagnosis.md"
+    },
+    {
+      "source": "EXPERIMENT_TRACKER.md",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/EXPERIMENT_TRACKER.md"
+    },
+    {
+      "source": "PROJECT_PLAN_AND_REVIEW_HANDOFF.md#3-experiment-inventory",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/PROJECT_PLAN_AND_REVIEW_HANDOFF.md#3-experiment-inventory"
+    },
+    {
+      "source": "G3_INSTRUMENTED_SCREEN_20261128.json",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/G3_INSTRUMENTED_SCREEN_20261128.json"
+    },
+    {
+      "source": "review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md"
+    },
+    {
+      "source": "https://github.com/pchatla-arch/anticipatory-balance/tree/756b9c97887a0c97301f8fc227c9c4c25e2c5254/results/g3_screen_20261129T035505Z_2183bc",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/tree/756b9c97887a0c97301f8fc227c9c4c25e2c5254/results/g3_screen_20261129T035505Z_2183bc"
+    },
+    {
+      "source": "https://github.com/pchatla-arch/anticipatory-balance/blob/6279bb67b222297e815d63320714302c9d034206/results/g3_screen_20261129T035505Z_2183bc/external_provider_stop_receipt.json",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/6279bb67b222297e815d63320714302c9d034206/results/g3_screen_20261129T035505Z_2183bc/external_provider_stop_receipt.json"
+    },
+    {
+      "source": "review_audits/2026-11-28/g3_screen/video/README.md",
+      "target": "https://github.com/pchatla-arch/anticipatory-balance/blob/c69f37258cd56029390f405816f873034b84b967/docs/adaptive_execution/review_audits/2026-11-28/g3_screen/video/README.md"
+    },
+    {
+      "source": "https://doi.org/10.1109/IROS.2012.6386109",
+      "target": "https://doi.org/10.1109/IROS.2012.6386109"
+    },
+    {
+      "source": "https://doi.org/10.48550/arXiv.2502.08844",
+      "target": "https://doi.org/10.48550/arXiv.2502.08844"
+    },
+    {
+      "source": "https://doi.org/10.48550/arXiv.1707.06347",
+      "target": "https://doi.org/10.48550/arXiv.1707.06347"
+    },
+    {
+      "source": "https://rt.isy.liu.se/en/books/sysid/",
+      "target": "https://rt.isy.liu.se/en/books/sysid/"
+    },
+    {
+      "source": "https://github.com/google-deepmind/mujoco_playground/blob/9de993826d1a486f18aec4e8d3179e93ff64ed41/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py",
+      "target": "https://github.com/google-deepmind/mujoco_playground/blob/9de993826d1a486f18aec4e8d3179e93ff64ed41/rss2025/mujoco_playground/_src/locomotion/g1/joystick.py"
+    },
+    {
+      "source": "https://github.com/google-deepmind/mujoco_menagerie/blob/1b86ece576591213e2b666ebf59508454200ca97/unitree_g1/README.md",
+      "target": "https://github.com/google-deepmind/mujoco_menagerie/blob/1b86ece576591213e2b666ebf59508454200ca97/unitree_g1/README.md"
+    }
+  ],
+  "outline": [
+    {
+      "title": "Abstract",
+      "page": 1,
+      "level": 0
+    },
+    {
+      "title": "1. Problem definition",
+      "page": 2,
+      "level": 0
+    },
+    {
+      "title": "2. System and information boundaries",
+      "page": 2,
+      "level": 0
+    },
+    {
+      "title": "3. Experiments and protocol",
+      "page": 3,
+      "level": 0
+    },
+    {
+      "title": "4. Measured GPU results",
+      "page": 4,
+      "level": 0
+    },
+    {
+      "title": "4.1 Frozen CPU benchmark: the selectivity and recovery trade-off",
+      "page": 5,
+      "level": 1
+    },
+    {
+      "title": "5. Implementation and evidence audit",
+      "page": 7,
+      "level": 0
+    },
+    {
+      "title": "6. Instrumented perception-guided navigation",
+      "page": 8,
+      "level": 0
+    },
+    {
+      "title": "6.1 Integration history and implemented architecture",
+      "page": 8,
+      "level": 1
+    },
+    {
+      "title": "6.2 Frozen nine-episode development protocol",
+      "page": 9,
+      "level": 1
+    },
+    {
+      "title": "6.3 Complete outcome accounting",
+      "page": 10,
+      "level": 1
+    },
+    {
+      "title": "6.4 Independent recomputation and reproducibility",
+      "page": 12,
+      "level": 1
+    },
+    {
+      "title": "7. Limitations and next research direction",
+      "page": 13,
+      "level": 0
+    },
+    {
+      "title": "8. Conclusion",
+      "page": 13,
+      "level": 0
+    },
+    {
+      "title": "AI-use disclosure - draft for author verification",
+      "page": 13,
+      "level": 0
+    },
+    {
+      "title": "References",
+      "page": 14,
+      "level": 0
+    }
+  ],
+  "warnings": []
+}
