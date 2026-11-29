@@ -68,6 +68,8 @@
   "noninferiority_margins_loss": {},
   "primary": "paired mean difference in postfault_loss, candidate minus heuristic_gate, on gain families",
   "secondary": "harmful_offset_rad on healthy and nuisance families; fall_rate; withdrawal_steps on return families",
-  "git_commit": "4f9c4fbdfd967e01da936f64498b82fb6fbbc9f1",
-  "registered_at": "2026-11-29T03:33:29Z"
+  "git_commit": "f9932bbc09eb551c0a726b8b8c8eb74ceeff5f67",
+  "registered_at": "2026-11-29T03:33:29Z",
+  "registration_sha256": "a78553a4eba73fe1f3bbf626eb371409ba6222a820443ece8706494046e39ff0",
+  "registration_commit": "4f9c4fbdfd967e01da936f64498b82fb6fbbc9f1"
 }
