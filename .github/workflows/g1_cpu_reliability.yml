@@ -56,6 +56,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_g3_single_causal_adapter.py' -v
           python -m unittest discover -s tests -p 'test_g3_navigation_evidence.py' -v
           python -m unittest discover -s tests -p 'test_g3_instrumented_audit.py' -v
+          python -m unittest discover -s tests -p 'test_g3_screen_summary.py' -v
           python -m unittest discover -s tests -p 'test_g3_screen.py' -v
           python -m unittest discover -s tests -p 'test_g3_screen_lifecycle.py' -v
           python scripts/run_g3_screen.py plan > /tmp/g3_screen_plan.json
