@@ -1,0 +1,65 @@
+{
+  "observed_utc": "2026-11-29T22:00:05.715Z",
+  "pod": {
+    "id": "dc9r71hs0dda0z",
+    "status": "EXITED",
+    "startedAt": "2026-11-29T19:52:37.87Z",
+    "cost": 1.09,
+    "cloud": "SECURE",
+    "cudaVersion": "13.2",
+    "gpu": {
+      "id": "NVIDIA RTX 6000 Ada Generation",
+      "count": 1
+    }
+  },
+  "prior_stop_event_utc": "2026-11-29T21:35:40Z",
+  "billing": {
+    "metadata": {
+      "query": {
+        "bucketSize": "hour",
+        "endTime": "2026-11-29T23:00:00Z",
+        "podId": "dc9r71hs0dda0z",
+        "startTime": "2026-11-29T19:00:00Z"
+      },
+      "recordCount": 2,
+      "totals": {
+        "cpuAmount": 0,
+        "diskAmount": 0.008101851912215352,
+        "gpuAmount": 1.208132978528738,
+        "totalAmount": 1.2162348304409534
+      },
+      "uniquePodCount": 1
+    },
+    "records": [
+      {
+        "cpuAmount": 0,
+        "diskAmount": 0.0011574074160307646,
+        "endTime": "2026-11-29T20:00:00Z",
+        "gpuAmount": 0.11820263043045998,
+        "podId": "dc9r71hs0dda0z",
+        "startTime": "2026-11-29T19:00:00Z",
+        "totalAmount": 0.11936003784649074
+      },
+      {
+        "cpuAmount": 0,
+        "diskAmount": 0.0069444444961845875,
+        "endTime": "2026-11-29T21:00:00Z",
+        "gpuAmount": 1.089930348098278,
+        "podId": "dc9r71hs0dda0z",
+        "startTime": "2026-11-29T20:00:00Z",
+        "totalAmount": 1.0968747925944626
+      }
+    ],
+    "pagination": {
+      "returned": 2,
+      "total": 2,
+      "hasNextPage": false,
+      "nextCursor": null
+    }
+  },
+  "prior_attributed_posted_gpu": 3.420181778492406,
+  "attributed_posted_gpu": 4.628314757021144,
+  "elapsed_estimate_gpu": 1.871811583,
+  "stop_hour_posted": false,
+  "note": "Posted and elapsed estimated costs are alternatives, never additive. Read-only provider observations, no pod operation."
+}
