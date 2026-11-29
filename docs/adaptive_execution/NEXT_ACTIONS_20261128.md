@@ -1,79 +1,62 @@
-# Next actions after the completed G3 screen
+# G3-B2 status and next actions
 
-**Updated November 28, 2026 Pacific.** Current evidence and paper are ready for review. The proposed next GPU experiment is **PROPOSED / NOT_GPU_READY / NOT_EXECUTED**. This document is a plan, not a launch instruction or a claim that a follow-up succeeded.
+**Updated November 28, 2026 Pacific.** Prasuna operates the pod. The assistant reviews source, audits published evidence and records provider/billing readback. No assistant pod launch, restart, stop or configuration change is part of this work.
 
-## 1. Close and review the completed work
+## 1. Verified state
 
-The nine-episode screen is published at scientific results commit `756b9c97887a0c97301f8fc227c9c4c25e2c5254`. The [external provider receipt](https://github.com/pchatla-arch/anticipatory-balance/blob/6279bb67b222297e815d63320714302c9d034206/results/g3_screen_20261129T035505Z_2183bc/external_provider_stop_receipt.json) confirms the experiment pod EXITED. GPU execution is finished; no new physics was used for the terminal-approach supplement.
+[PR #56](https://github.com/pchatla-arch/anticipatory-balance/pull/56) is merged into `oaa/s1b-analysis-s3-readiness-20261128` at `2dbd392f4829c93e5353edb2a97a528f8c89310a`. Reviewed head `b1270707e951c903be8a5f9e66dfdf85139dc4c6` contains the preflight test-plan isolation fix. Thirteen screen/lifecycle checks passed locally, and [GitHub CPU gates passed](https://github.com/pchatla-arch/anticipatory-balance/actions/runs/46230005876).
 
-Share the [current Claude handoff](CLAUDE_REVIEW_HANDOFF_20261128.md), paper, all-nine results and proposed plan. Reconcile concrete review findings into the manuscript and code, retaining every failure and the frozen 24-second endpoint. Check final course format, author details, references and the AI-use disclosure before submission. A separate raw-data recomputation is not a substitute for external peer review.
+The user-specified immutable launch pin `82aed65d6a1fff80d4767ada6a53a60cb7dcb21d` predates that fix. Its published attempt `20261129T053521Z_d8c32e` failed preflight: the screen's nine-arm tests received the B2 35-arm plan. **Zero scientific episodes were attempted; all 35 remain unexecuted in that attempt.** Pod `li3vme0rdz31kd` is independently confirmed EXITED. Merging does not change an immutable checkout. The assistant has preserved the requested pin and reported this discrepancy; any subsequent execution must record its actual source and plan hash.
 
-## 2. Why a single deadline diagnostic is proposed
+See the [closeout](G3_B2_CLOSEOUT_20261128.md), [ledger](gpu_ledger.md) and [review record](https://github.com/pchatla-arch/anticipatory-balance/pull/56#issuecomment-7251406705). The failure is a preflight/software result, not a navigation result.
 
-The [terminal-approach analysis](review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md) finds that healthy/off, its repeat, healthy/heuristic and moderate/heuristic each continue approaching the goal over all of the last 100 ticks. Their observed final distances are 0.407, 0.376, 0.506 and 0.371 m, outside the 0.20 m goal radius. None of these four terminal windows contains a recorded fall, configured contact, nonfinite state or zero forward command.
+**Subsequent user-operated run:** `20261129T054246Z_29878b` records the fixed `b127070` runtime and pod `wr7licaa7v04qh`, provider start 05:39:24.283 UTC at $0.69/hour. A read-only provider query at 05:50 UTC reports RUNNING. Results revision `4c3f8cb525e550bee8918587653a535c49671d1a` contains its first published episode; it stopped after 30 ticks because no depth obstacle was confirmed (no fall/contact, 0/700 fault-window ticks, no primary). The batch is incomplete. This observed new source does not rewrite the first attempt or imply that the assistant changed a launch pin. Final EXITED and full-batch readback remain pending. The closeout records both attempts separately.
 
-This motivates checking whether the cap truncates a viable healthy route. It does not establish that extra time will succeed, and it does not isolate why the methods follow different paths. First decide whether 24 seconds is a hard mission requirement or merely an engineering limit. If it is a requirement, missing it remains a mission failure even if a later diagnostic reaches the goal.
+## 2. Registered batch and interpretation
 
-## 3. Proposed frozen follow-up
-
-| Item | Proposed value |
+| Item | G3-B2 registration |
 | --- | --- |
-| Purpose | One development diagnostic of healthy route completion beyond the old cap |
-| Number of episodes | Exactly one; no silent retry or success-seeking horizon extension |
-| Plant / correction | Healthy gain 1.0, correction off; retain causal telemetry and shadow estimator |
-| Seed | 20261128, matching the development screen |
-| Horizon | 1,500 ticks / 30 simulated seconds at 50 Hz |
-| Fixed components | Same frozen PPO, scene, depth geometry/rate, static-memory planner and 0.20 m goal radius; no retuning |
-| Required endpoints | Explicit outcome and state at 1,200 ticks / 24 s, plus outcome through 1,500 ticks / 30 s; earlier termination retained |
-| Added observability | Waypoint index and target coordinates at every tick, alongside existing commands, pose, telemetry, offsets and event flags |
-| Analysis | Preserve first goal time, distances and trajectory, event/termination accounting, original-window diagnostics and source/data provenance |
-| Interpretation scope | A new same-seed rollout; it is not an exact continuation of a saved state or an independent population trial |
+| Scope | Seven condition cells, five paired seeds 11–15, 35 episodes in seed-major order |
+| Healthy | Correction off and frozen gate |
+| Gain 0.70 | Correction off and frozen gate |
+| Gain 0.55 | Correction off, frozen gate and bounded inverse |
+| Horizon | 1,600 ticks / 32 seconds at 50 Hz |
+| Fault/reference window | [200,900), unchanged from the screen; gain restoration at tick 900 |
+| Primary eligibility | Every complete, finite, fall-free, contact-free window; timeout does not withhold primary |
+| Separate outcomes | Falls, contacts, completion by the registered cap, final goal distance and incomplete-window coverage |
+| Videos | Seed 11 only, as registered |
+| Source of truth | Published execution manifest, per-episode manifests, full-rate traces and run status |
 
-A new rollout can differ from the previous one. No complete resumable simulator/controller state was saved for an exact continuation. The additional horizon therefore does not supply a counterfactual for the already observed timeout.
+The [registered plan](G3_B2_MULTISEED_20261129.json) supersedes the previously proposed single 30-second diagnostic. The 1,200-tick screen horizon was too short for the healthy route: all three healthy episodes timed out while still approaching. Faster arrival by an over-speed uncorrected arm is not evidence of better navigation. The 1,600-tick cap addresses that limitation; completion is still an observed outcome, not a guaranteed result.
 
-| New outcome | Permitted interpretation / next decision |
-| --- | --- |
-| Goal at or before 24 s | Additional replay variability; not evidence that extending the cap caused success |
-| Goal after 24 s and by 30 s | Supports cap truncation in this new rollout; original 24-second failures remain unchanged |
-| No goal by 30 s | Retain timeout and inspect route/heading/waypoint traces on CPU; do not keep extending until success |
-| Fall, configured contact, nonfinite state or invalid trace | Retain the failure and stop; resolve the specific issue before proposing another run |
+The 35-episode B2 batch and the original 72-episode navigation registration are separate. Neither may be declared complete from the nine-episode screen or a zero-episode preflight failure.
 
-## 4. Work required before GPU readiness
+## 3. Billing and actual supervisor limits
 
-The frozen evaluator rejects horizons above 1,200 ticks and the existing launcher enforces the nine-arm, 1,200-tick protocol. Passing `--steps 1500` to the old command is not a ready follow-up. Preserve those frozen guards and create a separately named protocol/profile with its own source freeze and audit rules.
+Do not refresh `G3_BILLING_READINESS_20261128.json` unless the user plans to launch after **Sunday November 29, 2026 at 19:14 PT** (November 30 at 03:14 UTC). A read-only closeout billing query is not a readiness refresh. Never backdate a receipt or treat a new receipt as pod-operation authorization.
 
-Required CPU work is to implement the new named profile, add the two explicit endpoints and waypoint telemetry, extend the independent auditor for the new horizon, and verify malformed/missing records, early termination and deadline behavior. The supervisor needs the bounded lifecycle below, including publication of partial or failed evidence and an externally verified stop. Validate only the changed behaviors and required gates; no GPU run is needed for this preparation.
+The merged B2 plan records a 240-minute ceiling, $4.50 maximum new compute and $8.00 cumulative compute cap, following the separate budget authorization recorded in PR #56. The earlier pin contains earlier limits; always use the executing manifest when interpreting a run. Costs in a failed-attempt ledger must remain separate from future batch costs. Posted charges and elapsed-time estimates are different fields; storage is separate.
 
-Before launch, freeze the manifest, controller/checkpoint hashes, source commit, episode count, endpoints and maximum spend. Recheck actual provider billing, current price and availability, single-project-pod status, publication access and external shutdown observation. Report a concrete readiness verdict and one verified launch command only after these conditions pass. The current request is to review and share results; this plan does not initiate that follow-up.
+The supervisor's operative new-episode admission limit is earlier than the plan's `launch_stop_minutes=225` prose. Under the full 240-minute allowance, it sets a deadline at provider minute 239, reserves 30 minutes for publication, and requires 12 minutes for the next episode. New episode admission therefore ends at about **provider minute 197**; physics is bounded by about minute 209. A shorter budget-derived deadline reduces these limits further. A partial last seed is possible and must be reported. No runtime/budget guard was changed in this review.
 
-## 5. Budget boundary for any later decision
+Use the guarded launcher path already selected by the operator. The plain fallback shell runner does not supply equivalent audit/publication/stop behavior. Do not relabel the fallback as the guarded supervisor.
 
-The completed-run receipt gives a conservative cumulative upper estimate of **$3.606013 and 5.226106 GPU-hours**, against the original **$4.44 and six GPU-hours**. This leaves at most approximately **$0.833987 and 46.43 provider minutes** within those caps. The elapsed-time estimate includes setup and the earlier lag reserve; it is not a final invoice and excludes storage. Partial billing records must not be used to enlarge this allowance.
+## 4. Post-run evidence contract
 
-One possible lifecycle, subject to fresh verification, is:
+After a user-operated attempt ends:
 
-| Provider time from start | Maximum allocation |
-| --- | --- |
-| Minute 0–7 | Setup and preflight; stop if not ready by minute 7 |
-| Through minute 14 | Finish the single rollout or stop physics at minute 14 |
-| Minute 14–44 | Retain the existing 30-minute evidence-publication/shutdown reserve |
-| Through minute 45 | Final one-minute guard and external EXITED verification |
+1. Read its published manifest and terminal status; retain every failure and all unexecuted episode IDs.
+2. Independently query the matching provider pod and record EXITED with observation time. A worker completion or stop request alone is insufficient evidence.
+3. Add a ledger row for that attempt. Keep the completed screen, failed preflight and subsequent batch distinct. The original B6 missing-row requirement is now resolved: ten historical receipt-matched starts have provider intervals and posted charges, the complete account query is reconciled by labeled scope, and the attributed subtotal is stated in the paper. Keep unassigned account scope and the active batch's final billing separately open.
+4. Read the published `control_trace.jsonl` blobs at an immutable revision. Verify hashes, source/plan, IDs, tick coverage, numeric finiteness and the registered event fields.
+5. Recompute primary tracking MSE for every eligible [200,900) window, including timeouts. Preserve the original screen's goal-gated values separately. A legitimate event after a complete clean window remains a full-episode outcome; it does not rewrite the earlier window. Invalid evidence/provenance is excluded from comparisons.
+6. Report per-cell eligible denominators and same-seed pairs, retaining incomplete and failed cases in outcome tables. Five seeds support descriptive uncertainty, not a population-reliability claim.
+7. Update PR #54's paper and figures only from the verified readback. Do not invent traces for the zero-episode attempt.
 
-At the previously observed $0.69/hour, 45 minutes would cost at most $0.5175 GPU compute, producing conservative cumulative upper estimates of $4.123513 and 5.976106 GPU-hours. This is a feasibility calculation, not a current price quote or authorization. Stop earlier when work finishes. If setup, publication or the price cannot fit the verified limits, do not allocate the pod under this plan.
+The existing hourly follow-up now carries this read-only pod policy and conditional closeout work. No separate run is authorized by that monitor.
 
-A proposed 35-episode batch would take approximately 173 minutes of episode wall time using the completed full-length episodes' observed mean of about 296.6 seconds. That measurement includes per-episode initialization and compilation; shared setup and publication add further time. It does not fit the remaining allowance. Both that broader proposal and the original 72-row study require a new scope and budget decision; neither is run or implied by the current paper.
+## 5. Paper work completed and remaining
 
-## 6. Action register
+The current manuscript applies Claude's three corrections, leads with the n=8 walking bench and separately registered held-out split, cites the [gate-rule diagnostic](https://github.com/pchatla-arch/anticipatory-balance/issues/53#issuecomment-7250183693) and [held-out follow-up](https://github.com/pchatla-arch/anticipatory-balance/issues/53#issuecomment-7251121682), and names AI tools and their documented roles separately. The [bench/test/diagnostic readback](review_audits/2026-11-28/bench_test_gate_diagnostic_audit.json) and [screen readback](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.md) provide provenance.
 
-| Order | Deliverable | Current state / completion criterion |
-| --- | --- | --- |
-| 1 | Share current review packet with Claude | Prepared for Prasuna to share; no new external review claimed |
-| 2 | Reconcile the independent review | Pending response; record each evidence-backed correction in PR #54 |
-| 3 | Decide the role of the 24-second deadline | Pending research decision; preserve old outcomes regardless |
-| 4 | Implement and CPU-check the named one-run profile | Proposed, not implemented or GPU-ready |
-| 5 | Freeze source/protocol and issue readiness verdict | Pending CPU gates and fresh billing/lifecycle checks |
-| 6 | Execute one diagnostic if subsequently authorized and ready | Not executed; publish every outcome and verify provider EXITED |
-| 7 | Re-audit and update report | Conditional on new evidence; keep development and confirmatory claims distinct |
-| 8 | Larger multi-seed/ablation/sensor-control study | Deferred; separately scoped and budgeted |
-
-No reviewer or collaborator is assumed to have accepted an execution role. Keep all published changes, readiness decisions and resulting evidence linked from [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54) and the [experiment tracker](EXPERIMENT_TRACKER.md). The present paper can be reviewed and completed within its measured scope without buying additional GPU time.
+The PDF is a review document. Prasuna owns the course submission wording, final format and disclosure. The agreed title is retained; adding “Toward” is not decided by this edit. Current evidence supports simulation findings and specific limitations, not established broad reliability, physical hardware or trained-VLA results.

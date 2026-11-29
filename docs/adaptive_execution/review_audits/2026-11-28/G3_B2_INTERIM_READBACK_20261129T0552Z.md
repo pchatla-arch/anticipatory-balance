@@ -26,3 +26,9 @@ Account-wide Nov20–29 UTC posted GPU $3.55874913581647, disk $0.03067129664123
 ## Pending work
 
 Read the remaining published B2 arms in registered order and verify raw hashes, source, plan, finite/tick coverage, eligible tracking, falls/contacts, early perception stops and restoration. Keep all missing windows and invalid outcomes visible; fix offline empty-window audit handling before final aggregates. Record terminal receipt only from authenticated GET; reconcile posted charges when available. No held-out split, WP2.2 replay, retuning, or original 72-episode execution. Update paper with audited results only after terminal evidence. The operator owns every pod action.
+
+## Subsequent review resolution
+
+The pinned `b127070` implementation of `fmean` already converts its input to a list and returns `None` when empty. The earlier empty-window exception concern above is therefore not reproduced by that function and must not be treated as an established blocker. The separately updated offline auditor checks window coverage, numeric samples and provenance, excludes invalid paired records, and retains null primary for the early perception-stop episodes. It does not modify the active runtime.
+
+B6's original missing-ledger-row requirement is resolved by the [current GPU ledger](../../gpu_ledger.md), historical provider intervals, complete billing reconciliation and the compute subtotal in the manuscript. The active B2 run's final EXITED/billing closeout remains a separate pending item. This paragraph supersedes only those two review/status interpretations; the immutable two-episode observations above remain historical evidence.

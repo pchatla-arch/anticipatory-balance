@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "plot_kind": "new derived figure; legacy figures preserved",
+  "scientific_results_revision": "756b9c97887a0c97301f8fc227c9c4c25e2c5254",
+  "source_rule": "Retrospective B2 eligibility for the frozen screen; timeout does not withhold a complete, finite, fall-free, configured-contact-free window.",
+  "script": {
+    "path": "scripts/plot_g3_b2_readback.py",
+    "sha256": "d991fdc04bc16081b1b4d1f85ea2ed4834c02e3bb49779b8f63334e402aab7a2"
+  },
+  "inputs": [
+    {
+      "path": "docs/adaptive_execution/review_audits/2026-11-28/g3_screen/episode_summary.csv",
+      "sha256": "a57a4b412731448d3612c8168002b030ecfd47e1c2f6eb9d22d5c9a681b409eb"
+    },
+    {
+      "path": "docs/adaptive_execution/review_audits/2026-11-28/g3_screen/b2_eligibility_readback.csv",
+      "sha256": "59812c82b8f92f4f791201dcdefbd46e0b108bb2ed93fa81df0eadae583507fe"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/adaptive_execution/review_audits/2026-11-28/g3_screen/figures/outcome_phase_diagnostics_b2.png",
+      "sha256": "6e00d89b367b28138e7b648dfcc4ce3e927b6473f48e854f0e5d63a4d640e65e",
+      "bytes": 307479
+    },
+    {
+      "path": "docs/adaptive_execution/review_audits/2026-11-28/g3_screen/figures/outcome_phase_diagnostics_b2.pdf",
+      "sha256": "138c909372fac29db3fdc743a2a751bd8fc9c8bc79333120e0e4068148910065",
+      "bytes": 20719
+    }
+  ],
+  "legacy_figure_sha256_unchanged": {
+    "docs/adaptive_execution/review_audits/2026-11-28/g3_screen/figures/outcome_phase_diagnostics.png": "2ad2e001b87caba77ea59fc37fb7e767cf3d1678cae5654b72af4e93dc60bc10",
+    "docs/adaptive_execution/review_audits/2026-11-28/g3_screen/figures/outcome_phase_diagnostics.pdf": "a6d389b39d380a0db81df512ae9cf1319df7a7846190aaeff6f243a4fb78cc9b"
+  },
+  "episode_order": [
+    "healthy_none",
+    "healthy_gate",
+    "moderate_none",
+    "moderate_gate",
+    "severe_none",
+    "severe_gate",
+    "severe_inverse",
+    "healthy_none_repeat",
+    "moderate_none_repeat"
+  ],
+  "duration_s": [
+    24.0,
+    24.0,
+    23.1,
+    24.0,
+    6.22,
+    21.7,
+    24.0,
+    24.0,
+    23.36
+  ],
+  "outcomes": [
+    "timeout",
+    "timeout",
+    "goal",
+    "timeout",
+    "fall",
+    "goal",
+    "timeout",
+    "timeout",
+    "goal"
+  ],
+  "b2_primary_eligible": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+  ],
+  "phase_rmse_mps_plotted": {
+    "pre_fault": [
+      0.09025403688961266,
+      0.09079981536996523,
+      0.09025047539084623,
+      0.09079809922108792,
+      0.09117453768993303,
+      0.0907966993211403,
+      0.09049480105851805,
+      0.08990595333352719,
+      0.09023690657905588
+    ],
+    "fault": [
+      0.10445503238853378,
+      0.10431810188179516,
+      0.14958750262243004,
+      0.1297424702008992,
+      null,
+      0.21859685074399357,
+      0.14461876039668842,
+      0.1039509123306366,
+      0.14788989848527417
+    ],
+    "recovery": [
+      0.10808520427375069,
+      0.14020772939182538,
+      0.10901642405232706,
+      0.11638972125757918,
+      null,
+      0.10761629649097681,
+      0.08882976835941414,
+      0.12946891153082496,
+      0.10208376885716455
+    ]
+  },
+  "severe_off_incomplete_fault_window_diagnostic": {
+    "observed_ticks": 111,
+    "expected_ticks": 700,
+    "rmse_mps": 1.1090843979762437,
+    "primary": null,
+    "encoding": "annotated text in hatched column; no primary bar"
+  },
+  "offset_means_rad": {
+    "all_joints": [
+      0.0,
+      0.00047882433786677816,
+      0.0,
+      0.05643919578792217,
+      0.0,
+      0.08627857218243284,
+      0.14870761036562422,
+      0.0,
+      0.0
+    ],
+    "leg_joints": [
+      0.0,
+      3.333335121472676e-05,
+      0.0,
+      0.05638106908338765,
+      0.0,
+      0.08617671485046088,
+      0.1335792467110635,
+      0.0,
+      0.0
+    ],
+    "nonleg_joints": [
+      0.0,
+      0.0004507343451647709,
+      0.0,
+      0.0004672694514253332,
+      0.0,
+      0.00025067128592990513,
+      0.07021523690161606,
+      0.0,
+      0.0
+    ]
+  },
+  "checks": {
+    "nine_unique_episodes": true,
+    "outcomes_match_phase_csv": true,
+    "ticks_and_goal_distances_match": true,
+    "eight_eligible_windows": true,
+    "all_five_timeouts_primary_eligible": true,
+    "primary_rmse_matches_phase_diagnostic": true,
+    "legacy_figures_unchanged": true
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "matplotlib": "3.10.8"
+  }
+}

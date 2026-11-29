@@ -1,4 +1,4 @@
-# Current paper and results handoff for Claude
+# Current paper and results handoff
 
 **Project:** Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution
 
@@ -6,82 +6,56 @@
 
 **Updated:** November 28, 2026 Pacific
 
-**Status:** Completed simulation development evidence and a review draft; external review requested, not yet performed for this package.
+**Status:** Claude's PR #54 review is incorporated; PR #56 is merged. The first B2 attempt failed preflight and is EXITED; a subsequent user-operated attempt at `b127070` is RUNNING with partial published evidence. Prasuna operates the pod. The paper is a review document, not the author's final course submission.
 
-This is the current review entry point. It supersedes the earlier `CLAUDE_INDEPENDENT_REVIEW_BRIEF.md` and the historical status sections of `PROJECT_PLAN_AND_REVIEW_HANDOFF.md`. The generic `paper.pdf`, `paper.md` and `research_candidate/proposal.pdf` are older design documents, not the current results paper. The current editable manuscript retains its original November 27 filename but has been updated with the completed November 28 screen.
-
-## 1. What to share and read
-
-The compact `Claude_Review_Packet_20261128.zip`, published beside this file after the PDF rebuild, contains a `START_HERE.md`, a per-file SHA-256 manifest, the paper, audits, figures, actual comparison videos, selected code and lightweight raw metadata. Its manifest identifies the source snapshot, immutable runtime/data snapshots, and the PDF derived from that source. It is a review packet, not a complete offline re-execution environment.
-
-For a first review, read these in order:
+## 1. Read these current files
 
 | File | Purpose |
 | --- | --- |
-| [Course_Report_20261128_Review.pdf](Course_Report_20261128_Review.pdf) | Current rendered paper; readable equations and five figures, including the implemented architecture |
-| [Course_Report_20261127_Draft.md](Course_Report_20261127_Draft.md) | Editable paper and exact passages for suggested corrections |
-| [G3_SCREEN_ANALYSIS_20261128.md](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) and [episode_summary.csv](review_audits/2026-11-28/g3_screen/episode_summary.csv) | All nine navigation outcomes, diagnostic/primary distinction, recovery and provenance |
-| [TERMINAL_APPROACH_ANALYSIS_20261128.md](review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md) | New retrospective CPU analysis of four near-goal timeouts; no new simulation |
-| [NEXT_ACTIONS_20261128.md](NEXT_ACTIONS_20261128.md) | Proposed single-run deadline diagnostic and the work required before it is GPU-ready |
-| [S1B_ANALYSIS_20261128.md](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md) | Full earlier actuator audit, including negative CPU and sensor-confound results |
-| [Video guide](review_audits/2026-11-28/g3_screen/video/README.md) | Authentic all-nine overview plus healthy, moderate and severe comparisons |
+| [Review PDF](Course_Report_20261128_Review.pdf) and [editable manuscript](Course_Report_20261127_Draft.md) | Corrected abstract, results, interpretation, source citations and tool-by-tool AI disclosure |
+| [Bench, test split and diagnostic audit](review_audits/2026-11-28/bench_test_gate_diagnostic_audit.json) | Independent recomputation of the held-out walking bench and issue #53 gate-rule diagnostic |
+| [Screen B2-rule readback](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.md), [CSV](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.csv), [JSON](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.json) | Every published control trace, corrected primary eligibility and retained historical values |
+| [Complete screen analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) | All outcomes, correction scope, recurrence and interpretation limits |
+| [G3-B2 closeout](G3_B2_CLOSEOUT_20261128.md) and [GPU ledger](gpu_ledger.md) | Screen posted charges, failed-attempt evidence, EXITED readback and unresolved B6 items |
+| [Next actions](NEXT_ACTIONS_20261128.md) | Operator ownership, stale-pin issue, 35-episode registration and conditional post-run work |
+| [Actual video guide](review_audits/2026-11-28/g3_screen/video/README.md) | Original-screen overview plus healthy, moderate and severe comparisons |
 
-Start with the overview and severe comparison videos if time is limited. Shorter episodes hold the last recorded frame with an explicit outcome label. The severe correction-off video ends at its last captured pre-step frame, before the terminating state; a later fall image is not invented.
+The generic `paper.pdf`, `paper.md` and `research_candidate/proposal.pdf` are older design documents. The current manuscript retains its November 27 filename. The current PDF's render/QA sidecars identify its exact source and hashes; an older packaged archive is not a substitute for this revision.
 
-## 2. What is complete
+## 2. Review corrections applied
 
-S0 contains 12 frozen GPU smoke episodes. S1a contains 32 longer actuator episodes. S1b now independently reconstructs all 32 GPU records and 864 separate CPU records/108 summary cells. S2 integrates the contact-enabled cylinder, simulated head depth, geometric detection and static-memory detour. S3 includes earlier development rollouts and the completed nine-episode instrumented screen below. S4 has actual videos, separate data recomputation, figures and a rendered review paper; author verification and final submission remain.
+[Claude's PR #54 review](https://github.com/pchatla-arch/anticipatory-balance/pull/54#issuecomment-7251111356) supplied three required corrections. The paper now removes the tracking-versus-progress interpretation, applies complete/finite/fall-free/contact-free window eligibility irrespective of goal timeout, and identifies the 1,200-tick horizon as the reason the healthy route was cut off. Faster arrival under velocity overshoot is not better navigation. Original timeouts, falls, raw files, registrations and historical primary outputs remain preserved.
 
-The 864 CPU records and 32 GPU actuator episodes are separate cohorts, not additional independent navigation trials. The earlier S1b stop-overshoot correction and the current G3 tracking/task-completion mismatch concern different tasks and should not be conflated.
+The corrected paper primary admits eight of nine screen episodes: all five timeout episodes have complete clean windows. Severe correction-off observes only 111 of 700 fault ticks before its fall and remains ineligible. The original rule admitted only three episodes, selecting the arms that arrived within the short cap. This paper change is explicitly retrospective for the development screen and prospective in B2.
 
-| Navigation condition / correction | Outcome | Observed time | Final goal distance |
-| --- | --- | ---: | ---: |
-| Healthy / off | Timeout | 24.00 s | 0.407 m |
-| Healthy / heuristic | Timeout | 24.00 s | 0.506 m |
-| Gain 0.70 / off | Goal | 23.10 s | 0.188 m |
-| Gain 0.70 / heuristic | Timeout | 24.00 s | 0.371 m |
-| Gain 0.55 / off | Fall flag / terminated | 6.22 s | 3.769 m |
-| Gain 0.55 / heuristic | Goal | 21.70 s | 0.191 m |
-| Gain 0.55 / inverse | Timeout | 24.00 s | 0.647 m |
-| Healthy / off repeat | Timeout | 24.00 s | 0.376 m |
-| Gain 0.70 / off repeat | Goal | 23.36 s | 0.185 m |
+The abstract now leads with the n=8 walking bench and its separately registered held-out test split. At gain 0.55, the held-out gate has 5/8 falls with declared telemetry, 3/8 with zero-latency declared telemetry, and 1/8 with exact telemetry; bounded inverse and oracle have 0/8 in each. The issue #53 post-hoc diagnostic lowers declared-telemetry falls from 6/8 to 1/8 when the residual rule is removed, and to 0/8 when both residual and age rules are removed, with loss about 0.037. These are different cohorts; the diagnostic does not retune the frozen method or turn development data into held-out evidence.
 
-This is **one development seed, seven condition cells and two repeats**: three goals, five timeouts and one environment fall flag. No practical controller dominates all task and tracking observations. The original 72-episode registration is unexecuted. Its preserved planning status is not the execution status of this separate nine-episode screen.
+## 3. What the navigation screen establishes
 
-The gain fault affects 12 leg actuators, whereas estimation and correction cover all 29 actuators. All arms use causal telemetry and the shadow estimator; correction-off arms apply exactly zero correction. Navigation uses simulator pose and calibrated camera extrinsics, plus rendered 96 × 96 depth and an assumed approximate cylinder radius. These are disclosed simulation information advantages, not physical G1 sensor validation. Zero recorded cylinder contacts covers four explicit torso/pelvis/thigh pairs at control endpoints, not all-body or substep collision freedom.
+The nine episodes comprise one development seed, seven condition cells and two repeats. There are three goals, five timeouts and one environment fall flag. Every outcome remains visible. The record contains 9,719 control ticks and 1,945 original video frames; prior video decoding/visual checks are documented separately from the current numerical readback.
 
-## 3. Claims that require particular scrutiny
+The fault affects 12 leg actuators, while estimation/correction covers 29 actuators. The traces expose healthy non-leg intervention, severe-gate shoulder recurrence after an apparent withdrawal and persistent inverse correction after restoration. Correction-request slew limits do not guarantee motor-target slew. The contact measurement covers four explicit torso/pelvis/thigh pairs at control endpoints, not all-body or substep clearance. Navigation uses simulated pose, calibrated camera extrinsics, rendered depth and an assumed approximate cylinder radius.
 
-1. **Task failure versus tracking selection.** The frozen primary tracking endpoint requires valid goal success and the full 700-tick fault/reference window. Only moderate off, its repeat, and severe heuristic are eligible. **No different-method pair has primary-eligible values in both arms.** Failed-run observed RMSE is diagnostic, even with a complete window; severe off observes only 111/700 fault ticks before termination. Closed-loop commands and paths also differ. Please assess the estimand and whether any sentence implies a comparative primary treatment effect that these data cannot supply.
-2. **Deadline interpretation.** Four inspected timeouts reduce their goal distance on every tick in the last 100 ticks, while continuing to receive forward commands. This supports investigating the 24-second cap, but does not prove completion with extra time. All five original timeouts remain failures. Decide whether 24 seconds is a mission requirement or an engineering cap; a new 30-second run cannot revise the old endpoint.
-3. **Positive and negative adaptation examples.** The severe heuristic succeeds where off falls, but the moderate heuristic times out where off succeeds. In the separate 300-tick CPU benchmark, severe declared-telemetry heuristic falls occur in 6/8 records, versus 0/8 for inverse. Different task/horizon/conditions prevent interpreting this as a controlled CPU/GPU reversal.
-4. **Healthy intervention and recovery.** Healthy-gate offsets are mainly non-leg and begin before the nominal fault time. Severe-gate withdrawal is followed by shoulder-yaw recurrence. Inverse correction persists. Distinguish first crossing, a ten-tick quiet interval, confirmation time and the remaining observed horizon; do not call these permanent release or general safety.
-5. **Identifiability and contribution.** Effort scale and actuator gain remain multiplicatively confounded. A confident estimate need not identify a physical fault. The contribution is an integrated, instrumented simulation study and its measured failure cases; new system-identification theory, VLA training, hardware transfer and population reliability are not established.
-6. **Interface bounds.** The 0.20-rad/2-rad/s bounds apply to bounded corrective offsets before final actuator-range clipping. They do not bound every effective offset change or the complete joint target. Please check equations against the saved runtime snapshots, including the all-zero bounded-vector bypass.
-7. **Evidence strength and paper quality.** Check development tuning, paired scenario counts, reused CPU keys, the distinction between separate recomputation and external peer review, references, course format and AI-use disclosure. Reliability is the objective, not an established system property.
+These are integration and mechanism observations. Reliability remains the objective; no held-out navigation rate or hardware claim is established. The held-out walking bench and the navigation screen are separate evidence layers.
 
-## 4. Requested review output
+## 4. B2 status and ownership
 
-Please return a ranked review with blocking errors first, then major and minor issues. For each substantive issue, identify the exact paper passage or table cell, the supporting code/data path, why the claim is or is not supported, and a concrete replacement or experiment. Separate established numerical errors from plausible explanations that require new measurements.
+PR #56 was merged at `2dbd392f4829c93e5353edb2a97a528f8c89310a`. Its reviewed head `b127070` fixes test-plan isolation. The requested launch pin `82aed65` predates that fix. Attempt `20261129T053521Z_d8c32e` at the old pin failed preflight with zero scientific episodes; pod `li3vme0rdz31kd` is EXITED. A merge does not change an immutable pin, and the assistant has not silently substituted one.
 
-Please give a specific recommendation on the proposed one-episode healthy/off 30-second diagnostic: what it can answer, whether its dual 24/30-second endpoints are sufficient, and what result should change the subsequent plan. Recommend broader multi-seed studies only as separately scoped work with a new budget decision. Code corrections, CPU analyses and protocol improvements are welcome; this handoff does not itself start a pod or authorize an additional experiment. No assignment has been accepted by Claude through this document.
+Subsequent run `20261129T054246Z_29878b` records source `b127070` on pod `wr7licaa7v04qh`; provider readback at 05:50 UTC is RUNNING and revision `4c3f8cb` contains the first episode. Final EXITED, complete scientific readback and final billing remain pending.
 
-Suggested final review sections are: claim-to-evidence verdict; blocking corrections; method/metric weaknesses; interpretation of negative results; prioritized next experiment; concrete manuscript edits; and readiness recommendation.
+The registered follow-up contains seven cells × seeds 11–15 at 1,600 ticks, with [200,900) unchanged. The original 72-episode study remains distinct and unexecuted. Prasuna controls all pod operation. After published results arrive, the assistant independently checks EXITED, reconciles screen/batch ledger rows and recomputes primary tracking from the published full-rate traces. Readiness is refreshed only for a launch after Sunday November 29 at 19:14 PT. The original B6 missing-row requirement is resolved: the ten historical rows, provider timing, posted-charge reconciliation and paper subtotal are present. Nine wider-account allocations remain explicitly unassigned; the active batch's terminal readback and final billing remain pending.
 
-## 5. Provenance and reproducibility
+## 5. Immutable provenance
 
-| Evidence layer | Immutable revision or record |
+| Evidence | Revision |
 | --- | --- |
-| Executed runtime | `3e76c94525952cd1c6ed0b3b455759a06809bc2e` |
-| Nine-episode scientific results | [`756b9c97887a0c97301f8fc227c9c4c25e2c5254`](https://github.com/pchatla-arch/anticipatory-balance/tree/756b9c97887a0c97301f8fc227c9c4c25e2c5254/results/g3_screen_20261129T035505Z_2183bc) |
-| Corrected all-joint auditor | `b0abafeae365b87a61784c8793dfed7302e01a57` |
-| Nine-arm retrospective summarizer | `41a7cda7521118d5c568f3f3feeb5889d494f6f4` |
-| External provider shutdown receipt | [`6279bb67b222297e815d63320714302c9d034206`](https://github.com/pchatla-arch/anticipatory-balance/blob/6279bb67b222297e815d63320714302c9d034206/results/g3_screen_20261129T035505Z_2183bc/external_provider_stop_receipt.json) |
-| New terminal analysis | Script SHA-256 and all 16 raw/3 source blob checks in [terminal_approach_audit.json](review_audits/2026-11-28/g3_screen/terminal_approach_audit.json); numerical reproduction and seven focused tests in [verification](review_audits/2026-11-28/g3_screen/terminal_approach_verification.json) |
-| Paper and compact packet | Source revision and exact derived-PDF/input hashes in the packet manifest and adjacent PDF render/QA records |
+| Executed nine-episode runtime | `3e76c94525952cd1c6ed0b3b455759a06809bc2e` |
+| Screen scientific results | [`756b9c97887a0c97301f8fc227c9c4c25e2c5254`](https://github.com/pchatla-arch/anticipatory-balance/tree/756b9c97887a0c97301f8fc227c9c4c25e2c5254/results/g3_screen_20261129T035505Z_2183bc) |
+| Historical all-joint audit correction | `b0abafeae365b87a61784c8793dfed7302e01a57` |
+| Held-out registration | `1b0c7657a3e67432716319f9d354eec537ce2918` |
+| Complete held-out walking-bench results | `53e724b3cb365d902c0b77d2ef15e1466e548dd7` |
+| Gate-rule diagnostic | `70d919c489b16dfd5a32c969f5aaccaf1683b550` and [issue #53](https://github.com/pchatla-arch/anticipatory-balance/issues/53#issuecomment-7250183693) |
+| First B2 failure evidence | [`24c554d59398577208f7a3c4835ee552b60cd0e0`](https://github.com/pchatla-arch/anticipatory-balance/tree/24c554d59398577208f7a3c4835ee552b60cd0e0/results/g3_b2_20261129T053521Z_d8c32e) |
 
-The compact packet excludes the full high-rate traces, the policy checkpoint and the complete execution environment. Raw navigation traces are approximately 67 MB and remain available at the scientific results revision above; full recomputation needs those files and the pinned source Git objects. The packet includes selected immutable raw metadata, audit outputs and code snapshots for review. Its manifest describes each file's origin; derived PDF files are not claimed to exist in the earlier source snapshot.
-
-Use the CPU reproduction commands in the [completed-screen guide](G3_SCREEN_READINESS_20261128.md#4-reproduce-the-analysis-without-a-gpu) and terminal-analysis supplement. No GPU is needed to review or recompute saved results. The experiment pod is confirmed EXITED. The current next experiment is **proposed, not implemented, not GPU-ready and not executed**; details are in [next actions](NEXT_ACTIONS_20261128.md).
-
-All current publication and follow-up changes belong on [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54), branch `oaa/s1b-analysis-s3-readiness-20261128`, with raw evidence preserved on `foresight/experiment-results`. Earlier PR #51 remains the integration history. Preserve failed runs, frozen registrations and original audits when proposing corrections.
+The new readback files record individual Git blob identities and content hashes. Full raw navigation traces stay in the immutable results snapshot; no controller or simulator is rerun to perform these audits. All current edits and evidence belong on [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54); the original audits and source pins remain available.
