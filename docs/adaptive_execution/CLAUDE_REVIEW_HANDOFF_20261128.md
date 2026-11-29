@@ -16,7 +16,7 @@
 | [Bench, test split and diagnostic audit](review_audits/2026-11-28/bench_test_gate_diagnostic_audit.json) | Independent recomputation of the held-out walking bench and issue #53 gate-rule diagnostic |
 | [Screen B2-rule readback](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.md), [CSV](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.csv), [JSON](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.json) | Every published control trace, corrected primary eligibility and retained historical values |
 | [Complete screen analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) | All outcomes, correction scope, recurrence and interpretation limits |
-| [G3-B2 closeout](G3_B2_CLOSEOUT_20261128.md) and [GPU ledger](gpu_ledger.md) | Screen posted charges, failed-attempt evidence, EXITED readback and unresolved B6 items |
+| [G3-B2 closeout](G3_B2_CLOSEOUT_20261128.md) and [GPU ledger](gpu_ledger.md) | Screen posted charges, failed-attempt evidence, EXITED readback, B6 reconciliation and pending active-batch closeout |
 | [Next actions](NEXT_ACTIONS_20261128.md) | Operator ownership, stale-pin issue, 35-episode registration and conditional post-run work |
 | [Actual video guide](review_audits/2026-11-28/g3_screen/video/README.md) | Original-screen overview plus healthy, moderate and severe comparisons |
 
