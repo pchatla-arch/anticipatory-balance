@@ -1,0 +1,9 @@
+{
+  "deadline_epoch": 1795945104.283,
+  "ownership": "USER_CONFIRMED_API_UNAVAILABLE",
+  "pod_id": "wr7licaa7v04qh",
+  "rate_usd_per_hour": 0.69,
+  "started_at": "2026-11-29T05:39:24.283Z",
+  "started_utc": "2026-11-29T05:42:46.623703+00:00",
+  "stop_mechanism": "detached pod-side monitor plus external operator readback"
+}

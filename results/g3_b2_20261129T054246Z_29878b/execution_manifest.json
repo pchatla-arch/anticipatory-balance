@@ -1,0 +1,542 @@
+{
+  "arms": [
+    {
+      "adapter": "none",
+      "cell": "healthy_none",
+      "directory": "s11_healthy_none",
+      "fault_gain": 1.0,
+      "id": "s11_healthy_none",
+      "pair_group": "healthy_s11",
+      "render_video": true,
+      "repetition": 0,
+      "seed": 11
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "healthy_gate",
+      "directory": "s11_healthy_gate",
+      "fault_gain": 1.0,
+      "id": "s11_healthy_gate",
+      "pair_group": "healthy_s11",
+      "render_video": true,
+      "repetition": 0,
+      "seed": 11
+    },
+    {
+      "adapter": "none",
+      "cell": "moderate_none",
+      "directory": "s11_moderate_none",
+      "fault_gain": 0.7,
+      "id": "s11_moderate_none",
+      "pair_group": "moderate_s11",
+      "render_video": true,
+      "repetition": 0,
+      "seed": 11
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "moderate_gate",
+      "directory": "s11_moderate_gate",
+      "fault_gain": 0.7,
+      "id": "s11_moderate_gate",
+      "pair_group": "moderate_s11",
+      "render_video": true,
+      "repetition": 0,
+      "seed": 11
+    },
+    {
+      "adapter": "none",
+      "cell": "severe_none",
+      "directory": "s11_severe_none",
+      "fault_gain": 0.55,
+      "id": "s11_severe_none",
+      "pair_group": "severe_s11",
+      "render_video": true,
+      "repetition": 0,
+      "seed": 11
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "severe_gate",
+      "directory": "s11_severe_gate",
+      "fault_gain": 0.55,
+      "id": "s11_severe_gate",
+      "pair_group": "severe_s11",
+      "render_video": true,
+      "repetition": 0,
+      "seed": 11
+    },
+    {
+      "adapter": "estimated_inverse",
+      "cell": "severe_inverse",
+      "directory": "s11_severe_inverse",
+      "fault_gain": 0.55,
+      "id": "s11_severe_inverse",
+      "pair_group": "severe_s11",
+      "render_video": true,
+      "repetition": 0,
+      "seed": 11
+    },
+    {
+      "adapter": "none",
+      "cell": "healthy_none",
+      "directory": "s12_healthy_none",
+      "fault_gain": 1.0,
+      "id": "s12_healthy_none",
+      "pair_group": "healthy_s12",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 12
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "healthy_gate",
+      "directory": "s12_healthy_gate",
+      "fault_gain": 1.0,
+      "id": "s12_healthy_gate",
+      "pair_group": "healthy_s12",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 12
+    },
+    {
+      "adapter": "none",
+      "cell": "moderate_none",
+      "directory": "s12_moderate_none",
+      "fault_gain": 0.7,
+      "id": "s12_moderate_none",
+      "pair_group": "moderate_s12",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 12
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "moderate_gate",
+      "directory": "s12_moderate_gate",
+      "fault_gain": 0.7,
+      "id": "s12_moderate_gate",
+      "pair_group": "moderate_s12",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 12
+    },
+    {
+      "adapter": "none",
+      "cell": "severe_none",
+      "directory": "s12_severe_none",
+      "fault_gain": 0.55,
+      "id": "s12_severe_none",
+      "pair_group": "severe_s12",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 12
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "severe_gate",
+      "directory": "s12_severe_gate",
+      "fault_gain": 0.55,
+      "id": "s12_severe_gate",
+      "pair_group": "severe_s12",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 12
+    },
+    {
+      "adapter": "estimated_inverse",
+      "cell": "severe_inverse",
+      "directory": "s12_severe_inverse",
+      "fault_gain": 0.55,
+      "id": "s12_severe_inverse",
+      "pair_group": "severe_s12",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 12
+    },
+    {
+      "adapter": "none",
+      "cell": "healthy_none",
+      "directory": "s13_healthy_none",
+      "fault_gain": 1.0,
+      "id": "s13_healthy_none",
+      "pair_group": "healthy_s13",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 13
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "healthy_gate",
+      "directory": "s13_healthy_gate",
+      "fault_gain": 1.0,
+      "id": "s13_healthy_gate",
+      "pair_group": "healthy_s13",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 13
+    },
+    {
+      "adapter": "none",
+      "cell": "moderate_none",
+      "directory": "s13_moderate_none",
+      "fault_gain": 0.7,
+      "id": "s13_moderate_none",
+      "pair_group": "moderate_s13",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 13
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "moderate_gate",
+      "directory": "s13_moderate_gate",
+      "fault_gain": 0.7,
+      "id": "s13_moderate_gate",
+      "pair_group": "moderate_s13",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 13
+    },
+    {
+      "adapter": "none",
+      "cell": "severe_none",
+      "directory": "s13_severe_none",
+      "fault_gain": 0.55,
+      "id": "s13_severe_none",
+      "pair_group": "severe_s13",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 13
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "severe_gate",
+      "directory": "s13_severe_gate",
+      "fault_gain": 0.55,
+      "id": "s13_severe_gate",
+      "pair_group": "severe_s13",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 13
+    },
+    {
+      "adapter": "estimated_inverse",
+      "cell": "severe_inverse",
+      "directory": "s13_severe_inverse",
+      "fault_gain": 0.55,
+      "id": "s13_severe_inverse",
+      "pair_group": "severe_s13",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 13
+    },
+    {
+      "adapter": "none",
+      "cell": "healthy_none",
+      "directory": "s14_healthy_none",
+      "fault_gain": 1.0,
+      "id": "s14_healthy_none",
+      "pair_group": "healthy_s14",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 14
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "healthy_gate",
+      "directory": "s14_healthy_gate",
+      "fault_gain": 1.0,
+      "id": "s14_healthy_gate",
+      "pair_group": "healthy_s14",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 14
+    },
+    {
+      "adapter": "none",
+      "cell": "moderate_none",
+      "directory": "s14_moderate_none",
+      "fault_gain": 0.7,
+      "id": "s14_moderate_none",
+      "pair_group": "moderate_s14",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 14
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "moderate_gate",
+      "directory": "s14_moderate_gate",
+      "fault_gain": 0.7,
+      "id": "s14_moderate_gate",
+      "pair_group": "moderate_s14",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 14
+    },
+    {
+      "adapter": "none",
+      "cell": "severe_none",
+      "directory": "s14_severe_none",
+      "fault_gain": 0.55,
+      "id": "s14_severe_none",
+      "pair_group": "severe_s14",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 14
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "severe_gate",
+      "directory": "s14_severe_gate",
+      "fault_gain": 0.55,
+      "id": "s14_severe_gate",
+      "pair_group": "severe_s14",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 14
+    },
+    {
+      "adapter": "estimated_inverse",
+      "cell": "severe_inverse",
+      "directory": "s14_severe_inverse",
+      "fault_gain": 0.55,
+      "id": "s14_severe_inverse",
+      "pair_group": "severe_s14",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 14
+    },
+    {
+      "adapter": "none",
+      "cell": "healthy_none",
+      "directory": "s15_healthy_none",
+      "fault_gain": 1.0,
+      "id": "s15_healthy_none",
+      "pair_group": "healthy_s15",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 15
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "healthy_gate",
+      "directory": "s15_healthy_gate",
+      "fault_gain": 1.0,
+      "id": "s15_healthy_gate",
+      "pair_group": "healthy_s15",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 15
+    },
+    {
+      "adapter": "none",
+      "cell": "moderate_none",
+      "directory": "s15_moderate_none",
+      "fault_gain": 0.7,
+      "id": "s15_moderate_none",
+      "pair_group": "moderate_s15",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 15
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "moderate_gate",
+      "directory": "s15_moderate_gate",
+      "fault_gain": 0.7,
+      "id": "s15_moderate_gate",
+      "pair_group": "moderate_s15",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 15
+    },
+    {
+      "adapter": "none",
+      "cell": "severe_none",
+      "directory": "s15_severe_none",
+      "fault_gain": 0.55,
+      "id": "s15_severe_none",
+      "pair_group": "severe_s15",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 15
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "severe_gate",
+      "directory": "s15_severe_gate",
+      "fault_gain": 0.55,
+      "id": "s15_severe_gate",
+      "pair_group": "severe_s15",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 15
+    },
+    {
+      "adapter": "estimated_inverse",
+      "cell": "severe_inverse",
+      "directory": "s15_severe_inverse",
+      "fault_gain": 0.55,
+      "id": "s15_severe_inverse",
+      "pair_group": "severe_s15",
+      "render_video": false,
+      "repetition": 0,
+      "seed": 15
+    }
+  ],
+  "audit": "Claude: scripts/audit_g3_b2.py from result files only; ChatGPT: readback. Both posted on PR #51 before any number reaches the paper.",
+  "authorization": "Prasuna, Nov 28 2026 21:18 PT: 'go ahead and use all the credit for you to complete the runs. I will take care of additional budget.' Operator: ChatGPT runs the pod (standing split); Claude registered the protocol and audits; Prasuna makes every gate call.",
+  "budget": {
+    "accounting": "Prasuna's Nov 28 21:18 PT ruling: use the remaining credit and she covers additional budget. Receipt-matched project spend before this batch $1.56 (Nov 27 receipts $0.98 plus the screen's $0.58); ChatGPT's conservative account-wide figure $3.61. This batch may exceed the earlier $4.44 figure under the conservative accounting; it is authorized under the ruling above.",
+    "authorized_hardware": [
+      [
+        "SECURE",
+        "NVIDIA RTX A6000"
+      ],
+      [
+        "SECURE",
+        "NVIDIA RTX 6000 Ada Generation"
+      ],
+      [
+        "COMMUNITY",
+        "NVIDIA RTX 6000 Ada Generation"
+      ]
+    ],
+    "cap_note": "cumulative_cap_usd 7.00 / 10 h encodes Prasuna's Nov 28 21:18 PT ruling (use the remaining credit; additional budget covered) against the launcher's conservative account-wide prior ($3.02 in the Nov 28 receipt, $3.61 after the screen); the per-batch limit stays maximum_new_compute_usd 2.90 and wall_ceiling_minutes 240.",
+    "cumulative_cap_hours": 10.0,
+    "cumulative_cap_usd": 8.0,
+    "episode_max_minutes": [
+      15,
+      12
+    ],
+    "expected_minutes": "about 205 of compute (30 full episodes at about 6.6 min each at 1600 ticks, five early-fall episodes at about 1.5 min) plus setup and publication",
+    "gpu": "one Secure NVIDIA RTX A6000 48 GB (RTX 6000 Ada acceptable if A6000 unavailable)",
+    "launch_stop_minutes": 225,
+    "maximum_hourly_usd": 1.09,
+    "maximum_new_compute_usd": 4.5,
+    "publish_total_mb": 1200,
+    "rate_note": "the first launch (05:35 UTC, run 20261129T053521Z_d8c32e, pod li3vme0rdz31kd) landed on a Secure RTX 6000 Ada at $1.09/h; 240 minutes at that rate is $4.36, so the new-compute limit is 4.50 and the cumulative cap 8.00 against the launcher's $3.02 prior. At the A6000 rate ($0.69/h) 240 minutes is $2.76.",
+    "sessions": "One session with the 240-minute ceiling; if the operator prefers two sessions, split by seed (11-13, then 14-15), each with its own manifest and provider stop.",
+    "wall_ceiling_minutes": 240
+  },
+  "cells": [
+    {
+      "adapter": "none",
+      "cell": "healthy_none",
+      "fault_gain": 1.0,
+      "group": "healthy"
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "healthy_gate",
+      "fault_gain": 1.0,
+      "group": "healthy"
+    },
+    {
+      "adapter": "none",
+      "cell": "moderate_none",
+      "fault_gain": 0.7,
+      "group": "moderate"
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "moderate_gate",
+      "fault_gain": 0.7,
+      "group": "moderate"
+    },
+    {
+      "adapter": "none",
+      "cell": "severe_none",
+      "fault_gain": 0.55,
+      "group": "severe"
+    },
+    {
+      "adapter": "heuristic_gate",
+      "cell": "severe_gate",
+      "fault_gain": 0.55,
+      "group": "severe"
+    },
+    {
+      "adapter": "estimated_inverse",
+      "cell": "severe_inverse",
+      "fault_gain": 0.55,
+      "group": "severe"
+    }
+  ],
+  "checkpoint_tree_sha256": "14bd6650f06c4e3171b6e2d2403ef0da5d9dd3604709f0c22b488329dd0223de",
+  "common": {
+    "capture_every": 5,
+    "depth_res": 96,
+    "dt": 0.02,
+    "fault_onset": 200,
+    "fault_return": 900,
+    "goal_x": 5.0,
+    "obstacle_x": 2.8,
+    "steps": 1600
+  },
+  "control_inputs": "Rendered metric head depth, disclosed simulator pose/camera extrinsics, frozen PPO and causal delayed DECLARED telemetry. True gain, fault labels and obstacle coordinates are evaluator-only.",
+  "created_local_date": "2026-11-28",
+  "created_utc": "2026-11-29T05:42:46.615491+00:00",
+  "expected_episodes": 35,
+  "frozen_changes": "No gate/estimator retuning or locomotion retraining. Correction request limits remain amplitude 0.20 rad and slew 2.0 rad/s before control-range clipping; the motor target itself is not slew-bounded (screen: effective offset slew up to 7.5 rad/s), which the paper states.",
+  "heuristic_commit": "d756c37d0564837a74132c30f8e366320a6bb1a5",
+  "heuristic_path": "docs/adaptive_execution/frozen/heuristic_d756c37.json",
+  "heuristic_sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+  "horizon_rationale": "In the screen all three healthy episodes timed out at 1200 ticks 0.38-0.51 m from the goal and G3-P1's healthy walker needed 1185 ticks; 1600 ticks (32 s) leaves about 400 ticks of margin so that completion is a legitimate outcome. The fault window [200, 900) and the restoration at 900 are unchanged from the screen, so fault-window metrics remain comparable with it.",
+  "metrics": {
+    "attempt_log": [
+      "Attempt 1, 2026-11-29T05:35Z: aborted by the launcher before any episode (the screen's unit tests were run against the B2 plan and asserted nine arms); pod stopped by the worker after about five minutes; no physics ran. Fixed in the launcher (tests run against the screen plan)."
+    ],
+    "co_primary": [
+      "fall (environment latch) and fall tick",
+      "completion within 1600 ticks (goal distance <= 0.20 m) and completion tick; final goal distance for timeouts"
+    ],
+    "companion": [
+      "lateral and yaw error",
+      "commanded-stop residual motion",
+      "healthy-phase effective offset (legs and non-legs separately) = false intervention",
+      "adaptation latency (first tick after onset with max |effective offset| > 0.01 rad)",
+      "withdrawal after restoration: first tick >= 900 from which max |effective offset| < 0.01 rad holds for 10 ticks, and recurrence",
+      "gain-estimate leg mean against the hidden gain (evaluation only) at onset+20, onset+60, 600, 899",
+      "gate reason shares and decision-time packet age in the window",
+      "shadow requested offsets in correction-off arms",
+      "path length, minimum clearance (evaluation only), wall time",
+      "same-seed drift between cells before onset (ticks 0-199)"
+    ],
+    "decision_rule": "Nothing here selects or tunes a method. All completed episodes are reported. The batch supports at most: 'inside the navigation task, on n of 5 seeds, cell X fell / completed / tracked with error Y.'",
+    "early_failure": "Keep every scheduled outcome; a fall, contact or timeout is a result, never a reason to relaunch. Stop on software exception, invalid/missing trace, failed provenance audit, publication failure, non-finite simulation or the ceiling.",
+    "fault_window": [
+      200,
+      900
+    ],
+    "offset_epsilon_rad": 0.0001,
+    "paired_analysis": "Per seed: gate - none and inverse - none at 0.70 (gate only, no inverse cell at 0.70) and at 0.55 on the primary; mean and paired bootstrap 95 percent interval over completed seeds (n <= 5: indicative). Fall and completion counts per cell out of completed seeds. Same-seed GPU runs are approximate pairs (screen: 0.1-1.7 cm drift at tick 200, 4.5-9.7 cm at 600).",
+    "primary": "Fault-window body-frame forward tracking MSE (post-step velocity against the command applied that tick), reported for every episode whose fault window is complete, finite, without fall and without cylinder contact. Goal timeout at the horizon does NOT withhold the primary (the screen's null-on-timeout rule produced a primary only for the overshooting arms). The walking bench's capped planar loss (forward and lateral, cap 4.0, post-termination ticks at the cap) is reported beside it.",
+    "withdrawal_hold_ticks": 10,
+    "withdrawal_threshold_rad": 0.01
+  },
+  "original_72_episode_plan": "Unchanged and unexecuted; this batch is a different, smaller registration and is not presented as that study.",
+  "plan_sha256": "3521a99d0a831115d143083f01d2df1c1aab08efc259acc2e2331958bca0f123",
+  "project_title": "Toward Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution (title word 'Toward' pending the author's final choice; reliability is the objective, not an established result)",
+  "protocol_id": "G3-B2-MULTISEED-20261129",
+  "publication": "Publish execution manifest before physics and all raw artifacts after each episode to foresight/experiment-results; archive all failures; verify pushed revision and manifest readback.",
+  "publish_prefix": "results/g3_b2_",
+  "purpose": "Multi-seed version of the nine-episode screen G3-INSTRUMENTED-SCREEN-20261128: the same seven condition cells on five scenario seeds, with the horizon lengthened so that a healthy walker completes the course with margin. Measures, inside the depth-guided navigation task, the fault-window tracking, falls and completion of no correction, the frozen heuristic gate and the ungated bounded inverse at gains 0.70 and 0.55, and false intervention on a healthy plant. Five seeds give a first in-task failure rate per cell (0-5 of 5), not a population reliability estimate.",
+  "run_order": "seed-major: all seven cells of seed 11, then 12, 13, 14, 15. A ceiling stop leaves complete seeds; completed seeds are reported in order, never selected. Video is rendered for seed 11 only (one clip per cell); other seeds run without video to save wall time.",
+  "schema_version": 1,
+  "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "source_commit": "b1270707e951c903be8a5f9e66dfdf85139dc4c6",
+  "source_commit_rule": "Actual clean checkout HEAD (this branch merged, which lifts the evaluator's --steps limit from 1200 to 1600 and changes nothing else in physics or control) and this file's SHA256 recorded in execution_manifest.json and published before physics; all episodes use that identical revision.",
+  "source_parent_commit": "ffdcd79ec198c262290cf662a0446d1c2a0ac9b2",
+  "split": "dev",
+  "status": "FROZEN_BEFORE_PHYSICS",
+  "stop": "Provider-side max-runtime/auto-stop set before launch; pod-side monitor plus provider stop requests on completion, failure and deadline; execution owner independently checks provider EXITED and posts the receipt and the ledger row."
+}
