@@ -1,0 +1,75 @@
+{
+  "id": "G3-B1-20261129",
+  "state": "REGISTERED_NOT_EXECUTED",
+  "authorized_by": "Prasuna, Nov 28 2026 19:32 PT (D3: G3 batch, only with a gain-0.55 arm)",
+  "purpose": "Same-seed navigation batch with the gain fault in the loop: does the frozen heuristic gate's walking-bench behaviour (near-oracle at gain 0.70, falls at gain 0.55) reproduce inside the depth-guided navigation task? Development evidence for a one-paragraph demonstration section; no reliability claim.",
+  "parent_evidence": {
+    "G3_pair": "results/g3_paired_fault_20261127_seed1_7ea45d1 (both arms reached the goal, 0 contacts, 2.40 cm same-seed drift by tick 200)",
+    "walking_bench": "results/bench_dev_cpu_v1_frozen (oaa/claude-bench be29666): gain 0.70 loss none 0.0734 / gate 0.0322 / oracle 0.0283; gain 0.55 falls none 8/8, gate 6/8, inverse 0/8",
+    "diagnostic": "results/diag_gate_rules_dev_cpu_v1 (70d919c): residual test is the main cause of the 0.55 falls"
+  },
+  "registration": {
+    "scene": "one static physical cylinder at (2.8, 0), radius 0.30 m, height 1.05 m; goal (5, 0)",
+    "renderer": "MuJoCo head_cam 96x96 depth, capture every 5 ticks (10 Hz)",
+    "planner": "ObstacleNavigator with static-map memory, as in G3-P1; simulator pose for disclosed localization only",
+    "frozen_PPO": "checkpoints/nominal_s1/000202342400 (tree SHA-256 14bd6650f06c...)",
+    "heuristic_source": "results/tune_heuristic_dev_cpu_v0/heuristic.json at d756c37 (unchanged)",
+    "telemetry": "DECLARED sensor model inside SingleCausalAdapter; the gate receives source-indexed delayed packets only",
+    "control_ticks": 1200,
+    "control_hz": 50,
+    "fault_onset_tick": 200,
+    "fault_return_tick": 900,
+    "arms": [
+      {"arm": "A0_none_g1.00", "adapter": "none", "fault_gain": 1.0, "role": "healthy reference (tracking-error floor)"},
+      {"arm": "A1_none_g0.70", "adapter": "none", "fault_gain": 0.70, "role": "uncorrected moderate fault"},
+      {"arm": "A2_gate_g0.70", "adapter": "heuristic_gate", "fault_gain": 0.70, "role": "frozen gate, moderate fault"},
+      {"arm": "A3_none_g0.55", "adapter": "none", "fault_gain": 0.55, "role": "uncorrected severe fault"},
+      {"arm": "A4_gate_g0.55", "adapter": "heuristic_gate", "fault_gain": 0.55, "role": "frozen gate, severe fault"}
+    ],
+    "seeds": [11, 12, 13, 14, 15],
+    "run_order": "seed-major: all five arms of seed 11, then seed 12, ... so that any ceiling stop leaves complete seeds; completed seeds are reported in order, never selected",
+    "expected_runs": 25,
+    "per_run_command": "PYTHONPATH=. python scripts/eval_g3_depth_actuator.py --out <root>/s<seed>_<arm> --steps 1200 --seed <seed> --depth-res 96 --capture-every 5 --goal-x 5.0 --obstacle-x 2.8 --adapter <adapter> --fault-gain <gain> --fault-onset 200 --fault-return 900 --tick-log [--heuristic-json <frozen heuristic.json> for gate arms]",
+    "video": "none (the G3-P1 videos stand); saves wall time",
+    "instrumentation": "ticks.jsonl per run (B4): tick, pose, command, body-frame planar velocity (bench definition), tracking_sq_error, navigator reason, contact, fell, done, hidden gain (evaluation only), and for gate arms the leg gain estimates, requested and effective offsets, gate reason counts, newest packet age (decision-time age = logged age + 1), lost and released packets",
+    "source_commit": "to be pinned at launch: oaa/g1-obstacle-demo-prototype-20261126 with the B4 tick-log PR merged; recorded in batch_manifest.json"
+  },
+  "metrics_predeclared": {
+    "primary": "tracking_loss_window: mean over ticks 200..899 of min(tracking_sq_error, 4.0), with every tick after a fall, contact stop or termination counted as 4.0 (the walking bench's capped loss convention)",
+    "secondary": [
+      "goal_reached (bool) and goal tick",
+      "fell (bool) and termination tick",
+      "physical_contact_ticks and collision_frames",
+      "ticks alive in the window",
+      "stop-phase and detour speed-command error: mean body_forward_mps - command_forward_mps over window ticks, split by navigator reason",
+      "gate arms: withdrawal ticks after 900 until effective_offset_max_abs_rad < 0.01; gain_estimate_leg_mean at ticks 300, 600, 899 against the hidden gain (evaluation only); gate reason shares in the window; spurious offset = mean effective_offset_leg_mean_abs_rad over ticks < 200 and >= 900; newest-packet-age histogram",
+      "wall time per run and pod cost from the provider receipt"
+    ],
+    "paired_analysis": "per seed, A2 - A1 and A4 - A3 on the primary metric; mean and paired bootstrap 95 percent interval over the completed seeds (n <= 5: intervals are indicative); fall counts per arm; A0 as the floor. Same-seed GPU runs are approximate pairs (G3-P1 drift 2.40 cm by tick 200); the protocol says 'same-seed' not 'paired'.",
+    "decision_rule": "Nothing here selects or tunes a method. All completed runs are reported. The batch supports at most: 'inside the navigation task the gate's effect at gain 0.70 and 0.55 is [as measured]'."
+  },
+  "gates": {
+    "explicit_pod_authorization": "D3, Prasuna, Nov 28 19:32 PT",
+    "cpu_dry_run": "tick-log block exercised on CPU with the real env, adapter and policy for 70 ticks (Claude, Nov 28 20:05 PT); the renderer path is covered by the pod's CPU preflight (no GL in the review container)",
+    "source_hash_pinned_before_launch": true,
+    "manifest_posted_on_issue_51_before_launch": true,
+    "one_attempt_per_manifest": "a run that ends in a software exception or non-finite state may be relaunched once with the same seed; an outcome (fall, contact, goal not reached) is never a reason to relaunch",
+    "archive_each_run_before_the_next": true,
+    "audit_before_use": "scripts/audit_g3_batch.py by Claude; readback by ChatGPT",
+    "confirmed_provider_stop": "pod stopped and EXITED readback posted on issue #51 before the ledger row"
+  },
+  "budget": {
+    "gpu": "single Secure RTX A6000 (or RTX 6000 Ada if A6000 unavailable), $0.69-1.09/h",
+    "wall_ceiling_minutes": 150,
+    "expected_minutes": "about 100 (25 runs; the 0.55 uncorrected arms end early)",
+    "ceiling_usd": 1.73,
+    "project_cumulative_ceiling_usd": 4.44,
+    "receipt_matched_spend_before_this_batch_usd": 0.98,
+    "stop_rule": "stop launching new runs when 135 minutes of pod time have elapsed; let the running run finish; stop the pod"
+  },
+  "outputs": {
+    "root": "results/g3_batch_20261129_<source_sha7>/",
+    "per_run": ["config.json", "run_status.json", "frames.jsonl", "ticks.jsonl", "head_depth_first.npy", "depth_calibration.json"],
+    "batch": ["batch_manifest.json (source sha, pod id, start/stop UTC, runs attempted/completed, provider receipt)", "batch_audit.json and batch_audit.md (scripts/audit_g3_batch.py)"]
+  }
+}

@@ -103,6 +103,9 @@ def main(argv=None):
     parser.add_argument("--fault-return", type=int, default=900)
     parser.add_argument("--heuristic-json", type=Path, default=None,
                         help="Frozen RLS and heuristic config required for heuristic_gate")
+    parser.add_argument("--tick-log", action="store_true",
+                        help="write ticks.jsonl: one record per control tick (B4 instrumentation); "
+                             "evaluation-only fields are named as such and never reach the controller")
     args = parser.parse_args(argv)
     if not (200 <= args.steps <= 1200 and 48 <= args.depth_res <= 160
             and args.capture_every in (2, 5, 10)
@@ -215,6 +218,15 @@ def main(argv=None):
         status["physical_contact_ticks"] = 0
         status["adapter_nonzero_control_ticks"] = 0
         status["confirmed_obstacle"] = False
+        status["fell"] = False
+        status["terminated"] = False
+        status["termination_tick"] = None
+        # B4 per-tick instrumentation. Body-frame planar velocity is the bench's definition
+        # (get_local_linvel of the pelvis), so the tracking error here is comparable with the
+        # walking bench's post-fault loss. Hidden-gain and leg-mask fields are evaluation-only.
+        leg_mask = np.asarray(env.leg_actuator_mask, dtype=bool)
+        tick_log = []
+        local_linvel = jax.jit(lambda data: env.get_local_linvel(data, "pelvis")[:2])
         for t in range(args.steps):
             data = state.data
             pos = np.asarray(data.xpos[env._pelvis_body])
@@ -290,11 +302,47 @@ def main(argv=None):
                 status["adapter_nonzero_control_ticks"] += int(
                     bool(np.asarray(jp.any(jp.abs(state.info["adaptive_effective_delta"]) > 1e-4))))
             live_sensor = np.asarray(state.data.sensordata)[contact_sensor_indices]
-            if np.any(live_sensor > 0):
+            contact_now = bool(np.any(live_sensor > 0))
+            fell_now = bool(np.asarray(state.info["fell"]))
+            done_now = bool(np.asarray(state.done))
+            if args.tick_log:
+                vel = np.asarray(local_linvel(state.data), dtype=np.float64)
+                err = vel - np.array([vx, 0.0])
+                rec = {"tick": t, "x": float(pos[0]), "y": float(pos[1]), "yaw": yaw,
+                       "command_forward_mps": float(vx), "command_yaw_rps": float(wz),
+                       "body_forward_mps": float(vel[0]), "body_lateral_mps": float(vel[1]),
+                       "tracking_sq_error": float(np.sum(err * err)),
+                       "navigator_reason": reason,
+                       "contact": contact_now, "fell": fell_now, "done": done_now,
+                       "hidden_gain_evaluation_only":
+                           float(args.fault_gain if args.fault_onset <= t < args.fault_return else 1.0)}
+                if adapter is not None:
+                    g_leg = np.asarray(adapter.rls.g_hat)[leg_mask]
+                    req = np.asarray(info["adaptive_requested_offset"])
+                    eff = np.asarray(state.info["adaptive_effective_delta"])
+                    reasons = np.asarray(adapter.last_reason)[leg_mask] if adapter.last_reason is not None else None
+                    newest = int(np.max(np.asarray(adapter.rls.last_source_step)))
+                    rec.update({
+                        "gain_estimate_leg_mean": float(g_leg.mean()),
+                        "gain_estimate_leg": [round(float(v), 4) for v in g_leg],
+                        "requested_offset_max_abs_rad": float(np.max(np.abs(req))),
+                        "effective_offset_max_abs_rad": float(np.max(np.abs(eff))),
+                        "effective_offset_leg_mean_abs_rad": float(np.mean(np.abs(eff[leg_mask]))),
+                        "gate_reason_leg_counts": (
+                            [int((reasons == k).sum()) for k in range(6)] if reasons is not None else None),
+                        "newest_packet_age_steps": (t - newest) if newest >= 0 else None,
+                        "lost_packets": int(adapter.queue.lost),
+                        "released_packets": int(adapter.queue.released),
+                    })
+                tick_log.append(rec)
+            if contact_now:
                 status["physical_contact_ticks"] += 1
                 reason = "stop_actual_cylinder_contact"
                 break
-            if bool(np.asarray(state.done)) or bool(np.asarray(state.info["fell"])):
+            if done_now or fell_now:
+                status["fell"] = fell_now
+                status["terminated"] = done_now
+                status["termination_tick"] = t
                 reason = "terminated_or_fell"
                 break
             if reason == "goal_reached":
@@ -310,6 +358,10 @@ def main(argv=None):
             status["causal_telemetry_evidence"] = adapter.evidence()
         (args.out / "frames.jsonl").write_text(
             "".join(json.dumps(v, sort_keys=True) + "\n" for v in log))
+        if args.tick_log:
+            (args.out / "ticks.jsonl").write_text(
+                "".join(json.dumps(v, sort_keys=True) + "\n" for v in tick_log))
+            status["tick_records"] = len(tick_log)
         if video_renderer is not None:
             mp4 = args.out / "real_simulator_g3.mp4"
             status["rendered_video_bytes"] = encode_real_frames(
