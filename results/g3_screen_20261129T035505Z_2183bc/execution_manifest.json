@@ -1,0 +1,163 @@
+{
+  "arms": [
+    {
+      "adapter": "none",
+      "directory": "healthy_none",
+      "fault_gain": 1.0,
+      "id": "healthy_none",
+      "pair_group": "healthy",
+      "repetition": 0,
+      "seed": 20261128
+    },
+    {
+      "adapter": "heuristic_gate",
+      "directory": "healthy_gate",
+      "fault_gain": 1.0,
+      "id": "healthy_gate",
+      "pair_group": "healthy",
+      "repetition": 0,
+      "seed": 20261128
+    },
+    {
+      "adapter": "none",
+      "directory": "moderate_none",
+      "fault_gain": 0.7,
+      "id": "moderate_none",
+      "pair_group": "moderate",
+      "repetition": 0,
+      "seed": 20261128
+    },
+    {
+      "adapter": "heuristic_gate",
+      "directory": "moderate_gate",
+      "fault_gain": 0.7,
+      "id": "moderate_gate",
+      "pair_group": "moderate",
+      "repetition": 0,
+      "seed": 20261128
+    },
+    {
+      "adapter": "none",
+      "directory": "severe_none",
+      "fault_gain": 0.55,
+      "id": "severe_none",
+      "pair_group": "severe",
+      "repetition": 0,
+      "seed": 20261128
+    },
+    {
+      "adapter": "heuristic_gate",
+      "directory": "severe_gate",
+      "fault_gain": 0.55,
+      "id": "severe_gate",
+      "pair_group": "severe",
+      "repetition": 0,
+      "seed": 20261128
+    },
+    {
+      "adapter": "estimated_inverse",
+      "directory": "severe_inverse",
+      "fault_gain": 0.55,
+      "id": "severe_inverse",
+      "pair_group": "severe",
+      "repetition": 0,
+      "seed": 20261128
+    },
+    {
+      "adapter": "none",
+      "directory": "healthy_none_repeat",
+      "fault_gain": 1.0,
+      "id": "healthy_none_repeat",
+      "pair_group": "healthy",
+      "repetition": 1,
+      "seed": 20261128
+    },
+    {
+      "adapter": "none",
+      "directory": "moderate_none_repeat",
+      "fault_gain": 0.7,
+      "id": "moderate_none_repeat",
+      "pair_group": "moderate",
+      "repetition": 1,
+      "seed": 20261128
+    }
+  ],
+  "author_request": "User requested S1b analysis and completion of next steps, with readiness notice before they schedule a pod. No pod launched by preparation.",
+  "budget": {
+    "cumulative_compute_usd_cap": 4.44,
+    "cumulative_gpu_hours_cap": 6,
+    "gpu": "one Secure NVIDIA RTX A6000 48 GB",
+    "maximum_hourly_usd": 0.69,
+    "maximum_new_compute_usd": 1.05,
+    "maximum_provider_minutes_including_setup": 90,
+    "publication_shutdown_reserve_minutes": 30,
+    "scope": "Next bounded development screen only; prior budget is not reset."
+  },
+  "checkpoint_tree_sha256": "14bd6650f06c4e3171b6e2d2403ef0da5d9dd3604709f0c22b488329dd0223de",
+  "common": {
+    "capture_every": 5,
+    "depth_res": 96,
+    "dt": 0.02,
+    "fault_onset": 200,
+    "fault_return": 900,
+    "goal_x": 5.0,
+    "obstacle_x": 2.8,
+    "steps": 1200
+  },
+  "contact_scope": "Existing explicit cylinder pairs: torso, pelvis and two thighs. Recorded zero contacts does not establish full-body swept-volume clearance.",
+  "control_inputs": "Rendered metric head depth, disclosed simulator pose/camera extrinsics, frozen PPO and causal delayed DECLARED telemetry. True gain, fault labels and obstacle coordinates are evaluator-only.",
+  "created_local_date": "2026-11-28",
+  "created_utc": "2026-11-29T03:55:05.270713+00:00",
+  "decision_rule": "Continue after valid task failures. Stop on software exception, invalid/missing trace, failed causal/provenance audit, publication failure, nonfinite simulation or reserved time. Preserve partial outputs and never silently retry a scientific episode.",
+  "follow_on": "If measurements/audit succeed, freeze a larger study that includes gain0.55, healthy false-intervention controls and the bounded inverse comparator. Five seeds x seven distinct cells would be35 episodes; this entry does not execute or authorize that larger batch.",
+  "frozen_changes": "No gate/estimator retuning or locomotion retraining. Common target limits remain amplitude 0.20 rad, slew 2.0 rad/s; record joint-range clipping separately.",
+  "heuristic_commit": "d756c37d0564837a74132c30f8e366320a6bb1a5",
+  "heuristic_path": "docs/adaptive_execution/frozen/heuristic_d756c37.json",
+  "heuristic_sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+  "metrics": {
+    "companion": [
+      "goal/fall/contact/timeout",
+      "lateral/yaw error separately",
+      "commanded-stop residual motion",
+      "healthy false intervention",
+      "phase-wise amplitude/slew",
+      "gain and gate reasons",
+      "source/delivery/decision timing",
+      "first and sustained withdrawal with recurrence",
+      "path length",
+      "wall time",
+      "repeat differences and pre-fault drift"
+    ],
+    "early_failure": "Keep every scheduled outcome. Primary scalar is null if fault window or valid episode evidence is incomplete, or if fall/contact/nonfinite/other failure occurs; show observed errors and window coverage only as diagnostics. Never rank a truncated failure above completion.",
+    "fault_window": [
+      200,
+      900
+    ],
+    "offset_epsilon_rad": 0.0001,
+    "primary": "Fault-window mean squared body-frame forward command error, with RMSE also reported. Window [200,900); one post-step velocity sample against the command applied for that control step.",
+    "withdrawal_hold_ticks": 10,
+    "withdrawal_threshold_rad": 0.01
+  },
+  "original_72_episode_plan": "Unchanged and unexecuted; this is a measurement/failure-mode screen, not a replacement or completion of that registration.",
+  "pairing": "Same seeds and source; all arms execute telemetry and a shadow observer. GPU replay identity is not assumed. Healthy and moderate none-repeat controls quantify two trajectory variability samples, not a population noise bound.",
+  "plan_sha256": "3952e427d88b5a6f24e40bf190563f264c809a6363bcb40cc9541f3b18f9bdf6",
+  "project_title": "Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution",
+  "protocol_id": "G3-INSTRUMENTED-SCREEN-20261128",
+  "publication": "Publish execution manifest before physics and all raw artifacts after each episode to foresight/experiment-results; archive all failures; verify pushed revision and manifest readback.",
+  "purpose": "Validate full-rate measurement and compare moderate/severe failure modes before a larger navigation study. This nine-episode screen has one development seed, including repeats; it cannot estimate navigation reliability.",
+  "runtime_settings": {
+    "JAX_DEFAULT_MATMUL_PRECISION": "highest",
+    "JAX_ENABLE_X64": "false",
+    "MUJOCO_GL": "egl",
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "jax": "0.12.0.1",
+    "mujoco": "3.16.0"
+  },
+  "schema_version": 1,
+  "source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+  "source_commit_rule": "Actual clean checkout HEAD and this file SHA256 recorded in execution_manifest.json and published before physics; all episodes use that identical revision.",
+  "source_parent_commit": "98b55e65bf806ec150c1a4078f347669e85c3642",
+  "split": "dev",
+  "status": "FROZEN_BEFORE_PHYSICS",
+  "stop": "Detached pod monitor plus provider stop requests on completion, failure and deadline. This is not a host-independent hard guarantee; execution owner independently checks provider EXITED."
+}

@@ -1,0 +1,12 @@
+{
+  "attempted_episodes": [],
+  "completed_episodes": [],
+  "expected_episodes": 9,
+  "last_publication_sha": null,
+  "original_72_episode_study": "NOT_EXECUTED",
+  "run_id": "20261129T035505Z_2183bc",
+  "source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+  "split": "dev",
+  "stage": "preflight",
+  "started_utc": "2026-11-29T03:55:05.345471+00:00"
+}
