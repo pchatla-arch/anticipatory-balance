@@ -1,0 +1,115 @@
+{
+  "observation_utc": "2026-11-29T06:26:18Z",
+  "note": "Run-time observation timestamp from supplied current run clock; no provider mutation. Provider runtime may change during read.",
+  "results_revision": "aabcfd17f80b4339e06f83e495588ffecabf1c15",
+  "prior_four_trace_blob_continuity": [
+    {
+      "path": "results/g3_b2_20261129T054246Z_29878b/s11_healthy_none/control_trace.jsonl",
+      "old": "007fb1665dba45c3e3a7bd29a320962309272244",
+      "current": "007fb1665dba45c3e3a7bd29a320962309272244",
+      "match": true
+    },
+    {
+      "path": "results/g3_b2_20261129T054246Z_29878b/s11_healthy_gate/control_trace.jsonl",
+      "old": "ed91f6b42ccaf7eebcea4aaf257781b8274403ed",
+      "current": "ed91f6b42ccaf7eebcea4aaf257781b8274403ed",
+      "match": true
+    },
+    {
+      "path": "results/g3_b2_20261129T054246Z_29878b/s11_moderate_none/control_trace.jsonl",
+      "old": "8d44c9a72bddce4b1520d0e4c44036f05d5d387c",
+      "current": "8d44c9a72bddce4b1520d0e4c44036f05d5d387c",
+      "match": true
+    },
+    {
+      "path": "results/g3_b2_20261129T054246Z_29878b/s11_moderate_gate/control_trace.jsonl",
+      "old": "e5127d73d94e62ac1de6585c2f81412af174444a",
+      "current": "e5127d73d94e62ac1de6585c2f81412af174444a",
+      "match": true
+    }
+  ],
+  "pods": [
+    {
+      "id": "wr7licaa7v04qh",
+      "status": "RUNNING",
+      "startedAt": "2026-11-29T05:39:24.283Z",
+      "rate": 0.69,
+      "cloud": "SECURE",
+      "gpu": "NVIDIA RTX A6000",
+      "uptime": 2994,
+      "gpu_util": 0
+    },
+    {
+      "id": "li3vme0rdz31kd",
+      "status": "EXITED",
+      "startedAt": "2026-11-29T05:32:31.327Z",
+      "rate": 1.09,
+      "cloud": "SECURE",
+      "gpu": "NVIDIA RTX 6000 Ada Generation",
+      "uptime": null,
+      "gpu_util": null
+    },
+    {
+      "id": "0wo9zsts8vtp0x",
+      "status": "EXITED",
+      "startedAt": "2026-11-29T03:51:16.487Z",
+      "rate": 0.69,
+      "cloud": "SECURE",
+      "gpu": "NVIDIA RTX A6000",
+      "uptime": null,
+      "gpu_util": null
+    }
+  ],
+  "billing": [
+    {
+      "metadata": {
+        "query": {
+          "bucketSize": "day",
+          "endTime": "2026-11-30T00:00:00Z",
+          "podId": "wr7licaa7v04qh",
+          "startTime": "2026-11-29T00:00:00Z"
+        },
+        "recordCount": 0,
+        "totals": {
+          "cpuAmount": 0,
+          "diskAmount": 0,
+          "gpuAmount": 0,
+          "totalAmount": 0
+        },
+        "uniquePodCount": 0
+      },
+      "records": [],
+      "pagination": {
+        "returned": 0,
+        "total": 0,
+        "hasNextPage": false,
+        "nextCursor": null
+      }
+    },
+    {
+      "metadata": {
+        "query": {
+          "bucketSize": "day",
+          "endTime": "2026-11-30T00:00:00Z",
+          "podId": "li3vme0rdz31kd",
+          "startTime": "2026-11-29T00:00:00Z"
+        },
+        "recordCount": 0,
+        "totals": {
+          "cpuAmount": 0,
+          "diskAmount": 0,
+          "gpuAmount": 0,
+          "totalAmount": 0
+        },
+        "uniquePodCount": 0
+      },
+      "records": [],
+      "pagination": {
+        "returned": 0,
+        "total": 0,
+        "hasNextPage": false,
+        "nextCursor": null
+      }
+    }
+  ]
+}
