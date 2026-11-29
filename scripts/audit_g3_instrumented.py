@@ -363,6 +363,7 @@ def audit_episode(path, expected=None, common=None, pins=None, metrics=None):
                                 "recovery": (restoration, cap)}.items():
         selected = [r for r in finite_rows if start <= r["tick"] < end]
         values = [abs(r["effective_offset_rad"][j]) for r in selected for j, leg in enumerate(legs) if leg]
+        all_values = [abs(value) for r in selected for value in r["effective_offset_rad"]]
         rates = []
         for r in selected:
             previous_row = rows[r["tick"]-1] if r["tick"] else None
@@ -372,7 +373,8 @@ def audit_episode(path, expected=None, common=None, pins=None, metrics=None):
         phase_correction[phase] = {"numeric_valid_ticks": len(selected),
                                    "nonzero_control_ticks": sum(_max_abs(r["effective_offset_rad"]) > epsilon for r in selected),
                                    "mean_abs_leg_offset_rad": fmean(values) if values else None,
-                                   "effective_max_abs_rad": max(values) if values else None,
+                                   "effective_max_abs_rad": max(all_values) if all_values else None,
+                                   "effective_max_abs_leg_rad": max(values) if values else None,
                                    "bounded_max_slew_rad_s": max(rates) if rates else None}
     hold = metrics.get("withdrawal_hold_ticks", 5)
     threshold = metrics.get("withdrawal_threshold_rad", 0.001)

@@ -232,6 +232,29 @@ class InstrumentedAuditTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "bounded correction slew"):
                 audit_episode(p)
 
+    def test_phase_peak_includes_nonleg_offsets_and_labels_leg_peak(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "arm"
+            _, manifest, status, rows = fixture(p, method="heuristic_gate")
+            manifest["actuator_joint_names"] = ["leg", "arm"]
+            manifest["leg_actuator_mask"] = [True, False]
+            for row in rows:
+                row["requested_offset_rad"] = [0., 0.01]
+                row["bounded_step_offset_rad"] = [0., 0.01]
+                row["effective_offset_rad"] = [0., 0.01]
+            status["adapter_nonzero_control_ticks"] = len(rows)
+            save_json(p / "episode_manifest.json", manifest)
+            save_json(p / "run_status.json", status)
+            save_trace(p / "control_trace.jsonl", rows)
+            result = audit_episode(p)
+            for name, count in (("pre_fault", 2), ("fault", 6), ("recovery", 4)):
+                phase = result["correction"]["by_phase"][name]
+                self.assertEqual(phase["nonzero_control_ticks"], count)
+                self.assertAlmostEqual(phase["effective_max_abs_rad"], 0.01)
+                self.assertEqual(phase["effective_max_abs_leg_rad"], 0.)
+                self.assertEqual(phase["mean_abs_leg_offset_rad"], 0.)
+            self.assertAlmostEqual(result["primary_forward_mse_m2_s2"], 0.01)
+
     def test_nonfinite_state_retained_as_failure_and_false_goal_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "arm"
