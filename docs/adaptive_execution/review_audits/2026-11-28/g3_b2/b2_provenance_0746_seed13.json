@@ -1,0 +1,55 @@
+{
+  "revision": "9dad80e2897c86fce584ee9811701fd6e7f2ad9a",
+  "source": "b1270707e951c903be8a5f9e66dfdf85139dc4c6",
+  "plan_sha256": "3521a99d0a831115d143083f01d2df1c1aab08efc259acc2e2331958bca0f123",
+  "plan_blob": "1a81383662a7eb60803f71179813518186a5ef10",
+  "execution_manifest_blob": "11ca5ff27bdb14a3b1a8cedfcebb1f56de67d982",
+  "fields": {
+    "arms": true,
+    "common": true,
+    "metrics": true,
+    "checkpoint_tree_sha256": true,
+    "heuristic_sha256": true,
+    "split": true,
+    "protocol_id": true
+  },
+  "checks": [
+    {
+      "id": "s13_healthy_gate",
+      "config_blob": "4abe6ef48ca6646d980e7f3d09e72eaa573d6f04",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    },
+    {
+      "id": "s13_moderate_none",
+      "config_blob": "c0bb2fe3ad67e58bf46c9ff9543829001e67c78f",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    },
+    {
+      "id": "s13_moderate_gate",
+      "config_blob": "ffab53176cbaba2c0d6e9ffbd0e7361713942261",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    },
+    {
+      "id": "s13_severe_none",
+      "config_blob": "7bc567661cc4ab7f706ac1715e357eb84e0a9b69",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    },
+    {
+      "id": "s13_severe_gate",
+      "config_blob": "00d69e899143cc6f58174d142d93dd2eee9da0d1",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    },
+    {
+      "id": "s13_severe_inverse",
+      "config_blob": "0027c40c3ced0f2346d875aedcb9ae75c54bd6ec",
+      "manifest_blob": "f20bc31f24208c720f69d83fc27a78b87875a9b2",
+      "errors": []
+    }
+  ],
+  "method": "Structural plan check against pinned source; SHA256 from previously verified identical plan blob. Per-episode config and manifest checks."
+}
