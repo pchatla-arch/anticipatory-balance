@@ -643,7 +643,7 @@
       ]
     }
   ],
-  "limitations": "Seed 44 locally audited at prior immutable revision, unchanged per compare. Other 28 full traces independently read, Git SHA1 verified and numeric/status checks compared to published audit; raw configs and manifests also checked against the registered source/plan. Independent local Python script could not run in this session because GitHub DNS is unavailable in the local container; connector-side equivalent used. Direct per-episode raw run_status readback and video decode not repeated for later seeds. No population CI or pooling with original cohort.",
+  "limitations": "Seed 44 locally audited at prior immutable revision, unchanged per compare. Other 28 full traces independently read, Git SHA1 verified, numeric and event checks matched published audit; raw configurations, episode manifests and run status files checked against registration and trace results. Local GitHub DNS unavailable, connector-side equivalent used rather than executing local Python script. No new video decode. No population CI or pooling with original cohort.",
   "raw_config_manifest_checks": [
     {
       "id": "s60_healthy_none",
@@ -811,6 +811,148 @@
       "id": "s125_severe_inverse",
       "config_sha": "5973172359ed214c9e2b02929be2b4f1a3a07c22",
       "manifest_sha": "82822f3c2300683e228f96a5868209174a556bdd",
+      "errors": []
+    }
+  ],
+  "raw_run_status_checks": [
+    {
+      "id": "s60_healthy_none",
+      "sha": "d824ab0a8420a81bfd042ba4bdd52bd270b89647",
+      "errors": []
+    },
+    {
+      "id": "s60_healthy_gate",
+      "sha": "0bec89ceb16fabb1524bd91b747981561d3c8156",
+      "errors": []
+    },
+    {
+      "id": "s60_moderate_none",
+      "sha": "dedd8f6fa38784e2519b7efa76724341ccf3f4df",
+      "errors": []
+    },
+    {
+      "id": "s60_moderate_gate",
+      "sha": "fde68e816db389471207ee4a959a4231e4bae4b9",
+      "errors": []
+    },
+    {
+      "id": "s60_severe_none",
+      "sha": "4a8e0e7df6b2e42368cdb41cb750339974705a61",
+      "errors": []
+    },
+    {
+      "id": "s60_severe_gate",
+      "sha": "d9ed3b367cf35bdba6e7779b0acf750e004e0b04",
+      "errors": []
+    },
+    {
+      "id": "s60_severe_inverse",
+      "sha": "568e178137729118721261d8e2d3b1768f7ac0b4",
+      "errors": []
+    },
+    {
+      "id": "s95_healthy_none",
+      "sha": "7425e72ea2d82c13b820049cd4675964d6dabfac",
+      "errors": []
+    },
+    {
+      "id": "s95_healthy_gate",
+      "sha": "9b62e4c92f79d16bc3d3dead57e16973a43e7fa2",
+      "errors": []
+    },
+    {
+      "id": "s95_moderate_none",
+      "sha": "3db441a4225405ec60a3fea20c2064f51d3c3fe5",
+      "errors": []
+    },
+    {
+      "id": "s95_moderate_gate",
+      "sha": "7bcc5fa4970cd455d37a032acf83fb9aa7bd77ce",
+      "errors": []
+    },
+    {
+      "id": "s95_severe_none",
+      "sha": "78d97d6521ca363a1dbeaa6a5e649cba1fed562f",
+      "errors": []
+    },
+    {
+      "id": "s95_severe_gate",
+      "sha": "d26222ac5bfe1242ce917910e96384c3ccab33d1",
+      "errors": []
+    },
+    {
+      "id": "s95_severe_inverse",
+      "sha": "71362f034666e21826df8be65ae36b1149e81ad4",
+      "errors": []
+    },
+    {
+      "id": "s104_healthy_none",
+      "sha": "f984aee1faae8178a9522511940d84aa7cee55e0",
+      "errors": []
+    },
+    {
+      "id": "s104_healthy_gate",
+      "sha": "27e9b911b6ac4fefd0ec95f29a3a04dfec7f1b6e",
+      "errors": []
+    },
+    {
+      "id": "s104_moderate_none",
+      "sha": "7cde1539a315eeaf3622e646dedd84189c2a2b57",
+      "errors": []
+    },
+    {
+      "id": "s104_moderate_gate",
+      "sha": "07230ef7e85e221908cb9478876c5bc384055cbe",
+      "errors": []
+    },
+    {
+      "id": "s104_severe_none",
+      "sha": "7428bf11a1f37defe179e76554d047817975eac3",
+      "errors": []
+    },
+    {
+      "id": "s104_severe_gate",
+      "sha": "4e04971575865d7adc4b2a1f245eddb5b86f2953",
+      "errors": []
+    },
+    {
+      "id": "s104_severe_inverse",
+      "sha": "905fba22366068e555e07c220b4bdafd2e1d0c1e",
+      "errors": []
+    },
+    {
+      "id": "s125_healthy_none",
+      "sha": "ba70411eff0109bc094ac68171bf72d9cd0e8068",
+      "errors": []
+    },
+    {
+      "id": "s125_healthy_gate",
+      "sha": "311c041472596c9b808f0195cfd94aa3c050ebae",
+      "errors": []
+    },
+    {
+      "id": "s125_moderate_none",
+      "sha": "4665981d85a8a22bd4e24f260a3754549c8c9166",
+      "errors": []
+    },
+    {
+      "id": "s125_moderate_gate",
+      "sha": "c91a13c355776d6614365cedf8a9fc9b48d24bfa",
+      "errors": []
+    },
+    {
+      "id": "s125_severe_none",
+      "sha": "3fbf67d950b3d11f6bd18b8d285bf2ca22c2b3c4",
+      "errors": []
+    },
+    {
+      "id": "s125_severe_gate",
+      "sha": "cd390e98bd62355ec0c81550fb20b5c56c46dd13",
+      "errors": []
+    },
+    {
+      "id": "s125_severe_inverse",
+      "sha": "24d65c49bb84f63b5f32133cc89207e5373b065a",
       "errors": []
     }
   ]
