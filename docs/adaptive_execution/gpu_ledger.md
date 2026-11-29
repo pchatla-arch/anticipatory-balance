@@ -129,3 +129,18 @@ S2/S3 ceilings; revise this file after S1.
 ## Nov 29 ~07:46 UTC interim billing update
 
 [Provider/billing receipt](review_audits/2026-11-28/g3_b2/b2_provider_0746Z.json): active B2 `wr7licaa7v04qh` RUNNING, 7872 s provider uptime, $0.69/h, elapsed estimate $1.5088, partial posted GPU $0.860534072, disk $0.008680556. Screen $0.581833299 GPU and failed B2 $0.078955060 GPU unchanged; both previously independently EXITED. Ten historical + screen + failed B2 posted subtotal $1.643551567; with active partial posted $2.504085639, or with elapsed estimate instead $3.152351567 (not final). Account-wide 24 rows, $4.498238268 GPU, $0.039930556 disk; exceeds earlier $4.44 account-wide reference but not identical to attributed project spend. Nine unassigned allocations remain unassigned. No final active charge or EXITED claim, no new authorization, no readiness refresh or pod operations.
+
+
+## Nov 29 09:31 UTC terminal B2 reconciliation (supersedes interim active estimates)
+
+[Independent provider and posted billing receipt](review_audits/2026-11-28/g3_b2/b2_terminal_provider_0929Z.json). GET at 2026-11-29T09:31:21.905Z verified all three relevant pods EXITED. Final B2 provider stop 08:13:53 UTC, start 05:39:24.283 UTC, 9268.717 s (154m28.717s), elapsed estimate $1.776504092; use posted $1.776630212 instead, not additive. Terminal scientific status FAILED_OR_PARTIAL, 32/35 published; see [closeout](G3_B2_CLOSEOUT_20261128.md).
+
+| Allocation | Posted GPU USD | Posted disk USD | Provider status |
+| --- | ---: | ---: | --- |
+| Screen `0wo9zsts8vtp0x` | .581833299 | .005787037 | EXITED |
+| Failed B2 preflight `li3vme0rdz31kd` | .078955060 | .000578704 | EXITED |
+| B2 terminal partial `wr7licaa7v04qh` | 1.776630212 | .017361111 | EXITED |
+| Ten historical receipt-matched GPU starts | .982763208 | separately recorded | EXITED historically |
+| **Attributed navigation subtotal** | **3.420181778** | — | reconciled posted snapshot |
+
+Attributed duration 133m36.513s + 4m20.673s + 154m28.717s = 292m25.903s (~4.874 h). All posted account rows 24, GPU $5.414334407, disk $0.048611112; nine unassigned allocations remain unassigned, earlier OAA calibration separate. Storage may accrue after stop; posted values subject to future provider adjustment. Original B6 requirement remains resolved. Both B2 attempts and screen have terminal provider evidence and posted charges. No new spending authority, no readiness refresh, no provider mutations.
