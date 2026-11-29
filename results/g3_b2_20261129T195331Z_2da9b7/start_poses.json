@@ -1,0 +1,47 @@
+{
+  "plan": "/workspace/anticipatory-balance-b2/docs/adaptive_execution/G3_B2_MULTISEED_20261129.json",
+  "max_bearing_rad": 0.3,
+  "seeds": [
+    {
+      "seed": 44,
+      "x": -0.06816363334655762,
+      "y": -0.45289576053619385,
+      "yaw_rad": 0.23031066767605882,
+      "bearing_to_cylinder_rad": -0.07369932503114143,
+      "ok": true
+    },
+    {
+      "seed": 60,
+      "x": -0.3920731544494629,
+      "y": -0.46260344982147217,
+      "yaw_rad": 0.22308398409112354,
+      "bearing_to_cylinder_rad": -0.07916339522608884,
+      "ok": true
+    },
+    {
+      "seed": 95,
+      "x": -0.16821038722991943,
+      "y": 0.4490739107131958,
+      "yaw_rad": -0.2754351999437092,
+      "bearing_to_cylinder_rad": 0.12527946898668404,
+      "ok": true
+    },
+    {
+      "seed": 104,
+      "x": 0.23144733905792236,
+      "y": 0.43503403663635254,
+      "yaw_rad": -0.2627093841932333,
+      "bearing_to_cylinder_rad": 0.0949322382370671,
+      "ok": true
+    },
+    {
+      "seed": 125,
+      "x": -0.4517425298690796,
+      "y": -0.28397703170776367,
+      "yaw_rad": 0.17067885085575552,
+      "bearing_to_cylinder_rad": -0.08356912504784172,
+      "ok": true
+    }
+  ],
+  "rejected": []
+}

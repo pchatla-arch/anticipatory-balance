@@ -1,0 +1,6 @@
+seed   44: start (-0.068, -0.453) yaw +0.230 rad, bearing to cylinder -0.074 rad -> ok
+seed   60: start (-0.392, -0.463) yaw +0.223 rad, bearing to cylinder -0.079 rad -> ok
+seed   95: start (-0.168, +0.449) yaw -0.275 rad, bearing to cylinder +0.125 rad -> ok
+seed  104: start (+0.231, +0.435) yaw -0.263 rad, bearing to cylinder +0.095 rad -> ok
+seed  125: start (-0.452, -0.284) yaw +0.171 rad, bearing to cylinder -0.084 rad -> ok
+all seeds face the course
