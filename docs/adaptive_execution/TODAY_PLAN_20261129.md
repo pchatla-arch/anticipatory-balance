@@ -1,0 +1,69 @@
+# G3-B2 review and execution plan — Sunday, November 29, 2026
+
+**Owner of all pod operations: Prasuna.** This plan records source review, local analysis of published evidence, report updates and read-only provider/billing checks. It does not authorize assistant pod operations or a physics rerun.
+
+## Current decision
+
+Finish and independently audit the **already running amended start-pose cohort**, while incorporating the original batch's actual outcomes into the report. Keep the cohorts separate. The immediate experimental question is whether the revised starts let multiple paired seeds reach the registered tracking window and complete the route; the controller is frozen throughout this run.
+
+## What has been checked and incorporated
+
+The [full raw-trace reread](review_audits/2026-11-29/g3_b2/audit.md) at original-cohort terminal revision `a4b07195af9556624584d07a1128d8c26df36006` reads **32 traces, 8,057 ticks and 162 result blobs**. It confirms **25 early perception stops, six goals, one fall and three unexecuted records**, with no provenance errors. Six eligible tracking windows all come from seed 13. The report now includes the outcome table, the [35-cell figure](review_audits/2026-11-29/g3_b2/outcome_matrix.png), single-seed comparisons and explicit missingness.
+
+The later PR #56 description of 32 null/no-physics episodes is contradicted by the raw traces. The 25 early stops are observed acquisition failures with missing tracking windows; the six goals and one fall are valid observed navigation outcomes. They remain part of the original cohort. The original 72-episode study is still distinct and unexecuted.
+
+| Seed-13 comparison | Observed result | Interpretation limit |
+| --- | --- | --- |
+| Healthy gate vs off | MSE 0.00740920 vs 0.00615464; gate +20.4%; both goal | One paired scenario; healthy intervention cost remains |
+| Gain 0.70 gate vs off | MSE 0.00809921 vs 0.01034463; gate −21.7%; both goal | One paired scenario; no population effect estimate |
+| Gain 0.55 inverse vs gate | MSE 0.00722616 vs 0.11926880; inverse −93.9%; both goal | Additional descriptive contrast, n = 1 |
+| Gain 0.55 off | Fall after 286 ticks; 86/700 window ticks | Null primary; cannot rank against complete windows |
+
+Primary eligibility remains complete, finite, fall-free and configured-contact-free `[200,900)` coverage, regardless of timeout. Contact scope is the four configured body pairs at control endpoints. These are simulation findings, not hardware or general reliability claims.
+
+## Today's run: verified identity
+
+| Item | Recorded value |
+| --- | --- |
+| Run | `20261129T195331Z_2da9b7` |
+| Runtime | `c122f96ec179c8bc71775872c3018909b4c57786` |
+| Plan SHA-256 | `b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56` |
+| Cohort | Seven cells × seeds 44, 60, 95, 104, 125 = 35 scheduled records |
+| Horizon and window | 1,600 ticks; `[200,900)` unchanged |
+| New allocation | `dc9r71hs0dda0z`, Secure RTX 6000 Ada, $1.09/hour |
+| Provider start | November 29, 11:52:37.870 PT |
+| Independent provider observation | RUNNING at 11:58:53 PT |
+| Initial published snapshot | `897329452f68829b5bbc2d20dd24d05d4f919843`: preflight, zero completed episodes |
+| Videos | Seed 44 only, seven arms |
+
+The [protocol review](review_audits/2026-11-29/G3_B2_PROTOCOL_REVIEW_20261129.md) verifies that the evaluator, controller, checkpoint and frozen heuristic did not change. This revised cohort conditions on initial bearing, after acquisition failures were observed. It is a separate development experiment, not a held-out navigation test or evidence of arbitrary-heading recovery. The full candidate reset-pose scan is not archived in `c122f96`; retain the five selected pose records and publish the original scan if available, without inventing its provenance.
+
+## First healthy-pair check completed
+
+At immutable results `ff30e2183f840da2f9a246ef11966b858f4b118e`, the [independent partial reread](review_audits/2026-11-29/g3_b2/attempt3_partial_ff30e21.json) verifies **2/35 published episodes and 2,141 control ticks**. Seed-44 healthy off/gate both reach the goal in 1,070/1,071 ticks. Both reference windows are 700/700 complete, finite, fall-free and configured-contact-free; primary MSE is 0.00565310/0.00539213 m²/s². All five published selected-pose checks pass; maximum absolute bearing is 0.12528 rad. This clears the first observed acquisition/reference-window check, but does not establish fault compensation or outcomes on the other seeds. The next scientific checkpoint is the registered seed-44 moderate and severe cells.
+
+## Work sequence for today
+
+| Priority and timing | Work | Concrete completion check |
+| --- | --- | --- |
+| 1. Complete now | Publish original-batch results in the manuscript, PDF, tracker and handoff | All 32 observed records plus three missing records accounted for; figures and tables match the independent readback |
+| 2. First seed-44 healthy records — checked | Start-pose output, detector acquisition, source/plan and all 2,141 raw ticks verified | Both healthy arms reach the goal and have complete reference windows; proceed with evidence checks on faulted cells |
+| 3. During the current batch | Review published episodes in registered order; retain falls, contacts, timeouts and incomplete windows | Every comparison uses validated same-seed records; eligible denominators stay explicit; no controller tuning or source checkout during execution |
+| 4. At the batch terminal state | Read all published traces, verify provider EXITED independently and reconcile the allocation | Scientific outcome, provider status and posted-versus-estimated cost each have their own evidence |
+| 5. After readback today | Add amended-cohort tables, paired differences and actual seed-44 video where published | Report this cohort separately; any incomplete final seed stays incomplete; regenerate and inspect the PDF |
+
+The recorded supervisor deadline is **15:51:37 PT**. Its normal admission test stops starting another episode around **15:09:37 PT**: provider minute 239 minus 30 minutes reserved for publication and a 12-minute episode allowance. This is earlier than the protocol prose's minute 225. These are recorded supervisor limits, not a guaranteed completion time or an independently verified provider-side scheduled stop. At $1.09/hour, a full four-hour allocation would be $4.36 GPU compute, excluding storage. The manifest retains a $4.50 new-compute and $10.00 cumulative compute ceiling.
+
+If the first aligned-start healthy pair repeats the same acquisition failure, that is an actionable precondition failure for Prasuna to assess before further spend; the assistant will report it, not operate the pod. A complete current cohort is useful even if some methods fail, provided all outcomes and missingness are preserved. If several seeds provide eligible windows, report paired effects with their actual sample counts; five seeds still do not establish rare-failure reliability.
+
+## Code-review item to repair separately
+
+The new `abort` command does not reliably stop the active stage. Each stage starts a separate process session, while `abort` kills only worker/monitor process groups; a harmless local process-tree test confirmed the child can survive. It also lacks PID start-time identity checks. This command should not be described as verified clean cancellation. Repair and validate it in a separate development revision; do not change the currently executing checkout. The current run's ordinary worker/monitor path is a separate mechanism. No stop request was issued in this review.
+
+The manifest's `USER_CONFIRMED_API_UNAVAILABLE` concerns account-wide pod listing. It does not establish whether a provider POST stop would succeed, and the available records do not independently establish a provider-side scheduled stop. Final status must come from a fresh provider GET or a preserved authentic terminal receipt.
+
+## Billing and closeout
+
+The [fresh provider/billing receipt](review_audits/2026-11-29/provider/B2_PROVIDER_BILLING_195853Z.json) confirms the original B2 pod was stopped and later deleted; attempt 3 is a new allocation. Ten historical allocations, the screen and both earlier B2 attempts total **$3.420181778 posted GPU compute**, excluding storage. Original B6 is resolved. The new allocation has no posted charge in the initial query; that means billing is unposted, not zero cost.
+
+`G3_BILLING_READINESS_20261128.json` remains unchanged. Refresh only for a user launch after **Sunday, November 29 at 19:14 PT** (November 30 at 03:14 UTC). Merely passing that time while this run continues does not require a refresh. Current-run monitoring and final evidence closeout remain read-only with respect to pod operation.

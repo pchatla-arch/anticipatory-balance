@@ -1,5 +1,12 @@
 # G3-B2 status and next actions
 
+**Current plan: [Sunday, November 29 — results review and active amended cohort](TODAY_PLAN_20261129.md).** The original batch is terminal with 32/35 published; the new user-operated attempt uses seeds 44, 60, 95, 104 and 125. All current timing, review findings and closeout responsibilities are in that plan.
+
+---
+
+## Historical November 28 plan — superseded by the current plan above
+
+
 **Updated November 28, 2026 Pacific.** Prasuna operates the pod. The assistant reviews source, audits published evidence and records provider/billing readback. No assistant pod launch, restart, stop or configuration change is part of this work.
 
 ## 1. Verified state

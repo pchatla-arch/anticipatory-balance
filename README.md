@@ -4,16 +4,15 @@
 
 A frozen Unitree G1 PPO walker follows a route from rendered head-camera depth while a causal execution adapter estimates actuator gain and requests bounded target corrections.
 
-**Current update — November 28, 2026:** S1b analysis is complete across 32 GPU development episodes and 864 frozen CPU records. All nine episodes of the new instrumented navigation screen are executed, published and independently recomputed: **three goals, five timeouts and one environment fall/termination flag**. The GPU pod is provider-confirmed stopped. The actual comparison videos, scientific figures and review paper document the failures as well as successes. This is one development seed with two repeat controls; the original 72-episode study and author submission review remain open.
+**Current update — November 29, 2026:** The n = 8-per-cell locomotion bench, held-out test and gate-rule diagnostic lead the report. The nine-episode navigation screen is complete. A later B2 batch published **32/35 records: 25 early acquisition stops, six goals and one fall**, with all six eligible tracking windows on seed 13. The original batch is closed and independently reread; a separate user-operated amended start-pose cohort is now running. All failures and missing records remain explicit.
 
-- [Completed screen, stages and reproduction guide](docs/adaptive_execution/G3_SCREEN_READINESS_20261128.md)
-- [Nine-episode analysis, data table and audit](docs/adaptive_execution/review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md)
-- [Actual nine-arm simulator videos](docs/adaptive_execution/review_audits/2026-11-28/g3_screen/video/README.md)
+- [Today’s plan, current run and afternoon checks](docs/adaptive_execution/TODAY_PLAN_20261129.md)
+- [Full B2 raw-trace review, outcome matrix and single-seed comparisons](docs/adaptive_execution/review_audits/2026-11-29/g3_b2/audit.md)
 - [Research review PDF](docs/adaptive_execution/Course_Report_20261128_Review.pdf) and [source manuscript](docs/adaptive_execution/Course_Report_20261127_Draft.md)
-- [Complete S1b report and figures](docs/adaptive_execution/review_audits/2026-11-28/S1B_ANALYSIS_20261128.md)
-- [Project plan and independent-review handoff](docs/adaptive_execution/PROJECT_PLAN_AND_REVIEW_HANDOFF.md)
+- [Nine-episode screen analysis](docs/adaptive_execution/review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) and [actual simulator videos](docs/adaptive_execution/review_audits/2026-11-28/g3_screen/video/README.md)
+- [Complete S1b report](docs/adaptive_execution/review_audits/2026-11-28/S1B_ANALYSIS_20261128.md), [review handoff](docs/adaptive_execution/CLAUDE_REVIEW_HANDOFF_20261128.md) and [GPU ledger](docs/adaptive_execution/gpu_ledger.md)
 
-The heuristic reaches the goal in the severe-fault case where correction-off terminates with a fall flag. The inverse stays upright with lower observed tracking error but times out, and the moderate heuristic also times out. Effort-scale confounding, false intervention and incomplete withdrawal remain unresolved. **Reliability is an objective, not an established property of this system.**
+In the original B2 seed-13 case, the moderate gate lowers tracking MSE and both arms reach the goal. Under severe loss, correction-off falls while gate and inverse reach the goal; inverse has much lower MSE than gate. These are single-scenario observations. Initial acquisition, sensor-scale confounding, false intervention and incomplete withdrawal remain unresolved. **Reliability is an objective, not an established property of this system.** The amended geometry-selected cohort is kept separate from the original cohort and the unexecuted 72-episode study.
 
 ---
 

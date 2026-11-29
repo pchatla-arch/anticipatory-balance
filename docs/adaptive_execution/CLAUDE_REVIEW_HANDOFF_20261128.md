@@ -4,9 +4,9 @@
 
 **Author:** Prasuna Chatla · Stanford AA228/CS238
 
-**Updated:** November 28, 2026 Pacific
+**Updated:** November 29, 2026 Pacific
 
-**Status:** Claude's PR #54 review is incorporated; PR #56 is merged. The first B2 attempt failed preflight and is EXITED; a subsequent user-operated attempt at `b127070` is RUNNING with partial published evidence. Prasuna operates the pod. The paper is a review document, not the author's final course submission.
+**Status:** The original B2 batch is terminal and fully reread: 32/35 published, 25 early acquisition stops, six goals, one fall, six eligible windows all on seed 13. Those results are now in the manuscript and revised PDF. The new user-operated amended cohort runs at `c122f96` on a separate pod. [Today’s plan](TODAY_PLAN_20261129.md) defines current checks and closeout. Prasuna operates all pods; the paper remains review material.
 
 ## 1. Read these current files
 
@@ -17,7 +17,9 @@
 | [Screen B2-rule readback](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.md), [CSV](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.csv), [JSON](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.json) | Every published control trace, corrected primary eligibility and retained historical values |
 | [Complete screen analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) | All outcomes, correction scope, recurrence and interpretation limits |
 | [G3-B2 closeout](G3_B2_CLOSEOUT_20261128.md) and [GPU ledger](gpu_ledger.md) | Screen posted charges, failed-attempt evidence, EXITED readback, B6 reconciliation and pending active-batch closeout |
-| [Next actions](NEXT_ACTIONS_20261128.md) | Operator ownership, stale-pin issue, 35-episode registration and conditional post-run work |
+| [Today’s plan](TODAY_PLAN_20261129.md) | Current run, afternoon deadlines, first-seed validation and final readback |
+| [Full original-B2 reread](review_audits/2026-11-29/g3_b2/audit.md) | All 32 published traces, 35-cell outcome figure, corrected historical narrative and n = 1 eligible scope |
+| [Amended-protocol review](review_audits/2026-11-29/G3_B2_PROTOCOL_REVIEW_20261129.md) | Start-pose scope, selection provenance, actual deadlines and abort-command defect |
 | [Actual video guide](review_audits/2026-11-28/g3_screen/video/README.md) | Original-screen overview plus healthy, moderate and severe comparisons |
 
 The generic `paper.pdf`, `paper.md` and `research_candidate/proposal.pdf` are older design documents. The current manuscript retains its November 27 filename. The current PDF's render/QA sidecars identify its exact source and hashes; an older packaged archive is not a substitute for this revision.
@@ -40,11 +42,13 @@ These are integration and mechanism observations. Reliability remains the object
 
 ## 4. B2 status and ownership
 
-PR #56 was merged at `2dbd392f4829c93e5353edb2a97a528f8c89310a`. Its reviewed head `b127070` fixes test-plan isolation. The requested launch pin `82aed65` predates that fix. Attempt `20261129T053521Z_d8c32e` at the old pin failed preflight with zero scientific episodes; pod `li3vme0rdz31kd` is EXITED. A merge does not change an immutable pin, and the assistant has not silently substituted one.
+PR #56 was merged at `2dbd392`; the first `82aed65` attempt failed preflight with zero episodes. The original `b1270707` batch ended at immutable results `a4b07195` with 32/35 published and the three seed-15 severe cells unexecuted. Its integrity error does not identify which checked input changed. A fresh local-script reread verifies all 162 consumed result blobs and 8,057 ticks, with no provenance errors. Six goals, one fall and 25 acquisition stops remain in the record. The later description of 32 null/no-physics episodes is incorrect.
 
-Subsequent run `20261129T054246Z_29878b` records source `b127070` on pod `wr7licaa7v04qh`; provider readback at 05:50 UTC is RUNNING and revision `4c3f8cb` contains the first episode. Final EXITED, complete scientific readback and final billing remain pending.
+The six eligible seed-13 windows give healthy off/gate MSE 0.00615464/0.00740920; moderate off/gate 0.01034463/0.00809921; severe gate/inverse 0.11926880/0.00722616. Severe off falls with 86/700 window ticks and null primary. No multi-seed inference is justified. Registered video was only for seed 11, so no saved seed-13 success video exists.
 
-The registered follow-up contains seven cells × seeds 11–15 at 1,600 ticks, with [200,900) unchanged. The original 72-episode study remains distinct and unexecuted. Prasuna controls all pod operation. After published results arrive, the assistant independently checks EXITED, reconciles screen/batch ledger rows and recomputes primary tracking from the published full-rate traces. Readiness is refreshed only for a launch after Sunday November 29 at 19:14 PT. The original B6 missing-row requirement is resolved: the ten historical rows, provider timing, posted-charge reconciliation and paper subtotal are present. Nine wider-account allocations remain explicitly unassigned; the active batch's terminal readback and final billing remain pending.
+New run `20261129T195331Z_2da9b7` uses `c122f96` and seeds 44, 60, 95, 104, 125. The initial immutable snapshot `89732945` is preflight only; provider `dc9r71hs0dda0z` is a fresh Secure RTX 6000 Ada allocation at $1.09/hour, independently RUNNING at November 29, 11:58:53 PT. At later immutable snapshot `ff30e218`, both seed-44 healthy arms reach the goal with complete reference windows (1,070/1,071 ticks, MSE 0.00565310/0.00539213); 2/35 records are published and independently reread. This amended start-pose cohort is separate development evidence, not a held-out navigation test. Do not pool it with the original cohort or change its executing source. The complete candidate-pose ranking is not archived, and the new abort command has an independently demonstrated process-lifecycle defect; see the protocol review.
+
+Original B6 and both earlier B2 allocation closeouts are reconciled, totaling $3.420181778 posted project GPU compute with earlier allocations and screen. The new attempt’s final cost and EXITED remain pending. Billing readiness is unchanged and refresh remains conditional on a launch after Sunday November 29 at 19:14 PT. All pod operations remain with Prasuna.
 
 ## 5. Immutable provenance
 
@@ -56,6 +60,8 @@ The registered follow-up contains seven cells × seeds 11–15 at 1,600 ticks, w
 | Held-out registration | `1b0c7657a3e67432716319f9d354eec537ce2918` |
 | Complete held-out walking-bench results | `53e724b3cb365d902c0b77d2ef15e1466e548dd7` |
 | Gate-rule diagnostic | `70d919c489b16dfd5a32c969f5aaccaf1683b550` and [issue #53](https://github.com/pchatla-arch/anticipatory-balance/issues/53#issuecomment-7250183693) |
+| Original B2 terminal results | `a4b07195af9556624584d07a1128d8c26df36006` |
+| Amended runtime / initial results | `c122f96ec179c8bc71775872c3018909b4c57786` / `897329452f68829b5bbc2d20dd24d05d4f919843` |
 | First B2 failure evidence | [`24c554d59398577208f7a3c4835ee552b60cd0e0`](https://github.com/pchatla-arch/anticipatory-balance/tree/24c554d59398577208f7a3c4835ee552b60cd0e0/results/g3_b2_20261129T053521Z_d8c32e) |
 
 The new readback files record individual Git blob identities and content hashes. Full raw navigation traces stay in the immutable results snapshot; no controller or simulator is rerun to perform these audits. All current edits and evidence belong on [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54); the original audits and source pins remain available.

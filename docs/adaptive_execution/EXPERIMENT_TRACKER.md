@@ -1,10 +1,10 @@
 # Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution — experiment tracker
 
-**Prasuna Chatla · Stanford AA228/CS238 · updated November 28, 2026 Pacific**
+**Prasuna Chatla · Stanford AA228/CS238 · updated November 29, 2026 Pacific**
 
 Current work is on [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54), stacked on the earlier integration [PR #51](https://github.com/pchatla-arch/anticipatory-balance/pull/51). The [completed-screen guide](G3_SCREEN_READINESS_20261128.md) and [independent analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) are the current evidence entry points. Earlier protocols remain historical records.
 
-**Current review and follow-up:** [Review handoff](CLAUDE_REVIEW_HANDOFF_20261128.md) · [next-actions register](NEXT_ACTIONS_20261128.md) · [B2-rule trace readback](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.md) · [screen/B2 closeout](G3_B2_CLOSEOUT_20261128.md). PR #56 is merged. The first B2 attempt at `82aed65` failed preflight and is EXITED. Subsequent run `20261129T054246Z_29878b` at `b127070` is RUNNING with its first episode published at `4c3f8cb`; final closeout is pending. Prasuna operates the pod. The earlier one-run 30-second proposal is superseded by the registered five-seed, 1,600-tick batch. All original outcomes remain fixed.
+**Current review and follow-up:** [Today’s plan](TODAY_PLAN_20261129.md) · [Review handoff](CLAUDE_REVIEW_HANDOFF_20261128.md) · [Full B2 reread](review_audits/2026-11-29/g3_b2/audit.md) · [Provider/ledger closeout](G3_B2_CLOSEOUT_20261128.md). PR #56 is merged. The first B2 attempt failed preflight; the second is terminal with 32/35 published, 25 acquisition stops, six goals and one fall. Six eligible windows all come from seed 13. The third user-operated run uses an amended aligned-start cohort at `c122f96` and must be reported separately. Original records and the distinct unexecuted 72-row study remain unchanged.
 
 ## 1. Stage scoreboard
 
@@ -14,7 +14,7 @@ Current work is on [PR #54](https://github.com/pchatla-arch/anticipatory-balance
 | S1a | Longer actuator adaptation, restoration and telemetry confound | Complete: 32 episodes, 400 ticks each, four families × four methods × two paired scenarios | No rerun |
 | S1b | Tracking, unwanted motion, false intervention and recovery analysis | Complete: 32 GPU traces and 864 frozen CPU records/108 cells audited; 384 separately registered held-out records and 128 gate-diagnostic records re-derived | Sensor-scale ambiguity and severe-fault robustness remain unresolved controller issues |
 | S2 | Contact-enabled cylinder, head depth and detour | Integrated and demonstrated on the simulated G1; initial failed route and later successful static-memory route retained | Limited contact coverage; physical hardware untested |
-| S3 | Healthy/degraded navigation comparison | Previous same-seed pair plus completed nine-episode screen; corrected paper primary has eight eligible windows | B2 is active with partial published evidence; first attempt had zero physics episodes; original 72-row study unexecuted |
+| S3 | Healthy/degraded navigation comparison | Previous same-seed pair plus completed nine-episode screen; corrected paper primary has eight eligible windows | Original B2 terminal: 32/35 published, six eligible windows on one seed; amended start-pose cohort running separately; original 72-row study unexecuted |
 | S4 | Actual video, independent audit and paper | Four actual comparison videos, full audit, figures, references and rendered review PDF | Author review of course format/disclosure and final submission |
 
 “Complete” describes the recorded deliverable, not universal success of the controller. Reliability is the research objective, not an established property of the system.

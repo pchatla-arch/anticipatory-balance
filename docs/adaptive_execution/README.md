@@ -6,7 +6,7 @@
 
 **Current artifacts:** [Review PDF](Course_Report_20261128_Review.pdf) · [Editable paper](Course_Report_20261127_Draft.md) · [Experiment tracker](EXPERIMENT_TRACKER.md) · [Actual comparison videos](review_audits/2026-11-28/g3_screen/video/README.md).
 
-## Current project status and experimental evidence (November 28, 2026 Pacific)
+## Current project status and experimental evidence (November 29, 2026 Pacific)
 
 The [completed-screen guide](G3_SCREEN_READINESS_20261128.md) and [experiment tracker](EXPERIMENT_TRACKER.md) record completed, pending and deferred G1 work. S0 contains 12 GPU smoke episodes; S1a contains 32 actuator episodes; the [full S1b audit](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md) reconstructs all 32 GPU and 864 separate CPU records. Contact-enabled simulated G1 depth navigation is integrated, and the frozen nine-episode navigation screen is complete and published. The experiment pod is confirmed EXITED.
 
@@ -14,7 +14,7 @@ The [all-nine analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20
 
 **Interpretation corrections:** unwanted uncorrected motion during commanded stops prevents treating shorter S1a distance as an established performance cost. First threshold crossing is not permanent withdrawal. In navigation, the 1,200-tick cap truncates the healthy route; faster uncorrected arrival reflects overshoot, not better navigation. The [terminal-approach supplement](review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md) confirms continued approach in four inspected timeouts without inventing later completion.
 
-The [current follow-up](NEXT_ACTIONS_20261128.md) is the registered 35-episode, five-seed G3-B2 batch at 1,600 ticks. PR #56 is merged; its first `82aed65` attempt failed preflight with zero scientific episodes and a provider-confirmed EXITED pod. A subsequent user-operated `b127070` run is RUNNING with partial published results; its final closeout is pending. Prasuna operates the pod; the assistant audits published results and maintains closeout records. The held-out walking-bench split and issue #53 gate-rule diagnostic now lead the paper's evidence. The original 72-row navigation study remains unexecuted. Author review and final submission remain. The [consolidated history](PROJECT_PLAN_AND_REVIEW_HANDOFF.md) retains earlier decisions.
+The [current plan](TODAY_PLAN_20261129.md) incorporates the original B2 terminal batch: **32/35 published records, 25 early perception stops, six goals and one fall**, with six eligible tracking windows all from seed 13. The [complete raw reread](review_audits/2026-11-29/g3_b2/audit.md) and revised paper preserve those outcomes and the three unexecuted cells. A separate user-operated run at `c122f96` uses geometry-selected seeds 44, 60, 95, 104 and 125; it is not pooled with the original cohort. The prior pods and posted charges are reconciled; the new allocation has its own pending closeout. Prasuna operates the pod. The held-out walking-bench split and issue #53 diagnostic still lead the paper. The original 72-row navigation study remains unexecuted. Author review and final submission remain.
 
 ## Earlier actuator-adaptation proposals and design reviews
 

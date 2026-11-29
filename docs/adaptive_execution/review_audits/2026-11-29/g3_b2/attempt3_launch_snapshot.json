@@ -1,0 +1,54 @@
+{
+  "results_revision": "897329452f68829b5bbc2d20dd24d05d4f919843",
+  "run_path": "results/g3_b2_20261129T195331Z_2da9b7",
+  "runtime_source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+  "source_plan_path": "docs/adaptive_execution/G3_B2_MULTISEED_20261129.json",
+  "declared_plan_sha256": "b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56",
+  "actual_plan_sha256": "b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56",
+  "source_manifest_fields_verified": [
+    "arms",
+    "common",
+    "metrics",
+    "checkpoint_tree_sha256",
+    "heuristic_sha256",
+    "split",
+    "protocol_id"
+  ],
+  "seeds": [
+    44,
+    60,
+    95,
+    104,
+    125
+  ],
+  "expected_episodes": 35,
+  "stage_at_snapshot": "preflight",
+  "attempted_episodes": [],
+  "completed_episodes": [],
+  "pod_id": "dc9r71hs0dda0z",
+  "hourly_gpu_rate_usd": 1.09,
+  "launch_started_utc": "2026-11-29T19:53:31.903739+00:00",
+  "provider_started_at_from_launch_receipt": "2026-11-29T19:52:37.87Z",
+  "provider_current_status": "NOT_QUERIED_IN_THIS_READBACK",
+  "source_blobs": [
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/execution_manifest.json",
+      "git_blob_sha": "6da968ae6c9db963c486c5cd37303378b832e4d1",
+      "sha256": "147a7ee45d678cdfebcf4b7201e4b4f8e9f697d37336ff52c67f25c62aaeb9f2",
+      "bytes": 22838
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/screen_status.json",
+      "git_blob_sha": "66f075c6223de91c7177f10fefae951ca6ef22db",
+      "sha256": "e76dcaac8c3e8752833a00b94de5dda42a8eb1f89919e8670576422f69fc339b",
+      "bytes": 362
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/launch_receipt.json",
+      "git_blob_sha": "bd9766ced25f9aafb3f913016e580b13f01db0b7",
+      "sha256": "4c06afb8fb9b091e5d13bfe1d5890006aba6f7f3cfa46689268424298db2a2b2",
+      "bytes": 323
+    }
+  ],
+  "scope": "Initial preflight snapshot only; no episode results published at this revision. New seeds selected from initial geometry after the prior development failure; separate cohort and plan hash."
+}
