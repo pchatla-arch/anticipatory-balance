@@ -1,0 +1,16 @@
+{
+  "adapter": "heuristic_gate",
+  "capture_every": 5,
+  "depth_res": 96,
+  "fault_gain": 0.55,
+  "fault_onset": 200,
+  "fault_return": 900,
+  "goal_x": 5.0,
+  "heuristic_json": "/workspace/anticipatory-balance-b2/docs/adaptive_execution/frozen/heuristic_d756c37.json",
+  "obstacle_x": 2.8,
+  "out": "/workspace/g3_screen_outputs/20261129T054246Z_29878b/s13_severe_gate",
+  "render_video": false,
+  "schema_version": 2,
+  "seed": 13,
+  "steps": 1600
+}
