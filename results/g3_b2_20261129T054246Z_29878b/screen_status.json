@@ -12,7 +12,8 @@
     "s12_moderate_none",
     "s12_moderate_gate",
     "s12_severe_none",
-    "s12_severe_gate"
+    "s12_severe_gate",
+    "s12_severe_inverse"
   ],
   "completed_episodes": [
     "s11_healthy_none",
@@ -27,13 +28,14 @@
     "s12_moderate_none",
     "s12_moderate_gate",
     "s12_severe_none",
-    "s12_severe_gate"
+    "s12_severe_gate",
+    "s12_severe_inverse"
   ],
-  "current_arm": "s12_severe_gate",
+  "current_arm": "s12_severe_inverse",
   "expected_episodes": 35,
   "github_write_probe_sha": "5df87d37d180446bff168d7e99f42869ab0d8a41",
-  "heartbeat_utc": "2026-11-29T06:38:14.226066+00:00",
-  "last_publication_sha": "1565ae40960f7ae54c0dabde8bafbe83cee2235f",
+  "heartbeat_utc": "2026-11-29T06:42:40.726032+00:00",
+  "last_publication_sha": "204e3b67fe305c1f9e574e1b9051f7600f28fae9",
   "original_72_episode_study": "NOT_EXECUTED",
   "run_id": "20261129T054246Z_29878b",
   "source_commit": "b1270707e951c903be8a5f9e66dfdf85139dc4c6",
