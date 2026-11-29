@@ -82,4 +82,7 @@ Seven preselected seed-44 videos, recorded at 320×240, H.264, 10 fps. [Independ
 
 ## Closure and preservation
 
-Scientific evidence is terminal; amended provider EXITED verified. [GPU ledger](gpu_ledger.md) and [provider receipt](review_audits/2026-11-29/provider/B2_ATTEMPT3_BILLING_220005Z.json) retain observed posted vs elapsed estimates (final charge pending at that receipt). No deletion, movement or rewriting of original artifacts; final publication awaits author review and final billing/PDF reconciliation. No hardware, trained VLA, arbitrary-heading robustness or safety claims.
+Scientific evidence is terminal; amended provider EXITED verified. [GPU ledger](gpu_ledger.md) and [provider receipt](review_audits/2026-11-29/provider/B2_ATTEMPT3_BILLING_220005Z.json) retain observed posted vs elapsed estimates (earlier partial receipt preserved). No deletion, movement or rewriting of original artifacts; final publication awaits author review and repository rendering. No hardware, trained VLA, arbitrary-heading robustness or safety claims.
+
+
+**Final allocation closeout:** [23:11 UTC posted billing receipt](review_audits/2026-11-29/provider/B2_ATTEMPT3_FINAL_BILLING.json) includes all GPU buckets, prior independent EXITED evidence and later provider deletion. Final observed attributed GPU subtotal $5.292080; current allocation $1.871898 GPU, $0.012153 disk separately.
