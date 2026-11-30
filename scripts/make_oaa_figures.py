@@ -31,7 +31,7 @@ def style():
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False,
                          "axes.grid": True, "grid.color": "#e3e6ea", "grid.linewidth": 0.6,
-                         "legend.frameon": False, "figure.dpi": 150})
+                         "legend.frameon": False, "figure.dpi": 150, "savefig.dpi": 300})
     return plt
 
 
@@ -208,18 +208,19 @@ def fig_command_following(bench_dir, out, family="gain_070", telemetry="declared
     segs = [r[0] for r in next(iter(data.values()))]
     x = np.arange(len(segs))
     width = 0.8 / len(data)
-    fig, ax = plt.subplots(figsize=(3.6, 2.7), constrained_layout=True)
+    fig, ax = plt.subplots(figsize=(5.4, 3.0), constrained_layout=True)
     for k, (m, rows) in enumerate(data.items()):
         color = "#cfd4da" if m == "healthy_none" else COLORS[m]
         label = "healthy walker, no correction" if m == "healthy_none" else LABELS[m]
         ax.bar(x + k * width, [r[3] for r in rows], width, color=color, label=label)
     ax.axhline(0, color="k", lw=1.0, ls="--")
     ax.set_xticks(x + 0.4 - width / 2)
-    ax.set_xticklabels(segs)
+    ax.set_xticklabels([f"{s}\n({a}–{b} of 300)" for s, (a, b) in zip(segs, ((0, 100), (100, 200), (200, 275), (275, 300)))],
+                       fontsize=7)
     ax.set_ylabel("achieved − commanded speed (m/s)")
-    ax.set_title(f"Speed-command error, {family.replace('gain_0', 'gain 0.')}, {telemetry.replace('_', ' ')}",
+    ax.set_title(f"Speed-command error by schedule segment, {family.replace('gain_0', 'gain 0.')}, {telemetry.replace('_', ' ')} telemetry",
                  loc="left", fontsize=8)
-    ax.legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=3)
+    ax.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=3)
     fig.savefig(out / f"command_following_{family}_{telemetry}.pdf")
     fig.savefig(out / f"command_following_{family}_{telemetry}.png")
     return data
