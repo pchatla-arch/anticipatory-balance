@@ -8,6 +8,12 @@ on:
       - 'scripts/g1_detached_run.py'
       - 'scripts/run_g1_pod_one_command.py'
       - 'tests/test_g1_*.py'
+      - 'scripts/*g3*.py'
+      - 'foresight/adaptive/single_causal_controller.py'
+      - 'foresight/adaptive/navigation_evidence.py'
+      - 'tests/test_g3*.py'
+      - 'docs/adaptive_execution/G3_INSTRUMENTED_SCREEN_20261128.json'
+      - 'docs/adaptive_execution/frozen/heuristic_d756c37.json'
       - '.github/workflows/g1_cpu_reliability.yml'
   workflow_dispatch:
 
@@ -46,7 +52,15 @@ jobs:
       - name: Install pinned CPU JAX for causal G3 adapter tests
         run: python -m pip install --disable-pip-version-check 'jax==0.12.0.1'
       - name: Verify G3 causal delayed telemetry adaptation
-        run: python -m unittest discover -s tests -p 'test_g3_single_causal_adapter.py' -v
+        run: |
+          python -m unittest discover -s tests -p 'test_g3_single_causal_adapter.py' -v
+          python -m unittest discover -s tests -p 'test_g3_navigation_evidence.py' -v
+          python -m unittest discover -s tests -p 'test_g3_instrumented_audit.py' -v
+          python -m unittest discover -s tests -p 'test_g3_screen_summary.py' -v
+          python -m unittest discover -s tests -p 'test_g3_terminal_approach.py' -v
+          python -m unittest discover -s tests -p 'test_g3_screen.py' -v
+          python -m unittest discover -s tests -p 'test_g3_screen_lifecycle.py' -v
+          python scripts/run_g3_screen.py plan > /tmp/g3_screen_plan.json
       - name: Check G3 paired physics runner CLI and syntax
         run: |
           python -m py_compile scripts/eval_g3_depth_actuator.py

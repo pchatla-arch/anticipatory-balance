@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-11-29T04:52:45.114Z",
+  "pod_id": "0wo9zsts8vtp0x",
+  "provider_status_already_verified": "EXITED",
+  "query": {
+    "bucketSize": "day",
+    "endTime": "2026-11-30T00:00:00Z",
+    "podId": "0wo9zsts8vtp0x",
+    "startTime": "2026-11-29T00:00:00Z"
+  },
+  "posted_totals": {
+    "cpuAmount": 0,
+    "diskAmount": 0.0005787037080153823,
+    "gpuAmount": 0.03385235741734505,
+    "totalAmount": 0.03443106112536043
+  },
+  "records": [
+    {
+      "cpuAmount": 0,
+      "diskAmount": 0.0005787037080153823,
+      "endTime": "2026-11-30T00:00:00Z",
+      "gpuAmount": 0.03385235741734505,
+      "podId": "0wo9zsts8vtp0x",
+      "startTime": "2026-11-29T00:00:00Z",
+      "totalAmount": 0.03443106112536043
+    }
+  ],
+  "runtime_based_gpu_upper_bound_usd": 0.584244275,
+  "interpretation": "Billing refresh after the independent stop receipt. The initial receipt correctly recorded no invoice then; this later read returns a posted amount. The tool does not mark billing final, so retain the provider-lifetime estimate for budget accounting. Disk/storage is separate from the GPU bound."
+}

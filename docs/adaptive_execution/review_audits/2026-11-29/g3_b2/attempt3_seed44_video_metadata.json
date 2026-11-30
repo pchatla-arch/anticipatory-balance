@@ -1,0 +1,233 @@
+{
+  "observed_utc": "2026-11-29T21:59:38.891Z",
+  "immutable_results_revision": "22a0746b40e3ee674ccb2664b15ae7badbcfa913",
+  "run_id": "20261129T195331Z_2da9b7",
+  "scope": "Independent readback of published MP4 bytes, Git blob SHA1 and ISO BMFF video track/sample metadata; no decode, visual inspection, re-encoding or new simulator execution.",
+  "results": [
+    {
+      "cell": "healthy_none",
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_healthy_none/real_simulator_g3.mp4",
+      "blob_sha": "ff86f785d6fa5b642c29cfc55b212afb72e13835",
+      "recomputed_git_blob_sha": "ff86f785d6fa5b642c29cfc55b212afb72e13835",
+      "hash_matches": true,
+      "bytes": 118526,
+      "status_video_bytes": 118526,
+      "video_bytes_match": true,
+      "metadata": {
+        "top_level_boxes": [
+          "ftyp",
+          "free",
+          "mdat",
+          "moov"
+        ],
+        "codec": "avc1",
+        "width": 320,
+        "height": 240,
+        "sample_count": 214,
+        "timescale": 10240,
+        "duration_ticks": 219136,
+        "duration_seconds": 21.4
+      },
+      "status_frames": 214,
+      "frame_count_match": true,
+      "actual_outcome": "G3_GOAL_REACHED_NO_RECORDED_CYLINDER_CONTACTS",
+      "goal": true,
+      "fall": false,
+      "ticks": 1070,
+      "video_metadata_valid": true
+    },
+    {
+      "cell": "healthy_gate",
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_healthy_gate/real_simulator_g3.mp4",
+      "blob_sha": "3d5781b94d607a2a7bf0ac521bc9ed88484570f1",
+      "recomputed_git_blob_sha": "3d5781b94d607a2a7bf0ac521bc9ed88484570f1",
+      "hash_matches": true,
+      "bytes": 119278,
+      "status_video_bytes": 119278,
+      "video_bytes_match": true,
+      "metadata": {
+        "top_level_boxes": [
+          "ftyp",
+          "free",
+          "mdat",
+          "moov"
+        ],
+        "codec": "avc1",
+        "width": 320,
+        "height": 240,
+        "sample_count": 215,
+        "timescale": 10240,
+        "duration_ticks": 220160,
+        "duration_seconds": 21.5
+      },
+      "status_frames": 215,
+      "frame_count_match": true,
+      "actual_outcome": "G3_GOAL_REACHED_NO_RECORDED_CYLINDER_CONTACTS",
+      "goal": true,
+      "fall": false,
+      "ticks": 1071,
+      "video_metadata_valid": true
+    },
+    {
+      "cell": "moderate_none",
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_moderate_none/real_simulator_g3.mp4",
+      "blob_sha": "c9a431c39d25eacee24a5175e740b22dcb916aee",
+      "recomputed_git_blob_sha": "c9a431c39d25eacee24a5175e740b22dcb916aee",
+      "hash_matches": true,
+      "bytes": 134981,
+      "status_video_bytes": 134981,
+      "video_bytes_match": true,
+      "metadata": {
+        "top_level_boxes": [
+          "ftyp",
+          "free",
+          "mdat",
+          "moov"
+        ],
+        "codec": "avc1",
+        "width": 320,
+        "height": 240,
+        "sample_count": 241,
+        "timescale": 10240,
+        "duration_ticks": 246784,
+        "duration_seconds": 24.1
+      },
+      "status_frames": 241,
+      "frame_count_match": true,
+      "actual_outcome": "G3_GOAL_REACHED_NO_RECORDED_CYLINDER_CONTACTS",
+      "goal": true,
+      "fall": false,
+      "ticks": 1201,
+      "video_metadata_valid": true
+    },
+    {
+      "cell": "moderate_gate",
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_moderate_gate/real_simulator_g3.mp4",
+      "blob_sha": "08dd95ffe0a32b42d6045225c5ad9511388f1c07",
+      "recomputed_git_blob_sha": "08dd95ffe0a32b42d6045225c5ad9511388f1c07",
+      "hash_matches": true,
+      "bytes": 125458,
+      "status_video_bytes": 125458,
+      "video_bytes_match": true,
+      "metadata": {
+        "top_level_boxes": [
+          "ftyp",
+          "free",
+          "mdat",
+          "moov"
+        ],
+        "codec": "avc1",
+        "width": 320,
+        "height": 240,
+        "sample_count": 228,
+        "timescale": 10240,
+        "duration_ticks": 233472,
+        "duration_seconds": 22.8
+      },
+      "status_frames": 228,
+      "frame_count_match": true,
+      "actual_outcome": "G3_GOAL_REACHED_NO_RECORDED_CYLINDER_CONTACTS",
+      "goal": true,
+      "fall": false,
+      "ticks": 1138,
+      "video_metadata_valid": true
+    },
+    {
+      "cell": "severe_none",
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_severe_none/real_simulator_g3.mp4",
+      "blob_sha": "50764b4f7479a97e56ea767dd381967b2387e260",
+      "recomputed_git_blob_sha": "50764b4f7479a97e56ea767dd381967b2387e260",
+      "hash_matches": true,
+      "bytes": 37560,
+      "status_video_bytes": 37560,
+      "video_bytes_match": true,
+      "metadata": {
+        "top_level_boxes": [
+          "ftyp",
+          "free",
+          "mdat",
+          "moov"
+        ],
+        "codec": "avc1",
+        "width": 320,
+        "height": 240,
+        "sample_count": 58,
+        "timescale": 10240,
+        "duration_ticks": 59392,
+        "duration_seconds": 5.8
+      },
+      "status_frames": 58,
+      "frame_count_match": true,
+      "actual_outcome": "G3_COMPLETED_DEVELOPMENT_NOT_GOAL_REACHED",
+      "goal": false,
+      "fall": true,
+      "ticks": 287,
+      "video_metadata_valid": true
+    },
+    {
+      "cell": "severe_gate",
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_severe_gate/real_simulator_g3.mp4",
+      "blob_sha": "1f77e31fb8bab762a4f03952cfdec8f22a3aa8b2",
+      "recomputed_git_blob_sha": "1f77e31fb8bab762a4f03952cfdec8f22a3aa8b2",
+      "hash_matches": true,
+      "bytes": 40295,
+      "status_video_bytes": 40295,
+      "video_bytes_match": true,
+      "metadata": {
+        "top_level_boxes": [
+          "ftyp",
+          "free",
+          "mdat",
+          "moov"
+        ],
+        "codec": "avc1",
+        "width": 320,
+        "height": 240,
+        "sample_count": 62,
+        "timescale": 10240,
+        "duration_ticks": 63488,
+        "duration_seconds": 6.2
+      },
+      "status_frames": 62,
+      "frame_count_match": true,
+      "actual_outcome": "G3_COMPLETED_DEVELOPMENT_NOT_GOAL_REACHED",
+      "goal": false,
+      "fall": true,
+      "ticks": 307,
+      "video_metadata_valid": true
+    },
+    {
+      "cell": "severe_inverse",
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_severe_inverse/real_simulator_g3.mp4",
+      "blob_sha": "67af58b62633ba9cb9ca95aab307f0bf3ed70a91",
+      "recomputed_git_blob_sha": "67af58b62633ba9cb9ca95aab307f0bf3ed70a91",
+      "hash_matches": true,
+      "bytes": 144188,
+      "status_video_bytes": 144188,
+      "video_bytes_match": true,
+      "metadata": {
+        "top_level_boxes": [
+          "ftyp",
+          "free",
+          "mdat",
+          "moov"
+        ],
+        "codec": "avc1",
+        "width": 320,
+        "height": 240,
+        "sample_count": 265,
+        "timescale": 10240,
+        "duration_ticks": 271360,
+        "duration_seconds": 26.5
+      },
+      "status_frames": 265,
+      "frame_count_match": true,
+      "actual_outcome": "G3_GOAL_REACHED_NO_RECORDED_CYLINDER_CONTACTS",
+      "goal": true,
+      "fall": false,
+      "ticks": 1322,
+      "video_metadata_valid": true
+    }
+  ],
+  "all_pass": true
+}

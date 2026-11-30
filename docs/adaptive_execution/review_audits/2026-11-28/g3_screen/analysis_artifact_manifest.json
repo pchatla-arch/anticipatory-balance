@@ -1,0 +1,17 @@
+{
+  "analysis_files": {
+    "G3_SCREEN_ANALYSIS_20261128.md": "64edc77275326109ab6efebc02664120148f4db223f994cf03cb10af1fafb319",
+    "corrected_independent_audit.json": "7b3ee48a7cfae48672279f7a045c08c4748682239e81b2d881e1bb8f0667d7bf",
+    "episode_summary.csv": "a57a4b412731448d3612c8168002b030ecfd47e1c2f6eb9d22d5c9a681b409eb",
+    "external_provider_stop_receipt.json": "1c0dd2f4a47f475da99bf6c637c673893e09067c6be335b000cc8b8e45adbc2c",
+    "figures/outcome_phase_diagnostics.pdf": "a6d389b39d380a0db81df512ae9cf1319df7a7846190aaeff6f243a4fb78cc9b",
+    "figures/outcome_phase_diagnostics.png": "2ad2e001b87caba77ea59fc37fb7e767cf3d1678cae5654b72af4e93dc60bc10",
+    "retrospective_summary.json": "a32d228e86cc4574f2389fdd619b55c3f1cdaeea4e988fddb46b785c6f518570",
+    "figures/trajectories.pdf": "4b163fc9490223df7b19eb51863510f8f3f1d63b15c6add068767c21ec15e181",
+    "figures/trajectories.png": "acde32c4616d2194fba67972a48695460ec31b61325c31c9deb7ed6d5b577cb9"
+  },
+  "external_receipt_results_commit": "6279bb67b222297e815d63320714302c9d034206",
+  "figure_visual_review": "PNG figures inspected: labels readable, no clipping or overlap, all nine outcomes and fault-window coverage retained; PDF files are exports of the same figures.",
+  "scientific_results_commit": "756b9c97887a0c97301f8fc227c9c4c25e2c5254",
+  "packaging_note": "Report date clarified in Pacific time and figure links moved under figures/ for repository delivery. Hashes recomputed for these presentation-only packaging changes; numerical audits, CSV and figures unchanged."
+}

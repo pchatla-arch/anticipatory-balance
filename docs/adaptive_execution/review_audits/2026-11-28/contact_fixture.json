@@ -1,0 +1,28 @@
+{
+  "contact_pairs": 4,
+  "contacts": [
+    {
+      "distance": -0.20000000000000007,
+      "geom1": "torso_impact_geom",
+      "geom2": "g1_static_obstacle_geom"
+    },
+    {
+      "distance": -0.43,
+      "geom1": "pelvis_impact_geom",
+      "geom2": "g1_static_obstacle_geom"
+    },
+    {
+      "distance": -0.24,
+      "geom1": "left_thigh",
+      "geom2": "g1_static_obstacle_geom"
+    },
+    {
+      "distance": -0.24,
+      "geom1": "right_thigh",
+      "geom2": "g1_static_obstacle_geom"
+    }
+  ],
+  "contacts_observed": 4,
+  "mode": "fixture",
+  "warning": "Fixture-only physical MuJoCo test; not G1 locomotion"
+}

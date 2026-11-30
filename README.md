@@ -1,4 +1,86 @@
-# Foresight: latency-aware anticipatory bracing for a humanoid
+# Toward Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution
+
+**Prasuna Chatla · Stanford AA228/CS238 · Simulation research · November 29, 2026**
+
+A frozen Unitree G1 PPO walker follows a route from rendered head-camera metric depth while a causal execution adapter estimates actuator gain and applies bounded target corrections. The study evaluates the trade-off between confidence-based intervention selectivity and the urgency of compensating for severe actuator degradation.
+
+> Reliability is the objective, not an established property. All reported humanoid runs are simulation; no physical robot, trained VLA or general collision-safety claim.
+
+## Read the research
+
+- [Publication evidence index — data, checkpoints, plots and videos](docs/adaptive_execution/PUBLICATION_EVIDENCE_INDEX.md)
+- [Current manuscript source](docs/adaptive_execution/Course_Report_20261127_Draft.md) — includes terminal amended GPU results.
+- [Historical review PDF](docs/adaptive_execution/Course_Report_20261128_Review.pdf) — predates the terminal amended cohort; not the final publication PDF.
+- [Architecture and design decision](docs/adaptive_execution/ADR_obstacle_detection_avoidance.md) · [Report review PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54) · [Final scientific review PR #56](https://github.com/pchatla-arch/anticipatory-balance/pull/56#issuecomment-7263678668).
+
+## Architecture
+
+```text
+Goal + head-camera depth + simulated localization
+                    |
+    Geometric detection / static spatial memory
+                    |
+       Waypoint planning and route supervisor
+                    |
+        Frozen G1 PPO (50 Hz) -> nominal targets
+                    |
+      Causal RLS gain estimate -> gated or inverse
+                    |
+      Bounded correction + actuator-range clipping
+                    |
+          Contact-enabled MuJoCo / MJX
+                    |
+       Independent control traces and actual videos
+```
+
+The controller does not receive injected gain, fault timing or obstacle ground truth. Simulator pose and camera calibration are disclosed localization assumptions. Evaluator-only signals remain separate.
+
+## Main findings
+
+| Cohort | Published records | What it establishes |
+|---|---:|---|
+| Frozen CPU development | 864 | Tracking/selectivity trade-off; 72 distinct family/scenario keys |
+| Prespecified held-out CPU walking | 384 | Severe gate failures recur on disjoint scenario IDs |
+| Post-hoc gate-rule diagnostic | 128 | Residual and age rejection contribute to failures; frozen rows reused |
+| GPU actuator smoke and screen | 44 | Closed-loop G1 physics and adaptation feasibility |
+| Nine-episode navigation screen | 9 | Instrumentation; three goals, five timeouts, one fall |
+| Original B2 | 32/35 | 25 perception stops, six goals, one fall, three unexecuted |
+| Amended B2 | 35/35 | 26 goals, nine falls, 26 eligible windows, 33,856 audited ticks |
+
+The geometry-selected amended cohort is the main multi-seed navigation evidence. It is separate from the original acquisition-limited cohort and the unexecuted 72-episode registration.
+
+| Gain | Controller | Goals / 5 | Falls / 5 | Eligible / 5 | Forward MSE |
+|---|---|---:|---:|---:|---:|
+| 1.00 | Off | 5 | 0 | 5 | 0.00712144 |
+| 1.00 | Gate | 5 | 0 | 5 | 0.00780372 |
+| 0.70 | Off | 5 | 0 | 5 | 0.01291131 |
+| 0.70 | Gate | 5 | 0 | 5 | 0.01063755 |
+| 0.55 | Off | 0 | 5 | 0 | — |
+| 0.55 | Gate | 1 | 4 | 1 | 0.02853139 |
+| 0.55 | Inverse | 5 | 0 | 5 | 0.01200322 |
+
+Moderate gate MSE is 17.6% lower on average (4/5 paired seeds; uncertainty interval crosses zero). Severe inverse completes 5/5 while the gate completes 1/5; only one gate survivor has a primary MSE, and no severe off-based MSE contrast is eligible. Gate withdrawal versus inverse persistence is a real trade-off. No configured cylinder contacts were recorded; coverage is four body pairs at control endpoints, not full collision safety.
+
+![Amended outcomes](docs/adaptive_execution/review_audits/2026-11-29/g3_b2/attempt3_outcome_matrix.svg)
+
+## Demonstrations and reproducibility
+
+- [All seven actual seed-44 videos and data](https://github.com/pchatla-arch/anticipatory-balance/tree/22a0746b40e3ee674ccb2664b15ae7badbcfa913/results/g3_b2_20261129T195331Z_2da9b7) — includes falls and goal completions.
+- [35-row CSV](docs/adaptive_execution/review_audits/2026-11-29/g3_b2/attempt3_terminal_trace_summary.csv) · [Trace audit](docs/adaptive_execution/review_audits/2026-11-29/g3_b2/attempt3_terminal_trace_summary.json) · [GPU ledger](docs/adaptive_execution/gpu_ledger.md).
+- [Executed plan](https://github.com/pchatla-arch/anticipatory-balance/blob/c122f96ec179c8bc71775872c3018909b4c57786/docs/adaptive_execution/G3_B2_MULTISEED_20261129.json) · [Frozen heuristic](https://github.com/pchatla-arch/anticipatory-balance/blob/c122f96ec179c8bc71775872c3018909b4c57786/docs/adaptive_execution/frozen/heuristic_d756c37.json). The nominal PPO checkpoint is `checkpoints/nominal_s1/000202342400`, with tree hash recorded in the executed manifest; checkpoint bytes are not revalidated by this README.
+- No new physics or paid compute is required for reading the publication. The evidence index provides pinned source, data, figures and video references. All archived results remain unchanged.
+
+**Status:** experimental phase complete, provider EXITED verified for the amended cohort. Author review, final publication rendering and final posted billing remain distinct closure tasks.
+
+---
+
+<details>
+<summary>Historical Foresight bracing project and original technical record</summary>
+
+## Earlier project: Foresight — latency-aware anticipatory bracing
+
+The following section preserves the earlier bracing project and its dated experiment record.
+
 
 **When should a walking humanoid interrupt locomotion to brace for an impact it can see only
 late, noisily, and without knowing how heavy the object is?**
@@ -240,3 +322,6 @@ at every episode start under Playground's autoreset; the launch is timed so the 
 falls in `hit_time_range`; the aim leads the pelvis by its velocity times the flight time;
 `proj_launch_fixed` replays a stored trajectory; `info["brace_active"]` is the external mode
 switch (zero command + BRACE policy). The projectile is gravity-compensated (straight flight).
+
+
+</details>

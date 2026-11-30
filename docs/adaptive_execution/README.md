@@ -2,19 +2,19 @@
 
 **Current AA228/CS238 project title and submission framing.** The earlier online-actuator-adaptation proposals remain the underlying method and historical design record; they are not separate competing course-paper titles.
 
-**Start here:** [Project plan, expectations, experiments, results, and Claude handoff](PROJECT_PLAN_AND_REVIEW_HANDOFF.md).
+**Start here:** [Current paper/results handoff for Claude](CLAUDE_REVIEW_HANDOFF_20261128.md) · [G3-B2 status and next actions](NEXT_ACTIONS_20261128.md).
 
-**Supporting artifacts:** [Course report draft](Course_Report_20261127_Draft.md) · [Executed experiment tracker](EXPERIMENT_TRACKER.md) · [Claude review and execution brief](CLAUDE_INDEPENDENT_REVIEW_BRIEF.md).
+**Current artifacts:** [Review PDF](Course_Report_20261128_Review.pdf) · [Editable paper](Course_Report_20261127_Draft.md) · [Experiment tracker](EXPERIMENT_TRACKER.md) · [Actual comparison videos](review_audits/2026-11-28/g3_screen/video/README.md).
 
-## Current project status and experimental evidence (November 26, 2026)
+## Current project status and experimental evidence (November 29, 2026 Pacific)
 
-The [canonical experiment tracker](EXPERIMENT_TRACKER.md) is the single place to check completed, pending and deferred G1 experiments. [S1b negative-results analysis](S1b_raw_data_diagnosis.md) summarizes independently recomputed S1a fault/return/progress metrics. The latest [physical obstacle demo plan](G1_obstacle_recovery_demo_plan.md) specifies contact, rendered-depth, navigation, video and reporting gates.
+The [completed-screen guide](G3_SCREEN_READINESS_20261128.md) and [experiment tracker](EXPERIMENT_TRACKER.md) record completed, pending and deferred G1 work. S0 contains 12 GPU smoke episodes; S1a contains 32 actuator episodes; the [full S1b audit](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md) reconstructs all 32 GPU and 864 separate CPU records. Contact-enabled simulated G1 depth navigation is integrated, and the frozen nine-episode navigation screen is complete and published. The experiment pod is confirmed EXITED.
 
-S0 (12-row CUDA smoke) and S1a (32-row actuator comparison) are **measured and published**. G2a verified the configured physical cylinder contacts; G2b produced an authentic failed navigation pilot; G2c reached the goal in one healthy development rollout. G3 compared correction-off and the frozen heuristic under a hidden gain fault/recovery: both reached the goal, with zero recorded contacts under the configured coverage. Actual simulator videos and raw records are linked in the handoff. This one-seed comparison does not establish general reliability or superiority.
+The [all-nine analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) records three goals, five timeouts and one environment fall flag. The screen has one development seed, seven condition cells and two repeats. Under the corrected paper/B2 rule, every complete, finite, fall-free, contact-free fault window has a primary, including timeouts: eight eligible episodes, with severe-off excluded for its incomplete fallen window. The [independent trace readback](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.md) preserves the original frozen primaries separately. Authentic videos, audited figures and the rendered review paper are available. Reliability is an objective, not an established property of the system.
 
-**Analysis correction:** the earlier description of shorter S1a forward distance as a performance penalty was unsupported. Saved traces show unwanted motion during commanded stops in the uncorrected arm. The [new segment audit](review_audits/2026-11-26/s1a_segment_audit.json) preserves the heuristic's inconsistent stopping and effort-sensor confound as limitations.
+**Interpretation corrections:** unwanted uncorrected motion during commanded stops prevents treating shorter S1a distance as an established performance cost. First threshold crossing is not permanent withdrawal. In navigation, the 1,200-tick cap truncates the healthy route; faster uncorrected arrival reflects overshoot, not better navigation. The [terminal-approach supplement](review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md) confirms continued approach in four inspected timeouts without inventing later completion.
 
-The original 72-episode obstacle matrix, stronger multi-seed evaluation, final report PDF, and final comparison video remain unfinished. Claude is invited to review, recommend corrections, and help with implementation, execution, and results updates; the current handoff supersedes older reviewer-role restrictions.
+The [current plan](TODAY_PLAN_20261129.md) incorporates the original B2 terminal batch: **32/35 published records, 25 early perception stops, six goals and one fall**, with six eligible tracking windows all from seed 13. The [complete raw reread](review_audits/2026-11-29/g3_b2/audit.md) and revised paper preserve those outcomes and the three unexecuted cells. A separate user-operated run at `c122f96` uses geometry-selected seeds 44, 60, 95, 104 and 125; it is not pooled with the original cohort. The prior pods and posted charges are reconciled; the new allocation has its own pending closeout. Prasuna operates the pod. The held-out walking-bench split and issue #53 diagnostic still lead the paper. The original 72-row navigation study remains unexecuted. Author review and final submission remain.
 
 ## Earlier actuator-adaptation proposals and design reviews
 
@@ -38,7 +38,7 @@ a technical design and experimental protocol. The selected architecture remains
 a frozen G1 PPO policy, optional calibration, online actuator estimation, bounded
 position-target correction, confidence and fault supervision, and a C++ port.
 
-## Reading order
+## Historical proposal reading order
 
 | Document | Purpose |
 | --- | --- |
@@ -68,7 +68,11 @@ not change the existing experiment launcher or constitute a new GPU experiment. 
 November 15, 2026. Update completed-work claims only against an actual source
 revision, checkpoint manifest and experiment output.
 
-## Rebuilding the PDF
+## Rebuilding the current review PDF
+
+Use the [current report renderer and reproduction guide](report_tools/README.md) to rebuild `Course_Report_20261128_Review.pdf` from `Course_Report_20261127_Draft.md`, with an immutable source revision for relative links. The adjacent render and QA records identify the exact manuscript/PDF hashes. The compact Claude review packet is assembled by `report_tools/build_claude_review_packet.py` after rendering and checking the current paper.
+
+## Rebuilding the historical design PDF
 
 The checked-in PDF is ready to read. Rebuilding is a CPU documentation task:
 

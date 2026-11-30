@@ -1,0 +1,675 @@
+{
+  "kind": "CODE_NATIVE_IMPLEMENTED_ARCHITECTURE",
+  "generated_imagery": false,
+  "claim": "Description of the implemented frozen simulation stack; no new algorithm or training claim.",
+  "source_evidence": {
+    "source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+    "execution_manifest_sha256": "727fce69ceed504fdfb1bc664aaf73cab166fac38430ccbf8be2e746cd5cf841",
+    "execution_manifest_path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_screen_20261129T035505Z_2183bc/execution_manifest.json",
+    "source_files": {
+      "scripts/eval_g3_depth_actuator.py": {
+        "sha256": "79c0b1d8d5178f9396857940ac7d529252c479c9c1677c339017bacf6a57bff5",
+        "git_blob_sha1": "81e1a6fed543d5a2645add43923e60433af7b5c3",
+        "checked_code_anchors": [
+          "depth_renderer.enable_depth_rendering()",
+          "if t % args.capture_every == 0:",
+          "headpos = np.asarray(cpu_data.cam_xpos[camera_id]).copy()",
+          "cmd = jp.array([vx, 0.0, wz], dtype=jp.float32)",
+          "adapter.assimilate_captured(state.info, t)",
+          "info0[\"adaptive_oracle\"] = jp.array(False)"
+        ],
+        "source_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/3e76c94525952cd1c6ed0b3b455759a06809bc2e/scripts/eval_g3_depth_actuator.py"
+      },
+      "foresight/adaptive/obstacle_depth.py": {
+        "sha256": "da6215e3a6b2cbdba74da42c855c0e0d546269be97198399f4a1da748e7c6ce1",
+        "git_blob_sha1": "7c29ee6279adb70eac4be529b39d357e3f9ee1c6",
+        "checked_code_anchors": [
+          "class ObstacleNavigator:",
+          "def _memory_route_clear(",
+          "def detect_from_depth(",
+          "Assumes flat ground z=0",
+          "radius_m=0.30"
+        ],
+        "source_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/3e76c94525952cd1c6ed0b3b455759a06809bc2e/foresight/adaptive/obstacle_depth.py"
+      },
+      "foresight/adaptive/obstacle_route.py": {
+        "sha256": "3794680cbdbc5bec1e88d4cc6014a637fbea0c53de31627df3cac961487d9468",
+        "git_blob_sha1": "65d787714badd6113f82637a09b8e28d4e9823e2",
+        "checked_code_anchors": [
+          "def plan_route(",
+          "class WaypointFollower:"
+        ],
+        "source_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/3e76c94525952cd1c6ed0b3b455759a06809bc2e/foresight/adaptive/obstacle_route.py"
+      },
+      "foresight/adaptive/single_causal_controller.py": {
+        "sha256": "270d4c33e0e137179d058961260be0cde435e7b8a19a2ff660ebbf792fcf613d",
+        "git_blob_sha1": "bcaced2a9c7241ade65d92c6bdfcd550c2072169",
+        "checked_code_anchors": [
+          "class SingleCausalAdapter:",
+          "self._choose(",
+          "S.queue_release(",
+          "\"decision_usable_from_tick\": int(step) + 1"
+        ],
+        "source_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/3e76c94525952cd1c6ed0b3b455759a06809bc2e/foresight/adaptive/single_causal_controller.py"
+      },
+      "foresight/adaptive/estimation.py": {
+        "sha256": "350e0f4a6b87460e90bf938577796423814a1612de885370edd1788cf3e3d217",
+        "git_blob_sha1": "bd1ee2814b20e2a48e682f2812e26aa2107e55da",
+        "checked_code_anchors": [
+          "def rls_update(",
+          "def heuristic_gate(",
+          "def estimated_inverse(",
+          "def causal_position("
+        ],
+        "source_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/3e76c94525952cd1c6ed0b3b455759a06809bc2e/foresight/adaptive/estimation.py"
+      },
+      "foresight/adaptive/sensing.py": {
+        "sha256": "a0e5f2a61faf53453247d6a40ab2023bdf3145a8434c64697b0cc1542525177e",
+        "git_blob_sha1": "b49161f78180ae3414ad7c7717d8f90acab9e189",
+        "checked_code_anchors": [
+          "DECLARED = TelemetryConfig(",
+          "latency_min=1, latency_max=3, dropout=0.02",
+          "def queue_release("
+        ],
+        "source_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/3e76c94525952cd1c6ed0b3b455759a06809bc2e/foresight/adaptive/sensing.py"
+      },
+      "foresight/adaptive/actuator_env.py": {
+        "sha256": "6330733c04601b763bc4289b185988e5953e0bb9f01be7d77dcbe113015954c3",
+        "git_blob_sha1": "82d7651ec220841e0011b90c0e86ba5c0d422a3d",
+        "checked_code_anchors": [
+          "def bounded_offset(",
+          "max_correction_rad=0.20",
+          "max_correction_rate_rad_s=2.0",
+          "before_control_clip = reference + delta",
+          "has_correction = enabled & jp.any(delta != 0)"
+        ],
+        "source_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/3e76c94525952cd1c6ed0b3b455759a06809bc2e/foresight/adaptive/actuator_env.py"
+      },
+      "foresight/eval/rollout.py": {
+        "sha256": "50d9df6b2c678562f476871c89074de852bd67464f930291c159f9abb0355ac7",
+        "git_blob_sha1": "268a7b1a980ebd242f7b36ce645576446ca47966",
+        "checked_code_anchors": [
+          "def load_policy(",
+          "make_inference_fn(params, deterministic=deterministic)"
+        ],
+        "source_url": "https://github.com/pchatla-arch/anticipatory-balance/blob/3e76c94525952cd1c6ed0b3b455759a06809bc2e/foresight/eval/rollout.py"
+      }
+    },
+    "control_hz": 50,
+    "depth_hz": 10,
+    "depth_pixels": [
+      96,
+      96
+    ],
+    "nominal_checkpoint_tree_sha256": "14bd6650f06c4e3171b6e2d2403ef0da5d9dd3604709f0c22b488329dd0223de",
+    "frozen_heuristic_sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10"
+  },
+  "drawing": {
+    "canvas_inches": [
+      9.6,
+      7.45
+    ],
+    "nodes": {
+      "depth": {
+        "xywh": [
+          0.4,
+          8.45,
+          3.0,
+          1.48
+        ],
+        "title": "Head depth \u2022 10 Hz",
+        "lines": [
+          "Rendered by MuJoCo",
+          "96 \u00d7 96 metric depth"
+        ],
+        "role": "sense"
+      },
+      "detector": {
+        "xywh": [
+          4.05,
+          8.45,
+          3.25,
+          1.48
+        ],
+        "title": "Geometric detection",
+        "lines": [
+          "Confirmed static memory",
+          "Flat floor; radius prior 0.30 m"
+        ],
+        "role": "sense"
+      },
+      "nav": {
+        "xywh": [
+          7.95,
+          8.45,
+          3.45,
+          1.48
+        ],
+        "title": "Navigator \u2022 50 Hz",
+        "lines": [
+          "Goal + geometric detour",
+          "Waypoints + stop rules"
+        ],
+        "role": "sense"
+      },
+      "pose": {
+        "xywh": [
+          12.45,
+          8.45,
+          4.15,
+          1.48
+        ],
+        "title": "Disclosed simulator inputs",
+        "lines": [
+          "Robot world (x, y, yaw)",
+          "Camera extrinsics + calibration"
+        ],
+        "role": "sense"
+      },
+      "ppo": {
+        "xywh": [
+          0.4,
+          4.9,
+          3.0,
+          1.48
+        ],
+        "title": "Frozen PPO \u2022 50 Hz",
+        "lines": [
+          "Command + proprioception",
+          "Fixed nominal checkpoint"
+        ],
+        "role": "control"
+      },
+      "nominal": {
+        "xywh": [
+          4.05,
+          4.9,
+          3.25,
+          1.48
+        ],
+        "title": "Nominal joint targets",
+        "lines": [
+          "$q_{\\rm nom}=q_0+s\\,a$",
+          "Range-clipped reference r"
+        ],
+        "role": "control"
+      },
+      "clip": {
+        "xywh": [
+          9.2,
+          4.9,
+          2.75,
+          1.48
+        ],
+        "title": "Target clipping",
+        "lines": [
+          "$u=\\mathrm{clip}(r+\\delta)$",
+          "Actuator ctrlrange"
+        ],
+        "role": "control"
+      },
+      "plant": {
+        "xywh": [
+          13.0,
+          4.9,
+          3.6,
+          1.48
+        ],
+        "title": "G1 MuJoCo / MJX",
+        "lines": [
+          "Position actuators",
+          "20 ms control steps"
+        ],
+        "role": "plant"
+      },
+      "rls": {
+        "xywh": [
+          0.4,
+          2.25,
+          3.0,
+          1.48
+        ],
+        "title": "Causal RLS observer",
+        "lines": [
+          "Source-ordered delivery",
+          "Post-physics update"
+        ],
+        "role": "adapt"
+      },
+      "rule": {
+        "xywh": [
+          4.05,
+          2.25,
+          3.25,
+          1.48
+        ],
+        "title": "Correction \u2022 50 Hz",
+        "lines": [
+          "None / frozen gate / inverse",
+          "Uses $\\hat g$, $\\hat q$, and reference r"
+        ],
+        "role": "adapt"
+      },
+      "limits": {
+        "xywh": [
+          7.95,
+          2.25,
+          3.5,
+          1.48
+        ],
+        "title": "Offset limits",
+        "lines": [
+          "$|\\delta|\\leq 0.20\\ \\mathrm{rad}$",
+          "$|\\Delta\\delta|\\leq 2.0\\ \\mathrm{rad/s}\\times 0.02\\ \\mathrm{s}$"
+        ],
+        "role": "adapt"
+      },
+      "telemetry": {
+        "xywh": [
+          13.0,
+          2.25,
+          3.6,
+          1.48
+        ],
+        "title": "Declared telemetry",
+        "lines": [
+          "q, velocity, held target, effort",
+          "Noise + delay + dropout"
+        ],
+        "role": "adapt"
+      },
+      "evaluation": {
+        "xywh": [
+          10.75,
+          0.05,
+          5.85,
+          1.24
+        ],
+        "title": "Evaluator / plant injection only",
+        "lines": [
+          "True leg gain + onset / return; obstacle world pose",
+          "Physics injection and outcome audit only"
+        ],
+        "role": "eval"
+      }
+    },
+    "edges": [
+      {
+        "points": [
+          [
+            3.4,
+            9.19
+          ],
+          [
+            4.05,
+            9.19
+          ]
+        ],
+        "role": "ink",
+        "dashed": false,
+        "label": null
+      },
+      {
+        "points": [
+          [
+            7.3,
+            9.19
+          ],
+          [
+            7.95,
+            9.19
+          ]
+        ],
+        "role": "ink",
+        "dashed": false,
+        "label": null
+      },
+      {
+        "points": [
+          [
+            12.45,
+            9.5
+          ],
+          [
+            12.04,
+            9.5
+          ],
+          [
+            12.04,
+            10.28
+          ],
+          [
+            5.67,
+            10.28
+          ],
+          [
+            5.67,
+            9.93
+          ]
+        ],
+        "role": "blue",
+        "dashed": false,
+        "label": "Camera geometry + robot pose"
+      },
+      {
+        "points": [
+          [
+            12.45,
+            8.86
+          ],
+          [
+            11.4,
+            8.86
+          ]
+        ],
+        "role": "blue",
+        "dashed": false,
+        "label": "Robot pose"
+      },
+      {
+        "points": [
+          [
+            3.4,
+            5.64
+          ],
+          [
+            4.05,
+            5.64
+          ]
+        ],
+        "role": "ink",
+        "dashed": false,
+        "label": "a"
+      },
+      {
+        "points": [
+          [
+            7.3,
+            5.64
+          ],
+          [
+            7.96,
+            5.64
+          ]
+        ],
+        "role": "ink",
+        "dashed": false,
+        "label": "r"
+      },
+      {
+        "points": [
+          [
+            8.48,
+            5.64
+          ],
+          [
+            9.2,
+            5.64
+          ]
+        ],
+        "role": "ink",
+        "dashed": false,
+        "label": null
+      },
+      {
+        "points": [
+          [
+            11.95,
+            5.64
+          ],
+          [
+            13.0,
+            5.64
+          ]
+        ],
+        "role": "ink",
+        "dashed": false,
+        "label": "Target"
+      },
+      {
+        "points": [
+          [
+            9.67,
+            8.45
+          ],
+          [
+            9.67,
+            7.38
+          ],
+          [
+            1.9,
+            7.38
+          ],
+          [
+            1.9,
+            6.38
+          ]
+        ],
+        "role": "ink",
+        "dashed": false,
+        "label": "Body command $(v_x,\\;0,\\;\\omega_z)$"
+      },
+      {
+        "points": [
+          [
+            3.4,
+            2.99
+          ],
+          [
+            4.05,
+            2.99
+          ]
+        ],
+        "role": "orange",
+        "dashed": false,
+        "label": "State"
+      },
+      {
+        "points": [
+          [
+            7.3,
+            2.99
+          ],
+          [
+            7.95,
+            2.99
+          ]
+        ],
+        "role": "orange",
+        "dashed": false,
+        "label": "$\\delta_{\\rm req}$"
+      },
+      {
+        "points": [
+          [
+            5.67,
+            4.9
+          ],
+          [
+            5.67,
+            3.73
+          ]
+        ],
+        "role": "ink",
+        "dashed": false,
+        "label": "Reference r"
+      },
+      {
+        "points": [
+          [
+            9.7,
+            3.73
+          ],
+          [
+            9.7,
+            4.3
+          ],
+          [
+            8.22,
+            4.3
+          ],
+          [
+            8.22,
+            5.38
+          ]
+        ],
+        "role": "orange",
+        "dashed": false,
+        "label": "Bounded $\\delta$"
+      },
+      {
+        "points": [
+          [
+            14.8,
+            4.9
+          ],
+          [
+            14.8,
+            3.73
+          ]
+        ],
+        "role": "orange",
+        "dashed": false,
+        "label": "Post-step capture"
+      },
+      {
+        "points": [
+          [
+            14.8,
+            2.25
+          ],
+          [
+            14.8,
+            1.64
+          ],
+          [
+            1.9,
+            1.64
+          ],
+          [
+            1.9,
+            2.25
+          ]
+        ],
+        "role": "orange",
+        "dashed": false,
+        "label": "Released packets only; a post-step update is first usable at the next decision"
+      },
+      {
+        "points": [
+          [
+            14.1,
+            6.38
+          ],
+          [
+            14.1,
+            8.45
+          ]
+        ],
+        "role": "blue",
+        "dashed": false,
+        "label": "Robot / camera state"
+      },
+      {
+        "points": [
+          [
+            16.6,
+            6.0
+          ],
+          [
+            18.06,
+            6.0
+          ],
+          [
+            18.06,
+            10.72
+          ],
+          [
+            1.9,
+            10.72
+          ],
+          [
+            1.9,
+            9.93
+          ]
+        ],
+        "role": "blue",
+        "dashed": false,
+        "label": "Scene + articulated state for rendering"
+      },
+      {
+        "points": [
+          [
+            16.6,
+            5.3
+          ],
+          [
+            18.06,
+            5.3
+          ],
+          [
+            18.06,
+            -0.43
+          ],
+          [
+            0.08,
+            -0.43
+          ],
+          [
+            0.08,
+            5.3
+          ],
+          [
+            0.4,
+            5.3
+          ]
+        ],
+        "role": "blue",
+        "dashed": false,
+        "label": "Returned policy observation (proprioception), 50 Hz"
+      },
+      {
+        "points": [
+          [
+            16.6,
+            0.67
+          ],
+          [
+            17.3,
+            0.67
+          ],
+          [
+            17.3,
+            5.66
+          ],
+          [
+            16.6,
+            5.66
+          ]
+        ],
+        "role": "red",
+        "dashed": true,
+        "label": null
+      }
+    ],
+    "outputs": [
+      {
+        "filename": "g3_implemented_architecture.pdf",
+        "bytes": 40899,
+        "sha256": "6be7d1a44ffe34353c5e6fee72d74ae42066f52cbc4ea4adab719d82643cd5d9"
+      },
+      {
+        "filename": "g3_implemented_architecture.svg",
+        "bytes": 47454,
+        "sha256": "a70ce28caf13c69084f656401762a3fa8b1a7d691d1c1a1a5197c2734f90713c"
+      },
+      {
+        "filename": "g3_implemented_architecture.png",
+        "bytes": 576551,
+        "sha256": "2d0f6dee07d2acda725106216ffb948c94350a56ec5fc27287d28ee723833a08"
+      }
+    ]
+  },
+  "script_sha256": "bf11e54da445354ef880d11b4c245db039899410eab34045e8e68b83aea5a2e4",
+  "matplotlib_version": "3.10.8"
+}

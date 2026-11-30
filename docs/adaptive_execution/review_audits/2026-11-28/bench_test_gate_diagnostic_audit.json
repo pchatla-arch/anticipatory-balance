@@ -1,0 +1,739 @@
+{
+  "schema_version": 1,
+  "audit_kind": "independent arithmetic readback of published episode CSV files; no controller or original summary code imported",
+  "date_pacific": "2026-11-28",
+  "repository": "https://github.com/pchatla-arch/anticipatory-balance",
+  "readback_ref": "53e724b3cb365d902c0b77d2ef15e1466e548dd7",
+  "held_out_registration_publication_commit": "1b0c7657a3e67432716319f9d354eec537ce2918",
+  "held_out_registration_source_commit": "4f9c4fbdfd967e01da936f64498b82fb6fbbc9f1",
+  "held_out_registration_published_blob_sha": "4745988815cee54b9cc5cc946ed6d2e95fca743a",
+  "held_out_registration_timestamp_utc": "2026-11-29T03:33:21Z",
+  "held_out_split_seed": 13000,
+  "held_out_families_and_seeds": {
+    "gain_085": 44746,
+    "gain_070": 31204,
+    "gain_055": 34053,
+    "gain_070_return": 43562
+  },
+  "diagnostic_original_publication_commit": "70d919c489b16dfd5a32c969f5aaccaf1683b550",
+  "diagnostic_directory_trees_identical_between_original_and_readback_ref": true,
+  "sources": [
+    {
+      "path": "results/bench_test_cpu_v1_frozen/declared/episodes.csv",
+      "git_blob_sha": "22edd2e10739d2ebdb31f31028513cdc4822c636",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/bench_test_cpu_v1_frozen/declared/summary.json",
+      "git_blob_sha": "c08218ee5baeaae69f57cb9d638904b8e331802a",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/bench_test_cpu_v1_frozen/declared/registration.json",
+      "git_blob_sha": "15db5d6d4a62faad23fdb9fc42cd0805ec0ed3b5",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/bench_test_cpu_v1_frozen/declared_fast/episodes.csv",
+      "git_blob_sha": "95a7495eee938b0b229a2b921bb448d6822dd47d",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/bench_test_cpu_v1_frozen/declared_fast/summary.json",
+      "git_blob_sha": "c5dcf894f53190bf19647e48a6067279bdae3590",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/bench_test_cpu_v1_frozen/declared_fast/registration.json",
+      "git_blob_sha": "0eb81c18738c468b0ab8798eb07dc3429f83fc15",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/bench_test_cpu_v1_frozen/exact/episodes.csv",
+      "git_blob_sha": "72db5aa650bd6bfbe30c70db0015651bfd5bafd4",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/bench_test_cpu_v1_frozen/exact/summary.json",
+      "git_blob_sha": "a75bc930bb6d065d43e8ab1533773ad8ac2f18e2",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/bench_test_cpu_v1_frozen/exact/registration.json",
+      "git_blob_sha": "8dc3b8e86e83f922c6892ac88fb5fd51fed71b41",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/diag_gate_rules_dev_cpu_v1/frozen/declared/episodes.csv",
+      "git_blob_sha": "43b754b229d315a2e0929f633615dd9b3961b26f",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/diag_gate_rules_dev_cpu_v1/frozen/exact/episodes.csv",
+      "git_blob_sha": "07ecda18aeb05f6ad02c81dbfa2832db8784c69b",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/diag_gate_rules_dev_cpu_v1/age_off/declared/episodes.csv",
+      "git_blob_sha": "998f3bdb6b9a35b1c96ed0a9834dc81218064552",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/diag_gate_rules_dev_cpu_v1/age_off/exact/episodes.csv",
+      "git_blob_sha": "07ecda18aeb05f6ad02c81dbfa2832db8784c69b",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/diag_gate_rules_dev_cpu_v1/residual_off/declared/episodes.csv",
+      "git_blob_sha": "f561eaa0e49cbf2aec5ded747d3ee5ca089bc424",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/diag_gate_rules_dev_cpu_v1/residual_off/exact/episodes.csv",
+      "git_blob_sha": "9cff081af89030706b5f31c05aafcb5663c9802d",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/diag_gate_rules_dev_cpu_v1/both_off/declared/episodes.csv",
+      "git_blob_sha": "dce0413c63ca6671356a96c40ace02158ae31792",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/diag_gate_rules_dev_cpu_v1/both_off/exact/episodes.csv",
+      "git_blob_sha": "9cff081af89030706b5f31c05aafcb5663c9802d",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/bench_dev_cpu_v1_frozen/declared/episodes.csv",
+      "git_blob_sha": "a5f06b30fd10775e2a73b1d2f00281f06710e6db",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    },
+    {
+      "path": "results/bench_dev_cpu_v1_frozen/exact/episodes.csv",
+      "git_blob_sha": "e14a2ea74e9f8fb8d51a58e0bafd2d8972d3d24b",
+      "commit": "53e724b3cb365d902c0b77d2ef15e1466e548dd7"
+    }
+  ],
+  "metric_definitions": {
+    "mean_postfault_loss": "arithmetic mean of stored postfault_loss over eight paired scenario records in each family/method/telemetry cell",
+    "falls": "count of fell=True rows; denominator is n rows in the cell",
+    "harm": "arithmetic mean of stored harmful_offset_rad, the bench's mean effective offset magnitude while the plant is healthy",
+    "limitation": "This audit independently aggregates published episode rows. It does not re-run simulation or reconstruct each bench loss from raw per-tick state."
+  },
+  "held_out_checks": {
+    "records": 384,
+    "cells": 48,
+    "unique_test_family_scenario_ids": 32,
+    "unique_dev_family_scenario_ids": 72,
+    "scenario_overlap": [],
+    "summary_mismatches": [],
+    "max_loss_absolute_difference": 0,
+    "nonfinite_records": 0
+  },
+  "held_out_cells": [
+    {
+      "telemetry": "declared",
+      "family": "gain_085",
+      "method": "none",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.022316371789202094
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_085",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.021731257904320955
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_085",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.022268875036388636
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_085",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.022396932123228908
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_070",
+      "method": "none",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.07332264259457588
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_070",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.03176099876873195
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_070",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.03385056834667921
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_070",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.038202234311029315
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_055",
+      "method": "none",
+      "n": 8,
+      "falls": 8,
+      "nonfinite": 0,
+      "mean_postfault_loss": 2.7074048817157745
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_055",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.04724194575101137
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_055",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.04006161657162011
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_055",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 5,
+      "nonfinite": 0,
+      "mean_postfault_loss": 1.655186296440661
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_070_return",
+      "method": "none",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.06920339073985815
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_070_return",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.0289622419513762
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_070_return",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.030994337052106857
+    },
+    {
+      "telemetry": "declared",
+      "family": "gain_070_return",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.040907447692006826
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_085",
+      "method": "none",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.022316371789202094
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_085",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.021731257904320955
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_085",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.02190353744663298
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_085",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.0225806743837893
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_070",
+      "method": "none",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.07332264259457588
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_070",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.03176099876873195
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_070",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.034853276447393
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_070",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.03351112478412688
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_055",
+      "method": "none",
+      "n": 8,
+      "falls": 8,
+      "nonfinite": 0,
+      "mean_postfault_loss": 2.7074048817157745
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_055",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.04724194575101137
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_055",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.03743618121370673
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_055",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 3,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.9603066858835518
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_070_return",
+      "method": "none",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.06920339073985815
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_070_return",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.0289622419513762
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_070_return",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.030253924895077944
+    },
+    {
+      "telemetry": "declared_fast",
+      "family": "gain_070_return",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.03442208538763225
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_085",
+      "method": "none",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.022316371789202094
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_085",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.021731257904320955
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_085",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.022017162526026368
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_085",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.02298038313165307
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_070",
+      "method": "none",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.07332264259457588
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_070",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.03176099876873195
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_070",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.032829402829520404
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_070",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.033243944868445396
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_055",
+      "method": "none",
+      "n": 8,
+      "falls": 8,
+      "nonfinite": 0,
+      "mean_postfault_loss": 2.7074048817157745
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_055",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.04724194575101137
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_055",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.03945092065259814
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_055",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 1,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.45772094931453466
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_070_return",
+      "method": "none",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.06920339073985815
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_070_return",
+      "method": "oracle",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.0289622419513762
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_070_return",
+      "method": "estimated_inverse",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.029656766215339303
+    },
+    {
+      "telemetry": "exact",
+      "family": "gain_070_return",
+      "method": "heuristic_gate",
+      "n": 8,
+      "falls": 0,
+      "nonfinite": 0,
+      "mean_postfault_loss": 0.032680158503353596
+    }
+  ],
+  "diagnostic_checks": {
+    "records": 128,
+    "cells": 16,
+    "frozen_vs_bench": {
+      "declared_records": 24,
+      "exact_records": 8,
+      "matched_by": [
+        "scenario_id",
+        "method",
+        "telemetry"
+      ],
+      "compared_fields": [
+        "postfault_loss",
+        "fell",
+        "harmful_offset_rad",
+        "mean_applied_offset_rad",
+        "termination_step"
+      ],
+      "string_value_mismatches": []
+    },
+    "scope": "post-hoc explanatory development diagnostic, no replacement or retuning of frozen heuristic"
+  },
+  "diagnostic_cells": [
+    {
+      "variant": "frozen",
+      "telemetry": "declared",
+      "family": "gain_055",
+      "n": 8,
+      "falls": 6,
+      "loss": 1.8547209594398737,
+      "harm": 0.0007949696391733596
+    },
+    {
+      "variant": "frozen",
+      "telemetry": "declared",
+      "family": "sensor_scale_080",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.03263834095560014,
+      "harm": 0.04656085558235645
+    },
+    {
+      "variant": "frozen",
+      "telemetry": "declared",
+      "family": "stale_telemetry",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.05704254424199462,
+      "harm": 0
+    },
+    {
+      "variant": "frozen",
+      "telemetry": "exact",
+      "family": "gain_055",
+      "n": 8,
+      "falls": 3,
+      "loss": 1.076968116685748,
+      "harm": 0
+    },
+    {
+      "variant": "age_off",
+      "telemetry": "declared",
+      "family": "gain_055",
+      "n": 8,
+      "falls": 3,
+      "loss": 1.153713763691485,
+      "harm": 0.0012495767059590435
+    },
+    {
+      "variant": "age_off",
+      "telemetry": "declared",
+      "family": "sensor_scale_080",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.03478808724321425,
+      "harm": 0.07151753082871437
+    },
+    {
+      "variant": "age_off",
+      "telemetry": "declared",
+      "family": "stale_telemetry",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.03538302658125758,
+      "harm": 0.0015723759388492908
+    },
+    {
+      "variant": "age_off",
+      "telemetry": "exact",
+      "family": "gain_055",
+      "n": 8,
+      "falls": 3,
+      "loss": 1.076968116685748,
+      "harm": 0
+    },
+    {
+      "variant": "residual_off",
+      "telemetry": "declared",
+      "family": "gain_055",
+      "n": 8,
+      "falls": 1,
+      "loss": 0.24653630889952183,
+      "harm": 0.042743579018861055
+    },
+    {
+      "variant": "residual_off",
+      "telemetry": "declared",
+      "family": "sensor_scale_080",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.03168138675391674,
+      "harm": 0.06595015712082386
+    },
+    {
+      "variant": "residual_off",
+      "telemetry": "declared",
+      "family": "stale_telemetry",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.05704254424199462,
+      "harm": 0
+    },
+    {
+      "variant": "residual_off",
+      "telemetry": "exact",
+      "family": "gain_055",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.04100293084047735,
+      "harm": 0
+    },
+    {
+      "variant": "both_off",
+      "telemetry": "declared",
+      "family": "gain_055",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.03686301177367568,
+      "harm": 0.07226116675883532
+    },
+    {
+      "variant": "both_off",
+      "telemetry": "declared",
+      "family": "sensor_scale_080",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.03239939524792135,
+      "harm": 0.10406669229269028
+    },
+    {
+      "variant": "both_off",
+      "telemetry": "declared",
+      "family": "stale_telemetry",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.032117496244609356,
+      "harm": 0.08696082141250372
+    },
+    {
+      "variant": "both_off",
+      "telemetry": "exact",
+      "family": "gain_055",
+      "n": 8,
+      "falls": 0,
+      "loss": 0.04100293084047735,
+      "harm": 0
+    }
+  ],
+  "issue_sources": {
+    "gate_rule_diagnostic": "https://github.com/pchatla-arch/anticipatory-balance/issues/53#issuecomment-7250183693",
+    "held_out_followup": "https://github.com/pchatla-arch/anticipatory-balance/issues/53#issuecomment-7251121682"
+  }
+}

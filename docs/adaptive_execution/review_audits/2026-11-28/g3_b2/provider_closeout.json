@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "screen_provider_stop_utc": "2026-11-29T04:41:52Z",
+  "screen_provider_wall_seconds": 3035.513,
+  "screen_provider_wall_cost_estimate_usd": 0.5818066583333333,
+  "observed_utc": "2026-11-29 05:43:30 UTC",
+  "scope": "Independent read-only closeout of the completed screen and user-operated failed B2 launch. G3_BILLING_READINESS is unchanged.",
+  "pod_readbacks": [
+    {
+      "pod_id": "0wo9zsts8vtp0x",
+      "provider_status": "EXITED",
+      "provider_started_at": "2026-11-29T03:51:16.487Z",
+      "hourly_gpu_rate_usd": 0.69,
+      "observation_utc": "2026-11-29 05:43:30 UTC",
+      "source": "Authenticated RunPod get_pod read; no provider mutation"
+    },
+    {
+      "pod_id": "li3vme0rdz31kd",
+      "provider_status": "EXITED",
+      "provider_started_at": "2026-11-29T05:32:31.327Z",
+      "hourly_gpu_rate_usd": 1.09,
+      "observation_utc": "2026-11-29 05:43:30 UTC",
+      "source": "Authenticated RunPod get_pod read; no provider mutation"
+    }
+  ],
+  "b2_provider_audit_events": [
+    {
+      "action": "stop",
+      "resource_id": "li3vme0rdz31kd",
+      "timestamp": "2026-11-29T05:36:52Z",
+      "value": {
+        "status": "EXITED"
+      }
+    },
+    {
+      "action": "create",
+      "resource_id": "li3vme0rdz31kd",
+      "timestamp": "2026-11-29T05:32:31Z",
+      "value": {
+        "status": "CREATED",
+        "machineId": "dstcug8ws9k2",
+        "podId": "li3vme0rdz31kd"
+      }
+    }
+  ],
+  "screen_posted_billing": {
+    "metadata": {
+      "query": {
+        "bucketSize": "hour",
+        "endTime": "2026-11-29T06:00:00Z",
+        "podId": "0wo9zsts8vtp0x",
+        "startTime": "2026-11-29T00:00:00Z"
+      },
+      "recordCount": 2,
+      "totals": {
+        "cpuAmount": 0,
+        "diskAmount": 0.005787037080153823,
+        "gpuAmount": 0.5513379834592342,
+        "totalAmount": 0.5571250205393881
+      },
+      "uniquePodCount": 1
+    },
+    "records": [
+      {
+        "cpuAmount": 0,
+        "diskAmount": 0.0011574074160307646,
+        "endTime": "2026-11-29T04:00:00Z",
+        "gpuAmount": 0.09074496477842331,
+        "podId": "0wo9zsts8vtp0x",
+        "startTime": "2026-11-29T03:00:00Z",
+        "totalAmount": 0.09190237219445407
+      },
+      {
+        "cpuAmount": 0,
+        "diskAmount": 0.004629629664123058,
+        "endTime": "2026-11-29T05:00:00Z",
+        "gpuAmount": 0.46059301868081093,
+        "podId": "0wo9zsts8vtp0x",
+        "startTime": "2026-11-29T04:00:00Z",
+        "totalAmount": 0.465222648344934
+      }
+    ],
+    "pagination": {
+      "returned": 2,
+      "total": 2,
+      "hasNextPage": false,
+      "nextCursor": null
+    }
+  },
+  "b2_posted_billing": {
+    "metadata": {
+      "query": {
+        "bucketSize": "hour",
+        "endTime": "2026-11-29T07:00:00Z",
+        "podId": "li3vme0rdz31kd",
+        "startTime": "2026-11-29T05:00:00Z"
+      },
+      "recordCount": 0,
+      "totals": {
+        "cpuAmount": 0,
+        "diskAmount": 0,
+        "gpuAmount": 0,
+        "totalAmount": 0
+      },
+      "uniquePodCount": 0
+    },
+    "records": [],
+    "pagination": {
+      "returned": 0,
+      "total": 0,
+      "hasNextPage": false,
+      "nextCursor": null
+    }
+  },
+  "billing_note": "No B2 records posted yet is missing billing evidence, not zero cost. Posted disk amounts are the queried buckets only; retained disk may continue to accrue. Estimates exclude storage.",
+  "results_revisions": {
+    "screen": "756b9c97887a0c97301f8fc227c9c4c25e2c5254",
+    "b2": "24c554d59398577208f7a3c4835ee552b60cd0e0"
+  },
+  "b2_gpu_compute_estimate": {
+    "provider_seconds": 260.673,
+    "hourly_rate_usd": 1.09,
+    "estimated_usd": 0.07892599166666667,
+    "method": "provider startedAt to audit-log stop timestamp (one-second precision), times hourly GPU rate"
+  },
+  "later_billing_snapshot": {
+    "observed_utc": "2026-11-29T05:48:52Z",
+    "receipt": "b6_reconciliation.json",
+    "screen_posted_gpu_usd": 0.5818332992494106,
+    "note": "Supersedes the earlier screen hourly posted amount of0.5513379834592342; both are dated observations, not an asserted final invoice."
+  }
+}

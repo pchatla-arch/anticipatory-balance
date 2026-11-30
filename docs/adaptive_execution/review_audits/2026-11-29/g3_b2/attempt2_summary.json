@@ -1,0 +1,54 @@
+{
+  "results_revision": "a4b07195af9556624584d07a1128d8c26df36006",
+  "run_path": "results/g3_b2_20261129T054246Z_29878b",
+  "source_commit": "b1270707e951c903be8a5f9e66dfdf85139dc4c6",
+  "plan_sha256": "3521a99d0a831115d143083f01d2df1c1aab08efc259acc2e2331958bca0f123",
+  "readback_json_sha256": "d6b20264b7eafbb49be961023bc14c31a14c3ad3866327c5deb1e5c859c3b8cc",
+  "readback_csv_sha256": "c66a0d003bf0052e5786edda74c1ca88d160287c4b657e07493198af0a2df755",
+  "expected": 35,
+  "published": 32,
+  "unexecuted": 3,
+  "counts": {
+    "stop_no_confirmed_depth_obstacle": 25,
+    "goal": 6,
+    "fall": 1
+  },
+  "eligible": 6,
+  "eligible_seeds": [
+    13
+  ],
+  "simulated_control_ticks": 8057,
+  "prior_receipt_comparison": {
+    "episode_coverage_errors": [],
+    "max_abs_primary_difference_m2_s2": 2.498001805406602e-16
+  },
+  "paired_descriptive_comparisons": [
+    {
+      "comparison": "healthy_gate_minus_none",
+      "seed": 13,
+      "eligible_pairs": 1,
+      "first_mse": 0.00740920000726843,
+      "reference_mse": 0.0061546434884178465,
+      "difference_m2_s2": 0.0012545565188505836,
+      "relative_change_percent": 20.383902352938534
+    },
+    {
+      "comparison": "moderate_gate_minus_none",
+      "seed": 13,
+      "eligible_pairs": 1,
+      "first_mse": 0.008099205653404893,
+      "reference_mse": 0.010344630251502736,
+      "difference_m2_s2": -0.002245424598097843,
+      "relative_change_percent": -21.706185175363387
+    },
+    {
+      "comparison": "severe_inverse_minus_gate",
+      "seed": 13,
+      "eligible_pairs": 1,
+      "first_mse": 0.007226159553170923,
+      "reference_mse": 0.11926880111825361,
+      "difference_m2_s2": -0.11204264156508269,
+      "relative_change_percent": -93.94128264439728
+    }
+  ]
+}

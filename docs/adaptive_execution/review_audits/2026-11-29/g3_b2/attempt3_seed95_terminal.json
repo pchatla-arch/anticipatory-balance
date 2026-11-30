@@ -1,0 +1,98 @@
+{
+  "revision": "22a0746b40e3ee674ccb2664b15ae7badbcfa913",
+  "seed": 95,
+  "method": "Connector-side raw trace readback (not local Python); Git SHA1, contiguous ticks, actual gain/adapter, finite flags, window and outcomes compared to published audit. Separate raw config/manifest checks pending.",
+  "episodes": [
+    {
+      "id": "s95_healthy_none",
+      "ticks": 1243,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.008447756510574517,
+      "planar": 0.019237492399273224,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "3e7517229c9e64fc094c69e7cdc18524adb2d25e",
+      "issues": []
+    },
+    {
+      "id": "s95_healthy_gate",
+      "ticks": 1221,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.009325255452441781,
+      "planar": 0.01927227028439942,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "817d02135992caf681a6f7eaedb107359c9ebf23",
+      "issues": []
+    },
+    {
+      "id": "s95_moderate_none",
+      "ticks": 1123,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.011549326237292646,
+      "planar": 0.024068204195168086,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "9ef7a352ff1b53bedeaa561a1ca9b255381158b9",
+      "issues": []
+    },
+    {
+      "id": "s95_moderate_gate",
+      "ticks": 1202,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.009833764580767413,
+      "planar": 0.023254446885060228,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "5e7d8fdc649858a9c6075b976f7cc22021e87809",
+      "issues": []
+    },
+    {
+      "id": "s95_severe_none",
+      "ticks": 286,
+      "window_ticks": 86,
+      "eligible": false,
+      "primary": null,
+      "planar": 3.5867224040808363,
+      "outcome": "fall",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "141d2bd5cfbab0cc23bf2a8dbbc1604ecf597a85",
+      "issues": []
+    },
+    {
+      "id": "s95_severe_gate",
+      "ticks": 347,
+      "window_ticks": 147,
+      "eligible": false,
+      "primary": null,
+      "planar": 3.2030045147665,
+      "outcome": "fall",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "e10fe83e3cc511f960c64d1f8811c2798a1dd0ee",
+      "issues": []
+    },
+    {
+      "id": "s95_severe_inverse",
+      "ticks": 1267,
+      "window_ticks": 700,
+      "eligible": true,
+      "primary": 0.014753916393470883,
+      "planar": 0.02889991970425867,
+      "outcome": "goal",
+      "contacts": 0,
+      "nonfinite": 0,
+      "trace_sha": "8d242de5800b9cc22a0468340b9e9fdce34e20ca",
+      "issues": []
+    }
+  ]
+}

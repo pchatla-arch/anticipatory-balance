@@ -1,0 +1,3 @@
+episode_id,outcome,ticks,observed_window_ticks,b2_primary_eligible,b2_primary_forward_mse_m2_s2,b2_primary_forward_rmse_mps,bench_convention_capped_planar_loss_m2_s2,final_goal_distance_m
+s44_healthy_none,goal,1070,700,True,0.005653104926081508,0.07518713271618693,0.013714942143755874,0.19212691171451227
+s44_healthy_gate,goal,1071,700,True,0.005392126083632632,0.07343109752436383,0.013261277439311058,0.189226142527883

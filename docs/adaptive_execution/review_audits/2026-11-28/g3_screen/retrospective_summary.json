@@ -1,0 +1,3933 @@
+{
+  "analysis_scope": "Frozen outcomes/primary metrics retained. Additional joint-scope and pairing diagnostics are retrospective. No retuning, simulation, or metric replacement.",
+  "correction_note": "Original runtime audit phase effective_max_abs_rad covered leg joints only despite generic name. Corrected auditor uses all joints and adds effective_max_abs_leg_rad. Original raw/runtime audit files remain unchanged.",
+  "distinct_condition_cells": 7,
+  "episodes": {
+    "healthy_gate": {
+      "episode_id": "healthy_gate",
+      "gain_estimate_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9403368239772731,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11014318401076524,
+            "temporal_mean_pre_decision_gain_estimate": 0.9783832721808567
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9840523799260458,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.06618803860176177,
+            "temporal_mean_pre_decision_gain_estimate": 0.9950598112600191
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9094787844840218,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14117034547594415,
+            "temporal_mean_pre_decision_gain_estimate": 0.9666115975367422
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9692557675057444,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11002722635608295,
+            "temporal_mean_pre_decision_gain_estimate": 0.9841341956088255
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9388902150094509,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07246758866434296,
+            "temporal_mean_pre_decision_gain_estimate": 0.994489720184356
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9906902751501869,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13653991178554648,
+            "temporal_mean_pre_decision_gain_estimate": 0.9768244135555099
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9889493548664553,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11365995966154954,
+            "temporal_mean_pre_decision_gain_estimate": 0.9710152824993791
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9421044290065765,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07455020033237007,
+            "temporal_mean_pre_decision_gain_estimate": 0.9832481047552493
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0220163613557816,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14126684859979385,
+            "temporal_mean_pre_decision_gain_estimate": 0.9623803491422943
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9889493548664553,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11100305164768093,
+            "temporal_mean_pre_decision_gain_estimate": 0.9774997619984821
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9421044290065765,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.06932517071151072,
+            "temporal_mean_pre_decision_gain_estimate": 0.9920118694545494
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0220163613557816,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14042273230850696,
+            "temporal_mean_pre_decision_gain_estimate": 0.9672559214412582
+          }
+        }
+      },
+      "offsets_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.04000002145767212,
+            "mean_jointwise_abs_offset_rad": 2.5909059024943508e-05,
+            "mean_per_tick_max_abs_offset_rad": 0.0007306915601449353,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 67,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.04000002145767212,
+            "mean_jointwise_abs_offset_rad": 4.761907316389538e-06,
+            "mean_per_tick_max_abs_offset_rad": 5.7142887796674456e-05,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 1,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0321083664894104,
+            "mean_jointwise_abs_offset_rad": 4.08364602309816e-05,
+            "mean_per_tick_max_abs_offset_rad": 0.0006825372869414942,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 67,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.009095728397369385,
+            "mean_jointwise_abs_offset_rad": 4.596042221990125e-06,
+            "mean_per_tick_max_abs_offset_rad": 0.00013328522443771363,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 4,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.009095728397369385,
+            "mean_jointwise_abs_offset_rad": 7.840307319865507e-06,
+            "mean_per_tick_max_abs_offset_rad": 0.00013328522443771363,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 4,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.013817369937896729,
+            "mean_jointwise_abs_offset_rad": 4.189433155303029e-06,
+            "mean_per_tick_max_abs_offset_rad": 0.00012149356150378784,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 10,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.013817369937896729,
+            "mean_jointwise_abs_offset_rad": 7.146680088458108e-06,
+            "mean_per_tick_max_abs_offset_rad": 0.00012149356150378784,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 10,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.04000002145767212,
+            "mean_jointwise_abs_offset_rad": 1.692698309037449e-05,
+            "mean_per_tick_max_abs_offset_rad": 0.00047882433786677816,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 81,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.04000002145767212,
+            "mean_jointwise_abs_offset_rad": 2.7777792678938973e-06,
+            "mean_per_tick_max_abs_offset_rad": 3.333335121472676e-05,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 1,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0321083664894104,
+            "mean_jointwise_abs_offset_rad": 2.691465637683138e-05,
+            "mean_per_tick_max_abs_offset_rad": 0.0004507343451647709,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 81,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          }
+        }
+      },
+      "per_joint_offsets": [
+        {
+          "joint": "left_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 1,
+          "peak_abs_offset_rad": 0.04000002145767212
+        },
+        {
+          "joint": "right_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 27,
+          "peak_abs_offset_rad": 0.015941590070724487
+        },
+        {
+          "joint": "left_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 35,
+          "peak_abs_offset_rad": 0.0321083664894104
+        },
+        {
+          "joint": "left_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 7,
+          "peak_abs_offset_rad": 0.008593343198299408
+        },
+        {
+          "joint": "right_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 14,
+          "peak_abs_offset_rad": 0.02133423089981079
+        },
+        {
+          "joint": "right_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        }
+      ],
+      "retrospective_note": "Additional diagnostics computed after seeing the screen. They do not change frozen primary metrics, outcomes, or runtime audits."
+    },
+    "healthy_none": {
+      "episode_id": "healthy_none",
+      "gain_estimate_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.938429327360515,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11181525440638876,
+            "temporal_mean_pre_decision_gain_estimate": 0.9761552096117894
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9825080782175064,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.06920109735890513,
+            "temporal_mean_pre_decision_gain_estimate": 0.9903574215106311
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9073149149908739,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14189583585167131,
+            "temporal_mean_pre_decision_gain_estimate": 0.9661301188596657
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9844047072632559,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.1111782487147841,
+            "temporal_mean_pre_decision_gain_estimate": 0.9832851483441633
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9433369201918443,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07347520761812727,
+            "temporal_mean_pre_decision_gain_estimate": 0.9923269781159858
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0133937334313112,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.1377921600771301,
+            "temporal_mean_pre_decision_gain_estimate": 0.9769026802699355
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9458732486798845,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11311100500753556,
+            "temporal_mean_pre_decision_gain_estimate": 0.968075694229411
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9196111808220545,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07495735567890935,
+            "temporal_mean_pre_decision_gain_estimate": 0.9726451746415761
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9644111789324704,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14004299276891877,
+            "temporal_mean_pre_decision_gain_estimate": 0.9648501786443533
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9458732486798845,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11203302444140802,
+            "temporal_mean_pre_decision_gain_estimate": 0.975323653888257
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9196111808220545,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07135251364877654,
+            "temporal_mean_pre_decision_gain_estimate": 0.9862576192275931
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9644111789324704,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14074867911855965,
+            "temporal_mean_pre_decision_gain_estimate": 0.9676055607075492
+          }
+        }
+      },
+      "offsets_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          }
+        }
+      },
+      "per_joint_offsets": [
+        {
+          "joint": "left_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        }
+      ],
+      "retrospective_note": "Additional diagnostics computed after seeing the screen. They do not change frozen primary metrics, outcomes, or runtime audits."
+    },
+    "healthy_none_repeat": {
+      "episode_id": "healthy_none_repeat",
+      "gain_estimate_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.970561693968444,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11108223211589117,
+            "temporal_mean_pre_decision_gain_estimate": 0.9790479654396697
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.054097518324852,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.06585219291171858,
+            "temporal_mean_pre_decision_gain_estimate": 0.9952865083852694
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9115952297168619,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14300931861295418,
+            "temporal_mean_pre_decision_gain_estimate": 0.9675854645368933
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9820839767826015,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.10964564037220231,
+            "temporal_mean_pre_decision_gain_estimate": 0.985583536198427
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9352146796882153,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07148747867594163,
+            "temporal_mean_pre_decision_gain_estimate": 0.9945581966017684
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0151681864962858,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.1365808133342687,
+            "temporal_mean_pre_decision_gain_estimate": 0.9792484817960683
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9813078379836576,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.1136403400442381,
+            "temporal_mean_pre_decision_gain_estimate": 0.9731083083306921
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9486163506905237,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.0740580528974533,
+            "temporal_mean_pre_decision_gain_estimate": 0.9798771016465293
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0043841819552815,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14158077803020383,
+            "temporal_mean_pre_decision_gain_estimate": 0.9683303365783364
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9813078379836576,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11148232714069643,
+            "temporal_mean_pre_decision_gain_estimate": 0.9786523129555514
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9486163506905237,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.06884287220218943,
+            "temporal_mean_pre_decision_gain_estimate": 0.9913127714033342
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0043841819552815,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14158076592081903,
+            "temporal_mean_pre_decision_gain_estimate": 0.9697155187571166
+          }
+        }
+      },
+      "offsets_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          }
+        }
+      },
+      "per_joint_offsets": [
+        {
+          "joint": "left_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        }
+      ],
+      "retrospective_note": "Additional diagnostics computed after seeing the screen. They do not change frozen primary metrics, outcomes, or runtime audits."
+    },
+    "moderate_gate": {
+      "episode_id": "moderate_gate",
+      "gain_estimate_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.8101300828415772,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.10868061891785397,
+            "temporal_mean_pre_decision_gain_estimate": 0.8670510052673042
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.7062991509834925,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.06739735841786579,
+            "temporal_mean_pre_decision_gain_estimate": 0.7184936139466507
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.883422505329637,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13782174397666916,
+            "temporal_mean_pre_decision_gain_estimate": 0.9719150461995301
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.969260801015229,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11002834976233285,
+            "temporal_mean_pre_decision_gain_estimate": 0.9841330772998004
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.938887736449639,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.0724692686026295,
+            "temporal_mean_pre_decision_gain_estimate": 0.9944877448057134
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9907006112968221,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13654064234565286,
+            "temporal_mean_pre_decision_gain_estimate": 0.976823900236803
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0069855538935497,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11890865993910822,
+            "temporal_mean_pre_decision_gain_estimate": 0.9634223386953616
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.923775518933932,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.08535583686911398,
+            "temporal_mean_pre_decision_gain_estimate": 0.9625516547221277
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0657220491591621,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14259300563557475,
+            "temporal_mean_pre_decision_gain_estimate": 0.9640369391470563
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0069855538935497,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11146225098058068,
+            "temporal_mean_pre_decision_gain_estimate": 0.9106575172964012
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.923775518933932,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07273229639480511,
+            "temporal_mean_pre_decision_gain_estimate": 0.8255071459503638
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0657220491591621,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13880104245289285,
+            "temporal_mean_pre_decision_gain_estimate": 0.9707636617759572
+          }
+        }
+      },
+      "offsets_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.20000000298023224,
+            "mean_jointwise_abs_offset_rad": 0.011840406950500683,
+            "mean_per_tick_max_abs_offset_rad": 0.09577585262379476,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 642,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.20000000298023224,
+            "mean_jointwise_abs_offset_rad": 0.028553319577421504,
+            "mean_per_tick_max_abs_offset_rad": 0.09577220452151128,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 641,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.02353125810623169,
+            "mean_jointwise_abs_offset_rad": 4.3056860909515507e-05,
+            "mean_per_tick_max_abs_offset_rad": 0.0007050356683820219,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 65,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.009094178676605225,
+            "mean_jointwise_abs_offset_rad": 4.595785305417817e-06,
+            "mean_per_tick_max_abs_offset_rad": 0.0001332777738571167,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 4,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.009094178676605225,
+            "mean_jointwise_abs_offset_rad": 7.83986905041863e-06,
+            "mean_per_tick_max_abs_offset_rad": 0.0001332777738571167,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 4,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.08871978521347046,
+            "mean_jointwise_abs_offset_rad": 0.00019669849966149564,
+            "mean_per_tick_max_abs_offset_rad": 0.0021909418469294906,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 22,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.08871978521347046,
+            "mean_jointwise_abs_offset_rad": 0.0004640928133287364,
+            "mean_per_tick_max_abs_offset_rad": 0.0020557991166909534,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 14,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.008548080921173096,
+            "mean_jointwise_abs_offset_rad": 7.949572366972765e-06,
+            "mean_per_tick_max_abs_offset_rad": 0.000135142730238537,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 8,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.20000000298023224,
+            "mean_jointwise_abs_offset_rad": 0.006956844643591676,
+            "mean_per_tick_max_abs_offset_rad": 0.05643919578792217,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 668,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.20000000298023224,
+            "mean_jointwise_abs_offset_rad": 0.016772126290161397,
+            "mean_per_tick_max_abs_offset_rad": 0.05638106908338765,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 655,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.02353125810623169,
+            "mean_jointwise_abs_offset_rad": 2.841054013069701e-05,
+            "mean_per_tick_max_abs_offset_rad": 0.0004672694514253332,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 77,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          }
+        }
+      },
+      "per_joint_offsets": [
+        {
+          "joint": "left_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 526,
+          "peak_abs_offset_rad": 0.1562758833169937
+        },
+        {
+          "joint": "left_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 532,
+          "peak_abs_offset_rad": 0.18145573139190674
+        },
+        {
+          "joint": "left_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 522,
+          "peak_abs_offset_rad": 0.1592627763748169
+        },
+        {
+          "joint": "left_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 561,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "left_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 65,
+          "peak_abs_offset_rad": 0.1599999964237213
+        },
+        {
+          "joint": "left_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 518,
+          "peak_abs_offset_rad": 0.19401513040065765
+        },
+        {
+          "joint": "right_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 522,
+          "peak_abs_offset_rad": 0.1586616337299347
+        },
+        {
+          "joint": "right_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 519,
+          "peak_abs_offset_rad": 0.15796661376953125
+        },
+        {
+          "joint": "right_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 545,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "right_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 49,
+          "peak_abs_offset_rad": 0.18524667620658875
+        },
+        {
+          "joint": "right_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 12,
+          "peak_abs_offset_rad": 0.010286763310432434
+        },
+        {
+          "joint": "left_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 32,
+          "peak_abs_offset_rad": 0.02353125810623169
+        },
+        {
+          "joint": "left_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 2,
+          "peak_abs_offset_rad": 0.0011716485023498535
+        },
+        {
+          "joint": "right_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 24,
+          "peak_abs_offset_rad": 0.01994478702545166
+        },
+        {
+          "joint": "right_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 11,
+          "peak_abs_offset_rad": 0.022587478160858154
+        },
+        {
+          "joint": "right_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        }
+      ],
+      "retrospective_note": "Additional diagnostics computed after seeing the screen. They do not change frozen primary metrics, outcomes, or runtime audits."
+    },
+    "moderate_none": {
+      "episode_id": "moderate_none",
+      "gain_estimate_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9022411025803665,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.1090999436735226,
+            "temporal_mean_pre_decision_gain_estimate": 0.8678791420690238
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.7989915112654368,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.06525528574380136,
+            "temporal_mean_pre_decision_gain_estimate": 0.7174483205750585
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9751231670379639,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14004911397685524,
+            "temporal_mean_pre_decision_gain_estimate": 0.9740656043000582
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9843936732103085,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11117927351902271,
+            "temporal_mean_pre_decision_gain_estimate": 0.9832846396339351
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9433333935836951,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.073476703359435,
+            "temporal_mean_pre_decision_gain_estimate": 0.9923275672458112
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0133774000055649,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13779285245520226,
+            "temporal_mean_pre_decision_gain_estimate": 0.9769013966137872
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0263439108585488,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.1177177567249057,
+            "temporal_mean_pre_decision_gain_estimate": 0.9695943741418769
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.044647753238678,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.08588069273171083,
+            "temporal_mean_pre_decision_gain_estimate": 0.9676374585702529
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.013423551531399,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.1401909783671609,
+            "temporal_mean_pre_decision_gain_estimate": 0.9709757263100821
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 1.0263439108585488,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11136263483993188,
+            "temporal_mean_pre_decision_gain_estimate": 0.9103193876894219
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.044647753238678,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07123256912479153,
+            "temporal_mean_pre_decision_gain_estimate": 0.8202830214607079
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.013423551531399,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13968974005061918,
+            "temporal_mean_pre_decision_gain_estimate": 0.97387446973322
+          }
+        }
+      },
+      "offsets_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 255,
+            "observed_ticks": 255
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 255,
+            "observed_ticks": 255
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 255,
+            "observed_ticks": 255
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1155,
+            "observed_ticks": 1155
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1155,
+            "observed_ticks": 1155
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1155,
+            "observed_ticks": 1155
+          }
+        }
+      },
+      "per_joint_offsets": [
+        {
+          "joint": "left_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        }
+      ],
+      "retrospective_note": "Additional diagnostics computed after seeing the screen. They do not change frozen primary metrics, outcomes, or runtime audits."
+    },
+    "moderate_none_repeat": {
+      "episode_id": "moderate_none_repeat",
+      "gain_estimate_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9087758578103164,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.10679535189315016,
+            "temporal_mean_pre_decision_gain_estimate": 0.8663216396138586
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.8114472577969233,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.06324178707457724,
+            "temporal_mean_pre_decision_gain_estimate": 0.7140646116435527
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.977478398996241,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13753904470626047,
+            "temporal_mean_pre_decision_gain_estimate": 0.9737971887693686
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9820397778831679,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11104959724535202,
+            "temporal_mean_pre_decision_gain_estimate": 0.983335150210508
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9434542668362459,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07350250722840429,
+            "temporal_mean_pre_decision_gain_estimate": 0.992553321501861
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.009276609210407,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13755342549260924,
+            "temporal_mean_pre_decision_gain_estimate": 0.9768282057695529
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9285335936423006,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.12116120501440085,
+            "temporal_mean_pre_decision_gain_estimate": 0.9663424290528754
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.8864736420412859,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.08844045763696308,
+            "temporal_mean_pre_decision_gain_estimate": 0.9633335176558785
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9582229712430168,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14425820316318047,
+            "temporal_mean_pre_decision_gain_estimate": 0.9684663665095791
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9285335936423006,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11082009308059498,
+            "temporal_mean_pre_decision_gain_estimate": 0.9093081753064839
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.8864736420412859,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07078064644228685,
+            "temporal_mean_pre_decision_gain_estimate": 0.8189462972454064
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9582229712430168,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13908323188410662,
+            "temporal_mean_pre_decision_gain_estimate": 0.973093030408421
+          }
+        }
+      },
+      "offsets_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 268,
+            "observed_ticks": 268
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 268,
+            "observed_ticks": 268
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 268,
+            "observed_ticks": 268
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1168,
+            "observed_ticks": 1168
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1168,
+            "observed_ticks": 1168
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 1168,
+            "observed_ticks": 1168
+          }
+        }
+      },
+      "per_joint_offsets": [
+        {
+          "joint": "left_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        }
+      ],
+      "retrospective_note": "Additional diagnostics computed after seeing the screen. They do not change frozen primary metrics, outcomes, or runtime audits."
+    },
+    "severe_gate": {
+      "episode_id": "severe_gate",
+      "gain_estimate_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.7805393554013351,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.1026305755799627,
+            "temporal_mean_pre_decision_gain_estimate": 0.8075063867727524
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.5873922755320867,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.05891120821131127,
+            "temporal_mean_pre_decision_gain_estimate": 0.5773821192394409
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9168784706031575,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13349130548724608,
+            "temporal_mean_pre_decision_gain_estimate": 0.9699470462080311
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.969296126016255,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11002896060974433,
+            "temporal_mean_pre_decision_gain_estimate": 0.9841337236171138
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9388861519594988,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07246949276576439,
+            "temporal_mean_pre_decision_gain_estimate": 0.9944875656440854
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9907619900563184,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13654152614667134,
+            "temporal_mean_pre_decision_gain_estimate": 0.976825129245134
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9353834082340372,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.12801159052568847,
+            "temporal_mean_pre_decision_gain_estimate": 0.9562038666493183
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9615097418427467,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11052301110582309,
+            "temporal_mean_pre_decision_gain_estimate": 0.9383037468535943
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9169412903925952,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.14035647011618166,
+            "temporal_mean_pre_decision_gain_estimate": 0.9688392453286531
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9353834082340372,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.10832197168218906,
+            "temporal_mean_pre_decision_gain_estimate": 0.865418369395828
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9615097418427467,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07021060032778621,
+            "temporal_mean_pre_decision_gain_estimate": 0.7158075481698993
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9169412903925952,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.1352241161676499,
+            "temporal_mean_pre_decision_gain_estimate": 0.9710260079082482
+          }
+        }
+      },
+      "offsets_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.20000001788139343,
+            "mean_jointwise_abs_offset_rad": 0.01915127845653654,
+            "mean_per_tick_max_abs_offset_rad": 0.13225874733711993,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 654,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.20000001788139343,
+            "mean_jointwise_abs_offset_rad": 0.04626267411137676,
+            "mean_per_tick_max_abs_offset_rad": 0.1322544230627162,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 653,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.02727683074772358,
+            "mean_jointwise_abs_offset_rad": 1.3822700178735897e-05,
+            "mean_per_tick_max_abs_offset_rad": 0.00023498590303851026,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 19,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.00909411907196045,
+            "mean_jointwise_abs_offset_rad": 4.595785305417817e-06,
+            "mean_per_tick_max_abs_offset_rad": 0.0001332777738571167,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 4,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.00909411907196045,
+            "mean_jointwise_abs_offset_rad": 7.83986905041863e-06,
+            "mean_per_tick_max_abs_offset_rad": 0.0001332777738571167,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 4,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.1897602081298828,
+            "mean_jointwise_abs_offset_rad": 0.0003659638285442478,
+            "mean_per_tick_max_abs_offset_rad": 0.005429579065860929,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 21,
+            "numeric_valid_ticks": 185,
+            "observed_ticks": 185
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.1897602081298828,
+            "mean_jointwise_abs_offset_rad": 0.0008434526219561294,
+            "mean_per_tick_max_abs_offset_rad": 0.004992645777560569,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 11,
+            "numeric_valid_ticks": 185,
+            "observed_ticks": 185
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.030910059809684753,
+            "mean_jointwise_abs_offset_rad": 2.8912915547625628e-05,
+            "mean_per_tick_max_abs_offset_rad": 0.0004369332883003596,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 10,
+            "numeric_valid_ticks": 185,
+            "observed_ticks": 185
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.20000001788139343,
+            "mean_jointwise_abs_offset_rad": 0.012418910032181886,
+            "mean_per_tick_max_abs_offset_rad": 0.08627857218243284,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 679,
+            "numeric_valid_ticks": 1085,
+            "observed_ticks": 1085
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.20000001788139343,
+            "mean_jointwise_abs_offset_rad": 0.029990701025830062,
+            "mean_per_tick_max_abs_offset_rad": 0.08617671485046088,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 664,
+            "numeric_valid_ticks": 1085,
+            "observed_ticks": 1085
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.030910059809684753,
+            "mean_jointwise_abs_offset_rad": 1.5292860194939718e-05,
+            "mean_per_tick_max_abs_offset_rad": 0.00025067128592990513,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 33,
+            "numeric_valid_ticks": 1085,
+            "observed_ticks": 1085
+          }
+        }
+      },
+      "per_joint_offsets": [
+        {
+          "joint": "left_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 555,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "left_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 548,
+          "peak_abs_offset_rad": 0.20000001788139343
+        },
+        {
+          "joint": "left_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 541,
+          "peak_abs_offset_rad": 0.20000001788139343
+        },
+        {
+          "joint": "left_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 583,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "left_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 83,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "left_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 554,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "right_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 545,
+          "peak_abs_offset_rad": 0.20000001788139343
+        },
+        {
+          "joint": "right_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 538,
+          "peak_abs_offset_rad": 0.20000001788139343
+        },
+        {
+          "joint": "right_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 550,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "right_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 48,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "right_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 10,
+          "peak_abs_offset_rad": 0.02727683074772358
+        },
+        {
+          "joint": "left_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 6,
+          "peak_abs_offset_rad": 0.027053415775299072
+        },
+        {
+          "joint": "left_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 13,
+          "peak_abs_offset_rad": 0.030910059809684753
+        },
+        {
+          "joint": "right_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 7,
+          "peak_abs_offset_rad": 0.009002149105072021
+        },
+        {
+          "joint": "right_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        }
+      ],
+      "retrospective_note": "Additional diagnostics computed after seeing the screen. They do not change frozen primary metrics, outcomes, or runtime audits."
+    },
+    "severe_inverse": {
+      "episode_id": "severe_inverse",
+      "gain_estimate_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.7943739531369045,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.10000760379169375,
+            "temporal_mean_pre_decision_gain_estimate": 0.8218223379097255
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.5909987539052963,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.05562011033828769,
+            "temporal_mean_pre_decision_gain_estimate": 0.5781213867327287
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9379329173003926,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13133995211174507,
+            "temporal_mean_pre_decision_gain_estimate": 0.9938465387405467
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9955217036707648,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.10465438118011787,
+            "temporal_mean_pre_decision_gain_estimate": 0.994398569703616
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9657544096310934,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.06725791779036323,
+            "temporal_mean_pre_decision_gain_estimate": 1.0041273700507978
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 1.01653391122818,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13105188474935645,
+            "temporal_mean_pre_decision_gain_estimate": 0.9875311812232522
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9331664982540854,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.11609602995987596,
+            "temporal_mean_pre_decision_gain_estimate": 0.9722762595990608
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9184414794047674,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.08592738962007894,
+            "temporal_mean_pre_decision_gain_estimate": 0.9644891085641252
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9435606292065453,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13739154078796798,
+            "temporal_mean_pre_decision_gain_estimate": 0.9777730720943095
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9331664982540854,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.10480417323180999,
+            "temporal_mean_pre_decision_gain_estimate": 0.8881985236310411
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9184414794047674,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.06513656473408143,
+            "temporal_mean_pre_decision_gain_estimate": 0.745714314410256
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9435606292065453,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13280483805373602,
+            "temporal_mean_pre_decision_gain_estimate": 0.9887756124927717
+          }
+        }
+      },
+      "offsets_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.20000001788139343,
+            "mean_jointwise_abs_offset_rad": 0.04266227910493551,
+            "mean_per_tick_max_abs_offset_rad": 0.19692570181297406,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 700,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.20000001788139343,
+            "mean_jointwise_abs_offset_rad": 0.08829349621613454,
+            "mean_per_tick_max_abs_offset_rad": 0.196698158194444,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 700,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.20000000298023224,
+            "mean_jointwise_abs_offset_rad": 0.010452008202912661,
+            "mean_per_tick_max_abs_offset_rad": 0.06991133883728513,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 700,
+            "numeric_valid_ticks": 700,
+            "observed_ticks": 700
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.19629919528961182,
+            "mean_jointwise_abs_offset_rad": 0.008132982432703885,
+            "mean_per_tick_max_abs_offset_rad": 0.07271764516830444,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 198,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.16008144617080688,
+            "mean_jointwise_abs_offset_rad": 0.005487078152092787,
+            "mean_per_tick_max_abs_offset_rad": 0.03726340709952638,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 198,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.19629919528961182,
+            "mean_jointwise_abs_offset_rad": 0.010000679571958779,
+            "mean_per_tick_max_abs_offset_rad": 0.06711543062701822,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 198,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.20000001788139343,
+            "mean_jointwise_abs_offset_rad": 0.010379920319913975,
+            "mean_per_tick_max_abs_offset_rad": 0.08685870712002118,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 300,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.20000001788139343,
+            "mean_jointwise_abs_offset_rad": 0.009941851225832781,
+            "mean_per_tick_max_abs_offset_rad": 0.05051234632420043,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 300,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.20000000298023224,
+            "mean_jointwise_abs_offset_rad": 0.010689145562794817,
+            "mean_per_tick_max_abs_offset_rad": 0.07299086990145345,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 300,
+            "numeric_valid_ticks": 300,
+            "observed_ticks": 300
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.20000001788139343,
+            "mean_jointwise_abs_offset_rad": 0.028836806629974857,
+            "mean_per_tick_max_abs_offset_rad": 0.14870761036562422,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 1198,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.20000001788139343,
+            "mean_jointwise_abs_offset_rad": 0.054904515291218814,
+            "mean_per_tick_max_abs_offset_rad": 0.1335792467110635,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 1198,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.20000000298023224,
+            "mean_jointwise_abs_offset_rad": 0.010436071104390886,
+            "mean_per_tick_max_abs_offset_rad": 0.07021523690161606,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 1198,
+            "numeric_valid_ticks": 1200,
+            "observed_ticks": 1200
+          }
+        }
+      },
+      "per_joint_offsets": [
+        {
+          "joint": "left_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 1139,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "left_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 1108,
+          "peak_abs_offset_rad": 0.20000001788139343
+        },
+        {
+          "joint": "left_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 1103,
+          "peak_abs_offset_rad": 0.20000001788139343
+        },
+        {
+          "joint": "left_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 1088,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "left_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 1156,
+          "peak_abs_offset_rad": 0.20000001788139343
+        },
+        {
+          "joint": "left_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 1182,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "right_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 1143,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "right_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 1129,
+          "peak_abs_offset_rad": 0.20000001788139343
+        },
+        {
+          "joint": "right_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 1118,
+          "peak_abs_offset_rad": 0.20000001788139343
+        },
+        {
+          "joint": "right_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 1124,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "right_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 1178,
+          "peak_abs_offset_rad": 0.20000001788139343
+        },
+        {
+          "joint": "right_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 1185,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "waist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 1051,
+          "peak_abs_offset_rad": 0.018246516585350037
+        },
+        {
+          "joint": "waist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 1053,
+          "peak_abs_offset_rad": 0.016058743000030518
+        },
+        {
+          "joint": "waist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 1018,
+          "peak_abs_offset_rad": 0.014100313186645508
+        },
+        {
+          "joint": "left_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 1082,
+          "peak_abs_offset_rad": 0.011887818574905396
+        },
+        {
+          "joint": "left_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 1028,
+          "peak_abs_offset_rad": 0.014008671045303345
+        },
+        {
+          "joint": "left_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 1059,
+          "peak_abs_offset_rad": 0.03589070588350296
+        },
+        {
+          "joint": "left_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 1096,
+          "peak_abs_offset_rad": 0.03574246168136597
+        },
+        {
+          "joint": "left_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 1186,
+          "peak_abs_offset_rad": 0.16336804628372192
+        },
+        {
+          "joint": "left_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 1186,
+          "peak_abs_offset_rad": 0.20000000298023224
+        },
+        {
+          "joint": "left_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 1185,
+          "peak_abs_offset_rad": 0.15958468616008759
+        },
+        {
+          "joint": "right_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 1044,
+          "peak_abs_offset_rad": 0.011364161968231201
+        },
+        {
+          "joint": "right_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 1033,
+          "peak_abs_offset_rad": 0.014871969819068909
+        },
+        {
+          "joint": "right_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 1084,
+          "peak_abs_offset_rad": 0.03675121068954468
+        },
+        {
+          "joint": "right_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 1108,
+          "peak_abs_offset_rad": 0.025092601776123047
+        },
+        {
+          "joint": "right_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 1181,
+          "peak_abs_offset_rad": 0.19846706092357635
+        },
+        {
+          "joint": "right_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 1187,
+          "peak_abs_offset_rad": 0.19999998807907104
+        },
+        {
+          "joint": "right_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 1192,
+          "peak_abs_offset_rad": 0.20000000298023224
+        }
+      ],
+      "retrospective_note": "Additional diagnostics computed after seeing the screen. They do not change frozen primary metrics, outcomes, or runtime audits."
+    },
+    "severe_none": {
+      "episode_id": "severe_none",
+      "gain_estimate_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.7808823647170231,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.10676877248653828,
+            "temporal_mean_pre_decision_gain_estimate": 0.8218681018853936
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.5256159951289495,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.08608146048522924,
+            "temporal_mean_pre_decision_gain_estimate": 0.614116090017038
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9610703903086045,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.12137158095805052,
+            "temporal_mean_pre_decision_gain_estimate": 0.9685165808512916
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9666536784377592,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.10991177839451823,
+            "temporal_mean_pre_decision_gain_estimate": 0.9840924005159016
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9383254709343115,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.0721925119186441,
+            "temporal_mean_pre_decision_gain_estimate": 0.9946015641465783
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9866500602048986,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.13653714296572347,
+            "temporal_mean_pre_decision_gain_estimate": 0.9766741673648357
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": null,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": null,
+            "temporal_mean_pre_decision_gain_estimate": null
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": null,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": null,
+            "temporal_mean_pre_decision_gain_estimate": null
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": null,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": null,
+            "temporal_mean_pre_decision_gain_estimate": null
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "final_post_update_gain_snapshot_mean": 0.7808823647170231,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.10878999815083405,
+            "temporal_mean_pre_decision_gain_estimate": 0.9261924096863634
+          },
+          "leg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.5256159951289495,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.07714966076395263,
+            "temporal_mean_pre_decision_gain_estimate": 0.8588012823833019
+          },
+          "nonleg_joints": {
+            "final_post_update_gain_snapshot_mean": 0.9610703903086045,
+            "scope": "Temporal mean pools selected ticks and joints; final snapshot pools joints only.",
+            "temporal_mean_absolute_gain_error": 0.1311243539533386,
+            "temporal_mean_pre_decision_gain_estimate": 0.9737626171944068
+          }
+        }
+      },
+      "offsets_by_phase_and_joint_split": {
+        "fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 111,
+            "observed_ticks": 111
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 111,
+            "observed_ticks": 111
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 111,
+            "observed_ticks": 111
+          }
+        },
+        "pre_fault": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 200,
+            "observed_ticks": 200
+          }
+        },
+        "recovery": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": null,
+            "mean_jointwise_abs_offset_rad": null,
+            "mean_per_tick_max_abs_offset_rad": null,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 0,
+            "observed_ticks": 0
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": null,
+            "mean_jointwise_abs_offset_rad": null,
+            "mean_per_tick_max_abs_offset_rad": null,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 0,
+            "observed_ticks": 0
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": null,
+            "mean_jointwise_abs_offset_rad": null,
+            "mean_per_tick_max_abs_offset_rad": null,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 0,
+            "observed_ticks": 0
+          }
+        },
+        "whole_episode": {
+          "all_joints": {
+            "joint_count": 29,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 311,
+            "observed_ticks": 311
+          },
+          "leg_joints": {
+            "joint_count": 12,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 311,
+            "observed_ticks": 311
+          },
+          "nonleg_joints": {
+            "joint_count": 17,
+            "max_abs_offset_rad": 0.0,
+            "mean_jointwise_abs_offset_rad": 0.0,
+            "mean_per_tick_max_abs_offset_rad": 0.0,
+            "nonzero_threshold_rad": 0.0001,
+            "nonzero_ticks": 0,
+            "numeric_valid_ticks": 311,
+            "observed_ticks": 311
+          }
+        }
+      },
+      "per_joint_offsets": [
+        {
+          "joint": "left_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_hip_yaw_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_knee_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_pitch_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_ankle_roll_joint",
+          "leg": true,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "waist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "left_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_shoulder_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_elbow_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_roll_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_pitch_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        },
+        {
+          "joint": "right_wrist_yaw_joint",
+          "leg": false,
+          "nonzero_ticks": 0,
+          "peak_abs_offset_rad": 0.0
+        }
+      ],
+      "retrospective_note": "Additional diagnostics computed after seeing the screen. They do not change frozen primary metrics, outcomes, or runtime audits."
+    }
+  },
+  "explicit_repeat_episodes": 2,
+  "independent_seed_count": 1,
+  "limits": [
+    "One development seed; repeats do not add independent scenarios.",
+    "Task failures and incomplete windows have null primary scalars; observed errors are descriptive.",
+    "Closed-loop commands differ with trajectories; arrival time or distance alone does not establish adaptation benefit.",
+    "Configured endpoint contact coverage is torso, pelvis and two thighs, not full-body substep clearance.",
+    "Environment fall flags are not visual or hardware safety certification.",
+    "Stable-to-end withdrawal is retrospective; online confirmation requires the full quiet window.",
+    "This screen does not complete or replace the original 72-episode study."
+  ],
+  "outcome_counts": {
+    "environment_fall_flag": 1,
+    "episodes_with_contact": 0,
+    "goal_reached": 3,
+    "nonfinite_episodes": 0,
+    "primary_eligible": 3,
+    "timeout": 5
+  },
+  "pairing_diagnostics": [
+    {
+      "fault_gain": 1.0,
+      "first_actual_intervention_tick_either_arm": 51,
+      "interpretation_limit": "Before-fault differences can follow healthy false intervention. Repeat differences measure these repetitions only, not a population noise bound.",
+      "left_episode_id": "healthy_none",
+      "pair_type": "method_comparison",
+      "pre_fault_positions": {
+        "compared_ticks": 200,
+        "last_compared_tick": 199,
+        "last_xy_separation_m": 0.023082957305129388,
+        "max_xy_separation_m": 0.023082957305129388,
+        "requested_tick_window_half_open": [
+          0,
+          200
+        ],
+        "rms_xy_separation_m": 0.007283817129238287
+      },
+      "pre_intervention_positions": {
+        "compared_ticks": 52,
+        "last_compared_tick": 51,
+        "last_xy_separation_m": 0.0,
+        "max_xy_separation_m": 1.5341684432308377e-07,
+        "requested_tick_window_half_open": [
+          0,
+          52
+        ],
+        "rms_xy_separation_m": 7.010614757811502e-08
+      },
+      "right_episode_id": "healthy_gate",
+      "seed": 20261128,
+      "whole_common_observed_positions": {
+        "compared_ticks": 1200,
+        "last_compared_tick": 1199,
+        "last_xy_separation_m": 0.1179272119370243,
+        "max_xy_separation_m": 0.17500392992312447,
+        "requested_tick_window_half_open": [
+          0,
+          1200
+        ],
+        "rms_xy_separation_m": 0.09644075963745856
+      }
+    },
+    {
+      "fault_gain": 1.0,
+      "first_actual_intervention_tick_either_arm": null,
+      "interpretation_limit": "Before-fault differences can follow healthy false intervention. Repeat differences measure these repetitions only, not a population noise bound.",
+      "left_episode_id": "healthy_none",
+      "pair_type": "repeat",
+      "pre_fault_positions": {
+        "compared_ticks": 200,
+        "last_compared_tick": 199,
+        "last_xy_separation_m": 0.01567541288884347,
+        "max_xy_separation_m": 0.01567541288884347,
+        "requested_tick_window_half_open": [
+          0,
+          200
+        ],
+        "rms_xy_separation_m": 0.00537601246708673
+      },
+      "pre_intervention_positions": {
+        "compared_ticks": 1200,
+        "last_compared_tick": 1199,
+        "last_xy_separation_m": 0.08575304593212975,
+        "max_xy_separation_m": 0.1207543256610949,
+        "requested_tick_window_half_open": [
+          0,
+          1200
+        ],
+        "rms_xy_separation_m": 0.06139038083876358
+      },
+      "right_episode_id": "healthy_none_repeat",
+      "seed": 20261128,
+      "whole_common_observed_positions": {
+        "compared_ticks": 1200,
+        "last_compared_tick": 1199,
+        "last_xy_separation_m": 0.08575304593212975,
+        "max_xy_separation_m": 0.1207543256610949,
+        "requested_tick_window_half_open": [
+          0,
+          1200
+        ],
+        "rms_xy_separation_m": 0.06139038083876358
+      }
+    },
+    {
+      "fault_gain": 0.7,
+      "first_actual_intervention_tick_either_arm": 51,
+      "interpretation_limit": "Before-fault differences can follow healthy false intervention. Repeat differences measure these repetitions only, not a population noise bound.",
+      "left_episode_id": "moderate_none",
+      "pair_type": "method_comparison",
+      "pre_fault_positions": {
+        "compared_ticks": 200,
+        "last_compared_tick": 199,
+        "last_xy_separation_m": 0.023116062756586165,
+        "max_xy_separation_m": 0.023116062756586165,
+        "requested_tick_window_half_open": [
+          0,
+          200
+        ],
+        "rms_xy_separation_m": 0.007293515201705493
+      },
+      "pre_intervention_positions": {
+        "compared_ticks": 52,
+        "last_compared_tick": 51,
+        "last_xy_separation_m": 3.919883500923486e-07,
+        "max_xy_separation_m": 3.919883500923486e-07,
+        "requested_tick_window_half_open": [
+          0,
+          52
+        ],
+        "rms_xy_separation_m": 1.7686907237584505e-07
+      },
+      "right_episode_id": "moderate_gate",
+      "seed": 20261128,
+      "whole_common_observed_positions": {
+        "compared_ticks": 1155,
+        "last_compared_tick": 1154,
+        "last_xy_separation_m": 0.5104937185311804,
+        "max_xy_separation_m": 0.514738350846294,
+        "requested_tick_window_half_open": [
+          0,
+          1155
+        ],
+        "rms_xy_separation_m": 0.2922997696399742
+      }
+    },
+    {
+      "fault_gain": 0.7,
+      "first_actual_intervention_tick_either_arm": null,
+      "interpretation_limit": "Before-fault differences can follow healthy false intervention. Repeat differences measure these repetitions only, not a population noise bound.",
+      "left_episode_id": "moderate_none",
+      "pair_type": "repeat",
+      "pre_fault_positions": {
+        "compared_ticks": 200,
+        "last_compared_tick": 199,
+        "last_xy_separation_m": 0.0008979407766850561,
+        "max_xy_separation_m": 0.0008979407766850561,
+        "requested_tick_window_half_open": [
+          0,
+          200
+        ],
+        "rms_xy_separation_m": 0.00016197043027300513
+      },
+      "pre_intervention_positions": {
+        "compared_ticks": 1155,
+        "last_compared_tick": 1154,
+        "last_xy_separation_m": 0.10853987722182047,
+        "max_xy_separation_m": 0.14630030535476515,
+        "requested_tick_window_half_open": [
+          0,
+          1155
+        ],
+        "rms_xy_separation_m": 0.07737476433529472
+      },
+      "right_episode_id": "moderate_none_repeat",
+      "seed": 20261128,
+      "whole_common_observed_positions": {
+        "compared_ticks": 1155,
+        "last_compared_tick": 1154,
+        "last_xy_separation_m": 0.10853987722182047,
+        "max_xy_separation_m": 0.14630030535476515,
+        "requested_tick_window_half_open": [
+          0,
+          1155
+        ],
+        "rms_xy_separation_m": 0.07737476433529472
+      }
+    },
+    {
+      "fault_gain": 0.55,
+      "first_actual_intervention_tick_either_arm": 51,
+      "interpretation_limit": "Before-fault differences can follow healthy false intervention. Repeat differences measure these repetitions only, not a population noise bound.",
+      "left_episode_id": "severe_none",
+      "pair_type": "method_comparison",
+      "pre_fault_positions": {
+        "compared_ticks": 200,
+        "last_compared_tick": 199,
+        "last_xy_separation_m": 0.005535434192497847,
+        "max_xy_separation_m": 0.005535434192497847,
+        "requested_tick_window_half_open": [
+          0,
+          200
+        ],
+        "rms_xy_separation_m": 0.0013485387510611209
+      },
+      "pre_intervention_positions": {
+        "compared_ticks": 52,
+        "last_compared_tick": 51,
+        "last_xy_separation_m": 5.495276723678641e-07,
+        "max_xy_separation_m": 5.495276723678641e-07,
+        "requested_tick_window_half_open": [
+          0,
+          52
+        ],
+        "rms_xy_separation_m": 1.9754579042736965e-07
+      },
+      "right_episode_id": "severe_gate",
+      "seed": 20261128,
+      "whole_common_observed_positions": {
+        "compared_ticks": 311,
+        "last_compared_tick": 310,
+        "last_xy_separation_m": 1.0648980873256069,
+        "max_xy_separation_m": 1.0648980873256069,
+        "requested_tick_window_half_open": [
+          0,
+          311
+        ],
+        "rms_xy_separation_m": 0.21288146256156465
+      }
+    },
+    {
+      "fault_gain": 0.55,
+      "first_actual_intervention_tick_either_arm": 2,
+      "interpretation_limit": "Before-fault differences can follow healthy false intervention. Repeat differences measure these repetitions only, not a population noise bound.",
+      "left_episode_id": "severe_none",
+      "pair_type": "method_comparison",
+      "pre_fault_positions": {
+        "compared_ticks": 200,
+        "last_compared_tick": 199,
+        "last_xy_separation_m": 0.06306977167062819,
+        "max_xy_separation_m": 0.06306977167062819,
+        "requested_tick_window_half_open": [
+          0,
+          200
+        ],
+        "rms_xy_separation_m": 0.021600301461478226
+      },
+      "pre_intervention_positions": {
+        "compared_ticks": 3,
+        "last_compared_tick": 2,
+        "last_xy_separation_m": 0.0,
+        "max_xy_separation_m": 0.0,
+        "requested_tick_window_half_open": [
+          0,
+          3
+        ],
+        "rms_xy_separation_m": 0.0
+      },
+      "right_episode_id": "severe_inverse",
+      "seed": 20261128,
+      "whole_common_observed_positions": {
+        "compared_ticks": 311,
+        "last_compared_tick": 310,
+        "last_xy_separation_m": 1.1190438682899118,
+        "max_xy_separation_m": 1.1190438682899118,
+        "requested_tick_window_half_open": [
+          0,
+          311
+        ],
+        "rms_xy_separation_m": 0.23861511558643983
+      }
+    },
+    {
+      "fault_gain": 0.55,
+      "first_actual_intervention_tick_either_arm": 2,
+      "interpretation_limit": "Before-fault differences can follow healthy false intervention. Repeat differences measure these repetitions only, not a population noise bound.",
+      "left_episode_id": "severe_gate",
+      "pair_type": "method_comparison",
+      "pre_fault_positions": {
+        "compared_ticks": 200,
+        "last_compared_tick": 199,
+        "last_xy_separation_m": 0.05933748253171182,
+        "max_xy_separation_m": 0.05933748253171182,
+        "requested_tick_window_half_open": [
+          0,
+          200
+        ],
+        "rms_xy_separation_m": 0.021590589487860898
+      },
+      "pre_intervention_positions": {
+        "compared_ticks": 3,
+        "last_compared_tick": 2,
+        "last_xy_separation_m": 0.0,
+        "max_xy_separation_m": 0.0,
+        "requested_tick_window_half_open": [
+          0,
+          3
+        ],
+        "rms_xy_separation_m": 0.0
+      },
+      "right_episode_id": "severe_inverse",
+      "seed": 20261128,
+      "whole_common_observed_positions": {
+        "compared_ticks": 1085,
+        "last_compared_tick": 1084,
+        "last_xy_separation_m": 1.130407692263167,
+        "max_xy_separation_m": 1.2241707299350777,
+        "requested_tick_window_half_open": [
+          0,
+          1085
+        ],
+        "rms_xy_separation_m": 0.8246716365797812
+      }
+    }
+  ],
+  "primary_eligible_episodes": [
+    "moderate_none",
+    "severe_gate",
+    "moderate_none_repeat"
+  ],
+  "primary_null_episodes": [
+    "healthy_none",
+    "healthy_gate",
+    "moderate_gate",
+    "severe_none",
+    "severe_inverse",
+    "healthy_none_repeat"
+  ],
+  "provenance": {
+    "corrected_auditor_commit": "b0abafeae365b87a61784c8793dfed7302e01a57",
+    "corrected_auditor_sha256": "647bfee9f112b8035b4c1874d8a433af82da74803478e740f53d85796c683135",
+    "execution_manifest_sha256": "727fce69ceed504fdfb1bc664aaf73cab166fac38430ccbf8be2e746cd5cf841",
+    "protocol_id": "G3-INSTRUMENTED-SCREEN-20261128",
+    "raw_inputs": {
+      "healthy_gate": {
+        "config.json": "683dc6fb334a985eb596235e996a30fa7d266ba9df95ec00585709a6679082fd",
+        "control_trace.jsonl": "4f870549aac118ffe83e2e90ea51d90ae7d2f1b2a8e99c98f3c6ccef1d8d0cb6",
+        "episode_manifest.json": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+        "run_status.json": "c73405b1402ae163ddd90f69e2e84b91f390fa52c85be16c25ff4be8110798be"
+      },
+      "healthy_none": {
+        "config.json": "31afbfc1e92449da38238471dedc52b2af6f5edfe057cf89228284c1a0d1dd99",
+        "control_trace.jsonl": "29a1b214a2dcf59c1aed23aa4159b31620e13518486e26ad35b631bac319292b",
+        "episode_manifest.json": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+        "run_status.json": "495475527b3010864ccac528acfdb5c876beca3762438233fc37d2d6245be047"
+      },
+      "healthy_none_repeat": {
+        "config.json": "822e6e0f5a7dffca544f62c5b73cb12976951fc386f621cded221b15460cd259",
+        "control_trace.jsonl": "6da0e76615ebb4d33d21456da77b62892aac5e3631d0ee1968927b274079f61e",
+        "episode_manifest.json": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+        "run_status.json": "ceff2cd5b29b5f3b7222c288b3dd2afdf3d899a20e7620f273b0ebb0b5b7f154"
+      },
+      "moderate_gate": {
+        "config.json": "3736a245ef179347ead12f7409dcc48863d325a3c6c6b92504e768d3769df9f2",
+        "control_trace.jsonl": "403a335d55c033259089a0cf3811a99bb84ba67cd7123d5089071a42ebf6e0ad",
+        "episode_manifest.json": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+        "run_status.json": "a4be76d7d09a3d20a1b663b989509406cfbf4afb7a70fd57cbc827db9799184f"
+      },
+      "moderate_none": {
+        "config.json": "e362fd5d35f04a7159eb96d1200abed46020f65db0f049fb5f7f2efc4c3fc5d2",
+        "control_trace.jsonl": "0b4c9c102cc3b1888b97fc88e797ca48a4e5e8a0c4f541a62c463e813d897713",
+        "episode_manifest.json": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+        "run_status.json": "b83add94459bf462e0823ccd20465f13e6c5b8d81f8fc023a01601cd521a4ebf"
+      },
+      "moderate_none_repeat": {
+        "config.json": "22c6e7de23029259eea4d2e822ed831b31ecc61b2da1ecdc6bbb27d7d36d3547",
+        "control_trace.jsonl": "6220b3ae4e248c4d6712c7677cd0ff7974d6777de0f6fa1873bf690a98c3f9a5",
+        "episode_manifest.json": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+        "run_status.json": "fc59326e24defaa01288b72e4e78362e5c74891f9de9a60d0e2e88d8c5d82a4d"
+      },
+      "severe_gate": {
+        "config.json": "348b517a8c9395cea26e8bebf358c8eb31fc7dde864636ea7b589d6f9bfac557",
+        "control_trace.jsonl": "7888b1e5ec60dbd7e9a51bd6cddcac1e8ec7df5ef237c89855589a3de85eee38",
+        "episode_manifest.json": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+        "run_status.json": "cb788f587915e43f6303ce3a8871a3b501d66c1f5bb7c58bada411b35d61473b"
+      },
+      "severe_inverse": {
+        "config.json": "7817bd89cb8ed5d3b64f42295d84739901b2d05d3212b7bef56142a0106665f2",
+        "control_trace.jsonl": "6c56c682232ed79a2fa351a9878343ff0b2401c8a7a5cc5448dbd93d053e9d95",
+        "episode_manifest.json": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+        "run_status.json": "ea2db049c693c69c87f391530297bc520e3174bae0c85bc1ba7bfa63d240ebd4"
+      },
+      "severe_none": {
+        "config.json": "9462055b4b02e319735a1716ad74788a7171dc5d3653f8ea9362c99d3642fc71",
+        "control_trace.jsonl": "8ffcb895703cf8ca0ddbb132b1e7112c5bb085677d390c4cb0769993f92e12e2",
+        "episode_manifest.json": "dfbf01b890502b7889f5658d21c73f15a18ffa6a01e4403e8d62d4fb428e332d",
+        "run_status.json": "e05304f9262f149e582c9c6720b0db6bf0204c0b1c0f63f25854cca8d03452f0"
+      }
+    },
+    "results_commit": "756b9c97887a0c97301f8fc227c9c4c25e2c5254",
+    "runtime_source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+    "summarizer_bytes_match_recorded_commit": true,
+    "summarizer_file_sha256": "2fe1584f4d1aa6236c26591a7f1d5af56efb83109c13c5fb0935957a716f89ec",
+    "summarizer_source_commit": "41a7cda7521118d5c568f3f3feeb5889d494f6f4",
+    "tracked_worktree_dirty": false
+  },
+  "scheduled_episodes": 9,
+  "schema_version": 1
+}

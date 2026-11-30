@@ -1,0 +1,98 @@
+{
+  "results_revision": "a4b07195af9556624584d07a1128d8c26df36006",
+  "run_path": "results/g3_b2_20261129T054246Z_29878b",
+  "runtime_source_commit": "b1270707e951c903be8a5f9e66dfdf85139dc4c6",
+  "executed_plan_sha256": "3521a99d0a831115d143083f01d2df1c1aab08efc259acc2e2331958bca0f123",
+  "readback_implementation_sha256": "0954af477e831006187c49ee7e4dab5665dc1d2b463bfaf43b7d3e2f478efeb9",
+  "readback_json_sha256": "d6b20264b7eafbb49be961023bc14c31a14c3ad3866327c5deb1e5c859c3b8cc",
+  "readback_csv_sha256": "c66a0d003bf0052e5786edda74c1ca88d160287c4b657e07493198af0a2df755",
+  "plot_script_sha256": "14140ad25d3307da75c4255c0fe373e7f809cfddc11b239f030883c42d223f05",
+  "output_sha256": {
+    "png": "1ee09a5060c9010e8afbb68f161f687dcb95898ad5c962b3a88b0612030b5f90",
+    "pdf": "7984a7e3bdefce6b6003b6056d3a325c6f8020c61c5d03060a5ff13ca5f43130"
+  },
+  "rows": [
+    "healthy_none",
+    "healthy_gate",
+    "moderate_none",
+    "moderate_gate",
+    "severe_none",
+    "severe_gate",
+    "severe_inverse"
+  ],
+  "columns": [
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "matrix_codes": [
+    [
+      "E",
+      "E",
+      "G",
+      "E",
+      "E"
+    ],
+    [
+      "E",
+      "E",
+      "G",
+      "E",
+      "E"
+    ],
+    [
+      "E",
+      "E",
+      "G",
+      "E",
+      "E"
+    ],
+    [
+      "E",
+      "E",
+      "G",
+      "E",
+      "E"
+    ],
+    [
+      "E",
+      "E",
+      "F",
+      "E",
+      "U"
+    ],
+    [
+      "E",
+      "E",
+      "G",
+      "E",
+      "U"
+    ],
+    [
+      "E",
+      "E",
+      "G",
+      "E",
+      "U"
+    ]
+  ],
+  "legend": {
+    "G": "observed goal",
+    "E": "observed early perception stop at 30 ticks",
+    "F": "observed fall",
+    "U": "unexecuted; no observed outcome"
+  },
+  "counts": {
+    "E": 25,
+    "G": 6,
+    "F": 1,
+    "U": 3
+  },
+  "eligible_windows": 6,
+  "eligible_seeds": [
+    13
+  ],
+  "notes": "No uncertainty interval or population inference. Missing outcomes remain unobserved."
+}

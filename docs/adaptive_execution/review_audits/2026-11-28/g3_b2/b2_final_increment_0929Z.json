@@ -1,0 +1,125 @@
+{
+  "revision": "a4b07195af9556624584d07a1128d8c26df36006",
+  "previous_revision": "9dad80e2897c86fce584ee9811701fd6e7f2ad9a",
+  "previous_26_episode_directories_unchanged": true,
+  "manifest_unchanged": true,
+  "plan_fields_match": true,
+  "plan_sha256_previously_verified": "3521a99d0a831115d143083f01d2df1c1aab08efc259acc2e2331958bca0f123",
+  "records": [
+    {
+      "id": "s14_severe_gate",
+      "blob": "159bb634312c407770ac71c2849c81acaa185d72",
+      "hash": "159bb634312c407770ac71c2849c81acaa185d72",
+      "ascii": true,
+      "ticks": 30,
+      "contiguous": true,
+      "finite": true,
+      "fall": false,
+      "contacts": 0,
+      "window_ticks": 0,
+      "primary": null,
+      "final_reason": "approach_slow",
+      "initial_yaw_deg": -150.01951816059182,
+      "gains": [
+        1
+      ],
+      "distance": 4.988721687146043
+    },
+    {
+      "id": "s14_severe_inverse",
+      "blob": "fdaf1e2af404d79ceb2db17a91b3fb67477f83dc",
+      "hash": "fdaf1e2af404d79ceb2db17a91b3fb67477f83dc",
+      "ascii": true,
+      "ticks": 30,
+      "contiguous": true,
+      "finite": true,
+      "fall": false,
+      "contacts": 0,
+      "window_ticks": 0,
+      "primary": null,
+      "final_reason": "approach_slow",
+      "initial_yaw_deg": -150.01951816059182,
+      "gains": [
+        1
+      ],
+      "distance": 4.989501002153088
+    },
+    {
+      "id": "s15_healthy_gate",
+      "blob": "2d44832c39150463d07fc97558b6102019a33ea3",
+      "hash": "2d44832c39150463d07fc97558b6102019a33ea3",
+      "ascii": true,
+      "ticks": 30,
+      "contiguous": true,
+      "finite": true,
+      "fall": false,
+      "contacts": 0,
+      "window_ticks": 0,
+      "primary": null,
+      "final_reason": "approach_slow",
+      "initial_yaw_deg": -142.32869971498891,
+      "gains": [
+        1
+      ],
+      "distance": 5.37415871749073
+    },
+    {
+      "id": "s15_healthy_none",
+      "blob": "e3c4446f04fc5ed7ba92e041626db4082eb2a238",
+      "hash": "e3c4446f04fc5ed7ba92e041626db4082eb2a238",
+      "ascii": true,
+      "ticks": 30,
+      "contiguous": true,
+      "finite": true,
+      "fall": false,
+      "contacts": 0,
+      "window_ticks": 0,
+      "primary": null,
+      "final_reason": "approach_slow",
+      "initial_yaw_deg": -142.32869971498891,
+      "gains": [
+        1
+      ],
+      "distance": 5.374158128845346
+    },
+    {
+      "id": "s15_moderate_gate",
+      "blob": "f3f0e1406fcb3ce654b5f94adce544f468087be5",
+      "hash": "f3f0e1406fcb3ce654b5f94adce544f468087be5",
+      "ascii": true,
+      "ticks": 30,
+      "contiguous": true,
+      "finite": true,
+      "fall": false,
+      "contacts": 0,
+      "window_ticks": 0,
+      "primary": null,
+      "final_reason": "approach_slow",
+      "initial_yaw_deg": -142.32869971498891,
+      "gains": [
+        1
+      ],
+      "distance": 5.374158659479651
+    },
+    {
+      "id": "s15_moderate_none",
+      "blob": "152a4defe115e72b2da09c4160981a6299aac1e8",
+      "hash": "152a4defe115e72b2da09c4160981a6299aac1e8",
+      "ascii": true,
+      "ticks": 30,
+      "contiguous": true,
+      "finite": true,
+      "fall": false,
+      "contacts": 0,
+      "window_ticks": 0,
+      "primary": null,
+      "final_reason": "approach_slow",
+      "initial_yaw_deg": -142.32869971498891,
+      "gains": [
+        1
+      ],
+      "distance": 5.374158038037819
+    }
+  ],
+  "method": "Full trace connector-side readback with Git SHA1 recomputation, not local Python execution. Final six per-arm metadata crosscheck separate."
+}

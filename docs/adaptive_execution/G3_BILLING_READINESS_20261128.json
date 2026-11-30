@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-11-29T03:14:00Z",
+  "observed_local_date": "2026-11-28",
+  "source": "Authenticated RunPod list_pod_billing and complete paginated list_pods reads in this work session",
+  "billing_query": {
+    "bucketSize": "day",
+    "endTime": "2026-11-30T00:00:00Z",
+    "startTime": "2026-11-20T00:00:00Z"
+  },
+  "posted_account_gpu_compute_usd": 2.921768546337262,
+  "posted_account_disk_usd": 0.024305555853061378,
+  "billing_lag_allowance_usd": 0.1,
+  "prior_gpu_compute_usd_upper_bound": 3.021768546337262,
+  "prior_gpu_hours_upper_bound": 4.379374704836612,
+  "scope_note": "Conservatively charges ALL posted Nov20 onward account GPU use against the $4.44/6hour demo limits, although some predates the focused demonstration. Hours are a conservative estimate using minimum observed charged rate $0.69/hour, not measured provider runtime. $0.10 is an explicit reserve for billing lag; refresh live billing before launch.",
+  "listed_pods": 34,
+  "all_listed_pods_exited": true,
+  "next_screen_gpu": "one Secure NVIDIA RTX A6000",
+  "max_rate_usd_per_hour": 0.69,
+  "max_provider_minutes": 90,
+  "maximum_new_compute_usd": 1.05,
+  "launch_status": "NO_NEW_POD_STARTED"
+}

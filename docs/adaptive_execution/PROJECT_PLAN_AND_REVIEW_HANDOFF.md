@@ -1,11 +1,38 @@
 # Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution
 
+## Current handoff — November 28, 2026 Pacific
+
+The current deliverables are on [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54), stacked on the earlier integration work. S1b is complete across all 32 GPU traces and 864 frozen CPU records. The new nine-episode instrumented navigation screen is executed, published and independently recomputed; the provider is confirmed EXITED. Actual comparison videos and a rendered review paper are available.
+
+**Start with the [current Claude review handoff](CLAUDE_REVIEW_HANDOFF_20261128.md), [next actions](NEXT_ACTIONS_20261128.md), [review PDF](Course_Report_20261128_Review.pdf) and [videos](review_audits/2026-11-28/g3_screen/video/README.md).** The [completed-screen guide](G3_SCREEN_READINESS_20261128.md) and [independent nine-arm analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) supply detailed evidence; the new [terminal-approach supplement](review_audits/2026-11-28/g3_screen/TERMINAL_APPROACH_ANALYSIS_20261128.md) is retrospective analysis of saved traces only.
+
+| Earlier review issue | Current resolution |
+| --- | --- |
+| Tracking error versus shorter distance | Complete S1b phase audit shows unwanted uncorrected stop motion; shorter distance is not an established locomotion penalty |
+| Sparse paired navigation telemetry | New screen retains every control-tick velocity, pose, gain estimate, requested/bounded/effective offset, packet timing, contacts and fall/termination flags |
+| Healthy controls and replay variability | Healthy off/gate and two correction-off repeats executed under one unchanged source; one seed, not nine independent scenarios |
+| Selectivity versus severe-fault recovery | Current severe gate reaches goal, off raises fall flag, inverse stays upright but times out; CPU severe-gate failures remain disclosed |
+| Withdrawal and joint-scope ambiguity | All-29-joint analysis exposes healthy non-leg intervention, severe-gate shoulder recurrence and no inverse withdrawal; original leg-only phase field corrected in reporting only |
+| Actual comparison video | Four decoded/visually checked compositions retain every original frame and label held final frames |
+| Paper and references | Methods corrected against code, primary references verified, architecture/results figures integrated and review PDF rendered |
+| Publication and shutdown | Scientific commit `756b9c97`; external stop receipt `6279bb67`; all 34 listed pods EXITED; new GPU estimate below $0.59 |
+
+The screen records three goals, five timeouts and one environment fall flag. The 1,200-tick horizon truncates the healthy route; faster arrival under velocity overshoot is not evidence of superior navigation. The corrected paper/B2 rule admits every complete, finite, fall-free, contact-free fault window, including timeouts: eight eligible screen episodes, with severe-off's incomplete fallen window excluded. Original goal-gated primary values remain a historical record. The original 72-row study is still unexecuted. Reliability is an objective, not an established property of the system.
+
+Claude's corrections are incorporated, including the separately registered n=8-per-cell held-out walking bench, issue #53's gate-rule diagnostic and tool-specific AI disclosure. PR #56 is merged and G3-B2 is the registered 35-episode, five-seed follow-up at 1,600 ticks. Its first `82aed65` attempt failed preflight before physics; the pod is EXITED and the immutable pin remains distinct from the merged `b127070` fix. A subsequent user-operated run at `b127070` is RUNNING with partial published evidence; final readback remains pending. Prasuna operates every pod. See the [current next actions](NEXT_ACTIONS_20261128.md), [independent readback](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.md) and [closeout/ledger](G3_B2_CLOSEOUT_20261128.md). Author review of course format, final wording and submission remain.
+
+## Historical November 26 handoff and pre-launch November 28 notes
+
+The following dated record preserves prior proposals, review chronology and original evidence links. Its statements about prepared or pending work describe that earlier point in time; the current status above and the completed-screen guide supersede them.
+
 ## Project plan, evidence, and independent review handoff
 
-**Author:** Prasuna Chatla · Stanford AA228/CS238  
-**Updated:** November 26, 2026, Pacific (November 27 UTC in run filenames)  
-**Project:** [PR #51][pr] · code branch `oaa/g1-obstacle-demo-prototype-20261126` · evidence branch `foresight/experiment-results`  
+**Author:** Prasuna Chatla · Stanford AA228/CS238
+**Updated:** November 26, 2026, Pacific (November 27 UTC in run filenames)
+**Project:** [PR #51][pr] · code branch `oaa/g1-obstacle-demo-prototype-20261126` · evidence branch `foresight/experiment-results`
 **Baseline examined for this handoff:** [79a82e6][source-snapshot]. Each experiment below has its own immutable code and result revision.
+
+**November 28 update:** [Completed S1b analysis, corrected stage table, authentic comparison video and next-screen readiness](G3_SCREEN_READINESS_20261128.md). All 32 GPU traces and 864 CPU records are audited; full-rate measurement/independent auditing and a nine-episode screen are prepared with 111 passing CPU tests. No new physics or pod. Earlier experiment proposals below remain dated records; the original 72-row study is still unexecuted.
 
 **Start here.** The title above is the agreed title. The intended deliverable is a coherent, reproducible project connecting perception-guided navigation, a frozen humanoid locomotion policy, and adaptive execution under actuator uncertainty. The current evidence includes completed actuator experiments, a failed navigation pilot, a successful healthy navigation rollout, and one faulted navigation comparison. The original 72-episode navigation study, a convincing multi-seed reliability result, and the final submission package are unfinished.
 
@@ -102,7 +129,7 @@ Raw NPZ traces confirm the stop problem. During ticks 200–274, commanded forwa
 
 Thus some extra uncorrected distance is unwanted continued motion. The heuristic improves stopping much more in the first scenario than in the second; its performance is inconsistent. Shorter distance alone proves neither a penalty nor better navigation. The [reproduction script](../../scripts/reanalyze_s1a_segments.py) and [audit JSON](review_audits/2026-11-26/s1a_segment_audit.json) record phase definitions, source blobs, and loss checks. The new NPZ audit covers eight episodes across four cells: healthy/none and gain-0.70/{none, oracle, heuristic}. Their saved per-tick losses reproduce CSV values within approximately 7.5×10⁻⁹; the separate CSV inventory covers all 32 rows. No new physics was run.
 
-The return experiment establishes a limited withdrawal observation: heuristic 2/2, median 5.5 ticks (110 ms), versus estimated inverse 0/2. It does not supply missing G3 withdrawal traces. Under sensor scaling, mean unnecessary heuristic offset is 0.043697 rad; the inverse reaches 0.107939 rad. Effort-only adaptation cannot assume that sensor-scale error and physical gain loss are distinguishable. A proposed abstention method needs new evidence before it can be claimed as a solution.
+The return experiment establishes a limited **first-crossing** observation: heuristic 2/2, median 5.5 ticks (110 ms), versus estimated inverse 0/2. The November 28 full-trace audit finds later reactivation; online ten-tick quiet confirmation occurs at 21/40 ticks, so the earlier statistic is not sustained withdrawal. It does not supply missing G3 withdrawal traces. Under sensor scaling, mean unnecessary heuristic offset is 0.043697 rad; the inverse reaches 0.107939 rad. Effort-only adaptation cannot assume that sensor-scale error and physical gain loss are distinguishable. A proposed abstention method needs new evidence before it can be claimed as a solution.
 
 ## 5. Navigation results and their limits
 

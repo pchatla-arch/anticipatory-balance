@@ -1,0 +1,42 @@
+{
+  "kind": "ARCHITECTURE_VISUAL_AND_CODE_REVIEW",
+  "source_commit": "3e76c94525952cd1c6ed0b3b455759a06809bc2e",
+  "reviewed_outputs": [
+    {
+      "filename": "g3_implemented_architecture.pdf",
+      "bytes": 40899,
+      "sha256": "6be7d1a44ffe34353c5e6fee72d74ae42066f52cbc4ea4adab719d82643cd5d9"
+    },
+    {
+      "filename": "g3_implemented_architecture.svg",
+      "bytes": 47454,
+      "sha256": "a70ce28caf13c69084f656401762a3fa8b1a7d691d1c1a1a5197c2734f90713c"
+    },
+    {
+      "filename": "g3_implemented_architecture.png",
+      "bytes": 576551,
+      "sha256": "2d0f6dee07d2acda725106216ffb948c94350a56ec5fc27287d28ee723833a08"
+    }
+  ],
+  "reviewed_views": [
+    "Native PNG at 300 dpi",
+    "PDF rendered by Poppler at 1800 pixel width"
+  ],
+  "layout_notes": [
+    "All text fits within its node; fitted-node font size is at least 6.7 pt.",
+    "No node or arrow-label overlap remains after title shortening.",
+    "Control, simulator observation, telemetry, and evaluator-only paths are visually distinct."
+  ],
+  "semantic_checks": [
+    "Rendered metric depth is 10 Hz; navigation commands and frozen PPO are 50 Hz.",
+    "Simulator robot world pose and camera extrinsics/calibration are explicitly disclosed.",
+    "Post-step telemetry is causally delayed and source ordered; updates cannot affect the same control decision.",
+    "Shared amplitude and request-slew bounds precede final control-range clipping.",
+    "Evaluator-only true leg gain/onset/return/obstacle pose connects to physics, not the practical controller.",
+    "Caption preserves all-zero bounded-vector parent bypass, post-clipping effective slew limitation, and single-static-obstacle assumptions.",
+    "A raw zero request can leave a nonzero bounded offset during slew-limited withdrawal; only the entirely zero bounded correction vector takes the original-action bypass.",
+    "The practical inverse uses the clipped nominal reference and a causal extrapolated measured position, not a current simulator joint-position readout."
+  ],
+  "note": "Architecture of existing code; no new simulation, generated imagery, training, reliability, or hardware validation claim.",
+  "reviewed_after_correction": "Footer and README corrected after independent navigation reviewer noted bounded-vector versus raw-request distinction; PDF re-rendered and inspected."
+}

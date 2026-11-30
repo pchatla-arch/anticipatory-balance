@@ -1,0 +1,63 @@
+{
+  "observation": "2026-11-29T07:46Z hour; provider uptime as returned by fresh GET",
+  "pod": {
+    "id": "wr7licaa7v04qh",
+    "status": "RUNNING",
+    "startedAt": "2026-11-29T05:39:24.283Z",
+    "rate": 0.69,
+    "cloud": "SECURE",
+    "gpu": {
+      "count": 1,
+      "id": "NVIDIA RTX A6000",
+      "memory": 50,
+      "vcpuCount": 9
+    },
+    "uptime": 7872,
+    "estimated_elapsed_gpu": 1.5088
+  },
+  "billing_metadata": {
+    "query": {
+      "bucketSize": "day",
+      "endTime": "2026-11-30T00:00:00Z",
+      "startTime": "2026-11-20T00:00:00Z"
+    },
+    "recordCount": 24,
+    "totals": {
+      "cpuAmount": 0,
+      "diskAmount": 0.0399305559694767,
+      "gpuAmount": 4.49823826760985,
+      "totalAmount": 4.538168823579326
+    },
+    "uniquePodCount": 24
+  },
+  "billing_rows": [
+    {
+      "cpuAmount": 0,
+      "diskAmount": 0.005787037080153823,
+      "endTime": "2026-11-30T00:00:00Z",
+      "gpuAmount": 0.5818332992494106,
+      "podId": "0wo9zsts8vtp0x",
+      "startTime": "2026-11-29T00:00:00Z",
+      "totalAmount": 0.5876203363295645
+    },
+    {
+      "cpuAmount": 0,
+      "diskAmount": 0.0005787037080153823,
+      "endTime": "2026-11-30T00:00:00Z",
+      "gpuAmount": 0.07895505987107754,
+      "podId": "li3vme0rdz31kd",
+      "startTime": "2026-11-29T00:00:00Z",
+      "totalAmount": 0.07953376357909292
+    },
+    {
+      "cpuAmount": 0,
+      "diskAmount": 0.008680555620230734,
+      "endTime": "2026-11-30T00:00:00Z",
+      "gpuAmount": 0.8605340719223022,
+      "podId": "wr7licaa7v04qh",
+      "startTime": "2026-11-29T00:00:00Z",
+      "totalAmount": 0.869214627542533
+    }
+  ],
+  "note": "Posted partial active billing is not additive to accrued estimate; account-wide scope differs from attributed project. No operations."
+}

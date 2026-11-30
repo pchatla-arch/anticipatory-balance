@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "scope": "Independent read-only status and posted billing for the completed screen and B2 attempts 1\u20133. No pod operation; G3_BILLING_READINESS unchanged.",
+  "observation_request_utc": "2026-11-29 19:58:52 UTC",
+  "observation_received_utc": "2026-11-29 19:58:53 UTC",
+  "new_run": {
+    "run_id": "20261129T195331Z_2da9b7",
+    "results_revision": "897329452f68829b5bbc2d20dd24d05d4f919843",
+    "run_path": "results/g3_b2_20261129T195331Z_2da9b7",
+    "pod_id": "dc9r71hs0dda0z",
+    "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+    "plan_sha256": "b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56",
+    "registered_seeds": [
+      44,
+      60,
+      95,
+      104,
+      125
+    ],
+    "published_stage": "preflight",
+    "published_completed_episodes": 0,
+    "expected_episodes": 35,
+    "launch_receipt_started_at": "2026-11-29T19:52:37.87Z",
+    "launch_receipt_rate_usd_per_hour": 1.09,
+    "launch_receipt_ownership": "USER_CONFIRMED_API_UNAVAILABLE",
+    "launch_receipt_deadline_epoch": 1795996297.87,
+    "provider_status": "RUNNING",
+    "observation_elapsed_seconds": 375.13,
+    "elapsed_gpu_estimate_usd": 0.11358102777777779,
+    "estimate_note": "Provider startedAt through current GET receipt time; excludes storage, is not final, and must not be added to later posted charges."
+  },
+  "old_attempt_2": {
+    "pod_id": "wr7licaa7v04qh",
+    "status": "Deleted after independently verified historical EXITED",
+    "fresh_get_result": "404 pod not found",
+    "historical_exit_observation": "2026-11-29T09:31:21.905Z",
+    "historical_exit_receipt": "../../2026-11-28/g3_b2/b2_terminal_provider_0929Z.json",
+    "provider_stop_utc": "2026-11-29T08:13:53Z",
+    "provider_delete_utc": "2026-11-29T19:51:58Z",
+    "note": "Current 404 is explained by authenticated delete audit event. This is not the active attempt-3 pod."
+  },
+  "read_only_provider_evidence": [
+    {
+      "kind": "pod",
+      "id": "dc9r71hs0dda0z",
+      "status": "RUNNING",
+      "started_at": "2026-11-29T19:52:37.87Z",
+      "created_at": "2026-11-29T19:52:37.876Z",
+      "cloud": "SECURE",
+      "gpu": {
+        "count": 1,
+        "id": "NVIDIA RTX 6000 Ada Generation",
+        "memory": 94,
+        "vcpuCount": 16
+      },
+      "cost": 1.09
+    },
+    {
+      "kind": "pod",
+      "id": "li3vme0rdz31kd",
+      "status": "EXITED",
+      "started_at": "2026-11-29T05:32:31.327Z",
+      "created_at": "2026-11-29T05:32:31.334Z",
+      "cloud": "SECURE",
+      "gpu": {
+        "count": 1,
+        "id": "NVIDIA RTX 6000 Ada Generation",
+        "memory": 62,
+        "vcpuCount": 16
+      },
+      "cost": 1.09
+    },
+    {
+      "kind": "pod",
+      "id": "0wo9zsts8vtp0x",
+      "status": "EXITED",
+      "started_at": "2026-11-29T03:51:16.487Z",
+      "created_at": "2026-11-29T03:51:16.492Z",
+      "cloud": "SECURE",
+      "gpu": {
+        "count": 1,
+        "id": "NVIDIA RTX A6000",
+        "memory": 50,
+        "vcpuCount": 9
+      },
+      "cost": 0.69
+    },
+    {
+      "kind": "billing",
+      "id": "dc9r71hs0dda0z",
+      "response": {
+        "metadata": {
+          "query": {
+            "bucketSize": "hour",
+            "endTime": "2026-11-29T21:00:00Z",
+            "podId": "dc9r71hs0dda0z",
+            "startTime": "2026-11-29T00:00:00Z"
+          },
+          "recordCount": 0,
+          "totals": {
+            "cpuAmount": 0,
+            "diskAmount": 0,
+            "gpuAmount": 0,
+            "totalAmount": 0
+          },
+          "uniquePodCount": 0
+        },
+        "records": [],
+        "pagination": {
+          "returned": 0,
+          "total": 0,
+          "hasNextPage": false,
+          "nextCursor": null
+        }
+      }
+    },
+    {
+      "kind": "billing",
+      "id": "wr7licaa7v04qh",
+      "response": {
+        "metadata": {
+          "query": {
+            "bucketSize": "hour",
+            "endTime": "2026-11-29T21:00:00Z",
+            "podId": "wr7licaa7v04qh",
+            "startTime": "2026-11-29T00:00:00Z"
+          },
+          "recordCount": 4,
+          "totals": {
+            "cpuAmount": 0,
+            "diskAmount": 0.01736111124046147,
+            "gpuAmount": 1.776630211621523,
+            "totalAmount": 1.7939913228619844
+          },
+          "uniquePodCount": 1
+        },
+        "records": [
+          {
+            "cpuAmount": 0,
+            "diskAmount": 0.002314814832061529,
+            "endTime": "2026-11-29T06:00:00Z",
+            "gpuAmount": 0.22789281606674194,
+            "podId": "wr7licaa7v04qh",
+            "startTime": "2026-11-29T05:00:00Z",
+            "totalAmount": 0.23020763089880347
+          },
+          {
+            "cpuAmount": 0,
+            "diskAmount": 0.0069444444961845875,
+            "endTime": "2026-11-29T07:00:00Z",
+            "gpuAmount": 0.6893015652894974,
+            "podId": "wr7licaa7v04qh",
+            "startTime": "2026-11-29T06:00:00Z",
+            "totalAmount": 0.696246009785682
+          },
+          {
+            "cpuAmount": 0,
+            "diskAmount": 0.0069444444961845875,
+            "endTime": "2026-11-29T08:00:00Z",
+            "gpuAmount": 0.6898380443453789,
+            "podId": "wr7licaa7v04qh",
+            "startTime": "2026-11-29T07:00:00Z",
+            "totalAmount": 0.6967824888415635
+          },
+          {
+            "cpuAmount": 0,
+            "diskAmount": 0.0011574074160307646,
+            "endTime": "2026-11-29T09:00:00Z",
+            "gpuAmount": 0.1695977859199047,
+            "podId": "wr7licaa7v04qh",
+            "startTime": "2026-11-29T08:00:00Z",
+            "totalAmount": 0.17075519333593547
+          }
+        ],
+        "pagination": {
+          "returned": 4,
+          "total": 4,
+          "hasNextPage": false,
+          "nextCursor": null
+        }
+      }
+    },
+    {
+      "kind": "billing",
+      "id": "li3vme0rdz31kd",
+      "response": {
+        "metadata": {
+          "query": {
+            "bucketSize": "hour",
+            "endTime": "2026-11-29T21:00:00Z",
+            "podId": "li3vme0rdz31kd",
+            "startTime": "2026-11-29T00:00:00Z"
+          },
+          "recordCount": 1,
+          "totals": {
+            "cpuAmount": 0,
+            "diskAmount": 0.0005787037080153823,
+            "gpuAmount": 0.07895505987107754,
+            "totalAmount": 0.07953376357909292
+          },
+          "uniquePodCount": 1
+        },
+        "records": [
+          {
+            "cpuAmount": 0,
+            "diskAmount": 0.0005787037080153823,
+            "endTime": "2026-11-29T06:00:00Z",
+            "gpuAmount": 0.07895505987107754,
+            "podId": "li3vme0rdz31kd",
+            "startTime": "2026-11-29T05:00:00Z",
+            "totalAmount": 0.07953376357909292
+          }
+        ],
+        "pagination": {
+          "returned": 1,
+          "total": 1,
+          "hasNextPage": false,
+          "nextCursor": null
+        }
+      }
+    },
+    {
+      "kind": "billing",
+      "id": "0wo9zsts8vtp0x",
+      "response": {
+        "metadata": {
+          "query": {
+            "bucketSize": "hour",
+            "endTime": "2026-11-29T21:00:00Z",
+            "podId": "0wo9zsts8vtp0x",
+            "startTime": "2026-11-29T00:00:00Z"
+          },
+          "recordCount": 2,
+          "totals": {
+            "cpuAmount": 0,
+            "diskAmount": 0.005787037080153823,
+            "gpuAmount": 0.5818332992494106,
+            "totalAmount": 0.5876203363295645
+          },
+          "uniquePodCount": 1
+        },
+        "records": [
+          {
+            "cpuAmount": 0,
+            "diskAmount": 0.0011574074160307646,
+            "endTime": "2026-11-29T04:00:00Z",
+            "gpuAmount": 0.09074496477842331,
+            "podId": "0wo9zsts8vtp0x",
+            "startTime": "2026-11-29T03:00:00Z",
+            "totalAmount": 0.09190237219445407
+          },
+          {
+            "cpuAmount": 0,
+            "diskAmount": 0.004629629664123058,
+            "endTime": "2026-11-29T05:00:00Z",
+            "gpuAmount": 0.4910883344709873,
+            "podId": "0wo9zsts8vtp0x",
+            "startTime": "2026-11-29T04:00:00Z",
+            "totalAmount": 0.4957179641351104
+          }
+        ],
+        "pagination": {
+          "returned": 2,
+          "total": 2,
+          "hasNextPage": false,
+          "nextCursor": null
+        }
+      }
+    },
+    {
+      "kind": "audit",
+      "id": "wr7licaa7v04qh",
+      "response": {
+        "auditLogs": [
+          {
+            "action": "delete",
+            "resource_id": "wr7licaa7v04qh",
+            "resource_type": "pod",
+            "timestamp": "2026-11-29T19:51:58Z",
+            "value": {
+              "status": "TERMINATED"
+            }
+          },
+          {
+            "action": "stop",
+            "resource_id": "wr7licaa7v04qh",
+            "resource_type": "pod",
+            "timestamp": "2026-11-29T08:13:53Z",
+            "value": {
+              "status": "EXITED"
+            }
+          },
+          {
+            "action": "create",
+            "resource_id": "wr7licaa7v04qh",
+            "resource_type": "pod",
+            "timestamp": "2026-11-29T05:39:24Z",
+            "value": {
+              "status": "CREATED",
+              "machineId": "rml2vyu63x8i",
+              "podId": "wr7licaa7v04qh"
+            }
+          }
+        ],
+        "pagination": {
+          "returned": 4,
+          "hasNextPage": false,
+          "nextCursor": null
+        }
+      }
+    }
+  ],
+  "billing_notes": [
+    "The active attempt-3 billing query returns no rows: unposted evidence, not zero cost.",
+    "Posted GPU totals for completed allocations are unchanged from terminal receipt.",
+    "Storage amounts are queried posted buckets only and may continue after stop until deletion.",
+    "All returned billing queries have hasNextPage=false.",
+    "Do not infer provider-side auto-stop verification from a pod-side monitor_ready receipt. No provider-side deadline was independently established by these reads.",
+    "The observed launch is before Sunday November 29 at 19:14 PT; readiness receipt was not refreshed."
+  ]
+}

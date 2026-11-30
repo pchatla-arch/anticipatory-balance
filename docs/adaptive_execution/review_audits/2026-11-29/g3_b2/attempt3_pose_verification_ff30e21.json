@@ -1,0 +1,119 @@
+{
+  "results_revision": "ff30e2183f840da2f9a246ef11966b858f4b118e",
+  "commit_time_utc": "2026-11-29T20:01:44Z",
+  "run_path": "results/g3_b2_20261129T195331Z_2da9b7",
+  "source_commit": "c122f96ec179c8bc71775872c3018909b4c57786",
+  "plan_sha256": "b703a89d2b6a7fb820175d24e23f8ca582ff386a58a9ae715f09da8b68989a56",
+  "worker_bearing_limit_rad": 0.3,
+  "selected_pose_checks": [
+    {
+      "seed": 44,
+      "recomputed_bearing_rad": -0.07369932759246638,
+      "published_bearing_error_rad": 2.5613249438061203e-09,
+      "max_absolute_difference_from_rounded_plan": 0.00031066767605880674,
+      "within_worker_limit": true,
+      "within_stated_selection_cutoff_0_15rad": true,
+      "recomputed_with_binary32_position_arithmetic_rad": -0.07369932503114143,
+      "binary32_reproduction_error_rad": 0.0
+    },
+    {
+      "seed": 60,
+      "recomputed_bearing_rad": -0.07916339734643352,
+      "published_bearing_error_rad": 2.1203446776141277e-09,
+      "max_absolute_difference_from_rounded_plan": 0.0003965501785278547,
+      "within_worker_limit": true,
+      "within_stated_selection_cutoff_0_15rad": true,
+      "recomputed_with_binary32_position_arithmetic_rad": -0.07916339522608884,
+      "binary32_reproduction_error_rad": 0.0
+    },
+    {
+      "seed": 95,
+      "recomputed_bearing_rad": 0.12527947730312827,
+      "published_bearing_error_rad": 8.316444227718378e-09,
+      "max_absolute_difference_from_rounded_plan": 0.0004351999437091636,
+      "within_worker_limit": true,
+      "within_stated_selection_cutoff_0_15rad": true,
+      "recomputed_with_binary32_position_arithmetic_rad": 0.12527946898668404,
+      "binary32_reproduction_error_rad": 0.0
+    },
+    {
+      "seed": 104,
+      "recomputed_bearing_rad": 0.09493224893504348,
+      "published_bearing_error_rad": 1.0697976379758778e-08,
+      "max_absolute_difference_from_rounded_plan": 0.0004473390579223524,
+      "within_worker_limit": true,
+      "within_stated_selection_cutoff_0_15rad": true,
+      "recomputed_with_binary32_position_arithmetic_rad": 0.0949322382370671,
+      "binary32_reproduction_error_rad": 0.0
+    },
+    {
+      "seed": 125,
+      "recomputed_bearing_rad": -0.08356912949609414,
+      "published_bearing_error_rad": 4.448252419186893e-09,
+      "max_absolute_difference_from_rounded_plan": 0.00043087495215828053,
+      "within_worker_limit": true,
+      "within_stated_selection_cutoff_0_15rad": true,
+      "recomputed_with_binary32_position_arithmetic_rad": -0.08356912504784172,
+      "binary32_reproduction_error_rad": 0.0
+    }
+  ],
+  "errors": [],
+  "frames": [
+    {
+      "episode_id": "s44_healthy_none",
+      "frame_records": 214,
+      "detected_frames": 22,
+      "first_detected_step": 0,
+      "frame0_detected": true,
+      "maximum_start_pose_difference": 0.0
+    },
+    {
+      "episode_id": "s44_healthy_gate",
+      "frame_records": 215,
+      "detected_frames": 22,
+      "first_detected_step": 0,
+      "frame0_detected": true,
+      "maximum_start_pose_difference": 0.0
+    }
+  ],
+  "source_blobs": [
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/execution_manifest.json",
+      "git_blob_sha": "6da968ae6c9db963c486c5cd37303378b832e4d1",
+      "sha256": "147a7ee45d678cdfebcf4b7201e4b4f8e9f697d37336ff52c67f25c62aaeb9f2",
+      "bytes": 22838
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/start_poses.json",
+      "git_blob_sha": "b5446793803b93b39c699bda868236bf96735eb3",
+      "sha256": "fcf954e826eae5db1828786d08ce11dcb014357d426be7917aa290592f9230a8",
+      "bytes": 1194
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_healthy_none/frames.jsonl",
+      "git_blob_sha": "e1bfee6f622eff1d935097bb81f14c0c11e24014",
+      "sha256": "af799c0951820af57153d98005bed9e181b451f22a699b3d6eb3880ff4201563",
+      "bytes": 94403
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_healthy_none/control_trace.jsonl",
+      "git_blob_sha": "ccb59f72a1a5da8172c6e41563be58d4a48ccea1",
+      "sha256": "a4925c5bcdedd571a614e2badb2a0210918565958b26cffe60bdc72114b3ded7",
+      "bytes": 7044446
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_healthy_gate/frames.jsonl",
+      "git_blob_sha": "0fb4f2b512f2252a619412e4fbec2ecec13ce395",
+      "sha256": "adc5334919446cf7c174ed0cbbb79c14fd182614110e840cb6a3a1e7ce32fcff",
+      "bytes": 94761
+    },
+    {
+      "path": "results/g3_b2_20261129T195331Z_2da9b7/s44_healthy_gate/control_trace.jsonl",
+      "git_blob_sha": "a4f9bdf8f5151c4a3fda2b8a0076ecc303d6f86f",
+      "sha256": "3f9f9e601c912edc73042aebbcc1f2698ff8c27d97af37db3b879ac64553e836",
+      "bytes": 7068488
+    }
+  ],
+  "scope": "Independently verifies geometry of the five published selected reset poses and exact first-trace pose of seed44. Does not rerun environment reset or reproduce the absent11\u2013140candidate ranking. Healthy results only; no actuator-fault trial in this snapshot.",
+  "arithmetic_note": "The published check uses NumPy float32 reset positions. Recomputing its binary32 coordinate differences reproduces the bearings; direct double-precision coordinate differences differ by at most1.07e-8rad and do not change any threshold decision."
+}

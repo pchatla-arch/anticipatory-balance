@@ -1,5 +1,7 @@
 # S1b: independent analysis of the completed S1a GPU screen
 
+**Historical November 26 readout, with withdrawal wording corrected November 28.** The [complete S1b analysis](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md) supersedes this partial audit for current review. It reconstructs all 32 GPU records and 864 CPU records, including quiet intervals and recurrence. Use the [current Claude handoff](CLAUDE_REVIEW_HANDOFF_20261128.md) and [next actions](NEXT_ACTIONS_20261128.md) for the completed navigation screen and proposed follow-up.
+
 **Status:** CPU re-analysis of existing S1a raw episode records; **no additional experiment**.  
 **Source:** `foresight/experiment-results/results/g1_course_dev_20261127T032240Z_5fc7dd/bench_dev/episodes.csv`.  
 **Simulator:** Unitree G1, pinned MuJoCo/JAX, 400 ticks at 50 Hz; 2 paired scenario IDs per family.  
@@ -34,7 +36,7 @@ This report independently groups the raw CSV on (family, method), pairs on scena
 ## Conclusions permitted by the raw data
 
 1. **Gain fault:** heuristic gate reduces the recorded velocity-loss mean by **55.18%** relative to no correction (0.085517 to 0.038328). Recorded forward distance decreases **32.61%** (3.62195 to 2.44093 m), but this is not an established performance penalty. The progress metric includes movement during commanded stops, and raw traces show overspeed/continued motion in the uncorrected arm. The oracle's lower distance can likewise reflect better command following. Neither shorter distance nor lower loss alone establishes navigation success.
-2. **Return to healthy:** heuristic's recorded correction withdrawal ticks are **6 and 5** (2/2 withdrew; median 5.5 control ticks = 110 ms). Estimated inverse has no successful withdrawal (2/2 never withdrew), despite a somewhat smaller tracking loss. The none arm has zero correction by definition; it is not evidence of successful adaptive withdrawal.
+2. **Return to healthy:** the heuristic first crosses below the all-joint 0.01-rad threshold at **6 and 5** ticks (2/2 first crossings; median 5.5 control ticks = 110 ms). These are not permanent-withdrawal measurements. The complete audit finds ten-tick quiet intervals beginning at +12 and +31 ticks, confirmed at +21 and +40 ticks, with later recurrence in one scenario at +161. Estimated inverse has no threshold crossing within either observed recovery horizon, despite a somewhat smaller tracking loss. The none arm has zero correction by definition; it is not evidence of successful adaptive withdrawal.
 3. **Effort miscalibration:** in healthy gain with sensor scale 0.8, heuristic's velocity loss rises from 0.026801 to 0.031044 versus no correction (~15.8% worse), with mean harmful correction 0.043697 rad. Inverse is similarly worse and has 0.107939 rad harmful correction. The measurement channel cannot be assumed to uniquely distinguish a true servo-gain fault from a scale error; this is an identifiability risk.
 4. **Healthy baseline:** heuristic produces near-zero correction (0.000321 rad) but a small higher loss than none (0.022658 vs 0.022096). Inverse acts strongly despite healthy gain (0.075119 rad), motivating an abstention mechanism.
 5. **Falls:** none of 32 episodes fell. This does *not* prove safety (tiny sample, short simulated horizon, no physical obstacle).
@@ -63,7 +65,7 @@ The heuristic improves stopping far more in the first case than the second. Inte
 
 The former proposed cylinder/contact, depth and nominal-route gates were subsequently executed as G2a/G2b/G2c; G3 added one paired fault-navigation trial. Current results and exact limitations are in the [tracker](EXPERIMENT_TRACKER.md) and [consolidated handoff](PROJECT_PLAN_AND_REVIEW_HANDOFF.md).
 
-Extend phase-wise analysis to all saved families/arms, plot commands and measured forward/lateral velocity, and preserve paired scenario IDs, stopping failures, withdrawal denominators and nuisance-sensor harm. Add the missing full-rate G3 traces and validate fall/contact reporting before a new comparative batch.
+The requested phase-wise expansion is now complete in the [full S1b report](review_audits/2026-11-28/S1B_ANALYSIS_20261128.md). The separate nine-episode G3 screen now includes full-rate traces and audited fall/contact reporting. Its [complete analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) preserves every success, timeout and fall flag. The current [next actions](NEXT_ACTIONS_20261128.md) propose one deadline diagnostic; that new protocol is not implemented or executed.
 
 Position the paper around measured command tracking and system integration, with inconsistent stopping and an unresolved nuisance-calibration failure. The proposed abstention method is unevaluated; the original 72-row navigation matrix remains unfinished.
 

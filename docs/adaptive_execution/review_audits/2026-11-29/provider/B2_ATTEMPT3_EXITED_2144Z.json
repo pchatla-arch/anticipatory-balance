@@ -1,0 +1,76 @@
+{
+  "observed_utc": "2026-11-29T21:44:54.079Z",
+  "pod": {
+    "id": "dc9r71hs0dda0z",
+    "status": "EXITED",
+    "startedAt": "2026-11-29T19:52:37.87Z",
+    "cloud": "SECURE",
+    "gpu": "NVIDIA RTX 6000 Ada Generation",
+    "rate": 1.09,
+    "cuda": "13.2"
+  },
+  "events": [
+    {
+      "action": "stop",
+      "resourceId": "dc9r71hs0dda0z",
+      "timestamp": "2026-11-29T21:35:40Z",
+      "value": "{\"status\":\"EXITED\"}"
+    },
+    {
+      "action": "create",
+      "resourceId": "dc9r71hs0dda0z",
+      "timestamp": "2026-11-29T19:52:38Z",
+      "value": "{\"status\":\"CREATED\",\"machineId\":\"78s6db0xfgr3\",\"podId\":\"dc9r71hs0dda0z\"}"
+    }
+  ],
+  "billing": {
+    "metadata": {
+      "query": {
+        "bucketSize": "hour",
+        "endTime": "2026-11-29T23:00:00Z",
+        "podId": "dc9r71hs0dda0z",
+        "startTime": "2026-11-29T19:00:00Z"
+      },
+      "recordCount": 2,
+      "totals": {
+        "cpuAmount": 0,
+        "diskAmount": 0.006365740788169205,
+        "gpuAmount": 0.9356953538954258,
+        "totalAmount": 0.942061094683595
+      },
+      "uniquePodCount": 1
+    },
+    "records": [
+      {
+        "cpuAmount": 0,
+        "diskAmount": 0.0011574074160307646,
+        "endTime": "2026-11-29T20:00:00Z",
+        "gpuAmount": 0.11820263043045998,
+        "podId": "dc9r71hs0dda0z",
+        "startTime": "2026-11-29T19:00:00Z",
+        "totalAmount": 0.11936003784649074
+      },
+      {
+        "cpuAmount": 0,
+        "diskAmount": 0.005208333372138441,
+        "endTime": "2026-11-29T21:00:00Z",
+        "gpuAmount": 0.8174927234649658,
+        "podId": "dc9r71hs0dda0z",
+        "startTime": "2026-11-29T20:00:00Z",
+        "totalAmount": 0.8227010568371043
+      }
+    ],
+    "pagination": {
+      "returned": 2,
+      "total": 2,
+      "hasNextPage": false,
+      "nextCursor": null
+    }
+  },
+  "elapsed_seconds": 6182.13,
+  "elapsed_gpu_estimate": 1.8718115833333333,
+  "prior_attributed_posted_gpu": 3.420181778492406,
+  "posted_gpu_including_partial": 4.355877132387832,
+  "attributed_estimate_including_this": 5.291993361825739,
+  "qualification": "Posted GPU charges do not yet cover the stop-hour bucket; final reconciliation pending. No pod operations."
+}

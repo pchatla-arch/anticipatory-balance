@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "protocol_id": "G3-INSTRUMENTED-SCREEN-20261128",
+  "status": "REGISTERED_NOT_EXECUTED",
+  "split": "dev",
+  "project_title": "Reliable Humanoid Navigation Under Actuator Uncertainty: Perception-Guided Planning and Adaptive Execution",
+  "purpose": "Validate full-rate measurement and compare moderate/severe failure modes before a larger navigation study. This nine-episode screen has one development seed, including repeats; it cannot estimate navigation reliability.",
+  "source_parent_commit": "98b55e65bf806ec150c1a4078f347669e85c3642",
+  "source_commit_rule": "Actual clean checkout HEAD and this file SHA256 recorded in execution_manifest.json and published before physics; all episodes use that identical revision.",
+  "checkpoint_tree_sha256": "14bd6650f06c4e3171b6e2d2403ef0da5d9dd3604709f0c22b488329dd0223de",
+  "heuristic_commit": "d756c37d0564837a74132c30f8e366320a6bb1a5",
+  "heuristic_sha256": "10842d8ba0b7cd4946bf6747495aa0e635421d92e021c951f6068dee38c12f10",
+  "heuristic_path": "docs/adaptive_execution/frozen/heuristic_d756c37.json",
+  "common": {
+    "steps": 1200,
+    "dt": 0.02,
+    "depth_res": 96,
+    "capture_every": 5,
+    "goal_x": 5.0,
+    "obstacle_x": 2.8,
+    "fault_onset": 200,
+    "fault_return": 900
+  },
+  "arms": [
+    {
+      "id": "healthy_none",
+      "directory": "healthy_none",
+      "adapter": "none",
+      "fault_gain": 1.0,
+      "seed": 20261128,
+      "pair_group": "healthy",
+      "repetition": 0
+    },
+    {
+      "id": "healthy_gate",
+      "directory": "healthy_gate",
+      "adapter": "heuristic_gate",
+      "fault_gain": 1.0,
+      "seed": 20261128,
+      "pair_group": "healthy",
+      "repetition": 0
+    },
+    {
+      "id": "moderate_none",
+      "directory": "moderate_none",
+      "adapter": "none",
+      "fault_gain": 0.7,
+      "seed": 20261128,
+      "pair_group": "moderate",
+      "repetition": 0
+    },
+    {
+      "id": "moderate_gate",
+      "directory": "moderate_gate",
+      "adapter": "heuristic_gate",
+      "fault_gain": 0.7,
+      "seed": 20261128,
+      "pair_group": "moderate",
+      "repetition": 0
+    },
+    {
+      "id": "severe_none",
+      "directory": "severe_none",
+      "adapter": "none",
+      "fault_gain": 0.55,
+      "seed": 20261128,
+      "pair_group": "severe",
+      "repetition": 0
+    },
+    {
+      "id": "severe_gate",
+      "directory": "severe_gate",
+      "adapter": "heuristic_gate",
+      "fault_gain": 0.55,
+      "seed": 20261128,
+      "pair_group": "severe",
+      "repetition": 0
+    },
+    {
+      "id": "severe_inverse",
+      "directory": "severe_inverse",
+      "adapter": "estimated_inverse",
+      "fault_gain": 0.55,
+      "seed": 20261128,
+      "pair_group": "severe",
+      "repetition": 0
+    },
+    {
+      "id": "healthy_none_repeat",
+      "directory": "healthy_none_repeat",
+      "adapter": "none",
+      "fault_gain": 1.0,
+      "seed": 20261128,
+      "pair_group": "healthy",
+      "repetition": 1
+    },
+    {
+      "id": "moderate_none_repeat",
+      "directory": "moderate_none_repeat",
+      "adapter": "none",
+      "fault_gain": 0.7,
+      "seed": 20261128,
+      "pair_group": "moderate",
+      "repetition": 1
+    }
+  ],
+  "metrics": {
+    "fault_window": [
+      200,
+      900
+    ],
+    "offset_epsilon_rad": 0.0001,
+    "withdrawal_threshold_rad": 0.01,
+    "withdrawal_hold_ticks": 10,
+    "primary": "Fault-window mean squared body-frame forward command error, with RMSE also reported. Window [200,900); one post-step velocity sample against the command applied for that control step.",
+    "early_failure": "Keep every scheduled outcome. Primary scalar is null if fault window or valid episode evidence is incomplete, or if fall/contact/nonfinite/other failure occurs; show observed errors and window coverage only as diagnostics. Never rank a truncated failure above completion.",
+    "companion": [
+      "goal/fall/contact/timeout",
+      "lateral/yaw error separately",
+      "commanded-stop residual motion",
+      "healthy false intervention",
+      "phase-wise amplitude/slew",
+      "gain and gate reasons",
+      "source/delivery/decision timing",
+      "first and sustained withdrawal with recurrence",
+      "path length",
+      "wall time",
+      "repeat differences and pre-fault drift"
+    ]
+  },
+  "control_inputs": "Rendered metric head depth, disclosed simulator pose/camera extrinsics, frozen PPO and causal delayed DECLARED telemetry. True gain, fault labels and obstacle coordinates are evaluator-only.",
+  "pairing": "Same seeds and source; all arms execute telemetry and a shadow observer. GPU replay identity is not assumed. Healthy and moderate none-repeat controls quantify two trajectory variability samples, not a population noise bound.",
+  "contact_scope": "Existing explicit cylinder pairs: torso, pelvis and two thighs. Recorded zero contacts does not establish full-body swept-volume clearance.",
+  "frozen_changes": "No gate/estimator retuning or locomotion retraining. Common target limits remain amplitude 0.20 rad, slew 2.0 rad/s; record joint-range clipping separately.",
+  "decision_rule": "Continue after valid task failures. Stop on software exception, invalid/missing trace, failed causal/provenance audit, publication failure, nonfinite simulation or reserved time. Preserve partial outputs and never silently retry a scientific episode.",
+  "publication": "Publish execution manifest before physics and all raw artifacts after each episode to foresight/experiment-results; archive all failures; verify pushed revision and manifest readback.",
+  "budget": {
+    "gpu": "one Secure NVIDIA RTX A6000 48 GB",
+    "maximum_hourly_usd": 0.69,
+    "maximum_new_compute_usd": 1.05,
+    "maximum_provider_minutes_including_setup": 90,
+    "publication_shutdown_reserve_minutes": 30,
+    "cumulative_compute_usd_cap": 4.44,
+    "cumulative_gpu_hours_cap": 6,
+    "scope": "Next bounded development screen only; prior budget is not reset."
+  },
+  "stop": "Detached pod monitor plus provider stop requests on completion, failure and deadline. This is not a host-independent hard guarantee; execution owner independently checks provider EXITED.",
+  "original_72_episode_plan": "Unchanged and unexecuted; this is a measurement/failure-mode screen, not a replacement or completion of that registration.",
+  "follow_on": "If measurements/audit succeed, freeze a larger study that includes gain0.55, healthy false-intervention controls and the bounded inverse comparator. Five seeds x seven distinct cells would be35 episodes; this entry does not execute or authorize that larger batch.",
+  "created_local_date": "2026-11-28",
+  "author_request": "User requested S1b analysis and completion of next steps, with readiness notice before they schedule a pod. No pod launched by preparation.",
+  "runtime_settings": {
+    "jax": "0.12.0.1",
+    "mujoco": "3.16.0",
+    "JAX_ENABLE_X64": "false",
+    "JAX_DEFAULT_MATMUL_PRECISION": "highest",
+    "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+    "MUJOCO_GL": "egl"
+  }
+}

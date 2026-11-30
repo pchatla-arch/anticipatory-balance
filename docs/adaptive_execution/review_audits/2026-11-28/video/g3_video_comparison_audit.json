@@ -1,0 +1,468 @@
+{
+  "kind": "AUTHENTIC_ARCHIVED_SIMULATOR_VIDEO_COMPOSITION",
+  "result_commit": "55dfa2d2a15790f1caa13b9460faf268081225ab",
+  "simulation_source_commit": "7ea45d1522e3d70ee950b98eb4aee1fe35013fd5",
+  "simulation_runs_added": 0,
+  "generated_simulation_frames": 0,
+  "description": "Two existing actual simulator MP4s, spatially upscaled and annotated, synchronized by original 10 fps cadence. No temporal interpolation or speed changes.",
+  "limitation": "One seed/development pair; same seed is approximate pairing. No full-body collision or reliability claim.",
+  "timeline": {
+    "fps": 10,
+    "control_hz": 50,
+    "capture_every_control_ticks": 5,
+    "output_frames": 232,
+    "output_duration_s": 23.2,
+    "fault_onset_s": 4.0,
+    "gain_restoration_s": 18.0,
+    "gate_final_original_frame_index": 222,
+    "gate_final_original_frame_time_s": 22.2,
+    "held_gate_frame_count": 9,
+    "held_gate_frame_indices": [
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231
+    ],
+    "held_gate_interval_s": [
+      22.3,
+      23.2
+    ],
+    "held_frame_label": "Goal reached; final frame held",
+    "none_last_sampled_frame_precedes_logged_goal_tick": true
+  },
+  "inputs": {
+    "none": {
+      "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_paired_fault_20261127_seed1_7ea45d1/none/real_simulator_g3.mp4",
+      "hashes": {
+        "bytes": 128020,
+        "sha256": "5f99523f274a91cd9e9beabd384133122ad1630be34d45611c9e3a17c2af1436",
+        "git_blob_sha1": "524ca47b9cc4fab8c5baf38c2739fd0ba4c5411f"
+      },
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 320,
+            "height": 240,
+            "coded_width": 320,
+            "coded_height": 240,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 12,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "10/1",
+            "avg_frame_rate": "10/1",
+            "time_base": "1/10240",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 237568,
+            "duration": "23.200000",
+            "bit_rate": "42902",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "232",
+            "extradata_size": 45,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc60.31.102 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_paired_fault_20261127_seed1_7ea45d1/none/real_simulator_g3.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "23.200000",
+          "size": "128020",
+          "bit_rate": "44144",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf60.16.100"
+          }
+        }
+      },
+      "run_status_hashes": {
+        "bytes": 1135,
+        "sha256": "a64ef9d9e663ba06c1eaf648ad76c961c17f2d9bf0b611965a243a3b882cf193",
+        "git_blob_sha1": "f7f76e1700b2093c29d5ae4680f36ad96a80bdeb"
+      },
+      "frames_jsonl_hashes": {
+        "bytes": 88446,
+        "sha256": "0b469c6581fe82d8ea00efd3503e71b89c30bf7861cae54435bc1911e7aac54a",
+        "git_blob_sha1": "18a9dd942ce35bfb7a742f2a238b6f881d0f8354"
+      },
+      "video_frames": 232,
+      "last_sampled_control_tick": 1155,
+      "ended_at_control_tick": 1158,
+      "goal_reached": true,
+      "decode_exit_code": 0,
+      "decode_errors": ""
+    },
+    "heuristic_gate": {
+      "path": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_paired_fault_20261127_seed1_7ea45d1/heuristic_gate/real_simulator_g3.mp4",
+      "hashes": {
+        "bytes": 124713,
+        "sha256": "f1416a125e0ec9fc8cefa0e5599e04f42b1aeeddd20a94e467b4bcf5291fb56c",
+        "git_blob_sha1": "8d9cc2521360caa4f0a16d2e626efdd30972a11b"
+      },
+      "ffprobe": {
+        "streams": [
+          {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "High",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "width": 320,
+            "height": 240,
+            "coded_width": 320,
+            "coded_height": 240,
+            "closed_captions": 0,
+            "film_grain": 0,
+            "has_b_frames": 2,
+            "pix_fmt": "yuv420p",
+            "level": 12,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "refs": 1,
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "10/1",
+            "avg_frame_rate": "10/1",
+            "time_base": "1/10240",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 228352,
+            "duration": "22.300000",
+            "bit_rate": "43486",
+            "bits_per_raw_sample": "8",
+            "nb_frames": "223",
+            "extradata_size": 45,
+            "disposition": {
+              "default": 1,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0,
+              "non_diegetic": 0,
+              "captions": 0,
+              "descriptions": 0,
+              "metadata": 0,
+              "dependent": 0,
+              "still_image": 0,
+              "multilayer": 0
+            },
+            "tags": {
+              "language": "und",
+              "handler_name": "VideoHandler",
+              "vendor_id": "[0][0][0][0]",
+              "encoder": "Lavc60.31.102 libx264"
+            }
+          }
+        ],
+        "format": {
+          "filename": "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_paired_fault_20261127_seed1_7ea45d1/heuristic_gate/real_simulator_g3.mp4",
+          "nb_streams": 1,
+          "nb_programs": 0,
+          "nb_stream_groups": 0,
+          "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+          "format_long_name": "QuickTime / MOV",
+          "start_time": "0.000000",
+          "duration": "22.300000",
+          "size": "124713",
+          "bit_rate": "44740",
+          "probe_score": 100,
+          "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso2avc1mp41",
+            "encoder": "Lavf60.16.100"
+          }
+        }
+      },
+      "run_status_hashes": {
+        "bytes": 1352,
+        "sha256": "45fc7ed3af89cd250c142fe04835070cf588183fdccb9f0b8e2c630d2147ca7c",
+        "git_blob_sha1": "da604fc5ab26b33d6ed087aa56adb07b2f32587c"
+      },
+      "frames_jsonl_hashes": {
+        "bytes": 85543,
+        "sha256": "52b139cf92cb72af43b0e5dedfa36068e0ce09410042f1da6c2915f2d77cd619",
+        "git_blob_sha1": "5fc621ef16f519b47afd90322800dfd94a956632"
+      },
+      "video_frames": 223,
+      "last_sampled_control_tick": 1110,
+      "ended_at_control_tick": 1110,
+      "goal_reached": true,
+      "decode_exit_code": 0,
+      "decode_errors": ""
+    }
+  },
+  "frame_sequence_checks": {
+    "none": {
+      "source_decoded_frames": 232,
+      "prepared_decoded_frames": 232,
+      "source_prefix_identical": true,
+      "all_padded_frames_equal_final_source_frame": true,
+      "source_frame_digest_sequence_sha256": "ea1ff50401dc02ff73b8d83c4fa3be419f662bff1b98dab17c4b3249acd33a3d",
+      "prepared_frame_digest_sequence_sha256": "ea1ff50401dc02ff73b8d83c4fa3be419f662bff1b98dab17c4b3249acd33a3d"
+    },
+    "heuristic_gate": {
+      "source_decoded_frames": 223,
+      "prepared_decoded_frames": 232,
+      "source_prefix_identical": true,
+      "all_padded_frames_equal_final_source_frame": true,
+      "source_frame_digest_sequence_sha256": "6df750bf1f05cb2f9786dacd11b5186ad85007bf5f7a0f163e15e089be86368b",
+      "prepared_frame_digest_sequence_sha256": "1000c6616410419866e53da3fcd7056abe9df6f2d2456af92758e480db2d8f8f"
+    }
+  },
+  "output": {
+    "filename": "g3_development_comparison.mp4",
+    "hashes": {
+      "bytes": 963256,
+      "sha256": "e4c1297af1cf635ecc3c397fc4f0db779708c58b321e96848676966363620b4e",
+      "git_blob_sha1": "01e521b68fe056b2169058d9750159b9753cd08b"
+    },
+    "ffprobe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "width": 1280,
+          "height": 720,
+          "coded_width": 1280,
+          "coded_height": 720,
+          "closed_captions": 0,
+          "film_grain": 0,
+          "has_b_frames": 2,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "pix_fmt": "yuv420p",
+          "level": 31,
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "refs": 1,
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "10/1",
+          "avg_frame_rate": "10/1",
+          "time_base": "1/10240",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 237568,
+          "duration": "23.200000",
+          "bit_rate": "330871",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "232",
+          "extradata_size": 47,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "vendor_id": "[0][0][0][0]",
+            "encoder": "Lavc61.19.101 libx264"
+          }
+        }
+      ],
+      "format": {
+        "filename": "g3_development_comparison.mp4",
+        "nb_streams": 1,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "23.200000",
+        "size": "963256",
+        "bit_rate": "332157",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "title": "G3 actual simulation comparison - one development pair",
+          "encoder": "Lavf61.7.103"
+        }
+      }
+    },
+    "decode_exit_code": 0,
+    "decode_errors": ""
+  },
+  "ffmpeg_command_argv": [
+    "ffmpeg",
+    "-hide_banner",
+    "-y",
+    "-i",
+    "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_paired_fault_20261127_seed1_7ea45d1/none/real_simulator_g3.mp4",
+    "-i",
+    "/workspace/scratch/5f02f5c79b12/anticipatory-balance-results/results/g3_paired_fault_20261127_seed1_7ea45d1/heuristic_gate/real_simulator_g3.mp4",
+    "-filter_complex_script",
+    "g3_comparison_filter.txt",
+    "-map",
+    "[v]",
+    "-an",
+    "-r",
+    "10",
+    "-frames:v",
+    "232",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "medium",
+    "-crf",
+    "20",
+    "-pix_fmt",
+    "yuv420p",
+    "-movflags",
+    "+faststart",
+    "-metadata",
+    "title=G3 actual simulation comparison - one development pair",
+    "g3_development_comparison.mp4"
+  ],
+  "ffmpeg_version": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "previews": [
+    {
+      "frame": 0,
+      "shared_simulation_time_s": 0.0,
+      "filename": "preview_frame_000.png",
+      "hashes": {
+        "bytes": 254447,
+        "sha256": "ff2c7eb1367aee0983213daaf7fc5d13e1540b4bd02aa76481cf8c390352ea0f",
+        "git_blob_sha1": "91b561bd524c5fa15d6434ada189dbe6bdb8d228"
+      }
+    },
+    {
+      "frame": 100,
+      "shared_simulation_time_s": 10.0,
+      "filename": "preview_frame_100.png",
+      "hashes": {
+        "bytes": 304109,
+        "sha256": "d609721e835f6dce28ff11827a9f3a105b26072f74cb64021464d304ed3dfed6",
+        "git_blob_sha1": "36ea1f303ca63eae8bbfccafa0e85b34568d4fac"
+      }
+    },
+    {
+      "frame": 180,
+      "shared_simulation_time_s": 18.0,
+      "filename": "preview_frame_180.png",
+      "hashes": {
+        "bytes": 323888,
+        "sha256": "bdd2f2f4470da7bee51700b491f284817e805c161ec81669af46efee245e91f2",
+        "git_blob_sha1": "60e65602d76264a93c50fd3ba13bdb68f0863edb"
+      }
+    },
+    {
+      "frame": 222,
+      "shared_simulation_time_s": 22.2,
+      "filename": "preview_frame_222.png",
+      "hashes": {
+        "bytes": 323462,
+        "sha256": "05c77790f47df0100ee9330251212d524122a8c869610f4968ea3be5620bcff3",
+        "git_blob_sha1": "415cfb40b0be316b3dc778145b4a5930d7a82a56"
+      }
+    },
+    {
+      "frame": 223,
+      "shared_simulation_time_s": 22.3,
+      "filename": "preview_frame_223.png",
+      "hashes": {
+        "bytes": 332038,
+        "sha256": "bd3a42771015d45784dc6925336dedba307b0c3f18e89e21c6503c74f91263e9",
+        "git_blob_sha1": "743aed99ea1cdec155af178f23a942aaebc0fd0d"
+      }
+    },
+    {
+      "frame": 231,
+      "shared_simulation_time_s": 23.1,
+      "filename": "preview_frame_231.png",
+      "hashes": {
+        "bytes": 335114,
+        "sha256": "e02860b5f4d7cabb98569ec4acdfe4e482bd56e04c12c7e58efd8a81dbc8a53b",
+        "git_blob_sha1": "36ba4acc84ca61fef2f13ab74450191adc056008"
+      }
+    }
+  ]
+}
