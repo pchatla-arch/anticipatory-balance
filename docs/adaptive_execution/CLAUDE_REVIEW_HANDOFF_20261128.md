@@ -6,23 +6,23 @@
 
 **Updated:** November 29, 2026 Pacific
 
-**Status:** The original B2 batch is terminal and fully reread: 32/35 published, 25 early acquisition stops, six goals, one fall, six eligible windows all on seed 13. Those results are now in the manuscript and revised PDF. The new user-operated amended cohort runs at `c122f96` on a separate pod. [Today’s plan](TODAY_PLAN_20261129.md) defines current checks and closeout. Prasuna operates all pods; the paper remains review material.
+**Status: CLOSED — amended experiment, scientific trace readback and final observed billing.** The original cohort remains separate (32/35 published, 25 acquisition stops, six goals, one fall). The amended geometry-selected cohort completed 35/35, 26 goals, nine falls and 26 eligible windows. Provider EXITED was independently verified and the allocation subsequently deleted. See final closeout below. Author publication review remains open.
 
 ## 1. Read these current files
 
 | File | Purpose |
 | --- | --- |
-| [Review PDF](Course_Report_20261128_Review.pdf) and [editable manuscript](Course_Report_20261127_Draft.md) | Corrected abstract, results, interpretation, source citations and tool-by-tool AI disclosure |
+| [Historical review PDF](Course_Report_20261128_Review.pdf) (not the terminal edition) and [current manuscript](Course_Report_20261127_Draft.md) | Corrected abstract, results, interpretation, source citations and tool-by-tool AI disclosure |
 | [Bench, test split and diagnostic audit](review_audits/2026-11-28/bench_test_gate_diagnostic_audit.json) | Independent recomputation of the held-out walking bench and issue #53 gate-rule diagnostic |
 | [Screen B2-rule readback](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.md), [CSV](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.csv), [JSON](review_audits/2026-11-28/g3_screen/b2_eligibility_readback.json) | Every published control trace, corrected primary eligibility and retained historical values |
 | [Complete screen analysis](review_audits/2026-11-28/g3_screen/G3_SCREEN_ANALYSIS_20261128.md) | All outcomes, correction scope, recurrence and interpretation limits |
-| [G3-B2 closeout](G3_B2_CLOSEOUT_20261128.md) and [GPU ledger](gpu_ledger.md) | Screen posted charges, failed-attempt evidence, EXITED readback, B6 reconciliation and pending active-batch closeout |
+| [G3-B2 closeout](G3_B2_CLOSEOUT_20261128.md) and [GPU ledger](gpu_ledger.md) | Screen posted charges, failed-attempt evidence, EXITED readback and reconciled B6/amended billing |
 | [Today’s plan](TODAY_PLAN_20261129.md) | Current run, afternoon deadlines, first-seed validation and final readback |
 | [Full original-B2 reread](review_audits/2026-11-29/g3_b2/audit.md) | All 32 published traces, 35-cell outcome figure, corrected historical narrative and n = 1 eligible scope |
 | [Amended-protocol review](review_audits/2026-11-29/G3_B2_PROTOCOL_REVIEW_20261129.md) | Start-pose scope, selection provenance, actual deadlines and abort-command defect |
 | [Actual video guide](review_audits/2026-11-28/g3_screen/video/README.md) | Original-screen overview plus healthy, moderate and severe comparisons |
 
-The generic `paper.pdf`, `paper.md` and `research_candidate/proposal.pdf` are older design documents. The current manuscript retains its November 27 filename. The current PDF's render/QA sidecars identify its exact source and hashes; an older packaged archive is not a substitute for this revision.
+The generic `paper.pdf`, `paper.md` and `research_candidate/proposal.pdf` are older design documents. The current manuscript retains its November 27 filename. The repository PDF is historical; the newer author-review PDF with controller taxonomy and plots was delivered separately. Do not conflate them.
 
 ## 2. Review corrections applied
 
@@ -40,7 +40,7 @@ The fault affects 12 leg actuators, while estimation/correction covers 29 actuat
 
 These are integration and mechanism observations. Reliability remains the objective; no held-out navigation rate or hardware claim is established. The held-out walking bench and the navigation screen are separate evidence layers.
 
-## 4. B2 status and ownership
+## 4. Historical B2 status and ownership (earlier observations; superseded by final closeout)
 
 PR #56 was merged at `2dbd392`; the first `82aed65` attempt failed preflight with zero episodes. The original `b1270707` batch ended at immutable results `a4b07195` with 32/35 published and the three seed-15 severe cells unexecuted. Its integrity error does not identify which checked input changed. A fresh local-script reread verifies all 162 consumed result blobs and 8,057 ticks, with no provenance errors. Six goals, one fall and 25 acquisition stops remain in the record. The later description of 32 null/no-physics episodes is incorrect.
 
@@ -65,3 +65,9 @@ Original B6 and both earlier B2 allocation closeouts are reconciled, totaling $3
 | First B2 failure evidence | [`24c554d59398577208f7a3c4835ee552b60cd0e0`](https://github.com/pchatla-arch/anticipatory-balance/tree/24c554d59398577208f7a3c4835ee552b60cd0e0/results/g3_b2_20261129T053521Z_d8c32e) |
 
 The new readback files record individual Git blob identities and content hashes. Full raw navigation traces stay in the immutable results snapshot; no controller or simulator is rerun to perform these audits. All current edits and evidence belong on [PR #54](https://github.com/pchatla-arch/anticipatory-balance/pull/54); the original audits and source pins remain available.
+
+## 6. Final amended closeout — November 29, 2026
+
+- [Immutable terminal results](https://github.com/pchatla-arch/anticipatory-balance/tree/22a0746b40e3ee674ccb2664b15ae7badbcfa913/results/g3_b2_20261129T195331Z_2da9b7) and [terminal trace audit](review_audits/2026-11-29/g3_b2/attempt3_terminal_trace_summary.json): 35/35, 33,856 ticks, 26 goals, nine falls, 26 eligible windows. No acquisition stops, timeouts, configured contacts or nonfinite records. Seed 44 local-script readback retained; remaining 28 connector-side equivalent, full traces and hashes checked. Moderate gate-off difference −0.00227376 m²/s² (n=5, four favor gate); severe off/gate/inverse falls 5/5, 4/5, 0/5 with eligible n=0/1/5. No severe off-based primary contrast. Separate geometry-selected development cohort, not held-out navigation. Four configured contact pairs at control endpoints only.
+- [Final posted provider/billing receipt](review_audits/2026-11-29/provider/B2_ATTEMPT3_FINAL_BILLING.json): stop 21:35:40 UTC, independent EXITED 21:44:54 UTC, deletion 22:50:06 UTC; 23:11 UTC GET 404 consistent with deletion. Amended GPU $1.871898165, disk $0.012152778 separately; cumulative attributed GPU $5.292079943, excluding storage and nine unassigned allocations. No readiness refresh, pod operations, new physics or source changes.
+- [Publication evidence index](PUBLICATION_EVIDENCE_INDEX.md), [video integrity receipt](review_audits/2026-11-29/g3_b2/attempt3_seed44_video_metadata.json) and [current manuscript](Course_Report_20261127_Draft.md). All seven seed-44 video hashes and sample counts match; metadata verification is not visual decoding. The repository review PDF remains historical; author-review edition delivered separately with prominent plots and frozen/dynamic controller distinction. Author approval and repository release remain separate from experiment closeout. The original 72-episode study remains unexecuted. No further run required for this closeout.
