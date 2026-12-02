@@ -1,0 +1,367 @@
+% AA228/CS238 final paper scaffold -- Prasuna Chatla, Autumn 2026.
+% Figures, tables, equations, captions and references are final; every bulleted "points" list is the
+% content the author writes as prose in her own words (course own-words policy). Build:
+%   pdflatex main && pdflatex main
+\documentclass[conference,10pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\let\labelindent\relax
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}{../figures/}}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\slew}{slew}
+\newenvironment{points}{\begin{itemize}[leftmargin=1.05em,itemsep=1pt,parsep=0pt,topsep=2pt,label=\textcolor{gray}{\scriptsize$\blacktriangleright$}]}{\end{itemize}}
+\newcommand{\R}{https://github.com/pchatla-arch/anticipatory-balance}
+\hyphenation{tele-metry}
+\renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
+
+\begin{document}
+\title{Reliable Humanoid Navigation Under Actuator Uncertainty:\\ Perception-Guided Planning and Adaptive Execution}
+\author{\IEEEauthorblockN{Prasuna Chatla}
+\IEEEauthorblockA{AA228/CS238 Decision Making under Uncertainty, Stanford University\\ pchatla@stanford.edu}}
+\maketitle
+
+\noindent{\footnotesize\textit{Scaffold note (remove before submission): bulleted items are content for the author to write as prose in her own words; figures, tables, equations, captions and references are final and verified against the result files via the technical report in the repository.}}
+
+\begin{abstract}
+\begin{points}
+\item Setting: a frozen PPO walking policy for the Unitree G1 in MuJoCo loses command-following when its leg servos lose gain; an execution layer between policy and motors estimates the gain online from delayed, noisy, dropped telemetry and corrects the policy's targets within a hard bound (0.20\,rad amplitude, 2\,rad/s slew).
+\item Question: when should that layer act on an uncertain belief about the plant and when should it wait. Three practical policies over a recursive-least-squares belief are compared --- no correction, an ungated inverse on the point estimate, a confidence-gated inverse that acts only when sample count, packet age, residual, excitation and a dead band all pass (tuned on development data, then frozen) --- against a privileged oracle fed the true gain.
+\item Evidence: 864 exactly paired CPU episodes on nine fault and confound families and three telemetry presets, a registered held-out split of 384 episodes, a rule-by-rule diagnostic, and a GPU depth-guided obstacle-navigation task (nine-episode screen, 35-episode same-seed batch, 1600 ticks).
+\item Result: the gate matches the oracle within 0.004 at a 30\,\% gain loss and applies 10--200$\times$ less correction to a healthy plant than the ungated inverse, but it falls in 3--6 of 8 episodes at a 45\,\% loss where the inverse and the oracle fall in none; it never tracks better than the inverse by more than 0.0013 in any of 39 cell pairs and trails it by 0.003--0.004 at the 30\,\% loss under declared telemetry and by 0.025 under stale packets.
+\item Mechanism: the residual test rejects the estimator's own transient after a large gain step; the age test closes the gate on about a third of ticks at 20--60\,ms latency.
+\item In the navigation task at the 45\,\% loss the uncorrected walker falls 5/5, the gate 4/5, the inverse 0/5 and reaches the goal 5/5; no obstacle contact in any of 44 navigation episodes.
+\item Conclusion: with a hard action bound, acting on the point estimate beats waiting for confidence; confidence should scale the correction rather than switch it. Reliability of the navigation system is the objective of the architecture and is not established here.
+\end{points}
+\end{abstract}
+
+\section{Introduction}
+\begin{points}
+\item Learned humanoid locomotion policies act through position servos whose effective stiffness drifts with heating, wear, calibration and supply voltage; a policy trained on nominal servos gets no signal that its targets no longer produce the intended torque.
+\item Consequences on the frozen G1 walker: at a 30\,\% gain loss the walker cannot stop or hold a turn rate (it moves at 0.315\,m/s during a commanded stop); at a 45\,\% loss it falls in every episode.
+\item Retraining a deployed, frozen policy per plant condition is not viable, so the natural place to compensate is an execution layer between the policy and the motors.
+\item The layer observes only released telemetry packets (held target, position, velocity, applied torque per joint) that are delayed 1--3 steps, 2\,\% dropped and noisy; from them it keeps a belief over each servo's hidden gain and must decide every 20\,ms whether and how much to correct, within a hard bound.
+\item Two failure modes define the trade-off: acting on a wrong belief applies a spurious correction to a healthy plant; acting late lets a weakened walker drift or fall. A healthy servo whose effort sensor reads 80\,\% is observationally identical to a servo at 80\,\% gain, so a confident belief need not be a correct one.
+\item This is a decision problem under partial observability with a value-of-information trade-off and a bounded action (Section~\ref{sec:form}); the course framing is literal, not decorative.
+\item Research question: when should a bounded online gain correction act on its belief and when should it wait --- does confidence gating of a bounded correction buy safety worth its delay?
+\item Contribution 1 (finding): on this walker with a 0.20\,rad / 2\,rad/s bound, the ungated point-estimate correction recovers oracle-level tracking at every fault level and survives the severe fault; the frozen confidence gate matches the oracle at the moderate fault and is far more selective on a healthy plant, but its residual and age tests delay the correction past the fall at the severe fault; the mechanism is isolated by a rule-by-rule ablation and confirmed on a registered held-out split.
+\item Contribution 2 (benchmark): nine fault and confound families, three telemetry presets, exact pairing of scenario and sensor draws across methods, pre-registered splits, two-party audit of every table from raw rows.
+\item Contribution 3 (integration): the execution layer inside a perception-guided navigation task (head-camera depth detection, waypoint planner with static-map memory, gain correction) on the GPU, with per-tick traces, videos, receipts and independent audits; the batch reproduces the severe-fault result inside the task.
+\item Not claimed: navigation reliability (five seeds on a selected start geometry give an in-task rate, not a reliability estimate), hardware transfer, a slew bound on the motor target after control-range clipping, identifiability under the effort-scale confound, generality beyond one policy and one robot model.
+\end{points}
+
+\section{Related Work}
+\begin{points}
+\item Certainty-equivalence adaptive control and recursive least squares with forgetting are classical \cite{astrom}; identifiability and persistent excitation \cite{ljung} explain the effort-scale confound, where a scaled sensor and a weakened servo give the same regression.
+\item Belief-state policies, value of information and the cost of delayed information are the course's objects \cite{kochenderfer}: the gate is a hand-designed belief-to-action map, the inverse is certainty equivalence, the oracle is the fully observed ceiling; sequential change detection (CUSUM \cite{page}) is the natural replacement for the residual test and is left to future work.
+\item The walker is the MuJoCo Playground G1 joystick policy trained with PPO \cite{playground,ppo} in MuJoCo/MJX \cite{mujoco}; it is frozen and never retrained or fine-tuned here.
+\item Position of this work: execution-layer adaptation for a frozen learned humanoid controller, evaluated with paired, registered, audited benchmarks under a declared telemetry model instead of a single demonstration.
+\end{points}
+
+\section{Problem Formulation}\label{sec:form}
+\begin{points}
+\item Hidden state: the gain multiplier $g_j$ on each of the 12 leg servos (1.0 healthy; 0.85, 0.70 or 0.55 after an onset drawn uniformly in steps 75--125 of a 300-step episode; back to 1.0 in the return family 100--150 steps later; tick 200 to 900 of 1600 in navigation).
+\item Observation at step $t$: a released packet per joint (held target $\tilde u$, position $\tilde q$, velocity, torque $\tilde\tau$), delayed 1--3 steps, 2\,\% dropped, 2\,mrad position and 0.5\,N$\cdot$m torque noise under the declared preset.
+\item Belief: the per-joint RLS state; action: a per-joint target offset within the bound; cost: capped squared body-frame planar velocity error, with falls and offsets applied to a healthy plant reported as declared companions.
+\end{points}
+\begin{equation}
+\begin{aligned}
+\pi:\; b_t&=\bigl(\hat g_t,\,P_t,\,\overline{e^2}_t,\,\overline{|\phi|}_t,\,n_{\mathrm{valid},t},\,t-s_t\bigr)_{j=1\ldots 29}\\
+&\longmapsto\;\delta_t\in[-0.20,\,0.20]^{29}\ \mathrm{rad}
+\end{aligned}
+\label{eq:policy}
+\end{equation}
+\begin{points}
+\item Reading of \eqref{eq:policy}: every 20\,ms the policy maps six per-joint belief statistics (gain estimate, covariance, residual energy, excitation, valid-sample count, age of the newest packet) to one bounded offset per actuator; the four arms of the study are four such maps.
+\end{points}
+\begin{equation}
+\tau_{t,j}\;\approx\;g_{t,j}\,K_{p,j}\,\bigl(u_{t,j}-q_{t,j}\bigr)+\tau^{\mathrm{other}}_{t,j}
+\label{eq:plant}
+\end{equation}
+\begin{points}
+\item Reading of \eqref{eq:plant}: servo torque is stiffness times the target gap, scaled by the hidden gain, plus what the model leaves out (bias, force limits, contacts, damping); a local motivation, not an exact cancellation.
+\end{points}
+\begin{gather}
+\phi_t=\tilde u_t-\tilde q_t,\qquad y_t=\tilde\tau_t/K_p,\qquad e_t=y_t-\hat g_{t-1}\,\phi_t \label{eq:rls1}\\
+k_t=\frac{P_{t-1}\phi_t}{\lambda+\phi_t^{2}P_{t-1}},\qquad P_t=\frac{P_{t-1}-k_t\phi_t P_{t-1}}{\lambda} \label{eq:rls2}\\
+\hat g_t=\clip_{[0.2,\,1.5]}\!\bigl(\hat g_{t-1}+k_t e_t\bigr) \label{eq:rls2b}\\
+\overline{e^2}_t=0.9\,\overline{e^2}_{t-1}+0.1\,e_t^{2},\qquad \overline{|\phi|}_t=0.9\,\overline{|\phi|}_{t-1}+0.1\,|\phi_t| \label{eq:rls3}
+\end{gather}
+\begin{points}
+\item Reading of \eqref{eq:rls1}--\eqref{eq:rls3}: each packet contributes one (gap, normalized torque) pair; $e_t$ is the surprise; $k_t$ weighs the packet by current uncertainty and gap size; the estimate is projected into the prior interval; forgetting ($\lambda=0.90$, $P_0=1000$, $\hat g_0=1$) keeps the covariance alive so a later change can be tracked; a packet is used only if released, valid and $|\phi|\ge 0.001$\,rad.
+\end{points}
+\begin{equation}
+\hat q_t=\tilde q_s+\tilde{\dot q}_s\,(t-s)\,\Delta t,\qquad s<t
+\label{eq:causal}
+\end{equation}
+\begin{points}
+\item Reading of \eqref{eq:causal} ($s$ is the capture step of the newest released packet): the controller never sees the current joint position; it propagates the last measured position by the last measured velocity over the packet's age, so the error grows with age and joint speed.
+\end{points}
+\begin{gather}
+\Delta u_t=\Bigl(\frac{1}{\hat g_t}-1\Bigr)\bigl(r_t-\hat q_t\bigr) \label{eq:corr}\\
+\delta_t=\slew_{2\,\mathrm{rad/s}}\!\Bigl(\clip_{\pm 0.20\,\mathrm{rad}}(\Delta u_t)\Bigr),\qquad u^{\mathrm{eff}}_t=\clip_{\mathcal U}\bigl(r_t+\delta_t\bigr) \label{eq:bound}
+\end{gather}
+\begin{points}
+\item Reading of \eqref{eq:corr}--\eqref{eq:bound}: stretch the policy's target gap by the inverse of the believed gain so the weakened servo delivers the intended torque; limit the request to $\pm0.20$\,rad and to 2\,rad/s of change; the actuator range clip comes last. Because the nominal target $r_t$ moves on its own, the effective motor target is not slew-bounded (up to 7.5\,rad/s observed in the screen). Inverse, gate and oracle share \eqref{eq:corr}--\eqref{eq:bound}; the oracle substitutes the true $g$ and $q$.
+\end{points}
+\begin{multline}
+\text{apply }\Delta u_t\iff n_{\mathrm{valid}}\ge 10\;\wedge\;t-s\le 3\;\wedge\;\sqrt{\overline{e^2}_t}\le 0.02\\
+\wedge\;\overline{|\phi|}_t\ge 0.02\ \mathrm{rad}\;\wedge\;|\hat g_t-1|>0.10
+\label{eq:gate}
+\end{multline}
+\begin{points}
+\item Reading of \eqref{eq:gate}: enough evidence, fresh evidence, a model that fits, a joint that is moving, an estimate far enough from healthy to matter; the first failed test's reason code is recorded per joint and tick (Fig.~\ref{fig:gate}); a request of zero withdraws an existing offset at the slew rate.
+\end{points}
+\begin{gather}
+\ell_t=\min\!\Bigl(\bigl\lVert v^{\mathrm{body}}_t-v^{\mathrm{cmd}}_t\bigr\rVert^{2},\;4.0\Bigr),\qquad J=\frac{1}{T-t_0}\sum_{t=t_0}^{T-1}\ell_t \label{eq:cost}\\
+\mathrm{MSE}_{\mathrm{fwd}}=\frac{1}{700}\sum_{t=200}^{899}\bigl(v^{\mathrm{fwd}}_t-c^{\mathrm{fwd}}_t\bigr)^{2} \label{eq:nav}
+\end{gather}
+\begin{points}
+\item Reading of \eqref{eq:cost}: a squared speed error of 2\,m/s or more counts the same as a fall, so a fallen walker's remaining steps cost 4.0 each; post-fault loss is the mean over post-onset steps. Harmful offset is the mean $|\delta|$ while the plant is healthy; withdrawal is the first step after an unannounced return at which every joint's offset is below 0.01\,rad.
+\item Reading of \eqref{eq:nav}: the navigation primary is the fault-window forward-velocity tracking error for every episode with a complete, finite, fall-free, contact-free window; falls and goal completion within 1600 ticks are co-primary.
+\end{points}
+\begin{equation}
+\tilde\tau_{t,j}\;\approx\;s_j\,g_{t,j}\,K_{p,j}\,(u_{t,j}-q_{t,j})\;\Rightarrow\;\text{only } s_j g_{t,j}\text{ identifiable}
+\label{eq:ident}
+\end{equation}
+\begin{points}
+\item Reading of \eqref{eq:ident}: a scaled effort sensor is indistinguishable from a weakened servo to this estimator; the sensor$\times$0.8 family is therefore a confound, not a fault.
+\item Pairing: within a family every method sees the same scenario draw (onset, speed command, seed) and the same sensor-noise draw; CPU physics is bitwise repeatable, so bench comparisons are exactly paired; GPU same-seed runs drift by centimetres and are approximate pairs.
+\end{points}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.7\textwidth]{architecture.pdf}
+\caption{Implemented perception-guided navigation and adaptive execution: task layer (blue, navigation only), frozen policy and plant (grey, green), execution layer under study (orange), evaluator-only inputs (red, dashed). Depth is rendered at 10\,Hz; the navigator, the frozen PPO actor and the correction run at 50\,Hz. The bounded correction $\delta$ is added to the policy's range-clipped reference $r$ before the actuator control-range clip; no hidden-truth edge reaches the practical controllers.}
+\label{fig:arch}
+\end{figure*}
+
+\section{System Architecture and Information Boundaries}
+\begin{points}
+\item Four parts (Fig.~\ref{fig:arch}): a task layer used only in the navigation demonstration (head depth at 10\,Hz, obstacle detector, waypoint navigator at 50\,Hz), the frozen PPO walking policy, the execution layer under study (causal RLS observer, decide box, offset limits, declared telemetry), and the G1 plant in MuJoCo/MJX with position servos whose gain is hidden.
+\item Signals and rates: control at 50\,Hz (20\,ms steps); telemetry captured after each step and released through a causal queue with per-packet latency and dropout, so a capture at step $t$ is first usable at step $t+1+$latency; the head camera renders 96$\times$96 metric depth every fifth tick; the policy's 29 targets pass through unchanged when the correction vector is zero.
+\item Information boundary: the controllers see only released packets and the policy's reference targets; the true gain, fault schedule, oracle's true positions, cylinder world pose and fall/contact flags are evaluator-only; the oracle is the same inverse fed the true gain and position and is reported as a ceiling.
+\item Disclosed advantages in navigation: the navigator uses simulator pose for localization and calibrated camera extrinsics; the obstacle position comes only from rendered depth.
+\item Frozen assets: PPO checkpoint \texttt{nominal\_s1/000202342400} (tree SHA-256 \texttt{14bd6650\ldots}); gate parameters frozen at commit \texttt{d756c37}; the bound; the sensor presets; scenario families and seeds; detector and navigator rules.
+\end{points}
+
+\section{Controllers Compared}
+\begin{table}[!t]
+\caption{The four arms differ only in the decide box of Fig.~\ref{fig:arch}; the estimator runs in every arm (as a shadow observer in the no-correction arm).}
+\label{tab:controllers}
+\centering\footnotesize
+\begin{tabular}{@{}p{1.55cm}p{3.1cm}p{3.1cm}@{}}
+\toprule
+Controller & Decide rule & Role \\
+\midrule
+None & $\Delta u=0$ & deployed baseline; reference for every difference \\
+Estimated inverse & $\Delta u$ from the RLS point estimate every step, then the bound & ungated: act on the belief, let the bound carry the risk \\
+Heuristic gate & $\Delta u$ only when the five tests of \eqref{eq:gate} pass, else 0, then the bound & gated: act only on a confident belief; tuned on development data, frozen before evaluation \\
+Oracle & $\Delta u$ from the true gain and position, then the bound & privileged ceiling; not deployable \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.84\columnwidth]{gate_flow.pdf}
+\caption{The frozen heuristic gate (\texttt{d756c37}): five tests in evaluation order; the first failure sets the reason code the traces record. The two annotated shares come from the bench traces (Section~\ref{sec:results}).}
+\label{fig:gate}
+\end{figure}
+
+\begin{points}
+\item Table~\ref{tab:controllers} lists the arms; all three practical maps are in \texttt{foresight/adaptive/estimation.py}, the oracle and the bound in \texttt{actuator\_env.py}; a set-based candidate (act only where every gain consistent with the packets agrees) was evaluated on recorded packet streams only and is reported as a timeliness finding.
+\item Frozen before any evaluation and identical across arms: everything in Section~IV's frozen assets plus the fault injection (gain multiplier on the 12 leg servos only), the telemetry presets and causal queue, the RLS configuration, the gate thresholds, the bound (0.20\,rad amplitude, 2\,rad/s slew, before the motor range clip), the detector (96$\times$96 depth at 10\,Hz, ground-pixel calibration, radius prior 0.30\,m, minimum 6 pixels) and the navigator (goal (5,0) within 0.20\,m, 0.25\,m/s, static-map memory with 0.25\,m margin, stop at tick 30 without a confirmed obstacle).
+\item Dynamic, per step, from released packets only: $\hat g$ and $P$ per joint; residual energy, excitation, valid-sample count, newest-packet age; the causal position estimate; the gate reason code; requested, bounded and effective offsets; the navigator's waypoint, detour state and remembered obstacle; the velocity command to the policy.
+\item What the tuning touched: only the five gate thresholds and the RLS forgetting factor (coordinate descent, 17 evaluations, development split, declared telemetry, families gain 0.70, 0.70-return, healthy, sensor$\times$0.8; objective loss $+\,0.5\cdot$harm $+\,0.1\cdot$falls). Forgetting 0.98$\to$0.90 (objective 0.0519$\to$0.0501); residual limit 0.10$\to$0.02 (harm $-14\,\%$, loss $+5\,\%$); age limit 10$\to$3 (harm $-35\,\%$, loss $+9\,\%$); dead band 0.03$\to$0.10, min samples and excitation changed the objective by $<0.002$ each. Whole search: objective 0.0519$\to$0.0428 entirely through harm (0.0427$\to$0.0235\,rad); loss 0.0305$\to$0.0310.
+\item Nothing about the policy, the bound, the sensor model, the families or the estimator structure was tuned; the inverse shares the tuned forgetting factor and is otherwise untuned; the 0.55 and stale families were outside the tuning set, and the test split holds out scenario seeds for every family.
+\end{points}
+
+\section{Experimental Design}
+\begin{table}[!t]
+\caption{Walking-bench families (8 paired scenarios each; schedule walk--turn--stop--resume at steps 0/100/200/275 of 300; onset uniform in 75--125).}
+\label{tab:families}
+\centering\footnotesize
+\begin{tabular}{@{}p{1.9cm}p{3.0cm}p{2.7cm}@{}}
+\toprule
+Family & Plant change & Purpose \\
+\midrule
+healthy & none & false intervention \\
+gain 0.85/0.70/0.55 & leg-servo gain after onset & moderate to severe faults \\
+gain 0.70 + return & then unannounced return to 1.0 & withdrawal after repair \\
+sensor$\times$0.8 & healthy motor, effort sensor reads 80\,\% & identifiability confound \\
+sensor +2\,N$\cdot$m & healthy motor, effort bias & confound \\
+damping$\times$3 & tripled joint damping & plant change that is not a gain \\
+stale telemetry & gain 0.70 through packets 5--10 steps old & value of timely information \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{points}
+\item Environment: Unitree G1, MuJoCo 3.16.0 through MJX (JAX 0.12.0.1), MuJoCo Playground \texttt{rss2025} locomotion stack, frozen PPO joystick policy; the adaptive environment adds the hidden gain, telemetry capture, the correction path and, for navigation, a static cylinder with explicit torso/pelvis/thigh contact pairs and a head camera; CPU runs are bitwise repeatable, GPU runs use CUDA 13.2 on RunPod RTX A6000 / RTX 6000 Ada pods.
+\item Walking bench: Table~\ref{tab:families}; three telemetry presets --- exact (no noise, no latency), declared\_fast (2\,mrad / 0.5\,N$\cdot$m noise, 2\,\% dropout, $\pm$0.5\,rad/s velocity error, zero latency), declared (the same plus 1--3 step latency); four methods; development split (seed 11000; tuning and main tables) and a registered test split (seed 13000, new scenario seeds, registration committed before the run) on the four gain families; per-step traces kept for one batch of every cell.
+\item Gate-rule diagnostic (post hoc, labelled, explanatory only): frozen gate, age rule off, residual rule off, both off, on the development scenarios of gain 0.55, sensor$\times$0.8 and stale telemetry (declared) and gain 0.55 (exact).
+\item GPU actuator confirmation (ChatGPT-operated pod): S0 smoke (12 rows) and S1a (32 rows, 400 steps, $n=2$ per cell on gain 0.70, 0.70-return, healthy, sensor$\times$0.8, declared).
+\item Navigation task: start pose from the environment reset (xy within $\pm$0.5\,m, heading uniform in $\pm\pi$); cylinder of radius 0.30\,m at (2.8, 0); goal (5, 0) within 0.20\,m; navigator speed 0.25\,m/s with a detour around the inflated obstacle; gain fault on the legs from tick 200 to 900; declared telemetry inside the adapter. Screen: one seed, nine episodes (healthy none/gate, 0.70 none/gate, 0.55 none/gate/inverse, two repeats), 1200 ticks, video on every episode. Batch G3-B2: seven cells $\times$ seeds 44, 60, 95, 104, 125, 1600 ticks, manifest frozen before physics, each episode audited and published as it finished, provider stop at the end.
+\item Seed selection: the five lowest seeds in 11--140 whose reset pose faces the cylinder within 0.15\,rad, chosen on CPU from the reset pose alone before the run and re-checked by the launcher at 0.30\,rad. Two earlier attempts on seeds 11--15 are kept as records: attempt 1 stopped before physics on a configuration error; in attempt 2, 25 of 32 episodes (seeds 11, 12, 14, 15, facing 1.8--2.8\,rad away from the course) ended at tick 30 without a confirmed obstacle, while all seven seed-13 episodes completed with the batch's outcome pattern; the batch therefore estimates performance conditional on a start that faces the course.
+\item Registration and audit: every run writes its full protocol (families, seeds, methods, presets, parameters, checkpoint hash, commit) before physics; test-split runs must match a registration committed earlier; two parties re-derived every table from \texttt{episodes.csv} and \texttt{control\_trace.jsonl} with independent code, and a number enters the paper only when both agree.
+\item Compute: about 2\,h of 2-core CPU for the development bench, 50\,min for the test split, 20\,min for the diagnostic; 103\,min of GPU for the 35-episode batch; receipt-matched GPU spend about \$5.3 across all pods.
+\end{points}
+
+\section{Results}\label{sec:results}
+\begin{table*}[!t]
+\caption{Walking bench, development split, declared telemetry ($n=8$ paired scenarios per cell): post-fault loss (capped planar velocity error), falls of 8, healthy-plant offset (rad). Development results commit \texttt{be29666}.}
+\label{tab:bench}
+\centering\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Family & None & Oracle & Inverse & Gate \\
+\midrule
+healthy & 0.0224 & 0.0224 & 0.0219 (offset 0.076) & 0.0228 (offset 0.0004) \\
+gain 0.85 & 0.0290 & 0.0269 & 0.0269 & 0.0277 \\
+gain 0.70 & 0.0734 & 0.0283 & 0.0295 & 0.0322 \\
+gain 0.55 & 2.6355, \textbf{8/8 fell} & 0.0413, 0/8 & 0.0361, 0/8 & 1.8547, \textbf{6/8 fell} \\
+gain 0.70 then return & 0.0502 & 0.0261 (withdraws in 2 steps) & 0.0264 (never withdraws) & 0.0299 (withdraws in 6.5) \\
+gain 0.70, stale packets & 0.0570 & 0.0300 & 0.0317 & 0.0570 (never opens) \\
+sensor$\times$0.8 & 0.0309 & 0.0309 & 0.0322 (offset 0.107) & 0.0326 (offset 0.047) \\
+sensor +2\,N$\cdot$m & 0.0271 & 0.0271 & 0.0263 (offset 0.157) & 0.0277 (offset 0.008) \\
+damping$\times$3 & 0.0346 & 0.0346 & 0.0344 (offset 0.081) & 0.0342 (offset 0.0002) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.76\textwidth]{bench_overview.pdf}
+\caption{Development bench, declared telemetry, 8 episodes per cell. Top: post-fault tracking loss (log axis), falls annotated. Bottom: mean $|\mathrm{offset}|$ applied while the plant is healthy; the dotted line is the 0.20\,rad bound.}
+\label{fig:bench}
+\end{figure*}
+
+\subsection{Walking bench, development split}
+\begin{points}
+\item Table~\ref{tab:bench} and Fig.~\ref{fig:bench}: at gain 0.70 the gate cuts loss from 0.0734 to 0.0322 (gate$-$none $-0.0412$, bootstrap 95\,\% $[-0.0628,-0.0214]$) and sits 0.0039 above the oracle ($[+0.0006,+0.0081]$); the inverse sits at 0.0295.
+\item At gain 0.55 the uncorrected walker falls 8/8, the gate 6/8 (3/8 exact, 4/8 declared\_fast, 6/8 declared), the inverse and the oracle 0/8; inverse$-$none $-2.599$ $[-2.824,-2.322]$.
+\item Selectivity: on healthy, sensor and damping plants the gate applies 0.0002--0.047\,rad against the inverse's 0.076--0.157\,rad; after an unannounced return the gate withdraws in 6.5 steps on average, the inverse never does, and the cost is $+0.0034$ $[+0.0016,+0.0054]$ of loss against the inverse.
+\item Stale packets (5--10 steps old): the gate never opens (0.0570 = no correction); the inverse still recovers (0.0317).
+\item Over all 39 gate--inverse cell pairs of both splits the gate's loss is below the inverse's in seven cells by at most 0.0013 (six healthy, damping, sensor$\times$0.8 or gain 0.85 cells by $\le$0.0007, and the test split's gain 0.70 cell under zero-latency telemetry by 0.0013) and above it everywhere else: 0.003--0.004 at gain 0.70 under declared telemetry, 0.003--0.010 in the return family, 0.025 with stale packets, $>1$ at 0.55.
+\item Command following at gain 0.70 (stop segment, from traces): 0.315\,m/s uncorrected, 0.101 gate, 0.055 inverse, 0.057 oracle, 0.052 healthy walker; displacement is not progress.
+\end{points}
+
+
+\subsection{Held-out test split}
+\begin{points}
+\item New scenario seeds, registration committed before the run; declared: gain 0.70 none 0.0733 / oracle 0.0318 / inverse 0.0339 / gate 0.0382 (gate$-$none $-0.035$ $[-0.051,-0.022]$; gate$-$inverse $+0.004$ $[+0.002,+0.007]$).
+\item Gain 0.55 falls: none 8/8, oracle 0/8, inverse 0/8, gate 5/8 (3/8 declared\_fast, 1/8 exact); gain 0.85: no method differs from none beyond $\pm$0.001; return family gate 0.0409, inverse 0.0310, oracle 0.0290.
+\item The failure, its dependence on telemetry and the inverse's immunity to it transfer to unseen seeds; on the development split the gate's severe-fault loss grows with telemetry latency while the inverse and the oracle do not move.
+\end{points}
+
+
+\subsection{Gate-rule diagnostic}
+\begin{table}[!t]
+\caption{Gate-rule diagnostic on development scenarios (explanatory): loss / falls at gain 0.55, loss / healthy-plant offset for the confound and stale families.}
+\label{tab:diag}
+\centering\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Variant & 0.55 decl. & 0.55 exact & sensor$\times$0.8 & stale \\
+\midrule
+frozen & 1.8547 / 6 & 1.0770 / 3 & 0.0326 / 0.047 & 0.0570 / 0.000 \\
+age off & 1.1537 / 3 & 1.0770 / 3 & 0.0348 / 0.072 & 0.0354 / 0.002 \\
+residual off & 0.2465 / 1 & 0.0410 / 0 & 0.0317 / 0.066 & 0.0570 / 0.000 \\
+both off & 0.0369 / 0 & 0.0410 / 0 & 0.0324 / 0.104 & 0.0321 / 0.087 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{points}
+\item Table~\ref{tab:diag}: removing the residual rule alone recovers most of the severe-fault failure (6/8 $\to$ 1/8 declared, 3/8 $\to$ 0/8 exact); removing both rules recovers all of it at the inverse's offset cost (0.104\,rad on the confound).
+\item From the traces: at 0.55 the gate is open on 6\,\%, 16\,\% and 55\,\% of leg-joint decisions in the windows 0--10, 10--20 and 20--40 steps after onset (exact telemetry), the residual test being the closed reason; under declared telemetry the decision-time packet age is 4 on 34\,\% of ticks, so the age test closes the gate on about a third of all ticks and the gate applies about half the inverse's offset for the rest of the episode.
+\item GPU confirmation (S1a, $n=2$ per cell, 400 steps, declared): gain 0.70 none 0.0855, gate 0.0383, inverse 0.0314, oracle 0.0287; the gate withdrew in 5--6 ticks after the return, the inverse did not; sensor$\times$0.8: gate 0.044\,rad, inverse 0.108\,rad into a healthy plant; 0 falls; no intervals at $n=2$.
+\end{points}
+
+\subsection{Navigation screen and batch}
+\begin{table*}[!t]
+\caption{Navigation batch G3-B2 (7 cells $\times$ 5 seeds, 1600 ticks, declared telemetry): fault-window forward tracking MSE (mean of survivors, per-seed range in parentheses), outcomes of 5, healthy-phase leg offset (rad), withdrawal after restoration (ticks). Per-seed values: results revision \texttt{22a0746}.}
+\label{tab:b2}
+\centering\footnotesize
+\begin{tabular}{@{}lrrlrl@{}}
+\toprule
+Cell & Goal & Fell & Tracking MSE & Offset & Withdrawal \\
+\midrule
+healthy, none & 5 & 0 & 0.0071 (0.0057--0.0084) & 0 & --- \\
+healthy, gate & 5 & 0 & 0.0078 (0.0054--0.0093) & 0.0000 & brief, gone within 9 \\
+gain 0.70, none & 5 & 0 & 0.0129 (0.0075--0.0160) & 0 & --- \\
+gain 0.70, gate & 5 & 0 & 0.0106 (0.0072--0.0123) & 0.0003 & 12--35 \\
+gain 0.55, none & 0 & \textbf{5} & --- (fell at ticks 274--309) & 0 & --- \\
+gain 0.55, gate & 1 & \textbf{4} & 0.0285 (survivor, seed 104); fell at 276--592 & 0.0000 & 15 (survivor) \\
+gain 0.55, inverse & 5 & 0 & 0.0120 (0.0091--0.0148) & 0.0079 & never \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{points}
+\item Screen (one seed, nine episodes, 1200 ticks): all complete, 0 contacts, 0 non-finite; healthy arms timed out 0.38--0.51\,m short of the goal, which set the batch's 1600-tick horizon; at 0.55 the uncorrected walker fell at tick 310 (2.1\,m/s), the gate stayed up and reached the goal with 2.3$\times$ the inverse's tracking error, the inverse tracked best and never withdrew; same-seed repeats drift 1.7--9.7\,cm; the per-tick traces (speed, tracking error, applied offset) are figure \texttt{screen\_severe\_traces} in the repository.
+\item Batch (Table~\ref{tab:b2}, Fig.~\ref{fig:b2}): 35/35 complete, 0 contacts, 0 non-finite; every non-fallen walker reached the goal within 961--1525 ticks; at 0.55 none fell 5/5, the gate 4/5, the inverse 0/5 and reached the goal 5/5; the surviving gate episode (seed 104) tracks at 0.0285 against 0.0117 for its matched inverse (one pair, descriptive).
+\item Same-seed differences ($n=5$, paired bootstrap 95\,\%): gate$-$none at 0.70: $-0.0023$ $[-0.0050,+0.0011]$, better on 4 of 5 seeds; healthy gate$-$none $+0.0007$ $[+0.0000,+0.0013]$; every per-episode number matches the operator's in-run audits.
+\item Attempt 2's seven seed-13 episodes show the same pattern: six corrected or healthy arms reached the goal, the uncorrected 0.55 walker fell at tick 286, the surviving gate tracked at 0.119 against 0.0072 for the inverse.
+\item Fig.~\ref{fig:stills}: stills from the seed-44 videos --- the uncorrected and the gated walker collapse within two seconds of the fault, the bounded inverse passes the cylinder and reaches the goal.
+\item Timeliness replay (set-based candidate on six recorded packet streams): authority relative to the oracle is 2.9\,\% (hips) and 13.8\,\% (knees) at the declared 20--60\,ms packet age, 11.2\,\% / 49.8\,\% at a one-tick age and 57.1\,\% / 72.1\,\% when the packet is usable at the next decision; knee acceleration at contact reaches 284--384\,rad/s$^2$, so no hold envelope covers the knees at the declared age.
+\end{points}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.7\textwidth]{g3_b2_cells.pdf}
+\caption{G3-B2: per-seed fault-window forward tracking error (dots) with the cell mean (bar); a cross marks cells whose episodes fell and carry no primary. Right: goals and falls per cell.}
+\label{fig:b2}
+\end{figure*}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.62\textwidth]{g3_b2_seed44_frames.pdf}
+\caption{Seed 44 of G3-B2 at gain 0.55, stills from the simulator videos (fixed external camera, 320$\times$240 at 10\,fps; the fault starts at $t=4.0$\,s; the cylinder stands at $x=2.8$\,m). Videos are on the \texttt{foresight/experiment-results} branch of the repository.}
+\label{fig:stills}
+\end{figure*}
+
+\section{Discussion}
+\begin{points}
+\item Finding 1 --- the bound carries the safety: the ungated inverse applies 0.06--0.16\,rad of spurious correction to healthy, sensor-confounded and over-damped plants and never withdraws after a repair, and none of it costs more than $\pm$0.002 of tracking loss on the bench or any measurable task loss in navigation; the 0.20\,rad / 2\,rad/s bound makes a wrong belief cheap, so waiting for confidence has little to buy and something to lose.
+\item Finding 2 --- the gate pays for selectivity with delay, and delay is fatal at a severe fault: the residual-RMS test rejects the estimator's own transient after a large gain step and the age test closes the gate on a third of ticks at the declared latency (Fig.~\ref{fig:gate}); at 0.70 this costs $+0.004$ against the oracle; at 0.55 the uncorrected walker falls within 70--135 steps and the gated walker falls in 3--6 of 8 bench episodes, 5/8 on held-out seeds and 4/5 navigation runs; removing the residual rule alone recovers most of it, removing both recovers all of it at the inverse's offset cost.
+\item Finding 3 --- the tuning objective produced the failure: the search bought 45\,\% less healthy-plant offset with the two rules that delay the correction, because it paid 0.5 per radian of offset and had no severe fault in its families; it optimized a quantity the bound had already made harmless.
+\item Finding 4 --- displacement is not progress: the uncorrected walker moves at 0.315\,m/s during a commanded stop and arrives earlier than a healthy walker in the screen because it overshoots; command-following is the task.
+\item Finding 5 --- information timeliness dominates set-based caution: a policy that acts only where every gain consistent with the packets agrees has 3--14\,\% of the oracle's authority at the declared packet age and 57--72\,\% at zero latency; sample age, not the velocity bound, is the binding constraint.
+\item Pros and cons --- no correction: no wrong corrections, but no stop or turn at 0.70 and a fall at 0.55 in 8/8 and 5/5. Ungated inverse: oracle-level tracking everywhere, survives 0.55 and stale packets, one line of code; persistent 0.06--0.16\,rad on healthy or confounded plants, no withdrawal. Confidence gate: oracle-level at 0.70, 10--200$\times$ less spurious correction, withdraws in 6--35 ticks; falls at 0.55 in most runs, inert under stale packets, never better than the inverse by more than 0.0013 and worse by 0.003--0.025 in the gain 0.70, return and stale cells. Oracle: the ceiling, not available.
+\item Limitations: one policy, one robot model, simulation only; datasheet-like sensor model; effort-scale confound unidentifiable (both adapters push 0.05--0.11\,rad into a healthy plant whose sensor reads 80\,\%); thresholds tuned on four families at 0.70 did not transfer to 0.55 (the test split confirms the failure, not the fix); motor target not slew-bounded after range clipping (up to 7.5\,rad/s observed); adapter acts on all 29 actuators while 12 degrade; one obstacle, one goal, disclosed localization, seeds selected to face the course, five seeds give an in-task rate; no hardware.
+\item What may be claimed: the comparison and its mechanism, the benchmark, the integration. Not: reliable navigation, safety, obstacle acquisition from arbitrary headings, or that the gate improves recovery in general.
+\end{points}
+
+\section{Conclusion and Future Directions}
+\begin{points}
+\item On a frozen G1 walker with a hard 0.20\,rad / 2\,rad/s correction bound, acting on the point estimate of the servo gain beats waiting for confidence: the ungated bounded inverse recovers oracle-level tracking at every fault level and survives a 45\,\% gain loss that fells the uncorrected walker in every episode, paying with a persistent but bounded offset that costs no measurable tracking.
+\item The frozen confidence gate buys 10--200$\times$ less spurious correction and matches the oracle at a 30\,\% loss, but its residual and age tests hold the correction back during the estimator's own transient and under ordinary packet latency, and that delay is fatal at the severe fault (3--6 of 8, 5 of 8 held out, 4 of 5 in the task, where the inverse reaches the goal 5 of 5).
+\item The ablation attributes the failure to the two rules the tuner tightened on an objective that paid for an offset the bound had already made harmless; the result argues for confidence that scales the correction instead of switching it, for tuning objectives that include the severe fault, and for benchmarks that pair every method on identical scenarios and sensor draws.
+\item A frozen policy, a depth-guided navigator and the adapter operate together with full-rate telemetry, video and two-party audits; reliability of that system is the objective of the architecture and is not established by five seeds on a selected start geometry.
+\item Future work, in order of expected value: (1) scale, don't switch --- a confidence weight $w\in[0,1]$ on the inverse under the same bound, answerable on the CPU bench; (2) retune on loss plus falls with offset as a constraint, with the severe fault and stale packets in the families and a three-way split; (3) a sequential innovation test (CUSUM) for the residual rule and a packet-age limit at latency$_{\max}+1$; (4) scope actuation to the leg servos and bound the effective motor target; (5) a hypothesis-aware gate that compares the actuator-fault and sensor-scale explanations and requests safe excitation when they tie; then a learned belief-to-action gate, sim-to-sim with a second policy and model, a bus-fitted sensor model and hardware-in-the-loop telemetry.
+\end{points}
+
+\section*{AI-Use Disclosure}
+\begin{points}
+\item Two AI assistants were used; the author made every design and gate decision, operated the GPU pod for the final navigation batch and wrote this paper. Claude (Claude Code, Claude Fable 5.1, Anthropic): sensing, estimation, gate and bench code; heuristic tuning; CPU benchmarks and the gate-rule diagnostic; the multi-seed navigation protocol and launcher; independent audits of every result set; figures, typeset equations and the technical report this paper is written from. ChatGPT (OpenAI): project direction and the navigation extension; depth detector, navigator, navigation evaluator and pod launcher; GPU actuator runs and the nine-episode screen; independent re-derivation of the GPU and CPU tables; a review manuscript. Each assistant checked the other's numbers; neither built the baseline its own method was judged against. All prose is the author's.
+\end{points}
+
+\begin{thebibliography}{9}
+\bibitem{kochenderfer} M.~J. Kochenderfer, T.~A. Wheeler, and K.~H. Wray, \emph{Algorithms for Decision Making}. MIT Press, 2022.
+\bibitem{mujoco} E. Todorov, T. Erez, and Y. Tassa, ``MuJoCo: A physics engine for model-based control,'' in \emph{Proc. IEEE/RSJ IROS}, 2012, pp. 5026--5033.
+\bibitem{playground} K. Zakka \emph{et al.}, ``MuJoCo Playground,'' arXiv:2502.08844, 2025.
+\bibitem{ppo} J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, ``Proximal policy optimization algorithms,'' arXiv:1707.06347, 2017.
+\bibitem{menagerie} Google DeepMind, ``MuJoCo Playground G1 joystick environment (rev. 9de99382) and MuJoCo Menagerie Unitree G1 model (rev. 1b86ece5),'' accessed Nov. 28, 2026.
+\bibitem{astrom} K.~J. {\AA}str{\"o}m and B. Wittenmark, \emph{Adaptive Control}, 2nd ed. Addison-Wesley, 1995.
+\bibitem{ljung} L. Ljung, \emph{System Identification: Theory for the User}, 2nd ed. Prentice Hall, 1999.
+\bibitem{page} E.~S. Page, ``Continuous inspection schemes,'' \emph{Biometrika}, vol. 41, no. 1--2, pp. 100--115, 1954.
+\bibitem{brax} C.~D. Freeman \emph{et al.}, ``Brax --- a differentiable physics engine for large scale rigid body simulation,'' arXiv:2106.13281, 2021.
+\bibitem{bench} P. Chatla, ``Frozen actuator benchmark v1, registered held-out split and gate-rule diagnostic,'' \url{https://github.com/pchatla-arch/anticipatory-balance} (results \texttt{be29666}, \texttt{53e724b}, \texttt{70d919c}; issue \#53), Nov. 2026.
+\bibitem{nav} P. Chatla, ``G3 navigation screen and G3-B2 multi-seed batch,'' \url{https://github.com/pchatla-arch/anticipatory-balance} (protocol \texttt{c122f96}; results \texttt{756b9c9}, \texttt{22a0746}; PR \#56), Nov. 2026.
+\bibitem{report} P. Chatla, ``Technical report: Reliable humanoid navigation under actuator uncertainty,'' \texttt{docs/adaptive\_execution/} \texttt{FINAL\_TECHNICAL\_REPORT\_20261129.md} in the repository above, Nov. 2026.
+\end{thebibliography}
+\end{document}
