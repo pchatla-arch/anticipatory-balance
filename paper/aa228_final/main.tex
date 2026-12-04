@@ -9,8 +9,12 @@
 \usepackage{multirow}
 \usepackage{xcolor}
 \usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}{../figures/}}
+\IfFileExists{tables/le1_numbers.tex}{\input{tables/le1_numbers}}{}
+\IfFileExists{tables/fm1_numbers.tex}{\input{tables/fm1_numbers}}{}
 \DeclareMathOperator{\clip}{clip}
 \DeclareMathOperator{\slew}{slew}
 \hyphenation{tele-metry}
@@ -181,10 +185,10 @@ The nine-episode screen validated the measurement: all episodes completed with n
 \section{Conclusion and Future Work}
 On a frozen G1 walker with a hard 0.20\,rad / 2\,rad/s correction bound, acting on the point estimate of the servo gain beats waiting for confidence. The ungated bounded inverse recovers oracle-level tracking at every fault level and survives a 45\,\% gain loss that fells the uncorrected walker in every episode, paying with a persistent but bounded offset that costs no measurable tracking. The frozen confidence gate buys 10--200$\times$ less spurious correction and matches the oracle at a 30\,\% loss, but its residual and age tests hold the correction back during the estimator's own transient and under ordinary packet latency, and that delay is fatal at the severe fault: 3--6 of 8 falls on the development bench, 5 of 8 on held-out seeds and 4 of 5 inside the navigation task, where the inverse reaches the goal 5 of 5 times. The ablation attributes the failure to the two rules the tuner tightened on an objective that paid for an offset the bound had already made harmless. The result argues for confidence that scales the correction instead of switching it, for tuning objectives that include the severe fault, and for benchmarks that pair every method on identical scenarios and sensor draws. Reliability of the integrated navigation system is the objective of the architecture, and it is not established by five seeds on a selected start geometry.
 
-Next, in order of expected value: a confidence weight $w\in[0,1]$ on the inverse under the same bound, answerable on the CPU bench; retuning on loss plus falls with offset as a constraint and the severe fault among the families; a sequential innovation test \cite{page} in place of the residual threshold and a packet-age limit at latency$_{\max}+1$; a hypothesis-aware gate that separates the actuator-fault and sensor-scale explanations by requesting safe excitation; and, toward hardware, a second policy and robot model, a bus-fitted sensor model and hardware-in-the-loop telemetry.
+Next, in order of expected value: a confidence weight $w\in[0,1]$ on the inverse under the same bound, answerable on the CPU bench; retuning on loss plus falls with offset as a constraint and the severe fault among the families; a sequential innovation test \cite{page} in place of the residual threshold and a packet-age limit at latency$_{\max}+1$; a hypothesis-aware gate that separates the actuator-fault and sensor-scale explanations by requesting safe excitation; and, toward hardware, a second policy and robot model, a bus-fitted sensor model and hardware-in-the-loop telemetry. Appendices~\ref{app:record}--\ref{app:design} extend the record and the design space.
 
 \section*{AI-Use Disclosure}
-Two AI assistants were used; the author made every design and gate decision, operated the GPU pod for the final navigation batch and verified every number against the result files. Claude (Claude Code, Claude Fable 5.1, Anthropic) wrote the sensing, estimation, gate and bench code, ran the tuning, CPU benchmarks and diagnostic, registered the navigation protocol, audited every result set from raw files, produced the figures and the technical report, and drafted this paper's text from that report at the author's direction; the author edited and verified the text. ChatGPT (OpenAI) proposed the project direction and the navigation extension, wrote the depth detector, navigator, evaluator and pod launcher, operated the pod for the actuator runs and the screen, and re-derived the tables; neither assistant built the baseline its own method was judged against.
+Two AI assistants were used; the author made every design and gate decision, operated the pod for the final navigation batch and verified every number against the result files. Claude (Claude Code, Claude Fable 5.1, Anthropic) wrote the sensing, estimation, gate and bench code, ran the tuning, benchmarks and diagnostic, registered the navigation protocol, audited every result set from raw files, produced the figures, report and video, drafted this text from the report at the author's direction and later the experiments and text of Appendices~\ref{app:record}--\ref{app:design}; the author edited and verified the text. ChatGPT (OpenAI) proposed the direction and navigation extension, wrote the depth detector, navigator, evaluator and pod launcher, operated the pod for the actuator runs and screen, and re-derived the tables; neither built the baseline its own method was judged against.
 
 \begin{thebibliography}{9}
 \bibitem{kochenderfer} M.~J. Kochenderfer, T.~A. Wheeler, and K.~H. Wray, \emph{Algorithms for Decision Making}. MIT Press, 2022.
@@ -199,6 +203,13 @@ Two AI assistants were used; the author made every design and gate decision, ope
 \bibitem{bench} P. Chatla, ``Frozen actuator benchmark v1, registered held-out split and gate-rule diagnostic,'' \url{https://github.com/pchatla-arch/anticipatory-balance} (results \texttt{be29666}, \texttt{53e724b}, \texttt{70d919c}; issue \#53), Nov. 2026.
 \bibitem{nav} P. Chatla, ``G3 navigation screen and G3-B2 multi-seed batch,'' \url{https://github.com/pchatla-arch/anticipatory-balance} (protocol \texttt{c122f96}; results \texttt{756b9c9}, \texttt{22a0746}; PR \#56), Nov. 2026.
 \bibitem{report} P. Chatla, ``Technical report: Reliable humanoid navigation under actuator uncertainty,'' \texttt{docs/adaptive\_execution/} \texttt{FINAL\_TECHNICAL\_REPORT\_20261129.md} in the repository above, Nov. 2026.
+\bibitem{gae} J. Schulman, P. Moritz, S. Levine, M. Jordan, and P. Abbeel, ``High-dimensional continuous control using generalized advantage estimation,'' in \emph{Proc. ICLR}, 2016.
+\bibitem{tobin} J. Tobin, R. Fong, A. Ray, J. Schneider, W. Zaremba, and P. Abbeel, ``Domain randomization for transferring deep neural networks from simulation to the real world,'' in \emph{Proc. IEEE/RSJ IROS}, 2017, pp. 23--30.
+\bibitem{rma} A. Kumar, Z. Fu, D. Pathak, and J. Malik, ``RMA: Rapid motor adaptation for legged robots,'' in \emph{Proc. Robotics: Science and Systems}, 2021.
+\bibitem{dreamer} D. Hafner, T. Lillicrap, J. Ba, and M. Norouzi, ``Dream to control: Learning behaviors by latent imagination,'' in \emph{Proc. ICLR}, 2020.
+\bibitem{hochreiter} K. Cho \emph{et al.}, ``Learning phrase representations using RNN encoder--decoder for statistical machine translation,'' in \emph{Proc. EMNLP}, 2014, pp. 1724--1734.
+\bibitem{vaswani} A. Vaswani \emph{et al.}, ``Attention is all you need,'' in \emph{Proc. NeurIPS}, 2017.
+\bibitem{le1} P. Chatla, ``LE-1: learned gain estimators versus RLS on recorded bench telemetry; FM-1: learned forward-model residual as a fault detector,'' \texttt{results/learned\_estimator\_v0} and \texttt{results/forward\_model\_detector\_v0} in the repository above, Dec. 2026.
 \end{thebibliography}
 
 \appendices
@@ -300,4 +311,10 @@ sensor_scale_080,sensor_bias,damping_x3,stale_telemetry \
   --heuristic results/tune_heuristic_dev_cpu_v0/heuristic.json
 \end{verbatim}}
 \noindent (repeat for \texttt{exact} and \texttt{declared\_fast}); the test split adds \texttt{--split test} and \texttt{--registration} with the registration file, on the four gain families; the navigation batch is \texttt{run\_g3\_screen.py launch --plan} with \texttt{G3\_B2\_MULTISEED\_20261129.json} at commit \texttt{c122f96}, audited with \texttt{audit\_g3\_b2.py}. Result sets: development bench \texttt{be29666}, test registrations \texttt{1b0c765} and results \texttt{53e724b}, diagnostic \texttt{70d919c}, tuning \texttt{d756c37} (all under \texttt{results/} on branch \texttt{oaa/claude-bench}); screen \texttt{756b9c9} and batch \texttt{22a0746} (branch \texttt{foresight/experiment-results}, with the seed-44 videos). The technical report \cite{report} carries every number of this paper with its file of origin.
+
+\input{appendix_record}
+\input{appendix_policy}
+\input{appendix_le1}
+\input{appendix_fm1}
+\input{appendix_design}
 \end{document}

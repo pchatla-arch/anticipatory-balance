@@ -1,0 +1,62 @@
+{
+ "experiment": "LE-1 learned gain estimators vs RLS on recorded bench telemetry",
+ "inputs": {
+  "dev_traces": "results/bench_dev_cpu_v1_frozen",
+  "test_traces": "results/bench_test_cpu_v1_frozen",
+  "train_families": [
+   "gain_085",
+   "gain_070",
+   "gain_055",
+   "gain_070_return",
+   "healthy"
+  ],
+  "ood_families": [
+   "sensor_scale_080",
+   "sensor_bias",
+   "damping_x3",
+   "stale_telemetry"
+  ],
+  "train_episodes": "0-5 of each dev cell",
+  "validation_episodes": "6-7 of each dev cell",
+  "test": "all 8 episodes of each registered test cell (seed 13000)"
+ },
+ "features": [
+  "phi/0.1",
+  "y/0.1",
+  "released",
+  "valid",
+  "gap/10",
+  "velocity/5"
+ ],
+ "models": {
+  "mlp": "window 32, 2x128 ReLU",
+  "gru": "GRU(64)",
+  "transformer": "2 layers, d=64, 4 heads, causal"
+ },
+ "loss": "Gaussian NLL (mean + log-variance heads), gain clipped to [0.2, 1.5] by a sigmoid",
+ "epochs": {
+  "mlp": 30,
+  "gru": 40,
+  "transformer": 30
+ },
+ "seed": 0,
+ "batch": 128,
+ "torch": "2.15.0+cu132",
+ "numpy": "2.5.3",
+ "source_commit": "856d3aa044ab730bed822b3d34a07debb5426b76",
+ "leg_servos": [
+  "left_hip_pitch_joint",
+  "left_hip_roll_joint",
+  "left_hip_yaw_joint",
+  "left_knee_joint",
+  "left_ankle_pitch_joint",
+  "left_ankle_roll_joint",
+  "right_hip_pitch_joint",
+  "right_hip_roll_joint",
+  "right_hip_yaw_joint",
+  "right_knee_joint",
+  "right_ankle_pitch_joint",
+  "right_ankle_roll_joint"
+ ],
+ "elapsed_minutes": 18.84983140627543
+}

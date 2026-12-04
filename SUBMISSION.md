@@ -9,10 +9,21 @@ actuator-uncertainty study below. Every file linked here is pinned to the commit
 
 | What | Where | Notes |
 |---|---|---|
-| **Paper** (IEEE two-column, 6 pages + references + appendices A–D) | [`paper/aa228_final/AA228_final_Chatla.pdf`](https://github.com/pchatla-arch/anticipatory-balance/blob/8985cc6/paper/aa228_final/AA228_final_Chatla.pdf) · [source `main.tex`](https://github.com/pchatla-arch/anticipatory-balance/blob/8985cc6/paper/aa228_final/main.tex) | [direct download](https://raw.githubusercontent.com/pchatla-arch/anticipatory-balance/8985cc6/paper/aa228_final/AA228_final_Chatla.pdf) |
+| **Paper** (IEEE two-column: 6-page body + references + appendices A–I, 19 pages) | [`paper/aa228_final/AA228_final_Chatla.pdf`](https://github.com/pchatla-arch/anticipatory-balance/blob/8985cc6/paper/aa228_final/AA228_final_Chatla.pdf) · [source `main.tex`](https://github.com/pchatla-arch/anticipatory-balance/blob/8985cc6/paper/aa228_final/main.tex) | [direct download](https://raw.githubusercontent.com/pchatla-arch/anticipatory-balance/8985cc6/paper/aa228_final/AA228_final_Chatla.pdf) |
 | **Results video** (62.5 s, 1920×1080, H.264, 4.6 MB) | [file page](https://github.com/pchatla-arch/anticipatory-balance/blob/8985cc6/paper/video/aa228_results_seed44.mp4) · [direct download](https://raw.githubusercontent.com/pchatla-arch/anticipatory-balance/8985cc6/paper/video/aa228_results_seed44.mp4) | GitHub's file view does not play video files, so download it to watch; built by [`scripts/make_results_video.py`](https://github.com/pchatla-arch/anticipatory-balance/blob/8985cc6/scripts/make_results_video.py) from committed traces and renders only |
 | **Technical report** (every number of the paper with its file of origin) | [`FINAL_TECHNICAL_REPORT_20261129.pdf`](https://github.com/pchatla-arch/anticipatory-balance/blob/8985cc6/docs/adaptive_execution/FINAL_TECHNICAL_REPORT_20261129.pdf) · [markdown](https://github.com/pchatla-arch/anticipatory-balance/blob/8985cc6/docs/adaptive_execution/FINAL_TECHNICAL_REPORT_20261129.md) | |
 | **Figures** | [`paper/figures/`](https://github.com/pchatla-arch/anticipatory-balance/tree/8985cc6/paper/figures) | produced by `scripts/make_oaa_figures.py` and `scripts/make_report_figures.py` |
+
+## What is in the appendices (added on submission day; no page limit applies after the body)
+
+| Appendix | Content |
+|---|---|
+| A–D | gate decision order and rule diagnostic; hyperparameters; navigation batch details; reproducibility |
+| E | the complete experimental record: every cell of the development and test benches (3 presets × 9 families × 4 methods), paired differences, the GPU confirmation run, the navigation screen, the timeliness replay, compute and cost, the results video — every table generated from the result files by `scripts/make_appendix_tables.py` |
+| F | how the frozen walker was trained: POMDP, PPO (clipped surrogate), GAE, the asymmetric actor–critic, Playground's G1 task, rewards, observation noise, the projectile disturbance and the domain-randomization table — with the fact that actuator gain was never randomized |
+| G | **LE-1**, a new recorded-data experiment: learned gain estimators (window MLP, GRU, causal Transformer with a confidence head, PyTorch) against the bench's RLS on the replayed packet streams, scored on the registered test split and on out-of-distribution confounds — `scripts/learned_estimator.py`, `results/learned_estimator_v0` |
+| H | **FM-1**, a new recorded-data experiment: a learned one-step forward model (the world-model view) whose residual drives a CUSUM, as a fault detector against the RLS dead band and the gate — `scripts/forward_model_detector.py`, `results/forward_model_detector_v0` |
+| I | the learning-based design space: PPO fine-tuning with actuator domain randomization and a curriculum (protocol and script `scripts/finetune_actuator_dr.py`, CPU dry run only), RMA / teacher–student adaptation, sequence-model estimators, world models (RSSM, ELBO, imagination, model-predictive correction), confidence-weighted correction — each with equations, plain-language readings, pros and cons, and a concept map |
 
 ## The results video
 
@@ -59,7 +70,7 @@ Project code lives under [`foresight/adaptive/`](https://github.com/pchatla-arch
 (fault injection and bound), `bench.py` (paired bench and metrics), `single_causal_controller.py` (closed-loop
 adapter), `obstacle_depth.py` (detector and navigator). Scripts: `eval_adaptive_bench.py`, `tune_heuristic.py`,
 `eval_g3_depth_actuator.py`, `run_g3_screen.py`, `check_g3_start_poses.py`, `audit_g3_b2.py`,
-`audit_g3_screen_independent.py`, `make_oaa_figures.py`, `make_report_figures.py`, `make_results_video.py`.
+`audit_g3_screen_independent.py`, `make_oaa_figures.py`, `make_report_figures.py`, `make_results_video.py`, `learned_estimator.py`, `forward_model_detector.py`, `finetune_actuator_dr.py`, `make_appendix_tables.py`.
 Appendix D of the paper gives the exact bench command and the environment versions (Python 3.12, MuJoCo/MJX
 3.16.0, JAX 0.12.0.1, MuJoCo Playground `rss2025`).
 
@@ -74,6 +85,8 @@ Appendix D of the paper gives the exact bench command and the environment versio
 | Navigation protocol (G3-B2) | `c122f96` | merged via PR #56 |
 | Navigation screen, 9 episodes | `756b9c9` | `foresight/experiment-results` |
 | Navigation batch G3-B2, 35 episodes with traces, videos and audit | `22a0746` | `foresight/experiment-results` |
+| LE-1 learned estimators on recorded telemetry (Appendix G) | this branch | `oaa/claude-bench` |
+| FM-1 forward-model fault detector on recorded telemetry (Appendix H) | this branch | `oaa/claude-bench` |
 
 ## AI-use disclosure
 

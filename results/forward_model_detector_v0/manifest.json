@@ -1,0 +1,18 @@
+{
+ "experiment": "FM-1 learned forward-model residual as a fault detector",
+ "train": "healthy family of the development split, episodes 0-5 (all presets and controller traces); validation 6-7",
+ "model": "heteroscedastic GRU(64): mean and log-variance of the next released packet's (dq/0.05, y/0.1) from released history, current position and next target; residual standardized by the predicted sigma",
+ "detectors": [
+  "fm_gru",
+  "unit_gain",
+  "rls_band",
+  "gate_apply"
+ ],
+ "cusum_k": 0.5,
+ "threshold_rule": "0.01 false alarms per healthy validation servo-episode",
+ "epochs": 40,
+ "seed": 0,
+ "torch": "2.15.0+cu132",
+ "source_commit": "856d3aa044ab730bed822b3d34a07debb5426b76",
+ "elapsed_minutes": 1.74047794342041
+}
