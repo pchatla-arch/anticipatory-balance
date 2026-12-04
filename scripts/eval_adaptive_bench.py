@@ -221,6 +221,9 @@ def main(argv=None):
     parser.add_argument("--heuristic", type=Path, help="JSON with tuned HeuristicConfig/RLSConfig fields (frozen on val)")
     parser.add_argument("--margin", type=float, default=0.005, help="noninferiority loss margin on healthy/nuisance families")
     parser.add_argument("--trace", action="store_true", help="save per-step traces of the first batch of every cell (npz)")
+    parser.add_argument("--checkpoint", type=Path, default=None,
+                        help="policy checkpoint directory (a <step> directory or its parent); default checkpoints/nominal_s1. "
+                             "A fine-tuned walker runs the identical paired protocol as one more policy.")
     parser.add_argument("--register-only", action="store_true",
                         help="write the complete protocol record to --out/registration.json and exit without simulating")
     args = parser.parse_args(argv)
@@ -268,7 +271,7 @@ def main(argv=None):
             parser.error(f"unknown method {m}")
     # Healthy and nuisance families carry a noninferiority margin; gain families are superiority tests.
     margins = {f: args.margin for f in families if B.FAMILIES[f].gain == 1.0}
-    checkpoint = R.latest_checkpoint(ROOT / "checkpoints/nominal_s1")
+    checkpoint = R.latest_checkpoint(args.checkpoint if args.checkpoint is not None else ROOT / "checkpoints/nominal_s1")
     registration = registration_record(args, families, methods, telemetry, margins, rls_cfg, heur_cfg, checkpoint)
     registration["git_commit"] = git_commit()
     if args.register_only:
