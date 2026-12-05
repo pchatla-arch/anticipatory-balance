@@ -1,0 +1,6 @@
+P2: no finished wm_data directory
+P1 085: NO checkpoint
+P1 070: skipped
+P1 055: skipped
+P1b 085: NO checkpoint
+P1b 055: skipped

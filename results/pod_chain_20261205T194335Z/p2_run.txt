@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/anticipatory-balance/scripts/gen_wm_data.py", line 219, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/anticipatory-balance/scripts/gen_wm_data.py", line 106, in main
+    import jax
+ModuleNotFoundError: No module named 'jax'

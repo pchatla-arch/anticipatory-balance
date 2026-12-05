@@ -1,0 +1,32 @@
+
+=== [19:43:35Z] Checking push access (the first attempt asks for your GitHub username and token once)
+push access ok
+
+=== [19:43:57Z] P2: generating world-model data -> results/wm_data_20261205T194335Z (ceiling 60 min)
+Traceback (most recent call last):
+  File "/workspace/anticipatory-balance/scripts/gen_wm_data.py", line 219, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/workspace/anticipatory-balance/scripts/gen_wm_data.py", line 106, in main
+    import jax
+ModuleNotFoundError: No module named 'jax'
+
+=== [19:43:57Z] P1 stage 085 (g_min 0.85) from checkpoints/nominal_s1
+Traceback (most recent call last):
+  File "/workspace/anticipatory-balance/scripts/finetune_actuator_dr.py", line 48, in <module>
+    import jax
+ModuleNotFoundError: No module named 'jax'
+
+=== [19:43:57Z] P1b stage 085 (g_min 0.85) 
+Traceback (most recent call last):
+  File "/workspace/anticipatory-balance/scripts/finetune_actuator_dr.py", line 48, in <module>
+    import jax
+ModuleNotFoundError: No module named 'jax'
+
+=== [19:43:57Z] Summary
+P2: no finished wm_data directory
+P1 085: NO checkpoint
+P1 070: skipped
+P1 055: skipped
+P1b 085: NO checkpoint
+P1b 055: skipped
