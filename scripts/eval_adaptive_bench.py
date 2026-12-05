@@ -226,6 +226,10 @@ def main(argv=None):
     parser.add_argument("--checkpoint", type=Path, default=None,
                         help="policy checkpoint directory (a <step> directory or its parent); default checkpoints/nominal_s1. "
                              "A fine-tuned walker runs the identical paired protocol as one more policy.")
+    parser.add_argument("--wm-weights", type=Path, default=None,
+                        help="weights.npz exported by scripts/world_model.py; required for methods wm_inverse / wm_rollout")
+    parser.add_argument("--wm-horizon", type=int, default=5, help="imagined-rollout horizon (ticks) for wm_rollout")
+    parser.add_argument("--wm-lambda", type=float, default=0.01, help="action cost of wm_rollout")
     parser.add_argument("--register-only", action="store_true",
                         help="write the complete protocol record to --out/registration.json and exit without simulating")
     args = parser.parse_args(argv)
@@ -269,6 +273,10 @@ def main(argv=None):
             if candidate is None:
                 parser.error("method 'candidate' requested but foresight.adaptive.candidate is not available")
             specs[m] = B.MethodSpec("candidate", external=True, oracle=False, rls=rls_cfg, candidate=candidate)
+        elif m in ("wm_inverse", "wm_rollout"):
+            if args.wm_weights is None:
+                parser.error(f"method {m} needs --wm-weights")
+            specs[m] = B.MethodSpec(m, external=True, oracle=False, rls=rls_cfg, candidate=None)   # bound after the env exists
         else:
             parser.error(f"unknown method {m}")
     # Healthy and nuisance families carry a noninferiority margin; gain families are superiority tests.
@@ -304,6 +312,18 @@ def main(argv=None):
     cfg.episode_length = args.steps
     cfg.history_len = args.history_len
     env = AdaptiveJoystick(config=cfg, config_overrides={"impl": args.impl}, telemetry=True)
+    wm_config = None
+    if any(m in ("wm_inverse", "wm_rollout") for m in specs):
+        from foresight.adaptive import world_model as WM
+        assert WM.RELEASE_PER_STEP == B.RELEASE_PER_STEP
+        wm_params = WM.load_params(args.wm_weights)
+        wm_kp = env.mj_model.actuator_gainprm[:, 0]
+        for m in list(specs):
+            if m in ("wm_inverse", "wm_rollout"):
+                specs[m] = specs[m]._replace(candidate=WM.make(wm_params, env.leg_actuator_mask, wm_kp, mode=m,
+                                                                horizon=args.wm_horizon, lam=args.wm_lambda))
+        wm_config = {"weights": str(args.wm_weights), "sigma0": float(wm_params["sigma0"]), "horizon": args.wm_horizon,
+                     "lambda": args.wm_lambda, "w_grid": list(WM.W_GRID), "hidden": WM.HIDDEN, "latent": WM.LATENT}
     policy = R.load_policy(checkpoint, deterministic=True)
     schedule = B.WALK_ONLY if args.schedule == "walk" else B.WALK_TURN_STOP_RESUME
     versions = {}
@@ -321,6 +341,7 @@ def main(argv=None):
         "telemetry": {k: S.summarize(v) for k, v in telemetry.items()},
         "families": {f: {**B.FAMILIES[f]._asdict(), "telemetry": S.summarize(B.FAMILIES[f].telemetry)} for f in families},
         "candidate_available": candidate is not None,
+        "world_model": wm_config,
     }
     write_json(args.out / "config.json", meta)
     write_json(args.out / "actuators.json", {
