@@ -22,7 +22,12 @@ STATUS=()
 # --- results-branch worktree (no branch switching in the working tree) -----------------
 results_wt() {
   if [ ! -d "$WT/.git" ] && [ ! -f "$WT/.git" ]; then
-    git fetch -q origin "$RESULTS_BRANCH" && git worktree add -q "$WT" "$RESULTS_BRANCH"
+    git fetch -q origin "$RESULTS_BRANCH" || return 1
+    if git show-ref -q --verify "refs/heads/$RESULTS_BRANCH"; then
+      git worktree add -q "$WT" "$RESULTS_BRANCH"
+    else
+      git worktree add -q --track -b "$RESULTS_BRANCH" "$WT" "origin/$RESULTS_BRANCH"
+    fi
   fi
   git -C "$WT" pull -q --ff-only origin "$RESULTS_BRANCH" || true
 }
