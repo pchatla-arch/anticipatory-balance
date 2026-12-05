@@ -1,0 +1,8 @@
+P2: no finished wm_data_* directory (summary.json missing)
+P1 085: checkpoint saved
+P1 070: checkpoint saved
+P1 055: checkpoint saved
+push P1: fine-tuned walker checkpoints, stages 0.85 / 0.70 / 0.55: FAILED
+P1b 085: checkpoint saved
+P1b 055: checkpoint saved
+push P1b: memory walker checkpoints (history 5), stages 0.85 / 0.55: FAILED
