@@ -1,0 +1,11 @@
+published: wm_data_20261205T200414Z
+P1 085: checkpoint saved
+pushed: P1: fine-tuned walker checkpoint, stage 0.85
+P1 070: checkpoint saved
+pushed: P1: fine-tuned walker checkpoint, stage 0.70
+P1 055: checkpoint saved
+pushed: P1: fine-tuned walker checkpoint, stage 0.55
+P1b 085: checkpoint saved
+pushed: P1b: memory walker checkpoint (history 5), stage 0.85
+P1b 055: checkpoint saved
+pushed: P1b: memory walker checkpoint (history 5), stage 0.55
