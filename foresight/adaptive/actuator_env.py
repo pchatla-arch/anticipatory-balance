@@ -207,7 +207,32 @@ class AdaptiveJoystick(ImpactJoystick):
         )
         if getattr(self, "telemetry", False):
             info.update(self._empty_telemetry(nu))
-        return state.replace(info=info)
+        obs, info = self._stack_history(state.obs, info, new_episode=True)
+        return state.replace(obs=obs, info=info)
+
+    # --- observation history (the "memory walker" of the v2 proposal, path 1b) ---------
+    # With config.history_len = K > 1 the policy's "state" observation is the last K
+    # frames, newest first, flattened (K x 103). The frozen nominal walker uses K = 1 and
+    # is unchanged. Under Playground's autoreset (info["steps"] == 0 at an episode's
+    # first step) the history restarts from the current frame; the bench steps without
+    # autoreset and restarts it in reset().
+    def history_len(self):
+        return int(self._config.get("history_len", 1) or 1)
+
+    def _stack_history(self, obs, info, new_episode):
+        k = self.history_len()
+        if k <= 1:
+            return obs, info
+        frame = obs["state"]
+        fresh = jp.tile(frame[None], (k, 1))
+        if isinstance(new_episode, bool):
+            hist = fresh if new_episode else jp.concatenate([frame[None], info["obs_hist"][:-1]], axis=0)
+        else:
+            rolled = jp.concatenate([frame[None], info["obs_hist"][:-1]], axis=0)
+            hist = jp.where(new_episode, fresh, rolled)
+        info = dict(info)
+        info["obs_hist"] = hist
+        return {**obs, "state": hist.reshape(-1)}, info
 
     @staticmethod
     def _empty_telemetry(nu):
@@ -312,4 +337,8 @@ class AdaptiveJoystick(ImpactJoystick):
                 telemetry_joint_saturated=jp.asarray(packet.joint_saturated, bool),
                 telemetry_regression_valid=jp.asarray(packet.regression_valid, bool),
             )
+        if self.history_len() > 1:
+            new_episode = (info["steps"] == 0) if "steps" in info else False
+            obs, result_info = self._stack_history(result.obs, result_info, new_episode=new_episode)
+            return result.replace(obs=obs, info=result_info)
         return result.replace(info=result_info)

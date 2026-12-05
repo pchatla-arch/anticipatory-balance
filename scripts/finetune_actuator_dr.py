@@ -24,6 +24,17 @@ Pod, stage 1 of 3 (then stage 2 restores logs/finetune_dr_085/<run>/checkpoints,
 
 Evaluation of a stage's checkpoint on the paired bench (CPU, identical protocol to the paper):
   JAX_PLATFORMS=cpu python scripts/eval_adaptive_bench.py --checkpoint logs/finetune_dr_055/<run>/checkpoints/<step> ...
+
+Memory walker (path 1b of the v2 proposal): the policy sees the last K observation frames.
+The input size changes, so it trains from scratch; two stages, the second restoring the first:
+  python scripts/finetune_actuator_dr.py --impl warp --domain_randomization --history_len 5 \
+      --dr_g_min 0.85 --num_timesteps 100000000 --num_envs 4096 --seed 1 --use_tb \
+      --logdir logs/memory_dr_085 --num_videos 0 --max_minutes 90
+  python scripts/finetune_actuator_dr.py --impl warp --domain_randomization --history_len 5 \
+      --load_checkpoint_path $(ls -d logs/memory_dr_085/G1ActuatorDR-*/checkpoints | tail -1) \
+      --dr_g_min 0.55 --num_timesteps 100000000 --num_envs 4096 --seed 1 --use_tb \
+      --logdir logs/memory_dr_055 --num_videos 0 --max_minutes 90
+Bench it with: eval_adaptive_bench.py --history-len 5 --checkpoint checkpoints/memory_dr_055 ...
 """
 from __future__ import annotations
 
@@ -154,6 +165,9 @@ import train_jax_ppo  # noqa: E402  (Playground's script; flags are defined at i
 _DR_G_MIN = flags.DEFINE_float("dr_g_min", 0.85, "Lower end of the leg-gain multiplier range.")
 _DR_PROB = flags.DEFINE_float("dr_prob", 0.5, "Fraction of episodes with a fault.")
 _DR_ONSET_MAX = flags.DEFINE_integer("dr_onset_max", 100, "Latest onset step of the fault.")
+_HISTORY = flags.DEFINE_integer("history_len", 1, "Observation frames stacked for the policy (memory walker, path 1b); "
+                                "1 = the nominal walker. A value > 1 changes the input size, so train from scratch "
+                                "(no --load_checkpoint_path) or restore a checkpoint of the same history length.")
 _DRY_RUN = flags.DEFINE_boolean("dry_run", False, "Tiny CPU run: 8 envs, 512 steps, one update.")
 _MAX_MINUTES = flags.DEFINE_float("max_minutes", 60.0, "Wall-clock ceiling; the process exits at it.")
 
@@ -170,7 +184,7 @@ def main(argv):
     F.env_name = ENV_NAME
     ov = json.loads(F.playground_config_overrides or "{}")
     ov.update({"actuator_dr.g_min": _DR_G_MIN.value, "actuator_dr.prob": _DR_PROB.value,
-               "actuator_dr.onset_max": _DR_ONSET_MAX.value})
+               "actuator_dr.onset_max": _DR_ONSET_MAX.value, "history_len": _HISTORY.value})
     F.playground_config_overrides = json.dumps(ov)
     if _DRY_RUN.value:
         # Playground's script applies a flag only when it is "present": parse() marks it so.
@@ -184,6 +198,7 @@ def main(argv):
     manifest = {
         "experiment": "D1 PPO fine-tuning with actuator-gain domain randomization",
         "env": ENV_NAME, "actuator_dr": {"g_min": _DR_G_MIN.value, "prob": _DR_PROB.value, "onset_max": _DR_ONSET_MAX.value},
+        "history_len": _HISTORY.value,
         "load_checkpoint_path": F.load_checkpoint_path, "num_timesteps": F.num_timesteps, "num_envs": F.num_envs,
         "seed": F.seed, "impl": F.impl, "domain_randomization": F.domain_randomization, "dry_run": _DRY_RUN.value,
         "max_minutes": _MAX_MINUTES.value, "source_commit": git_rev(), "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

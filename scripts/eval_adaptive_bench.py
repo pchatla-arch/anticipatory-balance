@@ -221,6 +221,8 @@ def main(argv=None):
     parser.add_argument("--heuristic", type=Path, help="JSON with tuned HeuristicConfig/RLSConfig fields (frozen on val)")
     parser.add_argument("--margin", type=float, default=0.005, help="noninferiority loss margin on healthy/nuisance families")
     parser.add_argument("--trace", action="store_true", help="save per-step traces of the first batch of every cell (npz)")
+    parser.add_argument("--history-len", type=int, default=1,
+                        help="observation frames stacked for the policy (a history walker); 1 = the nominal walker")
     parser.add_argument("--checkpoint", type=Path, default=None,
                         help="policy checkpoint directory (a <step> directory or its parent); default checkpoints/nominal_s1. "
                              "A fine-tuned walker runs the identical paired protocol as one more policy.")
@@ -300,6 +302,7 @@ def main(argv=None):
     cfg.impact.reset_perturb = 1.0
     cfg.push_config.enable = False
     cfg.episode_length = args.steps
+    cfg.history_len = args.history_len
     env = AdaptiveJoystick(config=cfg, config_overrides={"impl": args.impl}, telemetry=True)
     policy = R.load_policy(checkpoint, deterministic=True)
     schedule = B.WALK_ONLY if args.schedule == "walk" else B.WALK_TURN_STOP_RESUME
@@ -312,7 +315,7 @@ def main(argv=None):
     meta = {
         "split": args.split, "seed": SPLIT_SEED[args.split], "impl": args.impl, "steps": args.steps,
         "schedule": args.schedule, "episodes": args.episodes, "devices": [str(d) for d in devices],
-        "versions": versions, "checkpoint": str(checkpoint),
+        "versions": versions, "checkpoint": str(checkpoint), "history_len": args.history_len,
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "rls": dict(rls_cfg._asdict()), "heuristic": dict(heur_cfg._asdict()),
         "telemetry": {k: S.summarize(v) for k, v in telemetry.items()},

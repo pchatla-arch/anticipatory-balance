@@ -158,8 +158,18 @@ def set_scenario(env: ImpactJoystick, state, speed=None, hit_time=None, is_miss=
 CMD_SLICE = slice(9, 12)   # info["command"] inside the policy's "state" observation
 
 
-def _with_command(obs, cmd):
-  """Policy observation with the command entries replaced (per env)."""
+def _with_command(obs, cmd, frames=1):
+  """Policy observation with the command entries replaced (per env).
+
+  frames > 1: the "state" is a stack of `frames` observation frames (history walker); the
+  command is written into every frame. Older frames then carry the current segment's
+  command rather than the previous segment's for the first few steps after a segment
+  change, which touches 3 of 300 steps of the bench schedule.
+  """
+  if frames > 1:
+    n = obs["state"].shape[0]
+    st = obs["state"].reshape(n, frames, -1).at[:, :, CMD_SLICE].set(cmd[:, None, :]).reshape(n, -1)
+    return {**obs, "state": st}
   st = obs["state"].at[:, CMD_SLICE].set(cmd)
   return {**obs, "state": st}
 

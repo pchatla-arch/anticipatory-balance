@@ -209,6 +209,7 @@ def build_bench_rollout(env, policy, method: MethodSpec, telemetry: S.TelemetryC
     ctrl_range = env._adaptive_ctrl_range
     ctrl_limited = env._adaptive_ctrl_limited
     uses_estimator = method.external and method.name != "oracle_external"
+    frames = env.history_len() if hasattr(env, "history_len") else 1
 
     def method_init(n):
         cand = method.candidate.init(n, nu) if method.candidate is not None else None
@@ -288,7 +289,7 @@ def build_bench_rollout(env, policy, method: MethodSpec, telemetry: S.TelemetryC
             cmd = jax.vmap(lambda sp: command_at(schedule, t, sp))(speed)
             info = dict(simulated.info)
             info["command_nominal"] = cmd
-            obs = R._with_command(simulated.obs, cmd)
+            obs = R._with_command(simulated.obs, cmd, frames)
             keys = jax.vmap(lambda key: jax.random.fold_in(key, t))(info["rng"])
             action, _ = infer(obs, keys)
             action_finite = finite_rows(action)
