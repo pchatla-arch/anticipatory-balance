@@ -286,6 +286,7 @@ def main():
     ap.add_argument("--kl-beta", type=float, default=0.1)
     ap.add_argument("--rec-weight", type=float, default=1.0)
     ap.add_argument("--free-nats", type=float, default=0.0)
+    ap.add_argument("--p2-train-max", type=int, default=120, help="cap on training episodes per P2 cell (bounds epoch time and memory)")
     ap.add_argument("--p2-val", type=int, default=26, help="validation episodes per P2 cell (the last ones)")
     ap.add_argument("--dry-run", action="store_true", help="tiny subset, 1 epoch, no test scoring")
     args = ap.parse_args()
@@ -314,12 +315,15 @@ def main():
     p2_train = p2_val = []
     if args.p2:
         n_val = args.p2_val
-        rule_tr = (lambda E: list(range(0, max(E // 2, 1)))) if args.dry_run else (lambda E: list(range(0, max(E - n_val, 1))))
+        cap = args.p2_train_max
+        rule_tr = (lambda E: list(range(0, max(E // 2, 1)))) if args.dry_run else (lambda E: list(range(0, min(max(E - n_val, 1), cap))))
         rule_va = (lambda E: list(range(max(E // 2, 1), E))) if args.dry_run else (lambda E: list(range(max(E - n_val, 1), E)))
         p2_train = load_p2(Path(args.p2), rule_tr); p2_val = load_p2(Path(args.p2), rule_va)
     print(f"  recorded train cells {len(train_cells)}, val cells {len(val_cells)}; P2 train cells {len(p2_train)}, val {len(p2_val)}", flush=True)
     Xtr, Atr, Htr, Rtr, Gtr, Mtr = [torch.from_numpy(v) for v in flatten(train_cells + p2_train)]
     Xva, Ava, Hva, Rva, Gva, Mva = [torch.from_numpy(v) for v in flatten(val_cells + p2_val)]
+    del train_cells, p2_train                      # the training streams live in the tensors now
+    import gc; gc.collect()
     print(f"train sequences {Xtr.shape[0]} x {Xtr.shape[1]} ticks; validation {Xva.shape[0]}", flush=True)
 
     model = build_model(torch)()
