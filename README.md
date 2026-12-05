@@ -1,5 +1,9 @@
 # Foresight: latency-aware anticipatory bracing for a humanoid
 
+> **AA228/CS238 final submission (Dec 4, 2026):** the submitted paper, results video, technical report and
+> result sets are collected in [SUBMISSION.md](SUBMISSION.md). The sections below describe the earlier
+> Foresight study this project grew out of.
+
 **When should a walking humanoid interrupt locomotion to brace for an impact it can see only
 late, noisily, and without knowing how heavy the object is?**
 
