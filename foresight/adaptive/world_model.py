@@ -92,7 +92,7 @@ def posterior(p, h, x):
 
 
 def decode(p, h, z):
-    """Predicted (phi, y, vel) in feature scale, and their log-variances."""
+    """Predicted (phi, y, vel) of the NEXT tick's packet in feature scale, and their log-variances."""
     hdn = jax.nn.relu(_linear(p, "dec.0", jp.concatenate([h, z], -1)))
     o = _linear(p, "dec.2", hdn)
     return o[..., :3], jp.clip(o[..., 3:], -8.0, 2.0)
@@ -107,24 +107,37 @@ def gain_head(p, h, z):
 
 
 def rssm_step(p, h, z_prev, a_prev, x, has_obs):
-    """One tick: h <- GRU([z_prev, a_prev], h); z = posterior mean if a packet was observed else prior mean."""
-    h = gru_cell(p, jp.concatenate([z_prev, a_prev], -1), h)
+    """One tick: h <- GRU([z_prev, a_prev, x], h); z = posterior mean if a packet was observed else prior mean.
+
+    The released packet enters the deterministic path directly (a filtering state-space model, so the
+    gain evidence of hundreds of packets is integrated without passing through the 16-d latent); the
+    latent carries the residual stochasticity the decoder needs. Imagination feeds x = no packet.
+    """
+    h = gru_cell(p, jp.concatenate([z_prev, a_prev, x], -1), h)
     mu_p, _ = prior(p, h)
     mu_q, _ = posterior(p, h, x)
     z = jp.where(has_obs[..., None], mu_q, mu_p)
     return h, z
 
 
-def rollout_scan(p, h, z, u0, u_prev0, u_target, steps):
-    """Prior imagination with the target u_target held for `steps` ticks; returns predicted phi (steps, ...)."""
-    def body(carry, _):
+def no_packet_features(gap_ticks):
+    """Observation vector of a tick without a released packet: zeros except the gap feature."""
+    gap = jp.minimum(gap_ticks.astype(jp.float32), GAP_SCALE) / GAP_SCALE
+    return jp.stack([jp.zeros_like(gap)] * 4 + [gap, jp.zeros_like(gap)], -1)
+
+
+def rollout_scan(p, h, z, u0, u_prev0, u_target, gap0, steps):
+    """Prior imagination with the target u_target held for `steps` ticks and no packets arriving
+    (gap grows from gap0); returns predicted phi (steps, ...)."""
+    def body(carry, k):
         h, z, u_p, u_pp = carry
         a = action_features(u_p, u_pp)
-        h, z = rssm_step(p, h, z, a, jp.zeros(z.shape[:-1] + (FEATURES,), z.dtype), jp.zeros(z.shape[:-1], bool))
+        x = no_packet_features(gap0 + 1 + k)
+        h, z = rssm_step(p, h, z, a, x, jp.zeros(z.shape[:-1], bool))
         mean, _ = decode(p, h, z)
         return (h, z, u_target, u_p), mean[..., 0] * PHI_SCALE
 
-    _, phi = jax.lax.scan(body, (h, z, u0, u_prev0), None, length=steps)
+    _, phi = jax.lax.scan(body, (h, z, u0, u_prev0), jp.arange(steps))
     return phi
 
 
@@ -183,9 +196,11 @@ def make(params, leg_mask, kp, mode="wm_inverse", sigma0=None, horizon=5, lam=0.
         if mode == "wm_inverse":
             w = jp.exp(-(s["sigma"] / sigma0) ** 2)
         else:
+            gap0 = jp.where(s["last_release"] < 0, GAP_SCALE, (t - s["last_release"]).astype(jp.float32))
+
             def cost(wk):
                 delta = jp.clip(wk * base, -bound_rad, bound_rad)
-                phi = rollout_scan(params, s["h"], s["z"], s["u"], s["u_prev"], reference + delta, horizon)
+                phi = rollout_scan(params, s["h"], s["z"], s["u"], s["u_prev"], reference + delta, gap0, horizon)
                 q_pred = (reference + delta)[None] - phi
                 return ((reference[None] - q_pred) ** 2).sum(0) + lam * delta ** 2
             costs = jax.vmap(cost)(grid)                     # (W, nu)
@@ -213,6 +228,6 @@ def make(params, leg_mask, kp, mode="wm_inverse", sigma0=None, horizon=5, lam=0.
 
 
 __all__ = ["make", "load_params", "packet_features", "action_features", "rssm_step", "rollout_scan", "gru_cell",
-           "prior", "posterior", "decode", "gain_head", "FEATURES", "U_DIM", "HIDDEN", "LATENT",
+           "prior", "posterior", "decode", "gain_head", "no_packet_features", "FEATURES", "U_DIM", "HIDDEN", "LATENT",
            "PHI_SCALE", "VEL_SCALE", "GAP_SCALE", "U_SCALE", "DU_SCALE", "G_MIN", "G_MAX", "W_GRID",
            "RELEASE_PER_STEP"]

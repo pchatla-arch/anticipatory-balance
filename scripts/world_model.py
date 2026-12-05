@@ -163,7 +163,7 @@ def build_model(torch):
     class RSSM(nn.Module):
         def __init__(self):
             super().__init__()
-            self.gru = nn.GRUCell(WM.LATENT + U, WM.HIDDEN)
+            self.gru = nn.GRUCell(WM.LATENT + U + F, WM.HIDDEN)
             self.prior = nn.Sequential(nn.Linear(WM.HIDDEN, 64), nn.ReLU(), nn.Linear(64, 2 * WM.LATENT))
             self.post = nn.Sequential(nn.Linear(WM.HIDDEN + F, 64), nn.ReLU(), nn.Linear(64, 2 * WM.LATENT))
             self.dec = nn.Sequential(nn.Linear(WM.HIDDEN + WM.LATENT, 64), nn.ReLU(), nn.Linear(64, 6))
@@ -180,7 +180,7 @@ def build_model(torch):
             h = torch.zeros(B, WM.HIDDEN); z = torch.zeros(B, WM.LATENT)
             outs = {k: [] for k in ("g", "glv", "rec", "reclv", "kl")}
             for t in range(T):
-                h = self.gru(torch.cat([z, a[:, t]], -1), h)
+                h = self.gru(torch.cat([z, a[:, t], x[:, t]], -1), h)
                 mu_p, sd_p = self.gauss(self.prior(h))
                 mu_q, sd_q = self.gauss(self.post(torch.cat([h, x[:, t]], -1)))
                 obs = has[:, t][:, None]
@@ -198,10 +198,13 @@ def build_model(torch):
     return RSSM
 
 
-def losses(torch, out, r, has, g, alive, free_nats=1.0):
+def losses(torch, out, r, has, g, alive, kl_beta=0.1, free_nats=0.0, rec_weight=1.0):
+    """Reconstruction is one-step prediction: the decoder output at tick t is scored against the packet of tick t+1."""
     m = alive.float()
-    rec = 0.5 * (out["reclv"] + (out["rec"] - r) ** 2 / out["reclv"].exp()).sum(-1) * has.float() * m
-    kl = torch.clamp(out["kl"], min=free_nats) * m
+    r_next = torch.cat([r[:, 1:], torch.zeros_like(r[:, :1])], 1)
+    has_next = torch.cat([has[:, 1:], torch.zeros_like(has[:, :1])], 1).float()
+    rec = rec_weight * 0.5 * (out["reclv"] + (out["rec"] - r_next) ** 2 / out["reclv"].exp()).sum(-1) * has_next * m
+    kl = kl_beta * torch.clamp(out["kl"], min=free_nats) * m
     gn = 0.5 * (out["glv"] + (out["g"] - g) ** 2 / out["glv"].exp()) * m
     n = m.sum().clamp(min=1.0)
     return rec.sum() / n, kl.sum() / n, gn.sum() / n
@@ -274,12 +277,15 @@ def main():
     ap.add_argument("--p2", default=None, help="P2 data directory (results/wm_data_*); optional")
     ap.add_argument("--le1", default="results/learned_estimator_v0/metrics.json")
     ap.add_argument("--out", default="results/wm1_v0")
-    ap.add_argument("--epochs", type=int, default=8)
-    ap.add_argument("--batch", type=int, default=256)
+    ap.add_argument("--epochs", type=int, default=30)
+    ap.add_argument("--batch", type=int, default=128)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=2)
-    ap.add_argument("--max-minutes", type=float, default=90.0)
+    ap.add_argument("--max-minutes", type=float, default=150.0)
+    ap.add_argument("--kl-beta", type=float, default=0.1)
+    ap.add_argument("--rec-weight", type=float, default=1.0)
+    ap.add_argument("--free-nats", type=float, default=0.0)
     ap.add_argument("--p2-val", type=int, default=26, help="validation episodes per P2 cell (the last ones)")
     ap.add_argument("--dry-run", action="store_true", help="tiny subset, 1 epoch, no test scoring")
     args = ap.parse_args()
@@ -292,8 +298,9 @@ def main():
     leg_idx = np.asarray([i for i, m in enumerate(act["leg_mask"]) if m])
     manifest = {"experiment": "WM-1 per-servo RSSM world model on recorded telemetry", "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "inputs": {"dev": args.dev, "test": args.test, "p2": args.p2, "le1": args.le1}, "args": vars(args),
-                "model": {"hidden": WM.HIDDEN, "latent": WM.LATENT, "features": F, "action_dim": U},
-                "loss": "reconstruction NLL (phi, y, vel) + KL(posterior || prior) with 1 free nat + gain Gaussian NLL",
+                "model": {"hidden": WM.HIDDEN, "latent": WM.LATENT, "features": F, "action_dim": U,
+                          "deterministic_path": "GRU([z_prev, a_prev, x_t]) - the packet enters the state directly; imagination feeds no-packet features"},
+                "loss": f"{args.rec_weight} * one-step prediction NLL of the next packet (phi, y, vel) + {args.kl_beta} * KL(posterior || prior) (free nats {args.free_nats}) + gain Gaussian NLL",
                 "source_commit": LE1.git_rev(ROOT), "torch": torch.__version__, "numpy": np.__version__}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     print("manifest written:", out / "manifest.json", flush=True)
@@ -327,7 +334,7 @@ def main():
         for i in range(0, n, args.batch):
             idx = perm[i:i + args.batch]
             o = model(Xtr[idx], Atr[idx], Htr[idx], sample=True)
-            rec, kl, gn = losses(torch, o, Rtr[idx], Htr[idx], Gtr[idx], Mtr[idx])
+            rec, kl, gn = losses(torch, o, Rtr[idx], Htr[idx], Gtr[idx], Mtr[idx], args.kl_beta, args.free_nats, args.rec_weight)
             loss = rec + kl + gn
             opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(), 10.0); opt.step()
             tot += np.array([float(rec), float(kl), float(gn)]) * len(idx)
@@ -338,7 +345,7 @@ def main():
             vals = np.zeros(3); cnt = 0; abs_err = 0.0
             for i in range(0, Xva.shape[0], 512):
                 o = model(Xva[i:i + 512], Ava[i:i + 512], Hva[i:i + 512], sample=False)
-                rec, kl, gn = losses(torch, o, Rva[i:i + 512], Hva[i:i + 512], Gva[i:i + 512], Mva[i:i + 512])
+                rec, kl, gn = losses(torch, o, Rva[i:i + 512], Hva[i:i + 512], Gva[i:i + 512], Mva[i:i + 512], args.kl_beta, args.free_nats, args.rec_weight)
                 k = int(Mva[i:i + 512].sum()); vals += np.array([float(rec), float(kl), float(gn)]) * k; cnt += k
                 abs_err += float((torch.abs(o["g"] - Gva[i:i + 512]) * Mva[i:i + 512].float()).sum())
             vals /= max(cnt, 1); va = float(vals.sum()); va_abs = abs_err / max(cnt, 1)
