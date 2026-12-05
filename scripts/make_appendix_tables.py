@@ -221,6 +221,16 @@ def wm1_tables(res):
                f"\\newcommand{{\\wmMinutes}}{{{m['elapsed_minutes']:.0f}}}",
                f"\\newcommand{{\\wmEpochs}}{{{len(m['histories'])}}}",
                f"\\newcommand{{\\wmValErr}}{{{min(h['val_abs_err'] for h in m['histories']):.3f}}}"]
+    p2 = m.get("p2_validation", {})
+    if p2:
+        errs = [v["fault_abs_err"] for v in p2.values() if v.get("fault_abs_err") is not None]
+        dev = [v["healthy_abs_dev"] for v in p2.values() if v.get("healthy_abs_dev") is not None]
+        st = [v["settle_median_ticks"] for v in p2.values() if v.get("settle_median_ticks")]
+        numbers.append("\\newcommand{\\wmPtwoValNarrative}{On the world-model data set's validation episodes, whose gains are continuous in "
+                       "$[0.5,1]$ and whose arms include random excitation, the belief error on fault ticks is "
+                       f"{min(errs):.3f}--{max(errs):.3f} with a healthy-plant deviation of {min(dev):.3f}--{max(dev):.3f}"
+                       + (f" and a median settling time of {min(st):.0f}--{max(st):.0f} ticks, against the 13--21 ticks the replayed RLS needed (LE-1)." if st else ".")
+                       + "}")
     d70 = agg.get("gain_070|declared", {})
     if {"wm", "rls", "le1_gru"} <= set(d70):
         numbers.append(f"\\newcommand{{\\wmGainErrSummary}}{{{d70['wm']:.3f} against {d70['rls']:.3f} for the RLS and {d70['le1_gru']:.3f} for the GRU at gain 0.70 under declared telemetry}}")
@@ -278,6 +288,45 @@ def wm_bench_tables(frozen_dev, frozen_test, wm_dev, wm_test):
         falls = lambda c: int(round(c["fall_rate"] * c["n"]))
         numbers.append(f"\\newcommand{{\\wmClosedLoopSummary}}{{at gain 0.55 under declared telemetry the belief-weighted inverse falls {falls(c55['wm_inverse'])}/8 and the rollout selection {falls(c55['wm_rollout'])}/8 where the uncorrected walker falls {falls(n55)}/8 and the gate {falls(g55)}/8}}")
     return t1, t2, "\n".join(numbers) + "\n"
+
+
+def adapted_numbers(frozen_dev, wm_dev, finetuned, memory):
+    """The 2x2 sentence and the adaptation tax, computed from the declared-preset summaries."""
+    def cells(root):
+        p = root / "declared" / "summary.json"
+        return json.loads(p.read_text())["cells"] if p.exists() else {}
+    b, w, f, m = cells(frozen_dev), cells(wm_dev), cells(finetuned), cells(memory)
+    if not (b and w and f and m):
+        return ""
+    def v(d, fam, me, key="mean_postfault_loss"):
+        c = d.get(f"{fam}|declared|{me}")
+        return None if c is None else c[key]
+    def falls(d, fam, me):
+        c = d.get(f"{fam}|declared|{me}")
+        return None if c is None else int(round(c["fall_rate"] * c["n"]))
+    tax = []
+    for fam in ("healthy", "sensor_bias", "damping_x3"):
+        n0, mm = v(b, fam, "none"), v(m, fam, "none")
+        if n0 and mm:
+            tax.append(100 * (mm - n0) / n0)
+    out = [
+        "\\newcommand{\\adaptedNarrative}{Both adaptation paths remove the catastrophic failure on their own: at gain 0.55 under declared "
+        f"telemetry the fine-tuned walker scores {v(f, 'gain_055', 'none'):.4f} and the history-conditioned walker {v(m, 'gain_055', 'none'):.4f} "
+        f"with no correction at all, where the nominal walker scores {v(b, 'gain_055', 'none'):.2f} and falls {falls(b, 'gain_055', 'none')} times of 8. "
+        f"The frozen walker with the imagined-rollout correction scores {v(w, 'gain_055', 'wm_rollout'):.4f}, better than the history walker alone and "
+        f"indistinguishable from the history walker with the same correction ({v(m, 'gain_055', 'wm_rollout'):.4f}): the two are alternative solutions to "
+        "the same failure rather than additive ones. The adapted policies pay a standing tax on plants that do not need adapting --- the history walker is "
+        + "--".join(f"{t:.0f}" for t in (min(tax), max(tax))) + "\\,\\% worse than the nominal walker on the healthy, effort-bias and damping families --- "
+        f"and the one family where implicit adaptation wins is telemetry staleness ({v(m, 'stale_telemetry', 'none'):.4f} against "
+        f"{v(w, 'stale_telemetry', 'wm_rollout'):.4f} for the frozen walker with the correction), which is exactly the channel the execution layer depends on "
+        "and the policy does not.}",
+        f"\\newcommand{{\\wmTwoByTwoFrozenNone}}{{{v(b, 'gain_055', 'none'):.2f}}}",
+        f"\\newcommand{{\\wmTwoByTwoFrozenRoll}}{{{v(w, 'gain_055', 'wm_rollout'):.4f}}}",
+        f"\\newcommand{{\\wmTwoByTwoMemNone}}{{{v(m, 'gain_055', 'none'):.4f}}}",
+        f"\\newcommand{{\\wmTwoByTwoMemRoll}}{{{v(m, 'gain_055', 'wm_rollout'):.4f}}}",
+        f"\\newcommand{{\\wmFineTunedNone}}{{{v(f, 'gain_055', 'none'):.4f}}}",
+    ]
+    return "\n".join(out) + "\n"
 
 
 def adapted_tables(frozen_dev, runs):
@@ -353,6 +402,10 @@ def main():
              "History-conditioned walker (five frames, stage 0.55) through the paired development bench, alone and with the world-model methods, against the nominal walker without correction. Source: \\texttt{results/bench\\_dev\\_memory\\_v0}.")]
     for label, t in adapted_tables(dev, [r for r in runs if (r[1] / "declared" / "summary.json").exists()]):
         (OUT / f"adapted_{label}.tex").write_text(t)
+    extra2 = adapted_numbers(dev, ROOT / "results" / "bench_dev_wm_v0", ROOT / "results" / "bench_dev_finetuned_v0", ROOT / "results" / "bench_dev_memory_v0")
+    if extra2:
+        with (OUT / "wm_numbers.tex").open("a") as fh:
+            fh.write(extra2)
     print("wrote", sorted(p.name for p in OUT.iterdir()))
 
 

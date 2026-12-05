@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\tiny\setlength{\tabcolsep}{3pt}
+\caption{WM-1 gain belief on the registered test split (seed 13000): mean $|\hat g-g|$ on fault ticks, averaged over the four controller traces of each cell, against the replayed RLS and the LE-1 GRU. Source: \texttt{results/wm1\_v0/metrics.json}.}
+\label{tab:wm1test}
+\begin{tabular}{lccccccccc}
+\toprule
+Family & \multicolumn{3}{c}{exact} & \multicolumn{3}{c}{decl.\,0} & \multicolumn{3}{c}{decl.} \\
+ & WM & GRU & RLS & WM & GRU & RLS & WM & GRU & RLS \\\midrule
+0.85 & 0.008 & 0.016 & 0.007 & 0.022 & 0.027 & 0.069 & 0.024 & 0.028 & 0.071 \\
+0.70 & 0.009 & 0.015 & 0.014 & 0.032 & 0.041 & 0.072 & 0.036 & 0.043 & 0.075 \\
+0.55 & 0.013 & 0.026 & 0.024 & 0.047 & 0.063 & 0.069 & 0.056 & 0.068 & 0.076 \\
+0.70, return & 0.011 & 0.020 & 0.021 & 0.036 & 0.047 & 0.078 & 0.042 & 0.050 & 0.082 \\
+\bottomrule
+\end{tabular}
+\end{table}
