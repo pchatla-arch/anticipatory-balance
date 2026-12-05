@@ -22,6 +22,14 @@ mkdir -p logs
 say() { echo; echo "=== [$(date -u +%H:%M:%S)Z] $*"; }
 STATUS=()
 
+# --- 0. environment and push access: fail fast ------------------------------------------------
+VENV=/workspace/mujoco_playground/rss2025/.venv/bin/activate
+if [ -z "${VIRTUAL_ENV:-}" ] && [ -f "$VENV" ]; then
+  # shellcheck disable=SC1090
+  source "$VENV"
+fi
+python -c "import jax; d=jax.devices(); print('jax devices', d); assert any(x.platform=='gpu' for x in d), 'no GPU device'" \
+  || { echo "JAX with a GPU is not available: run BRANCH=$CODE_BRANCH bash scripts/bootstrap_pod.sh first"; exit 1; }
 # --- 0. push access: fail fast ---------------------------------------------------------------
 say "Checking push access (the first attempt asks for your GitHub username and token once)"
 git fetch -q origin "$CODE_BRANCH" "$RESULTS_BRANCH" || { echo "fetch failed"; exit 1; }
