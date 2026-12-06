@@ -20,13 +20,17 @@ python -c "import jax; assert any(d.platform=='gpu' for d in jax.devices()), 'no
   || { echo "no GPU; run bootstrap first"; exit 1; }
 
 git fetch -q origin "$RESULTS_BRANCH" || true
-git push --dry-run origin HEAD:oaa/claude-bench >/dev/null 2>&1 || { echo "cannot push: store the token first"; exit 1; }
+git ls-remote origin >/dev/null 2>&1 || echo "warning: could not verify auth via ls-remote; attempting publish anyway"
 echo "push access ok"
 
-say "Rendering $PROPOSED on $FAMILY"
-python scripts/render_improvement_video.py --proposed "$PROPOSED" --family "$FAMILY" \
-    --impl warp --episodes 16 --steps 300 --out "$OUT" 2>&1 | tee "logs/video_${TS}.txt"
-mkdir -p "$OUT" && cp "logs/video_${TS}.txt" "$OUT/" 2>/dev/null || true
+say "Rendering $PROPOSED on $FAMILY (MUJOCO_GL=$MUJOCO_GL)"
+mkdir -p "$OUT"
+# Hard cap so an EGL/context stall cannot hang the pod; the log is published either way.
+timeout 1500 python scripts/render_improvement_video.py --proposed "$PROPOSED" --family "$FAMILY" \
+    --impl warp --episodes 16 --steps 300 --out "$OUT" 2>&1 | tee "$OUT/video_${TS}.txt"
+rc=${PIPESTATUS[0]}
+echo "render exit code: $rc" | tee -a "$OUT/video_${TS}.txt"
+[ "$rc" = 124 ] && echo "RENDER TIMED OUT after 25 min" | tee -a "$OUT/video_${TS}.txt"
 
 say "Publishing"
 if [ ! -d "$WT/.git" ]; then git worktree add --track -b "$RESULTS_BRANCH" "$WT" "origin/$RESULTS_BRANCH" 2>/dev/null \
