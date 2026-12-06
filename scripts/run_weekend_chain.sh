@@ -12,12 +12,15 @@
 #   source /workspace/mujoco_playground/rss2025/.venv/bin/activate && tmux new -s chain
 #   bash scripts/run_weekend_chain.sh 2>&1 | tee logs/chain.txt
 # Skip phases with SKIP_P1=1, SKIP_P1B=1, SKIP_P2=1; keep the pod up with NO_STOP=1.
+# SEED=2 trains a second seed of P1 and P1b (logdirs and checkpoints get the suffix _s2).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 TS=$(date -u +%Y%m%dT%H%M%SZ)
 RESULTS_BRANCH=foresight/experiment-results
 CODE_BRANCH=oaa/claude-bench
 WT=/workspace/results-wt
+SEED=${SEED:-1}
+SFX=$([ "$SEED" = 1 ] && echo "" || echo "_s$SEED")
 mkdir -p logs
 say() { echo; echo "=== [$(date -u +%H:%M:%S)Z] $*"; }
 STATUS=()
@@ -99,15 +102,15 @@ if [ "${SKIP_P1:-0}" != 1 ]; then
     say "P1 stage $S (g_min $G) from $LOAD"
     python scripts/finetune_actuator_dr.py --impl warp --domain_randomization \
       --load_checkpoint_path "$LOAD" --dr_g_min "$G" \
-      --num_timesteps 20000000 --num_envs 2048 --seed 1 --use_tb --num_videos 0 \
-      --max_minutes 60 --logdir "logs/finetune_dr_$S" 2>&1 | tee "logs/finetune_dr_${S}_train.txt"
-    if save_ckpt "finetune_dr_$S"; then
-      STATUS+=("P1 $S: checkpoint saved"); push_code "P1: fine-tuned walker checkpoint, stage $G" "checkpoints/finetune_dr_$S"
+      --num_timesteps 20000000 --num_envs 2048 --seed "$SEED" --use_tb --num_videos 0 \
+      --max_minutes 60 --logdir "logs/finetune_dr_$S$SFX" 2>&1 | tee "logs/finetune_dr_${S}${SFX}_train.txt"
+    if save_ckpt "finetune_dr_$S$SFX"; then
+      STATUS+=("P1 $S: checkpoint saved"); push_code "P1: fine-tuned walker checkpoint, stage $G, seed $SEED" "checkpoints/finetune_dr_$S$SFX"
     else STATUS+=("P1 $S: NO checkpoint"); fi
   }
   run_ft 085 0.85 checkpoints/nominal_s1
-  L=$(latest_ckpt finetune_dr_085); [ -n "$L" ] && run_ft 070 0.70 "$L" || STATUS+=("P1 070: skipped")
-  L=$(latest_ckpt finetune_dr_070); [ -n "$L" ] && run_ft 055 0.55 "$L" || STATUS+=("P1 055: skipped")
+  L=$(latest_ckpt finetune_dr_085$SFX); [ -n "$L" ] && run_ft 070 0.70 "$L" || STATUS+=("P1 070: skipped")
+  L=$(latest_ckpt finetune_dr_070$SFX); [ -n "$L" ] && run_ft 055 0.55 "$L" || STATUS+=("P1 055: skipped")
 fi
 
 # --- P1b: memory walker, two stages, pushed one by one ------------------------------------------
@@ -117,14 +120,14 @@ if [ "${SKIP_P1B:-0}" != 1 ]; then
     # shellcheck disable=SC2086
     python scripts/finetune_actuator_dr.py --impl warp --domain_randomization --history_len 5 \
       $LOADFLAG --dr_g_min "$G" \
-      --num_timesteps 100000000 --num_envs 4096 --seed 1 --use_tb --num_videos 0 \
-      --max_minutes 90 --logdir "logs/memory_dr_$S" 2>&1 | tee "logs/memory_dr_${S}_train.txt"
-    if save_ckpt "memory_dr_$S"; then
-      STATUS+=("P1b $S: checkpoint saved"); push_code "P1b: memory walker checkpoint (history 5), stage $G" "checkpoints/memory_dr_$S"
+      --num_timesteps 100000000 --num_envs 4096 --seed "$SEED" --use_tb --num_videos 0 \
+      --max_minutes 90 --logdir "logs/memory_dr_$S$SFX" 2>&1 | tee "logs/memory_dr_${S}${SFX}_train.txt"
+    if save_ckpt "memory_dr_$S$SFX"; then
+      STATUS+=("P1b $S: checkpoint saved"); push_code "P1b: memory walker checkpoint (history 5), stage $G, seed $SEED" "checkpoints/memory_dr_$S$SFX"
     else STATUS+=("P1b $S: NO checkpoint"); fi
   }
   run_mem 085 0.85 ""
-  L=$(latest_ckpt memory_dr_085); [ -n "$L" ] && run_mem 055 0.55 "--load_checkpoint_path $L" || STATUS+=("P1b 055: skipped")
+  L=$(latest_ckpt memory_dr_085$SFX); [ -n "$L" ] && run_mem 055 0.55 "--load_checkpoint_path $L" || STATUS+=("P1b 055: skipped")
 fi
 
 # --- logs and status, then stop ------------------------------------------------------------------
