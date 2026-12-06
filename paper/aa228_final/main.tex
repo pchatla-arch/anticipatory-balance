@@ -16,6 +16,7 @@
 \IfFileExists{tables/le1_numbers.tex}{\input{tables/le1_numbers}}{}
 \IfFileExists{tables/fm1_numbers.tex}{\input{tables/fm1_numbers}}{}
 \IfFileExists{tables/wm_numbers.tex}{\input{tables/wm_numbers}}{}
+\IfFileExists{tables/wm_seeds_numbers.tex}{\input{tables/wm_seeds_numbers}}{}
 \IfFileExists{tables/timing_numbers.tex}{\input{tables/timing_numbers}}{}
 \IfFileExists{tables/body_numbers.tex}{\input{tables/body_numbers}}{}
 \IfFileExists{tables/trec_numbers.tex}{\input{tables/trec_numbers}}{}
@@ -28,7 +29,7 @@
 \renewcommand{\topfraction}{0.95}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.8}\setcounter{topnumber}{4}\setcounter{totalnumber}{6}
 
 \begin{document}
-\title{Reliable Humanoid Locomotion Under Actuator Uncertainty:\\ Belief and Bounded Correction for a Frozen Policy}
+\title{Reliable Humanoid Locomotion Under Actuator Uncertainty: A Proprioceptive World-Model Architecture for Belief and Bounded Correction}
 \author{\IEEEauthorblockN{Prasuna Chatla}
 \IEEEauthorblockA{AA228/CS238 Decision Making under Uncertainty, Stanford University\\ pchatla@stanford.edu}}
 \maketitle
@@ -146,7 +147,7 @@ Table~\ref{tab:p6} runs the fault-randomized fine-tuned walker and Table~\ref{ta
 
 \textbf{Explicit belief against implicit adaptation.} The history-conditioned walker is the architecture's honest competitor, and the comparison is between two systems, not an isolated ablation of memory: it adapts from the policy's own observations with observation noise only, while the execution layer sees the telemetry channel with its latency and drops, and the training budgets differ. What the execution layer offers against it is an inspectable belief, a hard bound, and no retraining when the fault family changes.
 
-\textbf{Limitations.} One policy family, one robot model, simulation only; a datasheet-like sensor model; the adapter acting on all 29 actuators while 12 degrade; navigation on one obstacle with five selected seeds. Scenario seeds are not training seeds: every result uses one trained walker of each kind and one world model, whose multi-seed repeats did not complete in time (Appendix~\ref{app:negative}). The rollout's horizon, weight grid and action cost were set before any closed-loop run and never tuned; its compute is profiled on a shared CPU, not on robot hardware (Appendix~\ref{app:eng}). The 0.20\,rad bound is a limit on the layer's action, not a safety guarantee. The paper may claim the architecture, the ordering of waiting against acting and the measurements that constrain them, not reliable navigation, safety or hardware transfer.
+\textbf{Limitations.} One policy family, one robot model, simulation only; a datasheet-like sensor model; the adapter acting on all 29 actuators while 12 degrade; navigation on one obstacle with five selected seeds. Scenario seeds are not training seeds: every closed-loop result uses one trained walker of each kind and one world model; the world model's belief was retrained at four seeds offline, with the same ordering against the RLS (Table~\ref{tab:wmseeds}), but the closed loop was not repeated at those seeds (Appendix~\ref{app:negative}). The rollout's horizon, weight grid and action cost were set before any closed-loop run and never tuned; its compute is profiled on a shared CPU, not on robot hardware (Appendix~\ref{app:eng}). The 0.20\,rad bound is a limit on the layer's action, not a safety guarantee. The paper may claim the architecture, the ordering of waiting against acting and the measurements that constrain them, not reliable navigation, safety or hardware transfer.
 
 \section{Conclusion}
 On a frozen humanoid walker, a bounded inverse correction of the joint targets, applied as soon as a gain estimate exists, prevents the falls that a 45\,\% loss of servo gain otherwise causes in every episode. What matters is that the correction is prompt: rules that wait for confidence, whether a test or a learned model's uncertainty, fall in \bdFallsGate\ and \bdFallsUnc\ of \bdN\ held-out episodes, and three rules that act at once fall in none. The classical RLS inverse is the best tracker among them. A per-servo world model estimates the gain more accurately and, used to choose the correction by imagined outcome, intrudes about a sixth as much on a healthy plant, but it does not track better, and a gate for a learned intervention selector found almost nothing for it to gain on this benchmark. The architecture built around these measurements---an inspectable belief, a hard bound, a paired harness, and policy adaptation priced on the same bench---is what the paper offers, together with the finding that added estimation and decision complexity did not buy closed-loop performance here. What remains---the whole-body model, the nonlinear actuator inverse, more training seeds, a second robot and hardware telemetry---is specified in the appendices. Reliability of the integrated system is the objective of the architecture, not a result of this paper.
