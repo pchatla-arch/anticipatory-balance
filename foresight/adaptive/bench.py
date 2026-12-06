@@ -373,7 +373,10 @@ def build_bench_rollout(env, policy, method: MethodSpec, telemetry: S.TelemetryC
                       "pkt_arrival": measured.arrival_step, "pkt_target": measured.target_rad,
                       "pkt_position": measured.position_rad, "pkt_velocity": measured.velocity_rad_s,
                       "pkt_torque": measured.torque_nm, "pkt_valid": measured.valid,
-                      "reference": reference, "q_true": jax.vmap(env.measured_joint_positions)(simulated.data)}
+                      "reference": reference, "q_true": jax.vmap(env.measured_joint_positions)(simulated.data),
+                      # Full generalized state after the step, so a trace can be rendered later (R5):
+                      # new keys only; no metric reads them.
+                      "qpos": next_state.data.qpos, "qvel": next_state.data.qvel}
             return (state, mstate, out), ys
 
         mstate0 = method_init(n)
