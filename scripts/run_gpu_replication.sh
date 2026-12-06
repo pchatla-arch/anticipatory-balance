@@ -54,30 +54,41 @@ publish_results() {  # publish_results <dir under results/> <message>
 HEUR=results/tune_heuristic_dev_cpu_v0/heuristic.json
 WM=results/wm1_v0/weights.npz
 FAM=healthy,gain_085,gain_070,gain_055,gain_070_return,stale_telemetry,sensor_scale_080,sensor_bias,damping_x3
-SIX=none,oracle,estimated_inverse,heuristic_gate,wm_inverse,wm_rollout
+SIX=none,oracle,estimated_inverse,heuristic_gate,wm_inverse,wm_rollout,wm_cautious
 BASE=none,oracle,estimated_inverse,heuristic_gate
-ROOT=results/gpu_replication_n${EPISODES}_$TS
+ROOT=results/gpu_${SPLIT:-confirm}_n${EPISODES}_$TS
+SPLIT=${SPLIT:-confirm}   # fresh held-out split; set SPLIT=dev only for development reruns
 run() {  # run <subdir> <ceiling minutes> <bench args...>
   local sub=$1 mins=$2; shift 2
+  local common=(--split "$SPLIT" --impl warp --episodes "$EPISODES" --batch "$EPISODES" --steps 300 --heuristic "$HEUR")
+  local reg=()
+  if [ "$SPLIT" != dev ]; then
+    # Register the exact configuration and publish it BEFORE any physics runs on the held-out split.
+    say "$sub: registering"
+    python scripts/eval_adaptive_bench.py --out "$ROOT/$sub/registered" --register-only "${common[@]}" "$@" \
+      || { STATUS+=("$sub: registration failed, not run"); return 1; }
+    publish_results "$(basename $ROOT)" "Registration before run: $sub ($SPLIT split, n=$EPISODES)" \
+      || { STATUS+=("$sub: registration not published, not run"); return 1; }
+    reg=(--registration "$ROOT/$sub/registered/registration.json")
+  fi
   say "$sub (ceiling $mins min)"
-  timeout "${mins}m" python scripts/eval_adaptive_bench.py --out "$ROOT/$sub" --split dev --impl warp \
-      --episodes $EPISODES --batch $EPISODES --steps 300 --heuristic $HEUR "$@" 2>&1 | tee "logs/rep_${sub//\//_}.txt"
+  timeout "${mins}m" python scripts/eval_adaptive_bench.py --out "$ROOT/$sub" "${common[@]}" "${reg[@]}" "$@" 2>&1 | tee "logs/rep_${sub//\//_}.txt"
   if [ -f "$ROOT/$sub/summary.json" ]; then STATUS+=("$sub: done"); else STATUS+=("$sub: NO summary (ceiling or error)"); fi
 }
 run nominal/declared 40 --families $FAM --methods $SIX --telemetry declared --wm-weights $WM
-publish_results "$(basename $ROOT)" "GPU replication n=32: nominal walker, six methods, declared"
+publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: nominal walker, six methods, declared"
 run nominal/exact 40 --families $FAM --methods $SIX --telemetry exact --wm-weights $WM
-publish_results "$(basename $ROOT)" "GPU replication n=32: nominal walker, six methods, exact"
+publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: nominal walker, six methods, exact"
 run finetuned/declared 30 --families $FAM --methods $BASE --telemetry declared --checkpoint checkpoints/finetune_dr_055
-publish_results "$(basename $ROOT)" "GPU replication n=32: fine-tuned walker, declared"
+publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: fine-tuned walker, declared"
 run memory/declared 40 --families $FAM --methods $SIX --telemetry declared --checkpoint checkpoints/memory_dr_055 --history-len 5 --wm-weights $WM
-publish_results "$(basename $ROOT)" "GPU replication n=32: memory walker, six methods, declared"
+publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: memory walker, six methods, declared"
 
 say "Summary"
 printf '%s\n' "${STATUS[@]}" | tee "logs/replication_status_$TS.txt"
 mkdir -p "$ROOT" && cp logs/rep_*.txt "logs/replication_status_$TS.txt" "$ROOT/" 2>/dev/null
 nvidia-smi --query-gpu=name --format=csv,noheader > "$ROOT/gpu.txt" 2>/dev/null
-publish_results "$(basename $ROOT)" "GPU replication n=32 $TS: logs and status"
+publish_results "$(basename $ROOT)" "GPU run n=$EPISODES $TS: logs and status"
 if [ "${NO_STOP:-0}" != 1 ]; then
   say "Stopping the pod"
   if command -v runpodctl >/dev/null && [ -n "${RUNPOD_POD_ID:-}" ]; then

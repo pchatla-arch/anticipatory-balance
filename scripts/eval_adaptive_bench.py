@@ -35,7 +35,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-SPLIT_SEED = {"dev": 11000, "val": 12000, "test": 13000}
+SPLIT_SEED = {"dev": 11000, "val": 12000, "test": 13000, "confirm": 14000}   # confirm: fresh held-out split (Dec 5 2026), same registration rule as test
 TELEMETRY_PRESETS = {"exact": "EXACT", "declared": "DECLARED", "declared_fast": "DECLARED_FAST"}
 REFERENCE_METHOD = "heuristic_gate"
 PAIRED_METRICS = ("postfault_loss", "harmful_offset_rad", "progress_m")
@@ -289,9 +289,9 @@ def main(argv=None):
         write_json(args.out / "registration.json", registration)
         print("registration written to", args.out / "registration.json", "(no physics run)")
         return 0
-    if args.split == "test":
+    if args.split in ("test", "confirm"):
         if not args.registration or not args.registration.exists():
-            parser.error("--split test requires an existing --registration file written before this run")
+            parser.error("--split test/confirm requires an existing --registration file written before this run")
         recorded = json.loads(args.registration.read_text())
         mismatched = check_registration(recorded, registration)
         if mismatched:
