@@ -1,6 +1,6 @@
 {
  "experiment": "WM-1 per-servo RSSM world model on recorded telemetry",
- "started_utc": "2026-12-06T01:53:15Z",
+ "started_utc": "2026-12-06T21:10:11Z",
  "inputs": {
   "dev": "results/bench_dev_cpu_v1_frozen",
   "test": "results/bench_test_cpu_v1_frozen",
@@ -17,8 +17,8 @@
   "batch": 128,
   "lr": 0.001,
   "seed": 1,
-  "threads": 2,
-  "max_minutes": 90.0,
+  "threads": 8,
+  "max_minutes": 130.0,
   "kl_beta": 0.1,
   "rec_weight": 1.0,
   "free_nats": 0.0,
@@ -34,7 +34,7 @@
   "deterministic_path": "GRU([z_prev, a_prev, x_t]) - the packet enters the state directly; imagination feeds no-packet features"
  },
  "loss": "1.0 * one-step prediction NLL of the next packet (phi, y, vel) + 0.1 * KL(posterior || prior) (free nats 0.0) + gain Gaussian NLL",
- "source_commit": "80686fe5e58cfb58c8b148816a8093060d82eda8",
- "torch": "2.15.0+cu132",
- "numpy": "2.5.3"
+ "source_commit": "e070d577fcaace2982c39b0f51ee96c2ca591f29",
+ "torch": "2.13.0+cu129",
+ "numpy": "2.5.4"
 }

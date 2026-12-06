@@ -1,0 +1,41 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+manifest written: results/wm1_v0_seed1/manifest.json
+loading recorded traces ...
+  recorded train cells 60, val cells 60; P2 train cells 9, val 9
+train sequences 17280 x 300 ticks; validation 4248
+/workspace/anticipatory-balance/scripts/world_model.py:344: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  tot += np.array([float(rec), float(kl), float(gn)]) * len(idx)
+epoch 0: train rec/kl/gain 1.156/0.029/-1.101  val 0.462/0.017/-1.455 |g err| 0.1232 (230s)
+epoch 1: train rec/kl/gain 0.417/0.025/-1.770  val 0.316/0.024/-2.208 |g err| 0.0510 (326s)
+epoch 2: train rec/kl/gain 0.285/0.032/-2.239  val 0.172/0.038/-2.418 |g err| 0.0409 (421s)
+epoch 3: train rec/kl/gain 0.134/0.037/-2.476  val 0.034/0.036/-2.610 |g err| 0.0346 (516s)
+epoch 4: train rec/kl/gain 0.022/0.040/-2.600  val -0.046/0.026/-2.720 |g err| 0.0316 (612s)
+epoch 5: train rec/kl/gain -0.039/0.037/-2.672  val -0.094/0.030/-2.804 |g err| 0.0295 (707s)
+epoch 6: train rec/kl/gain -0.084/0.041/-2.739  val -0.126/0.031/-2.824 |g err| 0.0313 (803s)
+epoch 7: train rec/kl/gain -0.108/0.041/-2.804  val -0.153/0.031/-2.941 |g err| 0.0268 (904s)
+epoch 8: train rec/kl/gain -0.139/0.038/-2.872  val -0.184/0.034/-2.977 |g err| 0.0264 (1002s)
+epoch 9: train rec/kl/gain -0.169/0.036/-2.938  val -0.205/0.028/-3.042 |g err| 0.0250 (1098s)
+epoch 10: train rec/kl/gain -0.192/0.038/-2.953  val -0.224/0.028/-3.054 |g err| 0.0248 (1194s)
+epoch 11: train rec/kl/gain -0.211/0.031/-3.003  val -0.239/0.028/-3.105 |g err| 0.0231 (1299s)
+epoch 12: train rec/kl/gain -0.224/0.035/-3.007  val -0.251/0.022/-3.087 |g err| 0.0241 (1396s)
+epoch 13: train rec/kl/gain -0.237/0.036/-3.022  val -0.258/0.027/-3.118 |g err| 0.0239 (1502s)
+epoch 14: train rec/kl/gain -0.249/0.033/-3.038  val -0.279/0.018/-3.119 |g err| 0.0246 (1595s)
+epoch 15: train rec/kl/gain -0.265/0.029/-3.076  val -0.291/0.023/-3.122 |g err| 0.0249 (1699s)
+epoch 16: train rec/kl/gain -0.279/0.029/-3.096  val -0.302/0.023/-3.183 |g err| 0.0226 (1796s)
+epoch 17: train rec/kl/gain -0.294/0.027/-3.121  val -0.315/0.026/-3.144 |g err| 0.0251 (1892s)
+epoch 18: train rec/kl/gain -0.307/0.026/-3.137  val -0.326/0.027/-3.230 |g err| 0.0218 (1988s)
+epoch 19: train rec/kl/gain -0.320/0.025/-3.171  val -0.339/0.023/-3.234 |g err| 0.0227 (2085s)
+epoch 20: train rec/kl/gain -0.333/0.026/-3.184  val -0.346/0.042/-3.253 |g err| 0.0217 (2188s)
+epoch 21: train rec/kl/gain -0.339/0.026/-3.172  val -0.361/0.026/-3.193 |g err| 0.0248 (2287s)
+epoch 22: train rec/kl/gain -0.351/0.028/-3.194  val -0.366/0.021/-3.253 |g err| 0.0220 (2388s)
+epoch 23: train rec/kl/gain -0.363/0.024/-3.222  val -0.374/0.023/-3.141 |g err| 0.0252 (2484s)
+epoch 24: train rec/kl/gain -0.373/0.023/-3.238  val -0.387/0.020/-3.279 |g err| 0.0220 (2581s)
+epoch 25: train rec/kl/gain -0.384/0.023/-3.252  val -0.397/0.024/-3.321 |g err| 0.0200 (2676s)
+epoch 26: train rec/kl/gain -0.393/0.022/-3.266  val -0.405/0.020/-3.301 |g err| 0.0209 (2770s)
+epoch 27: train rec/kl/gain -0.403/0.023/-3.273  val -0.415/0.025/-3.332 |g err| 0.0199 (2863s)
+epoch 28: train rec/kl/gain -0.407/0.025/-3.265  val -0.413/0.015/-3.326 |g err| 0.0201 (2966s)
+epoch 29: train rec/kl/gain -0.411/0.021/-3.283  val -0.425/0.017/-3.341 |g err| 0.0196 (3068s)
+sigma0 (median healthy validation sigma_hat) = 0.0183; weights -> results/wm1_v0_seed1/weights.npz
+JAX deployment check on ('gain_085', 'exact', 'none'): max |g_hat(jax) - g_hat(torch)| = 2.38e-07
+done in 52.1 min -> results/wm1_v0_seed1
