@@ -16,8 +16,8 @@
 set -euo pipefail
 
 MODE=${1:-}
-case "$MODE" in replication|seed2|seed3) ;; *)
-  echo "usage: pod_run.sh <replication|seed2|seed3>   (got '${MODE:-}')"; exit 2 ;; esac
+case "$MODE" in replication|seed2|seed3|video) ;; *)
+  echo "usage: pod_run.sh <replication|seed2|seed3|video>   (got '${MODE:-}')"; exit 2 ;; esac
 
 if [ -z "${GH_TOKEN:-}" ]; then
   echo "GH_TOKEN is not set. Results could not be pushed and would be lost when the pod stops."
@@ -59,4 +59,5 @@ case "$MODE" in
   replication) EPISODES=${EPISODES:-64} bash scripts/run_gpu_replication.sh ;;
   seed2)       SEED=2 SKIP_P2=1 bash scripts/run_weekend_chain.sh ;;
   seed3)       SEED=3 SKIP_P2=1 bash scripts/run_weekend_chain.sh ;;
+  video)       bash scripts/run_video.sh ;;
 esac
