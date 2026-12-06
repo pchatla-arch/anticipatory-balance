@@ -5,6 +5,8 @@ Prasuna Chatla · AA228/CS238 Decision Making under Uncertainty, Stanford Univer
 Simulation only: Unitree G1 in MuJoCo Playground (rss2025, MJX + MuJoCo-Warp), a frozen PPO walker, an
 execution layer under study. Paper, video and result sets: [SUBMISSION.md](SUBMISSION.md).
 
+**Post-submission research (Dec 6):** [Final research dossier — architecture, confirmatory plots, checkpoint inventory, DECIDE negative result and future research](docs/final_research_20261206/README.md).
+
 ## The problem
 
 A learned walking policy acts through servos whose effective gain drifts with heat, wear and supply
@@ -47,8 +49,7 @@ interaction (`foresight/adaptive/world_model.py`, `scripts/world_model.py`).
    ungated inverse's spurious correction on a healthy plant. Repeated on the registered test split.
 3. **Adapting the policy instead.** Fault-randomized fine-tuning (20 M steps) and a history-conditioned
    walker remove the catastrophic failure on their own, at a standing 11–26 % tax on healthy and
-   confounded plants; the frozen walker with the rollout correction matches or beats them everywhere but
-   under stale telemetry — the channel the execution layer depends on and the policy does not.
+   confounded plants; the frozen walker with external adaptation is competitive in several settings. The larger confirmatory dataset does not establish universal superiority: RLS inverse has lower loss than RSSM rollout and cautious WM at gain 0.55 with declared telemetry, and cautious WM incurs two falls under stale telemetry. See the [post-submission evidence](docs/final_research_20261206/README.md).
 
 Every number in the paper is generated from the result files by `scripts/make_appendix_tables.py` and
 re-derived by a second party before it is used.
