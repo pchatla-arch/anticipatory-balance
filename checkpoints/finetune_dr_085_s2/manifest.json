@@ -1,0 +1,27 @@
+{
+ "experiment": "D1 PPO fine-tuning with actuator-gain domain randomization",
+ "env": "G1ActuatorDR",
+ "actuator_dr": {
+  "g_min": 0.85,
+  "prob": 0.5,
+  "onset_max": 100
+ },
+ "history_len": 1,
+ "load_checkpoint_path": "checkpoints/nominal_s1",
+ "num_timesteps": 20000000,
+ "num_envs": 2048,
+ "seed": 2,
+ "impl": "warp",
+ "domain_randomization": true,
+ "dry_run": false,
+ "max_minutes": 60.0,
+ "source_commit": "a8452e337e955c359dd119586e6228c883ff40c5",
+ "started_utc": "2026-12-06T07:06:37Z",
+ "versions": {
+  "jax": "0.12.0.1",
+  "mujoco_playground": "rss2025"
+ },
+ "devices": [
+  "cuda:0"
+ ]
+}
