@@ -1,4 +1,4 @@
-\begin{table}[!t]\centering\caption{The six execution-layer arms on the frozen walker, development split, declared telemetry (generated from \texttt{results/bench\_dev\_*}). Falls are out of 8; loss is the mean post-fault squared velocity error (lower is better); harm is the mean spurious offset on a healthy plant.}\label{tab:system}\small
+\begin{table*}[!t]\centering\caption{The six execution-layer arms on the frozen walker, development split, declared telemetry (generated from \texttt{results/bench\_dev\_*}). Falls are out of 8; loss is the mean post-fault squared velocity error (lower is better); harm is the mean spurious offset on a healthy plant.}\label{tab:system}\small
 \begin{tabular}{@{}llrrrr@{}}\toprule
 arm & belief / weight & falls @0.55 & loss @0.55 & loss @0.70 & harm (rad)\\\midrule
 \texttt{none} & --- & 8 & 2.636 & 0.073 & 0.0000\\
@@ -7,5 +7,5 @@ arm & belief / weight & falls @0.55 & loss @0.55 & loss @0.70 & harm (rad)\\\mid
 \texttt{oracle} & true gain (privileged) & 0 & 0.041 & 0.028 & 0.0000\\
 \texttt{wm\_inverse} & RSSM, uncertainty weight & 5 & 1.369 & 0.052 & 0.0005\\
 \texttt{wm\_rollout} & RSSM, imagined outcome & 0 & 0.044 & 0.030 & 0.0139\\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}\end{table*}
 \newcommand{\sysSettleRls}{20}\newcommand{\sysSettleWm}{10}
