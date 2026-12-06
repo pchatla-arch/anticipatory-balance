@@ -1,0 +1,57 @@
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA RTX A6000" (47 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.20.0
+Module mujoco.mjx.warp.ffi 6b08290 load on device 'cuda:0' took 2.18 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.smooth 4a891bd load on device 'cuda:0' took 5.07 ms  (cached)
+Module _nxn_broadphase__locals__kernel_f0885c54 f0885c5 load on device 'cuda:0' took 0.66 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_4c6b8985 4c6b898 load on device 'cuda:0' took 0.75 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_754fa322 754fa32 load on device 'cuda:0' took 0.92 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.constraint dada579 load on device 'cuda:0' took 0.65 ms  (cached)
+Module _friction_dof__locals__kernel_0e9cd8e8 0e9cd8e load on device 'cuda:0' took 0.65 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_af61d000 af61d00 load on device 'cuda:0' took 0.65 ms  (cached)
+Module _efc_contact_init__locals__kernel_59d58684 59d5868 load on device 'cuda:0' took 0.70 ms  (cached)
+Module _efc_contact_jac_sparse__locals__kernel_5ef92971 5ef9297 load on device 'cuda:0' took 0.68 ms  (cached)
+Module _efc_contact_update__locals__kernel_e8b79828 e8b7982 load on device 'cuda:0' took 0.67 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.sensor f5a40bb load on device 'cuda:0' took 1.07 ms  (cached)
+Module _contact_match_builder__locals___contact_match_da81f005 da81f00 load on device 'cuda:0' took 0.68 ms  (cached)
+Module _contact_sort__locals__contact_sort_6cf04b31 df08078 load on device 'cuda:0' took 0.71 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.forward 4d125d3 load on device 'cuda:0' took 0.77 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.passive 4785684 load on device 'cuda:0' took 1.07 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_d0f0984e d0f0984 load on device 'cuda:0' took 0.64 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.forward 12d246d load on device 'cuda:0' took 0.79 ms  (cached)
+Module _qfrc_smooth__locals__kernel_a0589e4a a0589e4 load on device 'cuda:0' took 0.63 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.support 1948712 load on device 'cuda:0' took 0.62 ms  (cached)
+Module _small_cholesky_factorize_solve_block__locals__kernel_da8e5c88 1a5dece load on device 'cuda:0' took 0.66 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_000b09d8 701818b load on device 'cuda:0' took 1.19 ms  (cached)
+Module _solve_init_dof__locals__kernel_9ca9328c 9ca9328 load on device 'cuda:0' took 0.62 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.solver fd0a35f load on device 'cuda:0' took 0.85 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_86475e1a 86475e1 load on device 'cuda:0' took 0.63 ms  (cached)
+Module mul_m_kernel__locals___mul_m_7d30cdca 7d30cdc load on device 'cuda:0' took 0.63 ms  (cached)
+Module _update_constraint_efc__locals__kernel_d465450f d465450 load on device 'cuda:0' took 0.66 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_ee6df366 ee6df36 load on device 'cuda:0' took 0.63 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_5613f67c 5613f67 load on device 'cuda:0' took 0.63 ms  (cached)
+Module _update_gradient_grad__locals__kernel_b2141294 b214129 load on device 'cuda:0' took 0.63 ms  (cached)
+Module _update_gradient_init_h_sparse__locals__kernel_199a4157 199a415 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_218bfeff 218bfef load on device 'cuda:0' took 0.63 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_218bfeff 4c2d581 load on device 'cuda:0' took 0.63 ms  (cached)
+Module _update_gradient_cholesky_blocked__locals__kernel_1cf61979 228f53e load on device 'cuda:0' took 1.41 ms  (cached)
+Module _linesearch_jv_fused_kernel__locals__kernel_d645c9d9 d645c9d load on device 'cuda:0' took 0.65 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_e52db3a4 0bc90ef load on device 'cuda:0' took 0.79 ms  (cached)
+Module _update_constraint_efc__locals__kernel_88dbbca6 88dbbca load on device 'cuda:0' took 0.62 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_65c1aed4 65c1aed load on device 'cuda:0' took 0.62 ms  (cached)
+Module _update_gradient_grad__locals__kernel_59bde3df 59bde3d load on device 'cuda:0' took 0.62 ms  (cached)
+Module _update_gradient_h_incremental_sparse__locals__kernel_6f6af2f7 6f6af2f load on device 'cuda:0' took 0.62 ms  (cached)
+Module _update_gradient_cholesky_blocked_skip_unchanged__locals__kernel_44ea2360 ff6b389 load on device 'cuda:0' took 1.37 ms  (cached)
+Module _solve_done__locals__kernel_48fab61a 48fab61 load on device 'cuda:0' took 0.60 ms  (cached)
+Traceback (most recent call last):
+  File "/workspace/anticipatory-balance/scripts/eval_adaptive_bench.py", line 403, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/anticipatory-balance/scripts/eval_adaptive_bench.py", line 376, in main
+    initial = R.set_scenario(env, initial, launch=False, command=jp.zeros((stop - start, 3), jp.float32))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: set_scenario() got an unexpected keyword argument 'launch'
