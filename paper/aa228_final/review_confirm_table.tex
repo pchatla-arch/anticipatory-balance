@@ -1,0 +1,13 @@
+\begin{table*}[!t]\centering\small
+\caption{Registered confirm split, declared telemetry, 64 scenarios per cell. Severe = gain 0.55; stale = gain 0.70 with 5--10 tick packets. Offset is measured in a separate healthy family. Source: \texttt{results/gpu\_confirm\_n64\_20261206T065439Z/nominal/declared/episodes.csv}.}
+\label{tab:reviewconfirm}
+\begin{tabular}{lrrrrr}\toprule
+Rule & Severe term. & Severe loss & Stale term. & Stale loss & Healthy offset (rad)\\\midrule
+None &64/64&2.64673&0/64&0.10653&0\\
+Confidence gate &54/64&2.16708&0/64&0.10718&0.00049\\
+RSSM uncertainty &50/64&1.70208&0/64&0.08269&0.00047\\
+RLS inverse &0/64&0.04163&0/64&0.03695&0.07782\\
+RSSM cautious &0/64&0.04465&2/64&0.13247&0.01329\\
+RSSM rollout &0/64&0.05458&0/64&0.05367&0.01394\\
+Oracle (privileged) &0/64&0.03623&0/64&0.03044&0\\\bottomrule
+\end{tabular}\end{table*}

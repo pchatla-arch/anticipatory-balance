@@ -1,6 +1,6 @@
 % Appendix: deep-RL alternatives to the hand-designed execution layer, and the planned experiments.
 \section{Learning-Based Alternatives: Where Learning Could Enter the Architecture}\label{app:design}
-The execution layer of the body is hand-designed: a scalar RLS per servo, five threshold tests and a fixed inverse. Each of those three pieces has a learned counterpart in the deep-RL literature, and the training of the walker itself is a fourth place where the fault could be absorbed. This appendix sets out the four options with their equations, what each would change in this architecture, their costs, and the experiment that would decide between them. Two of the four were run on recorded data after the paper's experiments were complete (Appendices~\ref{app:le1} and~\ref{app:fm1}); the policy-side options are prepared but need GPU time.
+The original (December 4) execution layer was hand-designed: a scalar RLS per servo, five threshold tests and a fixed inverse. Each of those three pieces has a learned counterpart in the deep-RL literature, and the training of the walker itself is a fourth place where the fault could be absorbed. This appendix sets out the four options with their equations, what each would change in this architecture, their costs, and the experiment that would decide between them. Two of the four were run on recorded data after the paper's experiments were complete (Appendices~\ref{app:le1} and~\ref{app:fm1}); the original protocol and prospective alternatives below are historical; the fine-tuned/history policies and RSSM weighting/rollout were subsequently evaluated (Appendix~\ref{app:wm}).
 
 \begin{figure*}[!t]
 \centering
@@ -21,7 +21,7 @@ The execution layer of the body is hand-designed: a scalar RLS per servo, five t
 \draw[->] (plant.south) -- ++(0,-1.0) -| node[pos=0.25, below]{released packets (delayed, noisy, dropped)} (est.south east);
 \draw[->, dashed] (ft) -- (pol); \draw[->, dashed] (le) -- (est); \draw[->, dashed] (fm) -- (est); \draw[->, dashed] (w) -- (gate);
 \end{tikzpicture}
-\caption{Where learning could enter. Solid boxes are the architecture of the body; dashed boxes are the four learned replacements discussed in this appendix. D2 and D3 were evaluated on the recorded packet streams; D1 and D4 are specified with their protocols.}
+\caption{Where learning could enter. Solid boxes are the architecture of the body; dashed boxes are the four learned replacements discussed in this appendix. D2 and D3 were evaluated on the recorded packet streams; D1 and D4 were prospective at this stage; later results are in Appendix~\ref{app:wm}.}
 \label{fig:designspace}
 \end{figure*}
 
@@ -36,14 +36,14 @@ Concept & Equation & Where & Status \\
 POMDP, discounted return & (\ref{eq:return}) & walker's task, App.~\ref{app:policy} & used (frozen) \\
 PPO, clipped surrogate & (\ref{eq:ppo}) & walker's training & used (frozen) \\
 GAE, asymmetric critic & (\ref{eq:gae}), Fig.~\ref{fig:actorcritic} & walker's training & used (frozen) \\
-Domain randomization & (\ref{eq:dr}), Tab.~\ref{tab:dr} & training; gain not covered & used / planned \\
-Curriculum & (\ref{eq:curriculum}) & fine-tuning protocol & planned (script) \\
+Domain randomization & (\ref{eq:dr}), Tab.~\ref{tab:dr} & training; gain not covered & evaluated \\
+Curriculum & (\ref{eq:curriculum}) & fine-tuning protocol & run (one policy seed) \\
 RMA, teacher--student & (\ref{eq:rma}) & D1 + D2 & half evaluated \\
 RLS, point inverse, gate & Sec.~III & execution layer & the method \\
 Sequence models (GRU, Transformer), NLL confidence & (\ref{eq:nll}) & LE-1, App.~\ref{app:le1} & evaluated \\
-World model (RSSM), ELBO & (\ref{eq:rssm}), (\ref{eq:elbo}) & D3 discussion & discussed \\
+World model (RSSM), ELBO & (\ref{eq:rssm}), (\ref{eq:elbo}) & D3 discussion & RSSM run \\
 Forward-model residual, CUSUM & (\ref{eq:cusum}) & FM-1, App.~\ref{app:fm1} & evaluated \\
-Confidence-weighted correction & (\ref{eq:weight}) & D4 & specified \\
+Confidence-weighted correction & (\ref{eq:weight}) & D4 & evaluated \\
 Paired, registered benchmark & Sec.~V & every comparison & used \\
 \bottomrule
 \end{tabular}
@@ -74,7 +74,7 @@ g_{\min}^{(k+1)} = \max\big(g_{\min}^{(k)} - \Delta,\; 0.55\big)\quad\text{if th
 
 \emph{Pros.} No run-time estimator, no gate, no bound to tune; the policy can also learn to exploit the healthy legs. \emph{Cons.} It only covers faults inside $p(\xi)$---the sensor-scale, bias, damping and stale-telemetry families of this paper are outside it unless they are added too; it changes the policy, which re-opens every certification question the frozen policy had closed; and it needs the physics simulator at training time, not just logged data.
 
-\emph{Prepared protocol (not run).} \texttt{scripts/finetune\_actuator\_dr.py} restores \texttt{nominal\_s1} and continues Brax PPO on \texttt{G1Impact} with a per-episode leg-gain multiplier $g\sim\mathcal U(g_{\min},1)$ on a random half of the episodes, onset uniform in the first 100 steps, three curriculum stages $g_{\min}=0.85,0.70,0.55$ of $2\times10^7$ steps each, 2048 environments and Playground's other hyperparameters unchanged; a CPU dry run at 8 environments and a few hundred steps checks the wrapper, the restore and the checkpoint path, a manifest is written before physics, and the run carries a 60-minute ceiling. The three stages together are 30\,\% of the original 200-million-step run. Evaluation is the development bench command of Appendix~\ref{app:repro} with \texttt{--checkpoint} pointing at the new tree, then the registered test split, then the navigation batch.
+\emph{Original protocol (later run; see Appendix~\ref{app:wm}).} \texttt{scripts/finetune\_actuator\_dr.py} restores \texttt{nominal\_s1} and continues Brax PPO on \texttt{G1Impact} with a per-episode leg-gain multiplier $g\sim\mathcal U(g_{\min},1)$ on a random half of the episodes, onset uniform in the first 100 steps, three curriculum stages $g_{\min}=0.85,0.70,0.55$ of $2\times10^7$ steps each, 2048 environments and Playground's other hyperparameters unchanged; a CPU dry run at 8 environments and a few hundred steps checks the wrapper, the restore and the checkpoint path, a manifest is written before physics, and the run carries a 60-minute ceiling. The three stages together are 30\,\% of the original 200-million-step run. Evaluation is the development bench command of Appendix~\ref{app:repro} with \texttt{--checkpoint} pointing at the new tree, then the registered test split, then the navigation batch.
 
 \subsection{D2: Learn the estimator --- sequence models over the telemetry stream}
 \emph{Idea.} The RLS of Sec.~III is a fixed recursion with one tunable number. A recurrent or attention model $f_\psi$ over the released packet stream can learn the same mapping and more: a confidence, the effect of latency and dropout, and non-gain faults. With a Gaussian output head the training loss is the negative log-likelihood,
@@ -83,7 +83,7 @@ g_{\min}^{(k+1)} = \max\big(g_{\min}^{(k)} - \Delta,\; 0.55\big)\quad\text{if th
 (\hat g_t,\log\hat\sigma_t^2) &= f_\psi(\text{packets}_{\le t}),
 \label{eq:nll}
 \end{align}
-\noindent\emph{How to read it:} the model is rewarded for a small error \emph{and} for admitting a large variance when it cannot know; the second term punishes confident mistakes, the first punishes needless doubt. The variance head is the learned counterpart of the gate's residual and sample-count tests---and, unlike them, it is calibrated against the true gain during training. \emph{Pros.} Calibrated confidence for free; one model for latency, dropout and noise; trainable from logged data alone (Appendix~\ref{app:le1} did so on a laptop-class CPU in minutes). \emph{Cons.} Needs labelled data, i.e. a simulator where the gain is known; can misread a confound it never saw (the sensor-scale family, Table~\ref{tab:le1ood}); must be bounded in the same way as the RLS, because a learned estimate is still a point estimate.
+\noindent\emph{How to read it:} the model is rewarded for a small error \emph{and} for admitting a large variance when it cannot know; the second term punishes confident mistakes, the first punishes needless doubt. The variance head is the learned counterpart of the gate's residual and sample-count tests---and, unlike them, it is trained against the true gain by NLL. \emph{Pros.} Predicted error-informative uncertainty; one model for latency, dropout and noise; trainable from logged data alone (Appendix~\ref{app:le1} did so on a laptop-class CPU in minutes). \emph{Cons.} Needs labelled data, i.e. a simulator where the gain is known; can misread a confound it never saw (the sensor-scale family, Table~\ref{tab:le1ood}); must be bounded in the same way as the RLS, because a learned estimate is still a point estimate.
 
 \subsection{D3: Learn a forward model --- world models and model-based fault evidence}
 \emph{Idea.} A world model is a learned forward model of the plant. In its full form (recurrent state-space models as in Dreamer \cite{dreamer}) it has a deterministic recurrent state, a stochastic latent and a decoder,
@@ -92,7 +92,7 @@ h_t &= f_\psi(h_{t-1}, \mathbf z_{t-1}, a_{t-1}),\qquad \mathbf z_t\sim q_\psi(\
 \hat{\mathbf z}_t &\sim p_\psi(\mathbf z\mid h_t),\qquad\qquad\quad\ \ \hat o_t\sim p_\psi(o\mid h_t,\mathbf z_t),
 \label{eq:rssm}
 \end{align}
-\noindent\emph{How to read it:} $h_t$ carries the memory, $\mathbf z_t$ is what the model believes about the current state after seeing $o_t$ (the posterior), $\hat{\mathbf z}_t$ is what it would have believed without seeing it (the prior), and the decoder reconstructs the observation. Training maximizes the evidence lower bound,
+\noindent\emph{How to read it:} $h_t$ carries the memory, $\mathbf z_t$ is what the model believes about the current state after seeing $o_t$ (the posterior), $\hat{\mathbf z}_t$ is what it would have believed without seeing it (the prior), and the decoder reconstructs the observation. The following negative-ELBO objective is minimized,
 \begin{align}
 \mathcal L_{\mathrm{WM}} = \mathbb{E}\Big[\sum_t &-\log p_\psi(o_t\mid h_t,\mathbf z_t)\notag\\
 &+ \beta\,\mathrm{KL}\big(q_\psi(\mathbf z\mid h_t,o_t)\,\|\,p_\psi(\mathbf z\mid h_t)\big)\Big],
@@ -112,7 +112,7 @@ S_t = \max\big(0,\, S_{t-1} + e_t - k\big),\qquad \text{alarm when } S_t > h,
 w_t &= \exp\!\Big(-\frac{P_t\,\hat\sigma_t^2}{\sigma_0^2}\Big)\ \ \text{or}\ \ w_t = \mathrm{clip}\Big(1-\frac{\hat\sigma_t}{\sigma_{\max}},0,1\Big),
 \label{eq:weight}
 \end{align}
-\noindent\emph{How to read it:} the correction is the same inverse, but faded in as the posterior variance ($P_t\hat\sigma^2_t$ for RLS, $\hat\sigma_t^2$ for the learned estimator of D2) shrinks; there is no tick at which a rule flips from ``apply nothing'' to ``apply everything''. The bound still clips the result. \emph{Pros.} Removes the fatal delay of the residual and age tests while keeping their intent; one parameter ($\sigma_0$) instead of five thresholds; answerable on the CPU bench in two hours. \emph{Cons.} A wrong but confident estimate (the sensor-scale confound) is applied in full, exactly as by the inverse; the healthy-plant offset will sit between the gate's and the inverse's. This is the paper's first-listed next step and the first experiment the authors would run after the submission.
+\noindent\emph{How to read it:} the correction is the same inverse, but faded in as the posterior variance ($P_t\hat\sigma^2_t$ for RLS, $\hat\sigma_t^2$ for the learned estimator of D2) shrinks; there is no tick at which a rule flips from ``apply nothing'' to ``apply everything''. The bound still clips the result. \emph{Pros.} Avoids a binary switch, but can still suppress needed correction; one parameter ($\sigma_0$) instead of five thresholds; answerable on the CPU bench in two hours. \emph{Cons.} A wrong but confident estimate (the sensor-scale confound) is applied in full, exactly as by the inverse; the healthy-plant offset will sit between the gate's and the inverse's. This is the paper's first-listed next step and the first experiment the authors would run after the submission.
 
 \subsection{Reading the four together}
-D1 changes the policy; D2--D4 change the execution layer. They are not exclusive: RMA is D1 plus D2, and a fine-tuned policy still benefits from D3 as a monitor. The bench of this paper is built to compare them---every method runs on identical scenarios and sensor draws, falls and offsets are counted the same way, and the registered test split exists---so the decisive experiment is a single table with rows \{frozen, fine-tuned\} and columns \{none, inverse, gate, $w$-inverse, learned estimator\} at the three fault levels under declared telemetry. The expected shape of that table, from the evidence here: fine-tuning wins at gain 0.55 if it trains on it; the execution layer wins on confounds and on faults outside the training range; and the weighted inverse removes the one failure the frozen gate has.
+D1 changes the policy; D2--D4 change the execution layer. They are not exclusive: RMA is D1 plus D2, and a fine-tuned policy still benefits from D3 as a monitor. The bench of this paper is built to compare them---every method runs on identical scenarios and sensor draws, falls and offsets are counted the same way, and the registered test split exists---so the decisive experiment is a single table with rows \{frozen, fine-tuned\} and columns \{none, inverse, gate, $w$-inverse, learned estimator\} at the three fault levels under declared telemetry. The expected shape of that table, from the evidence here: fine-tuning wins at gain 0.55 if it trains on it; the execution layer wins on confounds and on faults outside the training range; and the later experiments test these expectations; uncertainty weighting in fact fails at severe gain loss.

@@ -1,0 +1,28 @@
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[>=Stealth,font=\small,
+box/.style={draw,rounded corners=3pt,align=center,inner sep=4pt,text width=33mm,minimum height=12mm},
+task/.style={box,fill=blue!6,draw=blue!50!black},
+frozen/.style={box,fill=black!7,draw=black!60},
+exec/.style={box,fill=orange!12,draw=orange!65!black},
+plant/.style={box,fill=green!9,draw=green!40!black},
+eval/.style={box,fill=red!5,draw=red!60!black,dashed}]
+\node[task] (cmd) at (0,2.5) {Scripted command or\\depth navigator\\10 Hz depth; 50 Hz command};
+\node[frozen] (ppo) at (4.5,2.5) {Frozen PPO\\103 obs, 29 targets\\50 Hz};
+\node[exec] (sum) at (9,2.5) {Add bounded offset\\and range-clip\\$u=\clip_{\mathcal U}(r+\delta)$};
+\node[plant] (g1) at (13.5,2.5) {G1 simulated plant\\12 leg gains degraded\\500 Hz physics};
+\node[exec] (rls) at (0,-.2) {RLS gain and position\\from released packets\\causal $\hat q$};
+\node[exec] (rssm) at (0,-2.0) {RSSM gain and spread\\GRU 64, latent 16\\per servo, offline weights};
+\node[exec] (dec) at (4.5,-.2) {Alternative decision laws\\inverse, gate, uncertainty,\\cautious, imagined rollout};
+\node[exec] (bnd) at (9,-.2) {Common offset limits\\0.20 rad; 2 rad/s\\50 Hz};
+\node[exec] (tel) at (13.5,-.2) {Telemetry capture / queue\\noise, latency, dropout};
+\node[eval] (priv) at (13.5,4.2) {Evaluation / oracle\\true gain, onset, fall};
+\draw[->] (cmd)--(ppo); \draw[->] (ppo)--node[above]{$r$}(sum);
+\draw[->] (sum)--(g1); \draw[->] (g1)--(tel);
+\draw[->] (tel.south) -- ++(0,-2.7) -| (rls.south west);
+\draw[->] (tel.south) -- ++(0,-2.3) -| (rssm.south);
+\draw[->] (rls)--(dec); \draw[->] (rssm.east) -| (dec.south);
+\draw[->] (dec)--(bnd); \draw[->] (bnd)--node[right]{$\delta$}(sum);
+\draw[->] (ppo.south)--(dec.north);
+\draw[->,dashed] (priv)--(g1);
+\draw[->] (g1.east) -- ++(.5,0) |- (4.5,3.5) -- node[right,font=\scriptsize]{proprioception}(ppo.north);
+\end{tikzpicture}}

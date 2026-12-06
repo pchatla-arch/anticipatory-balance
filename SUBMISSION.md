@@ -98,3 +98,8 @@ and this video, and drafted the paper's text from the report at the author's dir
 verified the text. ChatGPT (OpenAI) proposed the project direction and the navigation extension, wrote the
 depth detector, navigator, evaluator and pod launcher, operated the pod for the actuator runs and the screen,
 and re-derived the tables. Neither assistant built the baseline its own method was judged against.
+
+
+## December 6 manuscript revision (review only)
+
+The links above remain the frozen December 4 submission. The later manuscript is a separate revision; see draft PR for the corrected source, raw-data review, and limitations. Do not substitute the earlier compiled PDF for the corrected source. No new physics or training was performed in this review.

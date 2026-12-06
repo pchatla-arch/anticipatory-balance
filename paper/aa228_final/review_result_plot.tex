@@ -1,0 +1,11 @@
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize,x=70mm,y=60mm]
+\draw[->] (0,0)--(1.10,0) node[below left]{offset (rad)};
+\draw[->] (0,0)--(0,1.08) node[above right]{loss};
+\foreach \x/\v in {0/0,.25/.02,.5/.04,.75/.06,1/.08}{\draw[gray!25](\x,0)--(\x,1); \node[below]at(\x,0){\v};}
+\foreach \y/\v in {0/.03,.333/.04,.667/.05,1/.06}{\draw[gray!25](0,\y)--(1,\y);\node[left]at(0,\y){\v};}
+\fill[teal!70!black] (.97276,.38752) circle(1.8pt) node[above left,text=black]{RLS};
+\fill[blue!65!black] (.16613,.48838) circle(1.8pt) node[right,text=black]{cautious};
+\fill[orange!85!black] (.17428,.81939) circle(1.8pt) node[right,text=black]{rollout};
+\fill[black!70] (0,.20766) circle(1.8pt) node[right,text=black]{oracle};
+\end{tikzpicture}}
