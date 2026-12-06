@@ -1,0 +1,114 @@
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA RTX A6000" (44 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.20.0
+Module mujoco.mjx.warp.ffi 6b08290 load on device 'cuda:0' took 1.00 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.smooth 4a891bd load on device 'cuda:0' took 7.04 ms  (cached)
+Module _nxn_broadphase__locals__kernel_f0885c54 f0885c5 load on device 'cuda:0' took 0.78 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_4c6b8985 4c6b898 load on device 'cuda:0' took 1.11 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_754fa322 754fa32 load on device 'cuda:0' took 1.02 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.constraint dada579 load on device 'cuda:0' took 0.80 ms  (cached)
+Module _friction_dof__locals__kernel_0e9cd8e8 0e9cd8e load on device 'cuda:0' took 0.98 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_af61d000 af61d00 load on device 'cuda:0' took 0.81 ms  (cached)
+Module _efc_contact_init__locals__kernel_59d58684 59d5868 load on device 'cuda:0' took 0.81 ms  (cached)
+Module _efc_contact_jac_sparse__locals__kernel_5ef92971 5ef9297 load on device 'cuda:0' took 0.80 ms  (cached)
+Module _efc_contact_update__locals__kernel_e8b79828 e8b7982 load on device 'cuda:0' took 0.78 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.sensor f5a40bb load on device 'cuda:0' took 1.12 ms  (cached)
+Module _contact_match_builder__locals___contact_match_da81f005 da81f00 load on device 'cuda:0' took 0.84 ms  (cached)
+Module _contact_sort__locals__contact_sort_6cf04b31 df08078 load on device 'cuda:0' took 0.84 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.forward 4d125d3 load on device 'cuda:0' took 0.99 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.passive 4785684 load on device 'cuda:0' took 1.13 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_d0f0984e d0f0984 load on device 'cuda:0' took 0.79 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.forward 12d246d load on device 'cuda:0' took 0.98 ms  (cached)
+Module _qfrc_smooth__locals__kernel_a0589e4a a0589e4 load on device 'cuda:0' took 0.73 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.support 1948712 load on device 'cuda:0' took 0.74 ms  (cached)
+Module _small_cholesky_factorize_solve_block__locals__kernel_da8e5c88 1a5dece load on device 'cuda:0' took 0.79 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_000b09d8 701818b load on device 'cuda:0' took 1.41 ms  (cached)
+Module _solve_init_dof__locals__kernel_9ca9328c 9ca9328 load on device 'cuda:0' took 0.75 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.solver fd0a35f load on device 'cuda:0' took 1.11 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_86475e1a 86475e1 load on device 'cuda:0' took 0.75 ms  (cached)
+Module mul_m_kernel__locals___mul_m_7d30cdca 7d30cdc load on device 'cuda:0' took 0.79 ms  (cached)
+Module _update_constraint_efc__locals__kernel_d465450f d465450 load on device 'cuda:0' took 0.71 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_ee6df366 ee6df36 load on device 'cuda:0' took 0.72 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_5613f67c 5613f67 load on device 'cuda:0' took 0.74 ms  (cached)
+Module _update_gradient_grad__locals__kernel_b2141294 b214129 load on device 'cuda:0' took 0.71 ms  (cached)
+Module _update_gradient_init_h_sparse__locals__kernel_199a4157 199a415 load on device 'cuda:0' took 0.70 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_218bfeff 218bfef load on device 'cuda:0' took 0.70 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_218bfeff 4c2d581 load on device 'cuda:0' took 0.68 ms  (cached)
+Module _update_gradient_cholesky_blocked__locals__kernel_1cf61979 228f53e load on device 'cuda:0' took 1.50 ms  (cached)
+Module _linesearch_jv_fused_kernel__locals__kernel_d645c9d9 d645c9d load on device 'cuda:0' took 0.74 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_e52db3a4 0bc90ef load on device 'cuda:0' took 0.87 ms  (cached)
+Module _update_constraint_efc__locals__kernel_88dbbca6 88dbbca load on device 'cuda:0' took 0.76 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_65c1aed4 65c1aed load on device 'cuda:0' took 0.72 ms  (cached)
+Module _update_gradient_grad__locals__kernel_59bde3df 59bde3d load on device 'cuda:0' took 0.70 ms  (cached)
+Module _update_gradient_h_incremental_sparse__locals__kernel_6f6af2f7 6f6af2f load on device 'cuda:0' took 0.71 ms  (cached)
+Module _update_gradient_cholesky_blocked_skip_unchanged__locals__kernel_44ea2360 ff6b389 load on device 'cuda:0' took 1.56 ms  (cached)
+Module _solve_done__locals__kernel_48fab61a 48fab61 load on device 'cuda:0' took 0.71 ms  (cached)
+Module _next_time_builder__locals___next_time_d06efcdc d06efcd load on device 'cuda:0' took 1.04 ms  (cached)
+healthy exact none: falls=0.000 loss=0.0276 harmful=0.0000 gain_err=0.000 time=30s
+healthy exact oracle: falls=0.000 loss=0.0275 harmful=0.0000 gain_err=0.000 time=10s
+healthy exact estimated_inverse: falls=0.000 loss=0.0275 harmful=0.0000 gain_err=0.000 time=13s
+healthy exact heuristic_gate: falls=0.000 loss=0.0275 harmful=0.0000 gain_err=0.000 time=13s
+healthy exact wm_inverse: falls=0.000 loss=0.0276 harmful=0.0004 gain_err=0.000 time=20s
+healthy exact wm_rollout: falls=0.000 loss=0.0275 harmful=0.0013 gain_err=0.000 time=17s
+healthy exact wm_cautious: falls=0.000 loss=0.0275 harmful=0.0013 gain_err=0.000 time=14s
+gain_085 exact none: falls=0.000 loss=0.0310 harmful=0.0000 gain_err=0.150 time=10s
+gain_085 exact oracle: falls=0.000 loss=0.0269 harmful=0.0000 gain_err=0.150 time=11s
+gain_085 exact estimated_inverse: falls=0.000 loss=0.0273 harmful=0.0000 gain_err=0.008 time=15s
+gain_085 exact heuristic_gate: falls=0.000 loss=0.0274 harmful=0.0000 gain_err=0.008 time=15s
+gain_085 exact wm_inverse: falls=0.000 loss=0.0293 harmful=0.0004 gain_err=0.008 time=15s
+gain_085 exact wm_rollout: falls=0.000 loss=0.0275 harmful=0.0012 gain_err=0.007 time=18s
+gain_085 exact wm_cautious: falls=0.000 loss=0.0273 harmful=0.0013 gain_err=0.007 time=14s
+gain_070 exact none: falls=0.000 loss=0.1024 harmful=0.0000 gain_err=0.300 time=11s
+gain_070 exact oracle: falls=0.000 loss=0.0320 harmful=0.0000 gain_err=0.300 time=11s
+gain_070 exact estimated_inverse: falls=0.000 loss=0.0328 harmful=0.0000 gain_err=0.014 time=13s
+gain_070 exact heuristic_gate: falls=0.000 loss=0.0361 harmful=0.0000 gain_err=0.014 time=15s
+gain_070 exact wm_inverse: falls=0.000 loss=0.0411 harmful=0.0004 gain_err=0.014 time=17s
+gain_070 exact wm_rollout: falls=0.000 loss=0.0330 harmful=0.0011 gain_err=0.014 time=13s
+gain_070 exact wm_cautious: falls=0.000 loss=0.0326 harmful=0.0012 gain_err=0.013 time=13s
+gain_055 exact none: falls=1.000 loss=2.6458 harmful=0.0000 gain_err=0.450 time=10s
+gain_055 exact oracle: falls=0.000 loss=0.0367 harmful=0.0000 gain_err=0.450 time=9s
+gain_055 exact estimated_inverse: falls=0.000 loss=0.0370 harmful=0.0000 gain_err=0.019 time=15s
+gain_055 exact heuristic_gate: falls=0.328 loss=0.9772 harmful=0.0000 gain_err=0.026 time=14s
+gain_055 exact wm_inverse: falls=0.000 loss=0.1233 harmful=0.0004 gain_err=0.019 time=15s
+gain_055 exact wm_rollout: falls=0.000 loss=0.0401 harmful=0.0011 gain_err=0.018 time=15s
+gain_055 exact wm_cautious: falls=0.000 loss=0.0355 harmful=0.0013 gain_err=0.018 time=15s
+gain_070_return exact none: falls=0.000 loss=0.0867 harmful=0.0000 gain_err=0.300 time=10s
+gain_070_return exact oracle: falls=0.000 loss=0.0277 harmful=0.0010 gain_err=0.300 time=11s
+gain_070_return exact estimated_inverse: falls=0.000 loss=0.0278 harmful=0.0080 gain_err=0.022 time=14s
+gain_070_return exact heuristic_gate: falls=0.000 loss=0.0313 harmful=0.0043 gain_err=0.023 time=13s
+gain_070_return exact wm_inverse: falls=0.000 loss=0.0351 harmful=0.0010 gain_err=0.023 time=17s
+gain_070_return exact wm_rollout: falls=0.000 loss=0.0280 harmful=0.0040 gain_err=0.022 time=17s
+gain_070_return exact wm_cautious: falls=0.000 loss=0.0280 harmful=0.0042 gain_err=0.021 time=16s
+stale_telemetry exact none: falls=0.000 loss=0.1079 harmful=0.0000 gain_err=0.300 time=11s
+stale_telemetry exact oracle: falls=0.000 loss=0.0308 harmful=0.0000 gain_err=0.300 time=13s
+stale_telemetry exact estimated_inverse: falls=0.000 loss=0.0348 harmful=0.0000 gain_err=0.027 time=15s
+stale_telemetry exact heuristic_gate: falls=0.000 loss=0.1068 harmful=0.0000 gain_err=0.027 time=17s
+stale_telemetry exact wm_inverse: falls=0.000 loss=0.0814 harmful=0.0006 gain_err=0.027 time=14s
+stale_telemetry exact wm_rollout: falls=0.000 loss=0.0512 harmful=0.0051 gain_err=0.027 time=18s
+stale_telemetry exact wm_cautious: falls=0.016 loss=0.0843 harmful=0.0050 gain_err=0.028 time=15s
+sensor_scale_080 exact none: falls=0.000 loss=0.0277 harmful=0.0000 gain_err=0.000 time=12s
+sensor_scale_080 exact oracle: falls=0.000 loss=0.0276 harmful=0.0000 gain_err=0.000 time=11s
+sensor_scale_080 exact estimated_inverse: falls=0.000 loss=0.0272 harmful=0.0808 gain_err=0.000 time=13s
+sensor_scale_080 exact heuristic_gate: falls=0.000 loss=0.0273 harmful=0.0782 gain_err=0.000 time=13s
+sensor_scale_080 exact wm_inverse: falls=0.000 loss=0.0269 harmful=0.0291 gain_err=0.000 time=12s
+sensor_scale_080 exact wm_rollout: falls=0.000 loss=0.0261 harmful=0.0755 gain_err=0.000 time=17s
+sensor_scale_080 exact wm_cautious: falls=0.000 loss=0.0266 harmful=0.0767 gain_err=0.000 time=13s
+sensor_bias exact none: falls=0.000 loss=0.0266 harmful=0.0000 gain_err=0.000 time=12s
+sensor_bias exact oracle: falls=0.000 loss=0.0265 harmful=0.0000 gain_err=0.000 time=13s
+sensor_bias exact estimated_inverse: falls=0.000 loss=0.0255 harmful=0.1601 gain_err=0.000 time=15s
+sensor_bias exact heuristic_gate: falls=0.000 loss=0.0261 harmful=0.0144 gain_err=0.000 time=15s
+sensor_bias exact wm_inverse: falls=0.000 loss=0.0264 harmful=0.0098 gain_err=0.000 time=16s
+sensor_bias exact wm_rollout: falls=0.000 loss=0.0253 harmful=0.0399 gain_err=0.000 time=16s
+sensor_bias exact wm_cautious: falls=0.000 loss=0.0254 harmful=0.0390 gain_err=0.000 time=16s
+damping_x3 exact none: falls=0.000 loss=0.0317 harmful=0.0000 gain_err=0.000 time=11s
+damping_x3 exact oracle: falls=0.000 loss=0.0318 harmful=0.0000 gain_err=0.000 time=13s
+damping_x3 exact estimated_inverse: falls=0.000 loss=0.0317 harmful=0.0000 gain_err=0.000 time=16s
+damping_x3 exact heuristic_gate: falls=0.000 loss=0.0318 harmful=0.0000 gain_err=0.000 time=16s
+damping_x3 exact wm_inverse: falls=0.000 loss=0.0318 harmful=0.0004 gain_err=0.000 time=15s
+damping_x3 exact wm_rollout: falls=0.000 loss=0.0320 harmful=0.0013 gain_err=0.000 time=16s
+damping_x3 exact wm_cautious: falls=0.000 loss=0.0318 harmful=0.0013 gain_err=0.000 time=16s
+Bench completed: 4032 episode rows; see results/gpu_confirm_n64_20261206T065439Z/nominal/exact/report.md
