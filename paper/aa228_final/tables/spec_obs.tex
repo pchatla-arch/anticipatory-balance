@@ -1,0 +1,12 @@
+\begin{table}[!t]\centering\caption{Observation of the frozen walker (policy input, 103 numbers; the critic additionally sees a 216-number privileged state in training). Noise is the uniform half-width added to the policy's observation (\texttt{noise\_config}, level 1).}\label{tab:obs}\footnotesize
+\begin{tabular}{@{}llrr@{}}\toprule
+term & symbol & dim & noise $\pm\sigma$\\\midrule
+base linear velocity & $v_t$ & 3 & 0.1\\
+gyro (base angular velocity) & $\omega_t$ & 3 & 0.2\\
+projected gravity & $g_t$ & 3 & 0.05\\
+velocity command & $c_t$ & 3 & --\\
+joint positions rel. default & $q_t-q_0$ & 29 & 0.03\\
+joint velocities & $\dot q_t$ & 29 & 1.5\\
+previous action & $a_{t-1}$ & 29 & --\\
+gait phase (cos, sin per foot) & $\Phi_t$ & 4 & --\\
+\midrule total & & 103 & \\\bottomrule\end{tabular}\end{table}

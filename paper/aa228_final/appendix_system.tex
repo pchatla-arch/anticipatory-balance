@@ -88,6 +88,23 @@ In the order they happen every 20\,ms: (1) the plant's proprioception becomes th
 \input{tables/system_controllers}
 All six arms share the correction form of Eq.~\eqref{eq:corr}; they differ only in the weight $w_t$ and in the belief it reads. \texttt{none} is the frozen walker. The \texttt{estimated\_inverse} applies the RLS point estimate at full weight: it prevents the falls on the development split but applies the largest spurious offset on a healthy plant. The \texttt{heuristic\_gate} waits for five frozen tests to pass and falls at the severe fault because the window in which it waits is the window in which the fall happens. \texttt{wm\_inverse} scales the correction by the world model's own uncertainty and fails the same way, because uncertainty peaks during the transient; the median settling time of the belief at 45\,\% gain loss under declared telemetry on the registered test split is \sysSettleWm\ ticks for the world model against \sysSettleRls\ for the RLS. \texttt{wm\_rollout} chooses the weight by imagined outcome and does not fall, at a smaller spurious offset than the ungated inverse. The \texttt{oracle} uses the true gain and is the ceiling. Navigation, depth and the other task-layer blocks are identical across arms.
 
+\subsection{Failure and recovery, as rendered}
+Fig.~\ref{fig:filmstrip} shows the failure point itself: the same seed, the same fault (gain 0.55 on the twelve leg servos from $t=4.0$\,s), three execution-layer arms. With no correction the walker falls at 5.7\,s and with the confidence gate at 6.1\,s, 1.7 and 2.1\,s after the fault; the bounded RLS inverse keeps walking to the goal. Frames are from the rendered clips of the navigation batch (seed 44, \texttt{results/g3\_b2\_20261129T195331Z\_2da9b7}); the world-model rollout arm has been run in the paired bench but not rendered. Fig.~\ref{fig:boxplot} gives the per-episode data behind Table~\ref{tab:system}: each point is one paired episode.
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.78\textwidth]{evidence_filmstrip.pdf}
+\caption{Failure and recovery under the same fault (seed 44, gain 0.55 from $t=4.0$\,s). Red frames: the walker has fallen. Frames are unedited crops of the rendered clips; robot size is the renderer's.}\label{fig:filmstrip}
+\end{figure*}
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.78\textwidth]{evidence_boxplot.pdf}
+\caption{Per-episode outcomes of the six arms on the development split with declared telemetry ($n=8$ paired episodes per cell; boxes show quartiles, points are episodes). Left: post-fault loss at gain 0.55 (log scale; a fall costs the cap). Middle: post-fault loss at gain 0.70. Right: mean spurious offset on a healthy plant.}\label{fig:boxplot}
+\end{figure*}
+
+\subsection{Implementation details}
+The frozen walker is the \texttt{nominal\_s1} checkpoint: a Brax PPO policy trained on the G1 impact task (walking with a projectile disturbance), then frozen. Tables~\ref{tab:obs}--\ref{tab:dr} give its observation, networks, PPO settings, the training-time randomization, the injected fault and the telemetry model; all are generated from configuration files by \texttt{scripts/make\_spec\_tables.py}. Training used MuJoCo Playground (\texttt{rss2025}) with MJX and MuJoCo-Warp on RTX-class GPUs.
+\input{tables/spec_obs}
+\input{tables/spec_ppo}
+\input{tables/spec_dr}
+
 \subsection{Where the issue is and how each piece addresses it}
 \emph{Issue 1: the policy cannot see the actuator.} Addressed by a belief block reading telemetry (RLS, then the world model). \emph{Issue 2: the belief is late and noisy exactly when it is needed.} Addressed by the world model's faster settling and calibrated uncertainty, and by choosing the correction by imagined outcome instead of by a confidence rule. \emph{Issue 3: a correction that is wrong costs more on a healthy plant.} Addressed by the bound, the weight and the corner-case harness (nine fault and confound families, three telemetry presets, a registered test split). \emph{Issue 4: the policy could learn this itself.} Priced by running the fault-randomized and history-conditioned walkers on the same bench: they remove the catastrophic failure alone but pay a standing tax on plants that did not need adapting.
 
