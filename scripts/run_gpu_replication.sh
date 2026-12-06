@@ -19,6 +19,8 @@ WT=/workspace/results-wt
 mkdir -p logs
 say() { echo; echo "=== [$(date -u +%H:%M:%S)Z] $*"; }
 STATUS=()
+# STAGES selects which stages run (space-separated: nominal_declared nominal_exact finetuned memory); default all.
+want() { case " ${STAGES:-all} " in *" all "*|*" $1 "*) return 0;; *) return 1;; esac; }
 
 VENV=/workspace/mujoco_playground/rss2025/.venv/bin/activate
 if [ -z "${VIRTUAL_ENV:-}" ] && [ -f "$VENV" ]; then
@@ -75,14 +77,10 @@ run() {  # run <subdir> <ceiling minutes> <bench args...>
   timeout "${mins}m" python scripts/eval_adaptive_bench.py --out "$ROOT/$sub" "${common[@]}" "${reg[@]}" "$@" 2>&1 | tee "logs/rep_${sub//\//_}.txt"
   if [ -f "$ROOT/$sub/summary.json" ]; then STATUS+=("$sub: done"); else STATUS+=("$sub: NO summary (ceiling or error)"); fi
 }
-run nominal/declared 40 --families $FAM --methods $SIX --telemetry declared --wm-weights $WM
-publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: nominal walker, six methods, declared"
-run nominal/exact 40 --families $FAM --methods $SIX --telemetry exact --wm-weights $WM
-publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: nominal walker, six methods, exact"
-run finetuned/declared 30 --families $FAM --methods $BASE --telemetry declared --checkpoint checkpoints/finetune_dr_055
-publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: fine-tuned walker, declared"
-run memory/declared 40 --families $FAM --methods $SIX --telemetry declared --checkpoint checkpoints/memory_dr_055 --history-len 5 --wm-weights $WM
-publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: memory walker, six methods, declared"
+want nominal_declared && { run nominal/declared 40 --families $FAM --methods $SIX --telemetry declared --wm-weights $WM; publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: nominal walker, six methods, declared"; }
+want nominal_exact && { run nominal/exact 40 --families $FAM --methods $SIX --telemetry exact --wm-weights $WM; publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: nominal walker, six methods, exact"; }
+want finetuned && { run finetuned/declared 30 --families $FAM --methods $BASE --telemetry declared --checkpoint checkpoints/finetune_dr_055; publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: fine-tuned walker, declared"; }
+want memory && { run memory/declared 60 --families $FAM --methods $SIX --telemetry declared --checkpoint checkpoints/memory_dr_055 --history-len 5 --wm-weights $WM; publish_results "$(basename $ROOT)" "GPU run n=$EPISODES: memory walker, six methods, declared"; }
 
 say "Summary"
 printf '%s\n' "${STATUS[@]}" | tee "logs/replication_status_$TS.txt"
