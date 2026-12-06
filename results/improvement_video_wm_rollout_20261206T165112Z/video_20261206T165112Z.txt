@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/workspace/anticipatory-balance/scripts/render_improvement_video.py", line 234, in <module>
+    main()
+  File "/workspace/anticipatory-balance/scripts/render_improvement_video.py", line 206, in main
+    traces, env = build_rollout_traces(a)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/anticipatory-balance/scripts/render_improvement_video.py", line 37, in build_rollout_traces
+    from foresight.adaptive.actuator_env import AdaptiveJoystick
+  File "/workspace/anticipatory-balance/foresight/adaptive/actuator_env.py", line 17, in <module>
+    import mujoco
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/__init__.py", line 71, in <module>
+    from mujoco.rendering.classic.renderer import Renderer  # pyrefly: ignore[missing-import]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/rendering/classic/renderer.py", line 20, in <module>
+    from mujoco.rendering.classic import gl_context
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/rendering/classic/gl_context.py", line 41, in <module>
+    from mujoco.egl import GLContext as _GLContext
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/egl/__init__.py", line 31, in <module>
+    from mujoco.egl import egl_ext as EGL
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/egl/egl_ext.py", line 27, in <module>
+    from OpenGL import EGL
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/OpenGL/EGL/__init__.py", line 2, in <module>
+    from OpenGL.raw.EGL._types import *
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/OpenGL/raw/EGL/_types.py", line 87, in <module>
+    raw_eglQueryString = _p.PLATFORM.EGL.eglQueryString
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'eglQueryString'
+render exit code: 1
