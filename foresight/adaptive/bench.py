@@ -150,6 +150,20 @@ METHODS = {
     # the in-env oracle bitwise; it is the equivalence check of the shared limits.
     "oracle_external": MethodSpec("oracle_external", external=True, oracle=False),
 }
+# Diagnostic only: the privileged true-gain inverse through the external path, switched on K control ticks after
+# the fault onset. It isolates execution delay from estimation error (the recovery-window sweep, T_rec).
+ORACLE_DELAYS = (0, 2, 4, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60)
+for _k in ORACLE_DELAYS:
+    METHODS[f"oracle_delay_{_k}"] = MethodSpec(f"oracle_delay_{_k}", external=True, oracle=False)
+
+
+def _oracle_delay(name):
+    """Delay in ticks for an oracle_delay_K method, 0 for oracle_external, None otherwise."""
+    if name == "oracle_external":
+        return 0
+    if name.startswith("oracle_delay_"):
+        return int(name.rsplit("_", 1)[1])
+    return None
 
 
 def load_candidate():
@@ -208,7 +222,8 @@ def build_bench_rollout(env, policy, method: MethodSpec, telemetry: S.TelemetryC
     action_scale = env._config.action_scale
     ctrl_range = env._adaptive_ctrl_range
     ctrl_limited = env._adaptive_ctrl_limited
-    uses_estimator = method.external and method.name != "oracle_external"
+    oracle_delay = _oracle_delay(method.name)
+    uses_estimator = method.external and oracle_delay is None
     frames = env.history_len() if hasattr(env, "history_len") else 1
 
     def method_init(n):
@@ -237,9 +252,9 @@ def build_bench_rollout(env, policy, method: MethodSpec, telemetry: S.TelemetryC
         return mstate._replace(rls=rls, queue=queue, candidate=cand), packets
 
     def method_correction(mstate, reference, t, simulated):
-        if method.name == "oracle_external":
+        if oracle_delay is not None:
             info = simulated.info
-            active = (t >= info["adaptive_onset_step"]) & (t < info["adaptive_return_step"])
+            active = (t >= info["adaptive_onset_step"] + oracle_delay) & (t < info["adaptive_return_step"])
             gain = jp.where(active[:, None], info["adaptive_gain"], 1.0)
             q = jax.vmap(env.measured_joint_positions)(simulated.data)
             return ((1.0 / gain - 1.0) * (reference - q)).astype(jp.float32), mstate.reason

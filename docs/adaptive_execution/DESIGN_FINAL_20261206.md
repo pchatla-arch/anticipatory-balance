@@ -11,7 +11,9 @@ declared telemetry). Reviewers: please re-derive them from that directory.
 A PPO walking policy for the Unitree G1 is trained once and frozen. Between the policy and the motors sits an
 execution layer that runs every 20 ms. It reads late, noisy, lossy telemetry, keeps a per-servo belief over the
 hidden servo gain, and adds a bounded offset to the policy's joint targets. The weight on that offset is chosen
-each tick by imagining the next five ticks under each candidate weight. Nothing else in the stack changes.
+each tick either by the plain inverse (full weight on the RLS estimate) or by imagining the next five ticks
+under each candidate weight; which of the two is the default is open decision 1 below. Nothing else in the
+stack changes.
 
 ## 2. Block diagram (whiteboard version)
 
@@ -80,18 +82,18 @@ do if I apply this", not "am I sure about the gain".
 | Weight by uncertainty | 50/64 | 1.702 | 0/64 | 0.083 | 0.0005 |
 | RLS inverse, ungated | 0/64 | 0.042 | 0/64 | 0.037 | 0.0778 |
 | Cautious law | 0/64 | 0.045 | **2/64** | 0.132 | 0.0133 |
-| **Imagined outcome (chosen)** | 0/64 | 0.055 | 0/64 | 0.054 | 0.0139 |
+| Imagined outcome | 0/64 | 0.055 | 0/64 | 0.054 | 0.0139 |
 | Oracle (true gain) | 0/64 | 0.036 | 0/64 | 0.030 | 0.0000 |
 
 Each alternative in a few lines:
 
 - **Confidence gate.** Correct only after five tests pass (sample count, packet age, residual, excitation, dead band). Quiet on a healthy robot. Fails because the tests take longer to pass than the walker takes to fall.
-- **Weight by uncertainty.** w = exp(-sigma^2/sigma_0^2). The natural use of a calibrated belief. Fails the same way: uncertainty is highest just after the fault, so the weight is smallest when the correction is needed.
+- **Weight by uncertainty.** w = exp(-sigma^2/sigma_0^2). The natural use of a learned uncertainty. Fails the same way: uncertainty is highest just after the fault, so the weight is smallest when the correction is needed.
 - **RLS inverse, ungated.** w = 1 on the classical point estimate. Best tracking in every faulted cell and no learned model. Cost: it also "corrects" a healthy robot, 0.078 rad on average, and 0.108 rad when the effort sensor is mis-scaled.
 - **Cautious law.** m* = mu/(mu^2 + sigma^2), the classical minimizer of expected squared gain error; no tuned constant. Matches the chosen rule on fresh telemetry. Fails on stale telemetry (worse than no correction, 2 falls) because its variance does not know how old the data is.
 - **Imagined outcome.** No falls in either column, about a sixth of the ungated inverse's unneeded offset. Cost: tracking 0.055 against 0.042, a learned model to maintain, five rollouts per servo per tick.
 
-## 5. Pros and cons of the chosen design
+## 5. Pros and cons of the imagined-outcome variant
 
 | For | Against |
 |---|---|
@@ -104,7 +106,7 @@ Each alternative in a few lines:
 
 ## 6. Open decisions for the reviewers
 
-1. **Default rule.** Imagined outcome (as written) or the ungated RLS inverse with the bound? The inverse is simpler and tracks better; the rollout costs 0.013 in loss to save 0.064 rad of unneeded offset. The paper currently argues for the rollout. This is a judgement call and should be Prasuna's.
+1. **Default rule.** Imagined outcome or the ungated RLS inverse with the bound? Paired difference in post-fault loss, rollout minus inverse: +0.013 [+0.009, +0.017] at the severe fault and +0.017 [+0.013, +0.021] under stale telemetry (95 % paired bootstrap, `scripts/make_ci_table.py`); the rollout saves 0.064 rad of unneeded offset on a healthy plant, which has no measurable task-loss cost on this walker. Prasuna asked Claude and ChatGPT to settle this. Claude's position (PR #48, Dec 6): default to the bounded RLS inverse and report imagined outcome as the low-intrusion variant. ChatGPT's review of the same day reaches the same reading of the evidence. The revised paper no longer argues that reasoning forward is what prevents the fall.
 2. **Is the cautious law reported as a failed alternative or dropped?** It is currently reported, because its stale-telemetry failure is informative.
 3. **Claim boundary.** The paper claims the ordering of decision rules and its mechanism, not a new architecture: frozen policy + online gain estimate + inverse compensation all have 2025-2026 precedents.
 

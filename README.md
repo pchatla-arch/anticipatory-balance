@@ -37,7 +37,7 @@ interaction (`foresight/adaptive/world_model.py`, `scripts/world_model.py`).
 
 ## The findings (paired bench, Dec 2026)
 
-1. **The belief.** The world model is the best of three estimators on all twelve registered test cells
+1. **The belief.** The world model has the lowest gain error of three estimators on eleven of twelve test cells
    (mean |ĝ−g| 0.036 against 0.075 for recursive least squares and 0.043 for a learned GRU at gain 0.70
    under declared telemetry), with informative uncertainty (Spearman 0.61) and 5–8 tick settling.
 2. **How much to correct.** Three belief-to-action maps, same draws, gain 0.55 under declared telemetry:
@@ -49,6 +49,27 @@ interaction (`foresight/adaptive/world_model.py`, `scripts/world_model.py`).
    walker remove the catastrophic failure on their own, at a standing 11–26 % tax on healthy and
    confounded plants; the frozen walker with the rollout correction matches or beats them everywhere but
    under stale telemetry — the channel the execution layer depends on and the policy does not.
+
+4. **Held-out replication (n = 64 paired episodes per cell, registered split).** At gain 0.55 the
+   uncorrected walker falls 64/64; the confidence gate 54/64; the uncertainty weight 50/64; the ungated
+   RLS inverse, the cautious law and the imagined-outcome rule 0/64 each. The plain inverse tracks best;
+   the imagined-outcome rule applies about a sixth of its unneeded correction on a healthy plant.
+5. **Timing, not accuracy, decides the outcome.** A servo's estimate settles in 10 (world model) to 20 (RLS)
+   control ticks; the rules that survive have half of the oracle's correction in place within 5–6. A
+   delayed-oracle sweep puts the recovery window at about 15 ticks (0.3 s): later than that, even the
+   true-gain correction starts to lose the walker, which does not terminate until 77–116 ticks.
+6. **More machinery had little to gain here.** The world model estimates better but does not track better
+   than the plain inverse; a gate for a learned intervention selector (DECIDE) found 3–4 % headroom.
+
+## Paper, video and design record
+
+| | |
+|---|---|
+| Paper | [`paper/aa228_final/AA228_final_Chatla.pdf`](paper/aa228_final/AA228_final_Chatla.pdf) |
+| Video with voice-over (3.5 min) | [`paper/video/submission_narrated.mp4`](paper/video/submission_narrated.mp4) |
+| Same video, silent with captions | [`paper/video/submission_silent.mp4`](paper/video/submission_silent.mp4) |
+| Final design for review | [`docs/adaptive_execution/DESIGN_FINAL_20261206.md`](docs/adaptive_execution/DESIGN_FINAL_20261206.md) |
+| What did not work | Paper appendix "Research Record": incomplete runs, and the two set-aside projects (Foresight, DECIDE) |
 
 Every number in the paper is generated from the result files by `scripts/make_appendix_tables.py` and
 re-derived by a second party before it is used.

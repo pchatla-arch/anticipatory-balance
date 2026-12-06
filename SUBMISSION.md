@@ -7,6 +7,22 @@ This page collects everything that belongs to the submission. The repository's m
 earlier *Foresight* (anticipatory bracing) study that this project grew out of; the submitted work is the
 actuator-uncertainty study below. Every file linked here is pinned to the commit it was produced at.
 
+## Two versions
+
+**This page describes the version frozen on December 4, 2026** (commit `8985cc6`, 19 pages, title "Reliable
+Humanoid Navigation Under Actuator Uncertainty"). The links in the tables below are pinned to that commit.
+
+**The revised manuscript of December 6–7** is the current file on the `oaa/claude-bench` branch:
+[`paper/aa228_final/AA228_final_Chatla.pdf`](paper/aa228_final/AA228_final_Chatla.pdf), title "Reliable Humanoid
+Locomotion Under Actuator Uncertainty". It adds the world-model belief and its decision rules, the adapted
+walkers, a registered held-out replication at 64 paired episodes per cell with intervals, a timing analysis and
+recovery-window sweep, engineering notes, and a record of what did not work (incomplete runs, Foresight, DECIDE).
+Its videos are [`paper/video/submission_narrated.mp4`](paper/video/submission_narrated.mp4) and
+[`paper/video/submission_silent.mp4`](paper/video/submission_silent.mp4). Numbers in the two versions come from
+different result sets and should not be mixed.
+
+## The December 4 version
+
 | What | Where | Notes |
 |---|---|---|
 | **Paper** (IEEE two-column: 6-page body + references + appendices A–I, 19 pages) | [`paper/aa228_final/AA228_final_Chatla.pdf`](https://github.com/pchatla-arch/anticipatory-balance/blob/8985cc6/paper/aa228_final/AA228_final_Chatla.pdf) · [source `main.tex`](https://github.com/pchatla-arch/anticipatory-balance/blob/8985cc6/paper/aa228_final/main.tex) | [direct download](https://raw.githubusercontent.com/pchatla-arch/anticipatory-balance/8985cc6/paper/aa228_final/AA228_final_Chatla.pdf) |
