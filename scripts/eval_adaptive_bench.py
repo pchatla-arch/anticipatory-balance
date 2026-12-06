@@ -230,6 +230,9 @@ def main(argv=None):
                         help="weights.npz exported by scripts/world_model.py; required for methods wm_inverse / wm_rollout")
     parser.add_argument("--wm-horizon", type=int, default=5, help="imagined-rollout horizon (ticks) for wm_rollout")
     parser.add_argument("--wm-lambda", type=float, default=0.01, help="action cost of wm_rollout")
+    parser.add_argument("--glr-threshold", type=float, default=6.0, help="exploratory GLR log-LR threshold; validate before test")
+    parser.add_argument("--glr-sigma", type=float, default=0.01, help="normalized residual SD in rad; validate before test")
+    parser.add_argument("--glr-window", type=int, default=12, help="GLR source-tick window")
     parser.add_argument("--register-only", action="store_true",
                         help="write the complete protocol record to --out/registration.json and exit without simulating")
     args = parser.parse_args(argv)
@@ -265,6 +268,18 @@ def main(argv=None):
     rls_cfg = E.RLSConfig(**tuned.get("rls", {}))
     heur_cfg = E.HeuristicConfig(**tuned.get("heuristic", {}))
     candidate = B.load_candidate()
+    conference_methods = ("glr_regression", "alias_minimax")
+    conference_cfg = None
+    conference_record = None
+    if any(m in conference_methods for m in methods):
+        from foresight.adaptive import conference_baselines as CB
+        if not (np.isfinite(args.glr_sigma) and args.glr_sigma > 0 and
+                np.isfinite(args.glr_threshold) and args.glr_threshold >= 0 and args.glr_window >= 5):
+            parser.error("invalid GLR configuration")
+        conference_cfg = CB.Config(window=args.glr_window, sigma_y=args.glr_sigma, threshold=args.glr_threshold)
+        conference_record = {"config": conference_cfg._asdict(),
+                             "implementation_sha256": hashlib.sha256(Path(CB.__file__).read_bytes()).hexdigest(),
+                             "methods": [m for m in methods if m in conference_methods]}
     specs = {}
     for m in methods:
         if m in B.METHODS:
@@ -273,6 +288,8 @@ def main(argv=None):
             if candidate is None:
                 parser.error("method 'candidate' requested but foresight.adaptive.candidate is not available")
             specs[m] = B.MethodSpec("candidate", external=True, oracle=False, rls=rls_cfg, candidate=candidate)
+        elif m in conference_methods:
+            specs[m] = B.MethodSpec(m, external=True, oracle=False, rls=rls_cfg)
         elif m in ("wm_inverse", "wm_rollout", "wm_cautious"):
             if args.wm_weights is None:
                 parser.error(f"method {m} needs --wm-weights")
@@ -282,7 +299,8 @@ def main(argv=None):
     # Healthy and nuisance families carry a noninferiority margin; gain families are superiority tests.
     margins = {f: args.margin for f in families if B.FAMILIES[f].gain == 1.0}
     checkpoint = R.latest_checkpoint(args.checkpoint if args.checkpoint is not None else ROOT / "checkpoints/nominal_s1")
-    registration = registration_record(args, families, methods, telemetry, margins, rls_cfg, heur_cfg, checkpoint)
+    registration = registration_record(args, families, methods, telemetry, margins, rls_cfg, heur_cfg, checkpoint,
+                                       candidate_config=conference_record)
     registration["git_commit"] = git_commit()
     if args.register_only:
         registration["registered_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -324,6 +342,11 @@ def main(argv=None):
                                                                 horizon=args.wm_horizon, lam=args.wm_lambda))
         wm_config = {"weights": str(args.wm_weights), "sigma0": float(wm_params["sigma0"]), "horizon": args.wm_horizon,
                      "lambda": args.wm_lambda, "w_grid": list(WM.W_GRID), "hidden": WM.HIDDEN, "latent": WM.LATENT}
+    if conference_cfg is not None:
+        for m in specs:
+            if m in conference_methods:
+                specs[m] = specs[m]._replace(candidate=CB.make(m, env.mj_model.actuator_gainprm[:, 0],
+                                                                env.leg_actuator_mask, conference_cfg, B.DT))
     policy = R.load_policy(checkpoint, deterministic=True)
     schedule = B.WALK_ONLY if args.schedule == "walk" else B.WALK_TURN_STOP_RESUME
     versions = {}
@@ -342,6 +365,7 @@ def main(argv=None):
         "families": {f: {**B.FAMILIES[f]._asdict(), "telemetry": S.summarize(B.FAMILIES[f].telemetry)} for f in families},
         "candidate_available": candidate is not None,
         "world_model": wm_config,
+        **({"conference_baselines": conference_record} if conference_record is not None else {}),
     }
     write_json(args.out / "config.json", meta)
     write_json(args.out / "actuators.json", {
