@@ -1,0 +1,90 @@
+{
+  "split": "confirm",
+  "split_seed": 14000,
+  "family_seeds": {
+    "healthy": 48114,
+    "gain_085": 45746,
+    "gain_070": 32204,
+    "gain_055": 35053,
+    "gain_070_return": 44562,
+    "stale_telemetry": 21585,
+    "sensor_scale_080": 19772,
+    "sensor_bias": 46486,
+    "damping_x3": 44377
+  },
+  "families": [
+    "healthy",
+    "gain_085",
+    "gain_070",
+    "gain_055",
+    "gain_070_return",
+    "stale_telemetry",
+    "sensor_scale_080",
+    "sensor_bias",
+    "damping_x3"
+  ],
+  "methods": [
+    "none",
+    "oracle",
+    "estimated_inverse",
+    "heuristic_gate"
+  ],
+  "telemetry": [
+    "declared"
+  ],
+  "telemetry_configs": {
+    "declared": {
+      "position_noise_rad": 0.002,
+      "torque_noise_nm": 0.5,
+      "position_bias_rad": 0.0,
+      "torque_bias_nm": 0.0,
+      "torque_scale": 1.0,
+      "latency_min": 1,
+      "latency_max": 3,
+      "dropout": 0.02,
+      "bound_position_rad": 0.006,
+      "bound_torque_nm": 1.5,
+      "velocity_error_rad_s": 0.5,
+      "bound_velocity_rad_s": 0.5
+    }
+  },
+  "episodes": 64,
+  "steps": 300,
+  "schedule": "walk_turn_stop_resume",
+  "impl": "warp",
+  "rls": {
+    "forgetting": 0.9,
+    "initial_cov": 1000.0,
+    "prior_gain": 1.0,
+    "gain_min": 0.2,
+    "gain_max": 1.5,
+    "ewma": 0.9,
+    "min_excitation_rad": 0.001
+  },
+  "heuristic": {
+    "min_samples": 10,
+    "max_residual_rms": 0.02,
+    "min_excitation_rad": 0.02,
+    "dead_band": 0.1,
+    "max_age_steps": 3
+  },
+  "checkpoint_sha256": "0587fa8c4c46d7e4db1f9c6f7e66a89562241839f02c5fbfd79b3f17aba74427",
+  "reference_method": "heuristic_gate",
+  "paired_metrics": [
+    "postfault_loss",
+    "harmful_offset_rad",
+    "progress_m"
+  ],
+  "noninferiority_margins_loss": {
+    "healthy": 0.005,
+    "sensor_scale_080": 0.005,
+    "sensor_bias": 0.005,
+    "damping_x3": 0.005
+  },
+  "primary": "paired mean difference in postfault_loss, candidate minus heuristic_gate, on gain families",
+  "secondary": "harmful_offset_rad on healthy and nuisance families; fall_rate; withdrawal_steps on return families",
+  "git_commit": "a8452e337e955c359dd119586e6228c883ff40c5",
+  "registered_at": "2026-12-06T07:27:47Z",
+  "registration_sha256": "b5c3629800c5c6887a6feb1c5cce00e5d3d901da22da76a6461c285528aa2d26",
+  "registration_commit": "a8452e337e955c359dd119586e6228c883ff40c5"
+}
