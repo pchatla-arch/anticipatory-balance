@@ -1,0 +1,52 @@
+% Appendix: accuracy of the estimate, the delay in reporting, and the delay in acting.
+\section{Estimate Accuracy, Reporting Delay and Execution Delay}\label{app:timing}
+\input{tables/timing}
+The body of the paper compares rules by outcome. This appendix separates three quantities that those outcomes mix: how accurate the gain estimate is, how late the information behind it is, and how late the correction arrives at the motor. The measurements are from the recorded per-tick traces of the registered test split (severe fault, gain 0.55, $n=8$ paired episodes per cell), read by \texttt{scripts/make\_timing\_analysis.py}; no new physics was run.
+
+\subsection{The chain from fault to correction}
+A correction reaches the motor after four delays in series:
+\begin{equation}
+\begin{gathered}
+t_{\mathrm{act}}\;=\;\underbrace{a}_{\text{packet age}}\;+\;\underbrace{W}_{\text{wait of the rule}}\;+\;\underbrace{S}_{\text{slew to size}},\\
+\text{and the walker recovers only if}\quad t_{\mathrm{act}}<T_{\mathrm{rec}}<D .
+\end{gathered}
+\label{eq:budget}
+\end{equation}
+How to read it: $a$ is how old the newest packet is when it is used (1--3 ticks here, 5--10 in the stale family). $W$ is how long the decision rule holds the correction back while the estimate moves. $S$ is the time the slew limit needs to bring the offset to size: at 2\,rad/s the full 0.20\,rad bound takes 5 ticks, and the offsets requested here, about 0.10\,rad, take 2--3. $D$ is when the uncorrected walker terminates. $T_{\mathrm{rec}}$ is the latest moment at which a correction still saves the walker, and it is shorter than $D$ because a walker that is going to fall has usually lost its balance well before the simulator ends the episode. The estimator's settling time $E$ does not appear in \eqref{eq:budget}. A rule may act before the estimate has settled, and the central result of the paper is that it must.
+
+\subsection{What was measured}
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{timing_budget.pdf}
+\caption{The severe fault under declared telemetry, aligned at fault onset (median over the episodes still alive at each tick, so the two rules that fall are shown through their survivors late in the window). Top: both estimators need 16--18 ticks to settle. Bottom: the rules that do not fall have most of their correction in place within 6 ticks, on an estimate that is still moving; the uncertainty weight never exceeds about half of the oracle's correction; the confidence gate starts after 25 ticks. The shaded band is where the uncorrected walker terminates.}\label{fig:timing}
+\end{figure}
+Table~\ref{tab:timing} and Fig.~\ref{fig:timing} give the times. Under declared telemetry the uncorrected walker terminates \timDeadlineMin--\timDeadlineMax\ ticks after the fault (\timDeadlineMinS--\timDeadlineMaxS\,s). The RLS estimate settles after \timEstRls\ ticks and the world model's after \timEstWm. The ungated inverse has half of the oracle's correction in place after \timActInv\ ticks and the imagined-outcome rule after \timActRoll: both act on an estimate that is still some ten ticks from settled, and neither falls. The uncertainty weight reaches the same level after \timActUnc\ ticks and then stays near 40\,\% of the oracle's correction; it falls in \timFallsUnc. The confidence gate reaches it after \timActGate\ ticks and falls in \timFallsGate.
+
+Two readings follow. First, latency in the telemetry costs the prompt rules one to two ticks (compare the last two rows of Table~\ref{tab:timing}) and costs the waiting rules four to nine, because a rule that waits for evidence waits longer when the evidence arrives late. Second, the gate acts at less than half of the termination time and still falls, and the time at which it acted is nearly the same in the episodes that fell (\timGateActFell\ ticks) and those that survived (\timGateActSurv). So $T_{\mathrm{rec}}$ is much shorter than $D$: on this walker it lies somewhere between about 6 ticks, where no rule falls, and 19--40, where most episodes are lost. These traces do not locate it more closely. The experiment that would is a delayed-oracle sweep, in which the true-gain correction is switched on $k$ ticks after the fault for a range of $k$; it isolates execution delay from estimation error and has not been run.
+
+\subsection{Accuracy was not the binding constraint}
+\emph{Steady state.} Once settled, both estimators read the gain correctly at every telemetry setting: averaged from 100 ticks after the fault, the leg-median estimate is \timSteadyRlsExact, \timSteadyRlsFast\ and \timSteadyRlsDecl\ for the RLS and \timSteadyWmExact, \timSteadyWmFast\ and \timSteadyWmDecl\ for the world model, against a true gain of 0.55.
+
+\emph{Noise in the regressor.} The RLS regresses torque on the commanded gap $\phi=\tilde u-\tilde q$, and $\tilde q$ is itself a noisy measurement. Least squares with a noisy regressor is biased toward zero:
+\begin{equation}
+\hat g\;\longrightarrow\;g\,\frac{\mathbb E[\phi^2]}{\mathbb E[\phi^2]+\sigma_\phi^2}.
+\label{eq:eiv}
+\end{equation}
+How to read it: the estimate shrinks by the share of the regressor's power that is noise. Here the gap has an r.m.s.\ of \timPhiRms\,rad after the fault and the position noise is 2\,mrad, so the predicted shrinkage is \timAttenPct\,\%, which is why none is visible. The bias would matter with a sensor an order of magnitude noisier or a controller that holds much smaller gaps, and an errors-in-variables estimator would then be the remedy. On this benchmark it would change nothing.
+
+\emph{Transient.} The world model is the more accurate estimator on every registered test cell (Table~\ref{tab:wm1test}) and settles two ticks sooner here, yet the plain RLS inverse has the lower post-fault loss at the severe fault and under stale telemetry on the held-out split (Table~\ref{tab:designarms}). A better estimate did not buy better walking, because once the correction is prompt and bounded the remaining loss is not set by the estimate.
+
+\emph{Accurate about the wrong quantity.} With a mis-scaled effort sensor the telemetry obeys $\tilde\tau\approx s\,g\,K_p(u-q)$, and every estimator converges, precisely, to the product $s\,g$. More data sharpens that estimate without making it more correct, and an uncertainty computed from the residuals shrinks while the error stays. This is the one place where the estimate's accuracy does limit the design: every prompt rule pushes 0.07--0.11\,rad into a healthy plant (Table~\ref{tab:designarms}).
+
+\subsection{How stale information turns into error}
+Between packets the layer extrapolates the joint position at constant velocity, $\hat q_t=\tilde q_s+\tilde{\dot q}_s\,(t-s)\Delta t$. The error of that extrapolation grows with the square of the age,
+\begin{equation}
+|\hat q_t-q_t|\;\lesssim\;\tfrac12\,|\ddot q|_{\max}\,(a\,\Delta t)^2 ,
+\label{eq:age}
+\end{equation}
+How to read it: doubling the age of a packet quadruples the worst-case position error. With the knee accelerations of 284--384\,rad/s$^2$ measured at contact (Appendix~\ref{app:record}), one tick of age can cost 0.06--0.08\,rad and three ticks 0.5--0.7\,rad at the peak, against a correction bound of 0.20\,rad. The correction is proportional to $r_t-\hat q_t$, so at those instants an old packet does not merely delay the correction, it points it at the wrong place; the bound is what keeps this harmless. It is also why the cautious law fails under 5--10 tick packets (Appendix~\ref{app:negative}): its variance describes the spread of the gain estimate and knows nothing about the age of the position it multiplies.
+
+\subsection{Proposals for the estimation problem}
+The second assistant proposed making error estimation the centre of a successor \cite{decide}: estimate actuator and sensor faults jointly from two residuals, effort and motion, since a weak motor changes the motion and a mis-scaled sensor does not; check identifiability from the conditioning of the sensitivity matrix before correcting; separate noise, model, structural and temporal uncertainty instead of one variance; and judge uncertainty by whether it changes the ranking of candidate actions. Read against this appendix: the motion residual is the right structural answer to the $s\,g$ ambiguity, and the temporal term is the one the cautious law lacked. The errors-in-variables correction addresses a bias that \eqref{eq:eiv} shows is absent here. And the DECIDE gate (Appendix~\ref{app:negative}) measured the cost of confusing the two fault types on this benchmark at 0.003 in loss with no falls, so a better diagnosis has little to recover unless the faults are made harder for a reason other than helping the method. None of these proposals has been implemented.
+
+\subsection{What this means for the design}
+(i) Budget time, not accuracy: the requirement is $a+W+S<T_{\mathrm{rec}}$, and of the three terms only $W$ is chosen by the designer. (ii) Let the bound, not the wait, carry the risk of a wrong estimate: a prompt correction on a moving estimate was safe here because it could not exceed 0.20\,rad. (iii) Treat packet age as an input to the decision, alongside the estimate and its variance. (iv) Measure $T_{\mathrm{rec}}$ directly with the delayed-oracle sweep before designing any rule that waits.

@@ -16,6 +16,7 @@
 \IfFileExists{tables/le1_numbers.tex}{\input{tables/le1_numbers}}{}
 \IfFileExists{tables/fm1_numbers.tex}{\input{tables/fm1_numbers}}{}
 \IfFileExists{tables/wm_numbers.tex}{\input{tables/wm_numbers}}{}
+\IfFileExists{tables/timing_numbers.tex}{\input{tables/timing_numbers}}{}
 \DeclareMathOperator{\clip}{clip}
 \DeclareMathOperator{\slew}{slew}
 \hyphenation{tele-metry}
@@ -136,6 +137,8 @@ Table~\ref{tab:p6} runs the fault-randomized fine-tuned walker and Table~\ref{ta
 
 \section{Discussion}
 \textbf{Timeliness is not confidence, and uncertainty is not timeliness.} The base case of this work showed that under a hard action bound an ungated correction beats a gated one, and read that as an argument for scaling the correction by confidence instead of switching it. The measurement here refines the claim: scaling by \emph{uncertainty} reproduces the gate's failure, because the quantity that should govern the size of a correction is not how sure the estimator is but what the plant will do if the correction is applied. Both failures have the same shape---a conservative rule is quiet on a healthy plant and late on a broken one---and only a rule that reasons forward escapes it. That a one-step forward model was too slow as a \emph{detector} (Appendix~\ref{app:fm1}) and the same model's rollouts are decisive as a \emph{selector} is the complement of this point: the model's value is in choosing an action, not in raising an alarm.
+
+\textbf{Accuracy, reporting delay and execution delay.} These are three different quantities and the outcome is set by the third. Under declared telemetry the two estimators need \timEstWm\ and \timEstRls\ ticks to settle after the severe fault and both then read the gain correctly; the rules that survive have half of the oracle's correction in place within \timActRoll\ and \timActInv\ ticks, on an estimate that is still moving, and the rules that wait reach it after \timActUnc\ and \timActGate\ ticks and fall, although the uncorrected walker does not terminate until \timDeadlineMin--\timDeadlineMax. The window in which a correction still saves the walker is therefore far shorter than the time to the fall, and the bound, not the wait, is what should carry the risk of a wrong estimate (Appendix~\ref{app:timing}).
 
 \textbf{What the world model buys.} Against the RLS it buys robustness to noisy telemetry, a four-fold faster settling time and a calibrated uncertainty; against a plain learned estimator it buys the forward model that the selection uses. It does not resolve the effort-scale confound, which no estimator of \eqref{eq:plant} can, and its imagination is per-servo: cross-joint compensation and torso reactions, which separate a weak joint from a payload or a push, need the whole-body variant specified in Appendix~\ref{app:design}. Its correction is also still the linear, memoryless inverse of a gain; the nonlinear actuator inverse is the stated next rung.
 
@@ -286,4 +289,5 @@ sensor_scale_080,sensor_bias,damping_x3,stale_telemetry \
 \input{appendix_wm}
 \input{appendix_system}
 \input{appendix_negative}
+\input{appendix_timing}
 \end{document}
