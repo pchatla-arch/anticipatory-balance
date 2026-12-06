@@ -108,18 +108,18 @@ Each alternative in a few lines:
 2. **Is the cautious law reported as a failed alternative or dropped?** It is currently reported, because its stale-telemetry failure is informative.
 3. **Claim boundary.** The paper claims the ordering of decision rules and its mechanism, not a new architecture: frozen policy + online gain estimate + inverse compensation all have 2025-2026 precedents.
 
-## 7. What I would add before the Tesla interview (proposed, not yet in the paper)
+## 7. Proposed appendix additions (not yet in the paper)
 
 These are appendix-only additions; none changes the 6-page body.
 
-| # | Addition | Why an interviewer will ask | Cost |
+| # | Addition | Why a reviewer will ask | Cost |
 |---|---|---|---|
 | 1 | **Real-time budget of the execution layer**: measured time per tick for the belief step and the 5 x 5 rollouts on 12 servos, on one CPU core | "Does this fit in a 20 ms control period on the robot's compute?" It is the one cost the paper says it did not measure | about an hour, CPU only |
 | 2 | **What changes on hardware**: torque-speed limits, current-loop lag, friction, temperature drift, real telemetry rates and quantization; which of these the gain model absorbs and which it cannot | Sim-to-real is the first question for any simulation-only result | writing only, 1 page |
-| 3 | **Where this sits next to whole-body control**: position-PD targets vs torque control, how the offset would interact with an MPC or WBC layer, why the bound is on targets | The role is whole-body controls; the paper should place itself in that stack | writing only, half a page |
+| 3 | **Where this sits next to whole-body control**: position-PD targets vs torque control, how the offset would interact with an MPC or WBC layer, why the bound is on targets | The paper should place itself in the whole-body control stack | writing only, half a page |
 | 4 | **Failure analysis as a safety case**: what the 0.20 rad bound does and does not guarantee, worst-case offset if the belief is wrong, what a monitor would watch | "What happens when your estimator is wrong?" | writing plus numbers already in the result files |
-| 5 | **Whiteboard Q&A appendix**: 15-20 likely questions with short answers and the equation or table each points to (PPO details, why RSSM and not a plain GRU, why uncertainty is the wrong signal, why DECIDE failed) | Lets you rehearse from one document | writing only, 2 pages |
-| 6 | **Confidence intervals** on the held-out table (paired bootstrap over the 64 episodes) | Any statistics-minded interviewer; also the first row of the conference checklist | about an hour, from files |
+| 5 | **Whiteboard Q&A appendix**: 15-20 likely questions with short answers and the equation or table each points to (PPO details, why RSSM and not a plain GRU, why uncertainty is the wrong signal, why DECIDE failed) | Lets a reader check understanding from one document | writing only, 2 pages |
+| 6 | **Confidence intervals** on the held-out table (paired bootstrap over the 64 episodes) | The first row of the conference checklist | about an hour, from files |
 
 Already covered and worth knowing where: PPO training and randomization (Appendix on the walking policy), learned
 estimators vs RLS, the world model and its calibration, fault-randomized fine-tuning and the history walker
