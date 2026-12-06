@@ -217,7 +217,9 @@ class AdaptiveJoystick(ImpactJoystick):
     # first step) the history restarts from the current frame; the bench steps without
     # autoreset and restarts it in reset().
     def history_len(self):
-        return int(self._config.get("history_len", 1) or 1)
+        cfg = self._config
+        value = cfg.get("history_len", 1) if hasattr(cfg, "get") else getattr(cfg, "history_len", 1)
+        return int(value or 1)
 
     def _stack_history(self, obs, info, new_episode):
         k = self.history_len()
