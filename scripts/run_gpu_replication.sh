@@ -8,8 +8,10 @@
 #   cd /workspace/anticipatory-balance && git pull origin oaa/claude-bench
 #   tmux new -s rep
 #   bash scripts/run_gpu_replication.sh 2>&1 | tee logs/replication.txt
+# EPISODES=64 bash scripts/run_gpu_replication.sh   (default 32; the directory name records the count)
 set -uo pipefail
 cd "$(dirname "$0")/.."
+EPISODES=${EPISODES:-32}
 TS=$(date -u +%Y%m%dT%H%M%SZ)
 RESULTS_BRANCH=foresight/experiment-results
 CODE_BRANCH=oaa/claude-bench
@@ -54,12 +56,12 @@ WM=results/wm1_v0/weights.npz
 FAM=healthy,gain_085,gain_070,gain_055,gain_070_return,stale_telemetry,sensor_scale_080,sensor_bias,damping_x3
 SIX=none,oracle,estimated_inverse,heuristic_gate,wm_inverse,wm_rollout
 BASE=none,oracle,estimated_inverse,heuristic_gate
-ROOT=results/gpu_replication_n32_$TS
+ROOT=results/gpu_replication_n${EPISODES}_$TS
 run() {  # run <subdir> <ceiling minutes> <bench args...>
   local sub=$1 mins=$2; shift 2
   say "$sub (ceiling $mins min)"
   timeout "${mins}m" python scripts/eval_adaptive_bench.py --out "$ROOT/$sub" --split dev --impl warp \
-      --episodes 32 --batch 32 --steps 300 --heuristic $HEUR "$@" 2>&1 | tee "logs/rep_${sub//\//_}.txt"
+      --episodes $EPISODES --batch $EPISODES --steps 300 --heuristic $HEUR "$@" 2>&1 | tee "logs/rep_${sub//\//_}.txt"
   if [ -f "$ROOT/$sub/summary.json" ]; then STATUS+=("$sub: done"); else STATUS+=("$sub: NO summary (ceiling or error)"); fi
 }
 run nominal/declared 40 --families $FAM --methods $SIX --telemetry declared --wm-weights $WM
