@@ -149,7 +149,7 @@ def make(params, leg_mask, kp, mode="wm_inverse", sigma0=None, horizon=5, lam=0.
     leg = jp.asarray(np.asarray(leg_mask, bool))
     kp = jp.asarray(kp, jp.float32)
     sigma0 = float(params["sigma0"]) if sigma0 is None else float(sigma0)
-    assert mode in ("wm_inverse", "wm_rollout")
+    assert mode in ("wm_inverse", "wm_rollout", "wm_cautious")
     grid = jp.asarray(W_GRID, jp.float32)
     R = int(release_per_step)
 
@@ -193,6 +193,15 @@ def make(params, leg_mask, kp, mode="wm_inverse", sigma0=None, horizon=5, lam=0.
     def correction_one(s, rls, reference, t):
         q_hat, _ = E.causal_position(rls, t, DT)
         base = (1.0 / s["g_hat"] - 1.0) * (reference - q_hat)
+        if mode == "wm_cautious":
+            # Cautious (Bayes) certainty equivalence: minimize E[(g*m - 1)^2] under g ~ N(mu, sigma^2)
+            # over the effective-gain multiplier m, giving m* = mu / (mu^2 + sigma^2). No tuned
+            # constant, no threshold; reduces to the plain inverse 1/mu as sigma -> 0.
+            mu, var = s["g_hat"], s["sigma"] ** 2
+            m_star = mu / (mu ** 2 + var)
+            delta = ((m_star - 1.0) * (reference - q_hat)) * leg
+            reason = jp.full(delta.shape, E.REASON_APPLY, jp.int32)
+            return delta.astype(jp.float32), reason
         if mode == "wm_inverse":
             w = jp.exp(-(s["sigma"] / sigma0) ** 2)
         else:
