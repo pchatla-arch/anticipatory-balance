@@ -1,0 +1,1847 @@
+{
+  "scope": "Exploratory scenario-seed replication, different GPU devices, same policy checkpoints. Both 35-cell scheduled grids complete; first CSV-only scheduled rows, second independently trace-replayed; references second partial.",
+  "primary": {
+    "scope": "seed61050: metadata-compatible union; reference shard independently checked full-rate traces; primary scheduled rows still CSV-only",
+    "sources": {
+      "primary": "595eb7d7a3cc22fcbdfdacf391a06758ad77e150",
+      "references": "02470822b476335f27456df06d8f918122e7f86d",
+      "replica": "0d1eb0eeb3bb5bfcc3138c29263d6e2a5ccd7d8b"
+    },
+    "primaryRows": 328,
+    "referenceRows": 320,
+    "uniqueRows": 600,
+    "uniqueCells": 75,
+    "duplicates": 48,
+    "duplicateCells": [
+      {
+        "cell": "healthy|oracle|-1",
+        "n": 8,
+        "meanDelta": 0.0003523058257997036,
+        "maxAbsDelta": 0.002883411943912506,
+        "termDiff": 0
+      },
+      {
+        "cell": "healthy|wm_cautious|-1",
+        "n": 8,
+        "meanDelta": -0.0001224225852638483,
+        "maxAbsDelta": 0.000903639942407608,
+        "termDiff": 0
+      },
+      {
+        "cell": "healthy|alias_minimax|-1",
+        "n": 8,
+        "meanDelta": -0.0002886445727199316,
+        "maxAbsDelta": 0.0018887966871261597,
+        "termDiff": 0
+      },
+      {
+        "cell": "healthy|heuristic_gate|-1",
+        "n": 8,
+        "meanDelta": -0.00021425727754831314,
+        "maxAbsDelta": 0.0011885203421115875,
+        "termDiff": 0
+      },
+      {
+        "cell": "healthy|estimated_inverse|-1",
+        "n": 8,
+        "meanDelta": 0.00038626580499112606,
+        "maxAbsDelta": 0.0020385608077049255,
+        "termDiff": 0
+      },
+      {
+        "cell": "healthy|none|-1",
+        "n": 8,
+        "meanDelta": 0.00048525608144700527,
+        "maxAbsDelta": 0.003804311156272888,
+        "termDiff": 0
+      }
+    ],
+    "manifestMismatches": [],
+    "metadataMismatch": [],
+    "bad": 0,
+    "missing": [],
+    "refTraceAudit": {
+      "pass": true,
+      "rows": 320,
+      "maxLossDelta": 2.042537459168159e-7,
+      "errors": [],
+      "checksum_errors": []
+    },
+    "fixed": {
+      "w": "w075",
+      "loss": 0.030125642847269773,
+      "terms": 0
+    },
+    "modeLoss": 0.029010065319016575,
+    "headroom": 0.0011155775282531977,
+    "relative": 0.037030828982104205,
+    "actionMean": [
+      {
+        "w": "w075",
+        "loss": 0.030125642847269773,
+        "terms": 0
+      },
+      {
+        "w": "w100",
+        "loss": 0.031090930849313737,
+        "terms": 0
+      },
+      {
+        "w": "w050",
+        "loss": 0.032150413189083335,
+        "terms": 0
+      },
+      {
+        "w": "w025",
+        "loss": 0.08031318606808782,
+        "terms": 0
+      },
+      {
+        "w": "derate50",
+        "loss": 0.49474274516105654,
+        "terms": 8
+      },
+      {
+        "w": "w000",
+        "loss": 0.5174391910433769,
+        "terms": 8
+      },
+      {
+        "w": "stop",
+        "loss": 0.5341623347252608,
+        "terms": 9
+      }
+    ],
+    "per": [
+      {
+        "family": "healthy",
+        "bestFixed": {
+          "key": "healthy|w075|0",
+          "n": 8,
+          "loss": 0.026730530662462115,
+          "terminations": 0,
+          "offset": 0.04511475749313831
+        },
+        "bestAction": {
+          "key": "healthy|w000|0",
+          "n": 8,
+          "loss": 0.026357664028182626,
+          "terminations": 0,
+          "offset": 0
+        },
+        "bestCausal": {
+          "key": "healthy|none|-1",
+          "n": 8,
+          "loss": 0.02628721366636455,
+          "terminations": 0,
+          "offset": 0
+        },
+        "refs": [
+          {
+            "key": "healthy|oracle|-1",
+            "n": 8,
+            "loss": 0.02617966616526246,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "healthy|none|-1",
+            "n": 8,
+            "loss": 0.02628721366636455,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "healthy|estimated_inverse|-1",
+            "n": 8,
+            "loss": 0.02631364669650793,
+            "terminations": 0,
+            "offset": 0.07973764277994633
+          },
+          {
+            "key": "healthy|wm_cautious|-1",
+            "n": 8,
+            "loss": 0.026359957875683904,
+            "terminations": 0,
+            "offset": 0.012700887862592936
+          },
+          {
+            "key": "healthy|alias_minimax|-1",
+            "n": 8,
+            "loss": 0.026364647317677736,
+            "terminations": 0,
+            "offset": 0.017932828050106764
+          },
+          {
+            "key": "healthy|heuristic_gate|-1",
+            "n": 8,
+            "loss": 0.02661612955853343,
+            "terminations": 0,
+            "offset": 0.000522955902852118
+          },
+          {
+            "key": "healthy|finetuned_none|-1",
+            "n": 8,
+            "loss": 0.030123696895316243,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "healthy|history_none|-1",
+            "n": 8,
+            "loss": 0.030700875679031014,
+            "terminations": 0,
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "family": "motor_070",
+        "bestFixed": {
+          "key": "motor_070|w075|0",
+          "n": 8,
+          "loss": 0.030569742433726788,
+          "terminations": 0,
+          "offset": 0
+        },
+        "bestAction": {
+          "key": "motor_070|w075|0",
+          "n": 8,
+          "loss": 0.030569742433726788,
+          "terminations": 0,
+          "offset": 0
+        },
+        "bestCausal": {
+          "key": "motor_070|estimated_inverse|-1",
+          "n": 8,
+          "loss": 0.028818380553275347,
+          "terminations": 0,
+          "offset": 0.07925780396908522
+        },
+        "refs": [
+          {
+            "key": "motor_070|estimated_inverse|-1",
+            "n": 8,
+            "loss": 0.028818380553275347,
+            "terminations": 0,
+            "offset": 0.07925780396908522
+          },
+          {
+            "key": "motor_070|oracle|-1",
+            "n": 8,
+            "loss": 0.029383071465417743,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "motor_070|wm_cautious|-1",
+            "n": 8,
+            "loss": 0.03032294218428433,
+            "terminations": 0,
+            "offset": 0.005128956865519285
+          },
+          {
+            "key": "motor_070|finetuned_none|-1",
+            "n": 8,
+            "loss": 0.0314372640568763,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "motor_070|alias_minimax|-1",
+            "n": 8,
+            "loss": 0.032238706247881055,
+            "terminations": 0,
+            "offset": 0.016268795472569764
+          },
+          {
+            "key": "motor_070|heuristic_gate|-1",
+            "n": 8,
+            "loss": 0.03404978569597006,
+            "terminations": 0,
+            "offset": 0.0005375930977606913
+          },
+          {
+            "key": "motor_070|history_none|-1",
+            "n": 8,
+            "loss": 0.04060422210022807,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "motor_070|none|-1",
+            "n": 8,
+            "loss": 0.06740763876587152,
+            "terminations": 0,
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "family": "sensor_070",
+        "bestFixed": {
+          "key": "sensor_070|w075|0",
+          "n": 8,
+          "loss": 0.025783702731132507,
+          "terminations": 0,
+          "offset": 0.07040548883378506
+        },
+        "bestAction": {
+          "key": "sensor_070|w050|0",
+          "n": 8,
+          "loss": 0.025023503229022026,
+          "terminations": 0,
+          "offset": 0.05455001164227724
+        },
+        "bestCausal": {
+          "key": "sensor_070|alias_minimax|-1",
+          "n": 8,
+          "loss": 0.02529471879824996,
+          "terminations": 0,
+          "offset": 0.04566585831344128
+        },
+        "refs": [
+          {
+            "key": "sensor_070|alias_minimax|-1",
+            "n": 8,
+            "loss": 0.02529471879824996,
+            "terminations": 0,
+            "offset": 0.04566585831344128
+          },
+          {
+            "key": "sensor_070|oracle|-1",
+            "n": 8,
+            "loss": 0.026362940203398466,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "sensor_070|heuristic_gate|-1",
+            "n": 8,
+            "loss": 0.026774347526952624,
+            "terminations": 0,
+            "offset": 0.0369419283233583
+          },
+          {
+            "key": "sensor_070|none|-1",
+            "n": 8,
+            "loss": 0.02688921266235411,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "sensor_070|estimated_inverse|-1",
+            "n": 8,
+            "loss": 0.026975550455972552,
+            "terminations": 0,
+            "offset": 0.11147261690348387
+          },
+          {
+            "key": "sensor_070|wm_cautious|-1",
+            "n": 8,
+            "loss": 0.02865798957645893,
+            "terminations": 0,
+            "offset": 0.07902441546320915
+          },
+          {
+            "key": "sensor_070|history_none|-1",
+            "n": 8,
+            "loss": 0.030072269961237907,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "sensor_070|finetuned_none|-1",
+            "n": 8,
+            "loss": 0.03016399429179728,
+            "terminations": 0,
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "family": "motor_055",
+        "bestFixed": {
+          "key": "motor_055|w075|0",
+          "n": 8,
+          "loss": 0.03776302724145353,
+          "terminations": 0,
+          "offset": 0
+        },
+        "bestAction": {
+          "key": "motor_055|w075|0",
+          "n": 8,
+          "loss": 0.03776302724145353,
+          "terminations": 0,
+          "offset": 0
+        },
+        "bestCausal": {
+          "key": "motor_055|wm_cautious|-1",
+          "n": 8,
+          "loss": 0.03648577234707773,
+          "terminations": 0,
+          "offset": 0.0051578746060840786
+        },
+        "refs": [
+          {
+            "key": "motor_055|oracle|-1",
+            "n": 8,
+            "loss": 0.03631674172356725,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "motor_055|wm_cautious|-1",
+            "n": 8,
+            "loss": 0.03648577234707773,
+            "terminations": 0,
+            "offset": 0.0051578746060840786
+          },
+          {
+            "key": "motor_055|estimated_inverse|-1",
+            "n": 8,
+            "loss": 0.03734743199311197,
+            "terminations": 0,
+            "offset": 0.07923969626426697
+          },
+          {
+            "key": "motor_055|finetuned_none|-1",
+            "n": 8,
+            "loss": 0.039605684811249375,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "motor_055|history_none|-1",
+            "n": 8,
+            "loss": 0.06697297282516956,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "motor_055|alias_minimax|-1",
+            "n": 8,
+            "loss": 0.10462993895635009,
+            "terminations": 0,
+            "offset": 0.016208750428631902
+          },
+          {
+            "key": "motor_055|heuristic_gate|-1",
+            "n": 8,
+            "loss": 1.6408141367137432,
+            "terminations": 5,
+            "offset": 0.0005469204670589534
+          },
+          {
+            "key": "motor_055|none|-1",
+            "n": 8,
+            "loss": 2.4343231469392776,
+            "terminations": 8,
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "family": "sensor_055",
+        "bestFixed": {
+          "key": "sensor_055|w075|0",
+          "n": 8,
+          "loss": 0.02978121116757393,
+          "terminations": 0,
+          "offset": 0.09550547040998936
+        },
+        "bestAction": {
+          "key": "sensor_055|w025|0",
+          "n": 8,
+          "loss": 0.02533638966269791,
+          "terminations": 0,
+          "offset": 0.04778750753030181
+        },
+        "bestCausal": {
+          "key": "sensor_055|alias_minimax|-1",
+          "n": 8,
+          "loss": 0.0254214268643409,
+          "terminations": 0,
+          "offset": 0.06394247338175774
+        },
+        "refs": [
+          {
+            "key": "sensor_055|alias_minimax|-1",
+            "n": 8,
+            "loss": 0.0254214268643409,
+            "terminations": 0,
+            "offset": 0.06394247338175774
+          },
+          {
+            "key": "sensor_055|oracle|-1",
+            "n": 8,
+            "loss": 0.026342194760218263,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "sensor_055|none|-1",
+            "n": 8,
+            "loss": 0.026528256945312023,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "sensor_055|heuristic_gate|-1",
+            "n": 8,
+            "loss": 0.029011642327532172,
+            "terminations": 0,
+            "offset": 0.04819613415747881
+          },
+          {
+            "key": "sensor_055|finetuned_none|-1",
+            "n": 8,
+            "loss": 0.030132172163575888,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "sensor_055|history_none|-1",
+            "n": 8,
+            "loss": 0.030574887758120894,
+            "terminations": 0,
+            "offset": 0
+          },
+          {
+            "key": "sensor_055|estimated_inverse|-1",
+            "n": 8,
+            "loss": 0.03283909917809069,
+            "terminations": 0,
+            "offset": 0.13370059058070183
+          },
+          {
+            "key": "sensor_055|wm_cautious|-1",
+            "n": 8,
+            "loss": 0.03476086771115661,
+            "terminations": 0,
+            "offset": 0.10295823868364096
+          }
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "method": "oracle",
+        "loss": 0.028916922863572836,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "method": "estimated_inverse",
+        "loss": 0.0304588217753917,
+        "terminations": 0,
+        "offset": 0.09668167009949684
+      },
+      {
+        "method": "wm_cautious",
+        "loss": 0.0313175059389323,
+        "terminations": 0,
+        "offset": 0.04099407469620928
+      },
+      {
+        "method": "finetuned_none",
+        "loss": 0.032292562443763016,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "method": "history_none",
+        "loss": 0.03978504566475749,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "method": "alias_minimax",
+        "loss": 0.04278988763689995,
+        "terminations": 0,
+        "offset": 0.03200374112930149
+      },
+      {
+        "method": "heuristic_gate",
+        "loss": 0.3514532083645463,
+        "terminations": 5,
+        "offset": 0.017349106389701774
+      },
+      {
+        "method": "none",
+        "loss": 0.5162870937958359,
+        "terminations": 8,
+        "offset": 0
+      }
+    ],
+    "wrong": [
+      {
+        "severity": "070",
+        "weight": "w075",
+        "delta": -0.0006159872282296419,
+        "terminationDelta": 0
+      },
+      {
+        "severity": "055",
+        "weight": "w075",
+        "delta": 0.003451933618634939,
+        "terminationDelta": 0
+      }
+    ],
+    "replica": {
+      "rows": 192,
+      "cells": [
+        {
+          "key": "healthy|w000|0",
+          "n": 8,
+          "loss": 0.024044081568717957,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "healthy|w025|0",
+          "n": 8,
+          "loss": 0.024146797601133585,
+          "terminations": 0,
+          "offset": 0.024422770366072655
+        },
+        {
+          "key": "healthy|w050|0",
+          "n": 8,
+          "loss": 0.024167834315449,
+          "terminations": 0,
+          "offset": 0.0359019860625267
+        },
+        {
+          "key": "healthy|w075|0",
+          "n": 8,
+          "loss": 0.024374583503231406,
+          "terminations": 0,
+          "offset": 0.04387347213923931
+        },
+        {
+          "key": "healthy|w100|0",
+          "n": 8,
+          "loss": 0.024194521130993962,
+          "terminations": 0,
+          "offset": 0.04926283238455653
+        },
+        {
+          "key": "healthy|derate50|0",
+          "n": 8,
+          "loss": 0.039388025645166636,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "healthy|stop|0",
+          "n": 8,
+          "loss": 0.06605882383883,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "motor_070|w000|0",
+          "n": 8,
+          "loss": 0.04707691911607981,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "motor_070|w025|0",
+          "n": 8,
+          "loss": 0.031979927560314536,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "motor_070|w050|0",
+          "n": 8,
+          "loss": 0.02869286946952343,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "motor_070|w075|0",
+          "n": 8,
+          "loss": 0.026974134612828493,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "motor_070|w100|0",
+          "n": 8,
+          "loss": 0.02719512488692999,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "motor_070|derate50|0",
+          "n": 8,
+          "loss": 0.057581301778554916,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "motor_070|stop|0",
+          "n": 8,
+          "loss": 0.06417405628599226,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "sensor_070|w000|0",
+          "n": 8,
+          "loss": 0.024215531069785357,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "sensor_070|w025|0",
+          "n": 8,
+          "loss": 0.024556482443585992,
+          "terminations": 0,
+          "offset": 0.034008689457550645
+        },
+        {
+          "key": "sensor_070|w050|0",
+          "n": 8,
+          "loss": 0.025338629726320505,
+          "terminations": 0,
+          "offset": 0.05471161287277937
+        },
+        {
+          "key": "sensor_070|w075|0",
+          "n": 8,
+          "loss": 0.02501629409380257,
+          "terminations": 0,
+          "offset": 0.07065978739410639
+        },
+        {
+          "key": "sensor_070|w100|0",
+          "n": 8,
+          "loss": 0.025600955355912447,
+          "terminations": 0,
+          "offset": 0.08393896650522947
+        },
+        {
+          "key": "sensor_070|derate50|0",
+          "n": 8,
+          "loss": 0.03928582603111863,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "sensor_070|stop|0",
+          "n": 8,
+          "loss": 0.06595015898346901,
+          "terminations": 0,
+          "offset": 0
+        },
+        {
+          "key": "motor_055|w000|0",
+          "n": 8,
+          "loss": 2.3931947350502014,
+          "terminations": 8,
+          "offset": 0
+        },
+        {
+          "key": "motor_055|w025|0",
+          "n": 8,
+          "loss": 0.1902283919043839,
+          "terminations": 1,
+          "offset": 0
+        },
+        {
+          "key": "motor_055|w050|0",
+          "n": 8,
+          "loss": 0.04063220135867596,
+          "terminations": 0,
+          "offset": 0
+        }
+      ],
+      "complete": false
+    },
+    "all": [
+      {
+        "key": "healthy|w000|0",
+        "n": 8,
+        "loss": 0.026357664028182626,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "healthy|w025|0",
+        "n": 8,
+        "loss": 0.02648445265367627,
+        "terminations": 0,
+        "offset": 0.02502536471001804
+      },
+      {
+        "key": "healthy|w050|0",
+        "n": 8,
+        "loss": 0.02644588565453887,
+        "terminations": 0,
+        "offset": 0.03695586835965514
+      },
+      {
+        "key": "healthy|w075|0",
+        "n": 8,
+        "loss": 0.026730530662462115,
+        "terminations": 0,
+        "offset": 0.04511475749313831
+      },
+      {
+        "key": "healthy|w100|0",
+        "n": 8,
+        "loss": 0.026544810738414526,
+        "terminations": 0,
+        "offset": 0.05126188602298498
+      },
+      {
+        "key": "healthy|derate50|0",
+        "n": 8,
+        "loss": 0.0399535468313843,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "healthy|stop|0",
+        "n": 8,
+        "loss": 0.07048566034063697,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|w000|0",
+        "n": 8,
+        "loss": 0.07237116247415543,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|w025|0",
+        "n": 8,
+        "loss": 0.03600220428779721,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|w050|0",
+        "n": 8,
+        "loss": 0.03206900227814913,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|w075|0",
+        "n": 8,
+        "loss": 0.030569742433726788,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|w100|0",
+        "n": 8,
+        "loss": 0.03152321116067469,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|derate50|0",
+        "n": 8,
+        "loss": 0.05970487743616104,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|stop|0",
+        "n": 8,
+        "loss": 0.2630145773291588,
+        "terminations": 1,
+        "offset": 0
+      },
+      {
+        "key": "sensor_070|w000|0",
+        "n": 8,
+        "loss": 0.02639968995936215,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_070|w025|0",
+        "n": 8,
+        "loss": 0.025745003717020154,
+        "terminations": 0,
+        "offset": 0.03427930409088731
+      },
+      {
+        "key": "sensor_070|w050|0",
+        "n": 8,
+        "loss": 0.025023503229022026,
+        "terminations": 0,
+        "offset": 0.05455001164227724
+      },
+      {
+        "key": "sensor_070|w075|0",
+        "n": 8,
+        "loss": 0.025783702731132507,
+        "terminations": 0,
+        "offset": 0.07040548883378506
+      },
+      {
+        "key": "sensor_070|w100|0",
+        "n": 8,
+        "loss": 0.02716975286602974,
+        "terminations": 0,
+        "offset": 0.08345253858715296
+      },
+      {
+        "key": "sensor_070|derate50|0",
+        "n": 8,
+        "loss": 0.04025697545148432,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_070|stop|0",
+        "n": 8,
+        "loss": 0.07039271667599678,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|w000|0",
+        "n": 8,
+        "loss": 2.4357381612062454,
+        "terminations": 8,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|w025|0",
+        "n": 8,
+        "loss": 0.28799788001924753,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|w050|0",
+        "n": 8,
+        "loss": 0.05003391532227397,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|w075|0",
+        "n": 8,
+        "loss": 0.03776302724145353,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|w100|0",
+        "n": 8,
+        "loss": 0.038628974463790655,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|derate50|0",
+        "n": 8,
+        "loss": 2.293774798512459,
+        "terminations": 8,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|stop|0",
+        "n": 8,
+        "loss": 2.196365609765053,
+        "terminations": 8,
+        "offset": 0
+      },
+      {
+        "key": "sensor_055|w000|0",
+        "n": 8,
+        "loss": 0.02632927754893899,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_055|w025|0",
+        "n": 8,
+        "loss": 0.02533638966269791,
+        "terminations": 0,
+        "offset": 0.04778750753030181
+      },
+      {
+        "key": "sensor_055|w050|0",
+        "n": 8,
+        "loss": 0.027179759461432695,
+        "terminations": 0,
+        "offset": 0.07814417220652103
+      },
+      {
+        "key": "sensor_055|w075|0",
+        "n": 8,
+        "loss": 0.02978121116757393,
+        "terminations": 0,
+        "offset": 0.09550547040998936
+      },
+      {
+        "key": "sensor_055|w100|0",
+        "n": 8,
+        "loss": 0.03158790501765907,
+        "terminations": 0,
+        "offset": 0.10587277356535196
+      },
+      {
+        "key": "sensor_055|derate50|0",
+        "n": 8,
+        "loss": 0.040023527573794127,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_055|stop|0",
+        "n": 8,
+        "loss": 0.07055310951545835,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "healthy|none|-1",
+        "n": 8,
+        "loss": 0.02628721366636455,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "healthy|estimated_inverse|-1",
+        "n": 8,
+        "loss": 0.02631364669650793,
+        "terminations": 0,
+        "offset": 0.07973764277994633
+      },
+      {
+        "key": "healthy|heuristic_gate|-1",
+        "n": 8,
+        "loss": 0.02661612955853343,
+        "terminations": 0,
+        "offset": 0.000522955902852118
+      },
+      {
+        "key": "healthy|alias_minimax|-1",
+        "n": 8,
+        "loss": 0.026364647317677736,
+        "terminations": 0,
+        "offset": 0.017932828050106764
+      },
+      {
+        "key": "healthy|wm_cautious|-1",
+        "n": 8,
+        "loss": 0.026359957875683904,
+        "terminations": 0,
+        "offset": 0.012700887862592936
+      },
+      {
+        "key": "healthy|oracle|-1",
+        "n": 8,
+        "loss": 0.02617966616526246,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_055|history_none|-1",
+        "n": 8,
+        "loss": 0.030574887758120894,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_055|finetuned_none|-1",
+        "n": 8,
+        "loss": 0.030132172163575888,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|history_none|-1",
+        "n": 8,
+        "loss": 0.06697297282516956,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|finetuned_none|-1",
+        "n": 8,
+        "loss": 0.039605684811249375,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_070|history_none|-1",
+        "n": 8,
+        "loss": 0.030072269961237907,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_070|finetuned_none|-1",
+        "n": 8,
+        "loss": 0.03016399429179728,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|history_none|-1",
+        "n": 8,
+        "loss": 0.04060422210022807,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|finetuned_none|-1",
+        "n": 8,
+        "loss": 0.0314372640568763,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "healthy|history_none|-1",
+        "n": 8,
+        "loss": 0.030700875679031014,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "healthy|finetuned_none|-1",
+        "n": 8,
+        "loss": 0.030123696895316243,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_055|oracle|-1",
+        "n": 8,
+        "loss": 0.026342194760218263,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_055|wm_cautious|-1",
+        "n": 8,
+        "loss": 0.03476086771115661,
+        "terminations": 0,
+        "offset": 0.10295823868364096
+      },
+      {
+        "key": "sensor_055|alias_minimax|-1",
+        "n": 8,
+        "loss": 0.0254214268643409,
+        "terminations": 0,
+        "offset": 0.06394247338175774
+      },
+      {
+        "key": "sensor_055|heuristic_gate|-1",
+        "n": 8,
+        "loss": 0.029011642327532172,
+        "terminations": 0,
+        "offset": 0.04819613415747881
+      },
+      {
+        "key": "sensor_055|estimated_inverse|-1",
+        "n": 8,
+        "loss": 0.03283909917809069,
+        "terminations": 0,
+        "offset": 0.13370059058070183
+      },
+      {
+        "key": "sensor_055|none|-1",
+        "n": 8,
+        "loss": 0.026528256945312023,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|oracle|-1",
+        "n": 8,
+        "loss": 0.03631674172356725,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_055|wm_cautious|-1",
+        "n": 8,
+        "loss": 0.03648577234707773,
+        "terminations": 0,
+        "offset": 0.0051578746060840786
+      },
+      {
+        "key": "motor_055|alias_minimax|-1",
+        "n": 8,
+        "loss": 0.10462993895635009,
+        "terminations": 0,
+        "offset": 0.016208750428631902
+      },
+      {
+        "key": "motor_055|heuristic_gate|-1",
+        "n": 8,
+        "loss": 1.6408141367137432,
+        "terminations": 5,
+        "offset": 0.0005469204670589534
+      },
+      {
+        "key": "motor_055|estimated_inverse|-1",
+        "n": 8,
+        "loss": 0.03734743199311197,
+        "terminations": 0,
+        "offset": 0.07923969626426697
+      },
+      {
+        "key": "motor_055|none|-1",
+        "n": 8,
+        "loss": 2.4343231469392776,
+        "terminations": 8,
+        "offset": 0
+      },
+      {
+        "key": "sensor_070|oracle|-1",
+        "n": 8,
+        "loss": 0.026362940203398466,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "sensor_070|wm_cautious|-1",
+        "n": 8,
+        "loss": 0.02865798957645893,
+        "terminations": 0,
+        "offset": 0.07902441546320915
+      },
+      {
+        "key": "sensor_070|alias_minimax|-1",
+        "n": 8,
+        "loss": 0.02529471879824996,
+        "terminations": 0,
+        "offset": 0.04566585831344128
+      },
+      {
+        "key": "sensor_070|heuristic_gate|-1",
+        "n": 8,
+        "loss": 0.026774347526952624,
+        "terminations": 0,
+        "offset": 0.0369419283233583
+      },
+      {
+        "key": "sensor_070|estimated_inverse|-1",
+        "n": 8,
+        "loss": 0.026975550455972552,
+        "terminations": 0,
+        "offset": 0.11147261690348387
+      },
+      {
+        "key": "sensor_070|none|-1",
+        "n": 8,
+        "loss": 0.02688921266235411,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|oracle|-1",
+        "n": 8,
+        "loss": 0.029383071465417743,
+        "terminations": 0,
+        "offset": 0
+      },
+      {
+        "key": "motor_070|wm_cautious|-1",
+        "n": 8,
+        "loss": 0.03032294218428433,
+        "terminations": 0,
+        "offset": 0.005128956865519285
+      },
+      {
+        "key": "motor_070|alias_minimax|-1",
+        "n": 8,
+        "loss": 0.032238706247881055,
+        "terminations": 0,
+        "offset": 0.016268795472569764
+      },
+      {
+        "key": "motor_070|heuristic_gate|-1",
+        "n": 8,
+        "loss": 0.03404978569597006,
+        "terminations": 0,
+        "offset": 0.0005375930977606913
+      },
+      {
+        "key": "motor_070|estimated_inverse|-1",
+        "n": 8,
+        "loss": 0.028818380553275347,
+        "terminations": 0,
+        "offset": 0.07925780396908522
+      },
+      {
+        "key": "motor_070|none|-1",
+        "n": 8,
+        "loss": 0.06740763876587152,
+        "terminations": 0,
+        "offset": 0
+      }
+    ]
+  },
+  "replica": {
+    "traceAudit": {
+      "rows": 448,
+      "pass": true,
+      "maxEpisodeLossDelta": 2.801494849435926e-7
+    },
+    "completeActionGrid": true,
+    "missing": [
+      [
+        "healthy",
+        "finetuned_none",
+        -1
+      ],
+      [
+        "healthy",
+        "history_none",
+        -1
+      ],
+      [
+        "motor_055",
+        "alias_minimax",
+        -1
+      ],
+      [
+        "motor_055",
+        "finetuned_none",
+        -1
+      ],
+      [
+        "motor_055",
+        "history_none",
+        -1
+      ],
+      [
+        "motor_055",
+        "oracle",
+        -1
+      ],
+      [
+        "motor_055",
+        "wm_cautious",
+        -1
+      ],
+      [
+        "motor_070",
+        "finetuned_none",
+        -1
+      ],
+      [
+        "motor_070",
+        "history_none",
+        -1
+      ],
+      [
+        "sensor_055",
+        "alias_minimax",
+        -1
+      ],
+      [
+        "sensor_055",
+        "estimated_inverse",
+        -1
+      ],
+      [
+        "sensor_055",
+        "finetuned_none",
+        -1
+      ],
+      [
+        "sensor_055",
+        "heuristic_gate",
+        -1
+      ],
+      [
+        "sensor_055",
+        "history_none",
+        -1
+      ],
+      [
+        "sensor_055",
+        "none",
+        -1
+      ],
+      [
+        "sensor_055",
+        "oracle",
+        -1
+      ],
+      [
+        "sensor_055",
+        "wm_cautious",
+        -1
+      ],
+      [
+        "sensor_070",
+        "finetuned_none",
+        -1
+      ],
+      [
+        "sensor_070",
+        "history_none",
+        -1
+      ]
+    ],
+    "best": {
+      "w": "w075",
+      "loss": 0.027756945276632906,
+      "terms": 0
+    },
+    "modeLoss": 0.026913050981238484,
+    "headroom": 0.000843894295394422,
+    "relative": 0.03040299597034014,
+    "wrong": [
+      {
+        "severity": "070",
+        "weight": "w075",
+        "delta": 0.0008007630240172148,
+        "terminationDelta": 0
+      },
+      {
+        "severity": "055",
+        "weight": "w075",
+        "delta": 0.0030882065184414387,
+        "terminationDelta": 0
+      }
+    ],
+    "weightMeans": [
+      {
+        "w": "w075",
+        "loss": 0.027756945276632906,
+        "terms": 0
+      },
+      {
+        "w": "w050",
+        "loss": 0.028805489419028163,
+        "terms": 0
+      },
+      {
+        "w": "w100",
+        "loss": 0.02953599044121802,
+        "terms": 0
+      },
+      {
+        "w": "w025",
+        "loss": 0.05924945301376283,
+        "terms": 1
+      },
+      {
+        "w": "stop",
+        "loss": 0.4036767738405615,
+        "terms": 6
+      },
+      {
+        "w": "derate50",
+        "loss": 0.46076154098846017,
+        "terms": 8
+      },
+      {
+        "w": "w000",
+        "loss": 0.502570083597675,
+        "terms": 8
+      }
+    ],
+    "per": [
+      {
+        "family": "healthy",
+        "bestFixed": {
+          "family": "healthy",
+          "method": "w075",
+          "delay": 0,
+          "n": 8,
+          "terminations": 0,
+          "loss": 0.024374583503231406,
+          "offset": 0.04387347213923931
+        },
+        "bestAction": {
+          "family": "healthy",
+          "method": "w000",
+          "delay": 0,
+          "n": 8,
+          "terminations": 0,
+          "loss": 0.024044081568717957,
+          "offset": 0
+        },
+        "refs": [
+          {
+            "family": "healthy",
+            "method": "none",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.023857658728957176,
+            "offset": 0
+          },
+          {
+            "family": "healthy",
+            "method": "heuristic_gate",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.024025856517255306,
+            "offset": 0.0005823060128022917
+          },
+          {
+            "family": "healthy",
+            "method": "alias_minimax",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.02410598285496235,
+            "offset": 0.017501043737865984
+          },
+          {
+            "family": "healthy",
+            "method": "wm_cautious",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.02418597461655736,
+            "offset": 0.013696199283003807
+          },
+          {
+            "family": "healthy",
+            "method": "oracle",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.02419074811041355,
+            "offset": 0
+          },
+          {
+            "family": "healthy",
+            "method": "estimated_inverse",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.024245787877589464,
+            "offset": 0.07578652165830135
+          }
+        ]
+      },
+      {
+        "family": "motor_070",
+        "bestFixed": {
+          "family": "motor_070",
+          "method": "w075",
+          "delay": 0,
+          "n": 8,
+          "terminations": 0,
+          "loss": 0.026974134612828493,
+          "offset": 0
+        },
+        "bestAction": {
+          "family": "motor_070",
+          "method": "w075",
+          "delay": 0,
+          "n": 8,
+          "terminations": 0,
+          "loss": 0.026974134612828493,
+          "offset": 0
+        },
+        "refs": [
+          {
+            "family": "motor_070",
+            "method": "oracle",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.02605391596443951,
+            "offset": 0
+          },
+          {
+            "family": "motor_070",
+            "method": "estimated_inverse",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.027072064578533173,
+            "offset": 0.07333945762366056
+          },
+          {
+            "family": "motor_070",
+            "method": "wm_cautious",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.027596971718594432,
+            "offset": 0.005102770053781569
+          },
+          {
+            "family": "motor_070",
+            "method": "alias_minimax",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.028461686335504055,
+            "offset": 0.016916133812628686
+          },
+          {
+            "family": "motor_070",
+            "method": "heuristic_gate",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.031464314786717296,
+            "offset": 0.0005099150184832979
+          },
+          {
+            "family": "motor_070",
+            "method": "none",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.046665275702252984,
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "family": "sensor_070",
+        "bestFixed": {
+          "family": "sensor_070",
+          "method": "w075",
+          "delay": 0,
+          "n": 8,
+          "terminations": 0,
+          "loss": 0.02501629409380257,
+          "offset": 0.07065978739410639
+        },
+        "bestAction": {
+          "family": "sensor_070",
+          "method": "w000",
+          "delay": 0,
+          "n": 8,
+          "terminations": 0,
+          "loss": 0.024215531069785357,
+          "offset": 0
+        },
+        "refs": [
+          {
+            "family": "sensor_070",
+            "method": "alias_minimax",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.023851120611652732,
+            "offset": 0.04653543513268232
+          },
+          {
+            "family": "sensor_070",
+            "method": "oracle",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.024110358441248536,
+            "offset": 0
+          },
+          {
+            "family": "sensor_070",
+            "method": "none",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.024237620178610086,
+            "offset": 0
+          },
+          {
+            "family": "sensor_070",
+            "method": "heuristic_gate",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.02565482771024108,
+            "offset": 0.037212442606687546
+          },
+          {
+            "family": "sensor_070",
+            "method": "estimated_inverse",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.026514657773077488,
+            "offset": 0.10838619340211153
+          },
+          {
+            "family": "sensor_070",
+            "method": "wm_cautious",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.026876933174207807,
+            "offset": 0.07687966991215944
+          }
+        ]
+      },
+      {
+        "family": "motor_055",
+        "bestFixed": {
+          "family": "motor_055",
+          "method": "w075",
+          "delay": 0,
+          "n": 8,
+          "terminations": 0,
+          "loss": 0.03501235647127032,
+          "offset": 0
+        },
+        "bestAction": {
+          "family": "motor_055",
+          "method": "w075",
+          "delay": 0,
+          "n": 8,
+          "terminations": 0,
+          "loss": 0.03501235647127032,
+          "offset": 0
+        },
+        "refs": [
+          {
+            "family": "motor_055",
+            "method": "estimated_inverse",
+            "delay": -1,
+            "n": 8,
+            "terminations": 0,
+            "loss": 0.038427456049248576,
+            "offset": 0.07349140383303165
+          },
+          {
+            "family": "motor_055",
+            "method": "heuristic_gate",
+            "delay": -1,
+            "n": 8,
+            "terminations": 3,
+            "loss": 1.2319436930119991,
+            "offset": 0.0005092188075650483
+          },
+          {
+            "family": "motor_055",
+            "method": "none",
+            "delay": -1,
+            "n": 8,
+            "terminations": 8,
+            "loss": 2.397327497601509,
+            "offset": 0
+          }
+        ]
+      },
+      {
+        "family": "sensor_055",
+        "bestFixed": {
+          "family": "sensor_055",
+          "method": "w075",
+          "delay": 0,
+          "n": 8,
+          "terminations": 0,
+          "loss": 0.02740735770203173,
+          "offset": 0.09504127409309149
+        },
+        "bestAction": {
+          "family": "sensor_055",
+          "method": "w000",
+          "delay": 0,
+          "n": 8,
+          "terminations": 0,
+          "loss": 0.024319151183590293,
+          "offset": 0
+        },
+        "refs": []
+      }
+    ],
+    "refs": [
+      {
+        "method": "alias_minimax",
+        "families": 3,
+        "mean": 0.025472929934039712,
+        "terms": 0,
+        "complete": false
+      },
+      {
+        "method": "estimated_inverse",
+        "families": 4,
+        "mean": 0.029064991569612175,
+        "terms": 0,
+        "complete": false
+      },
+      {
+        "method": "heuristic_gate",
+        "families": 4,
+        "mean": 0.3282721730065532,
+        "terms": 3,
+        "complete": false
+      },
+      {
+        "method": "none",
+        "families": 4,
+        "mean": 0.6230220130528323,
+        "terms": 8,
+        "complete": false
+      },
+      {
+        "method": "oracle",
+        "families": 3,
+        "mean": 0.0247850075053672,
+        "terms": 0,
+        "complete": false
+      },
+      {
+        "method": "wm_cautious",
+        "families": 3,
+        "mean": 0.0262199598364532,
+        "terms": 0,
+        "complete": false
+      }
+    ]
+  },
+  "combined": {
+    "weightMeans": [
+      {
+        "w": "w075",
+        "loss": 0.02894129406195134,
+        "terms": 0
+      },
+      {
+        "w": "w100",
+        "loss": 0.030313460645265876,
+        "terms": 0
+      },
+      {
+        "w": "w050",
+        "loss": 0.03047795130405575,
+        "terms": 0
+      },
+      {
+        "w": "w025",
+        "loss": 0.06978131954092533,
+        "terms": 1
+      },
+      {
+        "w": "stop",
+        "loss": 0.4689195542829111,
+        "terms": 15
+      },
+      {
+        "w": "derate50",
+        "loss": 0.47775214307475833,
+        "terms": 16
+      },
+      {
+        "w": "w000",
+        "loss": 0.5100046373205259,
+        "terms": 16
+      }
+    ],
+    "optimisticSeedAndFamilyModeMinimum": 0.02796155815012753,
+    "headroom": 0.0009797359118238098
+  }
+}
