@@ -407,7 +407,7 @@ def main(argv=None):
             initial = reset(keys)
             speed = jp.asarray(sc['speed'][start:stop])
             command = jp.stack([speed, jp.zeros_like(speed), jp.zeros_like(speed)], axis=-1)
-            initial = R.set_scenario(env, initial, launch=False, command=command)
+            initial = R.set_scenario(env, initial, projectile_enabled=False, command=command)
             initial = initial.replace(obs=R._with_command(initial.obs, command))
             reset_values = jax.device_get((initial.data.qpos, initial.data.qvel,
                                           initial.data.xpos, initial.data.xmat,

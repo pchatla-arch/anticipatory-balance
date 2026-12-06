@@ -133,7 +133,7 @@ def main(_):
     for mode, launch in conds:
       scn = lambda s, launch=launch: R.set_scenario(
           env, s, speed=speeds, hit_time=hits, is_miss=np.zeros(n, bool),
-          command=[_VX.value, 0, 0], launch=launch, launch_pos=lp, launch_vel=lv)
+          command=[_VX.value, 0, 0], projectile_enabled=launch, fixed_launch_pos=lp, fixed_launch_vel=lv)
       t0 = time.time()
       info, traj = R.rollout(env, wenv, nominal, key, _STEPS.value,
                              brace_policy=(brace if mode == "brace" else nominal),

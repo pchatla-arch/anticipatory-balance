@@ -187,7 +187,7 @@ def main(argv=None):
                 stop = min(start + args.batch, args.episodes)
                 keys = jax.vmap(lambda i: jax.random.fold_in(jax.random.PRNGKey(args.seed), i))(jp.arange(start, stop, dtype=jp.int32))
                 initial = reset(keys)
-                initial = R.set_scenario(env, initial, launch=False, command=jp.zeros((stop - start, 3), jp.float32))
+                initial = R.set_scenario(env, initial, projectile_enabled=False, command=jp.zeros((stop - start, 3), jp.float32))
                 sub = {k: jp.asarray(v[start:stop]) for k, v in scenario.items() if k not in ("ids", "kind")}
                 result = jax.device_get(execute(initial, sub))
                 trace = result.pop("trace")

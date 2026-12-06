@@ -38,7 +38,7 @@ def run_arms(G, env, policy, steps, n, seed, impl):
     initial = reset(keys)
     speed = jp.asarray(sc['speed'])
     command = jp.stack([speed, jp.zeros_like(speed), jp.zeros_like(speed)], axis=-1)
-    initial = R.set_scenario(env, initial, launch=False, command=command)
+    initial = R.set_scenario(env, initial, projectile_enabled=False, command=command)
     initial = initial.replace(obs=R._with_command(initial.obs, command))
     out = {}
     for label, gain, oracle in (('healthy', 1., False), ('identity', 1., True), ('healthy_repeat', 1., False)):
@@ -94,7 +94,7 @@ def trace_arms(G, env, policy, steps, n, seed, impl, arms):
     initial = reset(keys)
     speed = jp.asarray(sc['speed'])
     command = jp.stack([speed, jp.zeros_like(speed), jp.zeros_like(speed)], axis=-1)
-    initial = R.set_scenario(env, initial, launch=False, command=command)
+    initial = R.set_scenario(env, initial, projectile_enabled=False, command=command)
     initial = initial.replace(obs=R._with_command(initial.obs, command))
     out = {}
     for label in arms:
