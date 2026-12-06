@@ -95,6 +95,53 @@ def scene_problem():
     return [card(lines, title="The problem")] * (7 * FPS)
 
 
+
+def scene_footage(footage: Path):
+    """Humanoid footage: seed 44 of the navigation batch (results/g3_b2_20261129T195331Z_2da9b7 on the
+    foresight/experiment-results branch), gain 0.55 on the leg servos from tick 200. Three correction arms."""
+    from PIL import Image, ImageDraw, ImageFont
+    arms = [("severe_none", "no correction"), ("severe_gate", "confidence gate"), ("severe_inverse", "RLS inverse, bounded")]
+    clips = {}
+    for key, _ in arms:
+        d = Path(tempfile.mkdtemp())
+        subprocess.run(["ffmpeg", "-v", "error", "-i", str(footage / f"{key}.mp4"), str(d / "f_%05d.png")], check=True)
+        clips[key] = sorted(d.glob("f_*.png"))
+    n = max(len(v) for v in clips.values())
+    try:
+        f1 = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-SemiBold.otf", 30)
+        f2 = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Regular.otf", 24)
+        f3 = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Bold.otf", 34)
+    except OSError:
+        f1 = f2 = f3 = ImageFont.load_default()
+    pw, ph = 390, 292
+    out = []
+    for i in range(n):
+        im = Image.new("RGB", (1280, 720), "white")
+        d = ImageDraw.Draw(im)
+        d.text((60, 36), "Same fault, same seed: what the walker does", fill=(31, 42, 55), font=f1)
+        t_s = i * 0.1
+        fault = i * 5 >= 200
+        d.text((60, 90), f"t = {t_s:4.1f} s   " + ("leg-servo gain 0.55 (hidden)" if fault else "healthy plant; fault at t = 4.0 s"),
+               fill=(176, 74, 74) if fault else (91, 100, 114), font=f2)
+        for j, (key, name) in enumerate(arms):
+            fr = clips[key]
+            k = min(i, len(fr) - 1)
+            x = 40 + j * (pw + 15)
+            panel = Image.open(fr[k]).convert("RGB").resize((pw, ph))
+            ended = i >= len(fr)
+            im.paste(panel, (x, 170))
+            d.rectangle([x - 2, 168, x + pw + 1, 170 + ph + 1], outline=(176, 74, 74) if ended and key != "severe_inverse" else (120, 126, 136), width=3)
+            d.text((x, 485), name, fill=(31, 42, 55), font=f1)
+            if ended and key != "severe_inverse":
+                d.text((x, 530), f"fell at {(len(fr) - 1) * 0.1:.1f} s", fill=(176, 74, 74), font=f3)
+            elif ended:
+                d.text((x, 530), "completed the route", fill=(59, 138, 79), font=f3)
+        d.text((60, 640), "Navigation batch, seed 44 (frozen walker, MuJoCo, rendered). The world-model rollout correction has not been rendered yet.",
+               fill=(91, 100, 114), font=ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Regular.otf", 18) if f2 else f2)
+        out.append(np.asarray(im))
+    return out
+
+
 def scene_belief(frames=9 * FPS):
     fam, ep = "gain_070", 0
     lm = leg_mask("bench_dev_wm_v0")
@@ -216,10 +263,11 @@ def scene_end():
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    ap.add_argument("--footage", default=None, help="dir with severe_{none,gate,inverse}.mp4 from the seed-44 navigation batch")
     ap.add_argument("--out", default="paper/video/actuator_uncertainty_results.mp4")
     ap.add_argument("--contact", default="paper/video/actuator_uncertainty_results.contact.png")
     a = ap.parse_args(argv)
-    scenes = [scene_title(), scene_problem(), scene_belief(), scene_falls(), scene_cost(), scene_adapted(), scene_end()]
+    scenes = [scene_title(), scene_problem()] + ([scene_footage(Path(a.footage))] if a.footage else []) + [scene_belief(), scene_falls(), scene_cost(), scene_adapted(), scene_end()]
     frames = [f for s in scenes for f in s]
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
