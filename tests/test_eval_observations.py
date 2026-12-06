@@ -37,11 +37,28 @@ class CommandObservationTests(unittest.TestCase):
       replace_command_observation(
           {"state": np.zeros((2, 103))}, np.zeros(3), concatenate=np.concatenate)
 
-  def test_rejects_invalid_privileged_prefix(self):
+  def test_rejects_privileged_too_short(self):
+    # A privileged frame shorter than the 12-element [linvel, gyro, gravity, command] prefix is invalid.
     with self.assertRaises(ValueError):
       replace_command_observation(
-          {"state": np.zeros(103), "privileged_state": np.zeros(12)},
+          {"state": np.zeros(103), "privileged_state": np.zeros(8)},
           np.zeros(3), concatenate=np.concatenate)
+
+  def test_history_stacked_state_updates_every_frame(self):
+    # History-conditioned walker: state is K frames of 103 flattened (command at [9:12] of each);
+    # privileged_state stays a single, shorter frame. The command must be set in every actor frame.
+    k, base = 5, 103
+    state = np.arange(k * base, dtype=np.float32)
+    privileged = np.arange(216, dtype=np.float32)
+    obs = {"state": state, "privileged_state": privileged}
+    command = np.array([0.5, 0.0, -0.3], dtype=np.float32)
+    out = replace_command_observation(obs, command, concatenate=np.concatenate, state_frames=k)
+    for i in range(k):
+      np.testing.assert_array_equal(out["state"][i * base + 9:i * base + 12], command)
+      np.testing.assert_array_equal(out["state"][i * base:i * base + 9], state[i * base:i * base + 9])
+    np.testing.assert_array_equal(out["privileged_state"][9:12], command)
+    self.assertEqual(out["state"].shape, state.shape)
+    self.assertEqual(out["privileged_state"].shape, privileged.shape)
 
 
 if __name__ == "__main__":

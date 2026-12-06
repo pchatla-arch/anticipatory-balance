@@ -159,7 +159,8 @@ def set_scenario(env: ImpactJoystick, state, speed=None, hit_time=None, is_miss=
     cmd = jp.broadcast_to(jp.asarray(command, jp.float32), info["command"].shape)
     info["command"] = cmd
     info["command_nominal"] = cmd
-    obs = replace_command_observation(obs, cmd, concatenate=jp.concatenate)
+    state_frames = env.history_len() if hasattr(env, "history_len") else 1
+    obs = replace_command_observation(obs, cmd, concatenate=jp.concatenate, state_frames=state_frames)
   return state.replace(info=info, obs=obs)
 
 
