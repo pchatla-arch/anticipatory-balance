@@ -230,7 +230,7 @@ def main(_):
         t0 = time.time()
         rng = jax.random.fold_in(key, 7)
         state = reset_fn(reset_keys)
-        state = R.set_scenario(env, state, launch_pos=lp, launch_vel=lv, **base)
+        state = R.set_scenario(env, state, fixed_launch_pos=lp, fixed_launch_vel=lv, **base)
         carry = ctrl.init(n, jax.random.fold_in(rng, 1))
         dst = jax.tree_util.tree_map(lambda x: jp.broadcast_to(x, (n,) + jp.shape(x)), D.init_state(det_cfg_param))
         brace_flag = jp.zeros((n,), bool)

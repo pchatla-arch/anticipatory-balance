@@ -1,0 +1,69 @@
+{
+ "cells": [
+  {
+   "arm": "none",
+   "episodes": 256,
+   "falls": 32,
+   "seconds": 78.7,
+   "telemetry": "declared"
+  },
+  {
+   "arm": "estimated_inverse",
+   "episodes": 256,
+   "falls": 0,
+   "seconds": 10.7,
+   "telemetry": "declared"
+  },
+  {
+   "arm": "excite",
+   "episodes": 256,
+   "falls": 51,
+   "seconds": 11.6,
+   "telemetry": "declared"
+  },
+  {
+   "arm": "none",
+   "episodes": 256,
+   "falls": 31,
+   "seconds": 9.6,
+   "telemetry": "declared_fast"
+  },
+  {
+   "arm": "estimated_inverse",
+   "episodes": 256,
+   "falls": 1,
+   "seconds": 10.4,
+   "telemetry": "declared_fast"
+  },
+  {
+   "arm": "excite",
+   "episodes": 256,
+   "falls": 52,
+   "seconds": 11.4,
+   "telemetry": "declared_fast"
+  },
+  {
+   "arm": "none",
+   "episodes": 256,
+   "falls": 31,
+   "seconds": 9.5,
+   "telemetry": "exact"
+  },
+  {
+   "arm": "estimated_inverse",
+   "episodes": 256,
+   "falls": 1,
+   "seconds": 10.7,
+   "telemetry": "exact"
+  },
+  {
+   "arm": "excite",
+   "episodes": 256,
+   "falls": 50,
+   "seconds": 10.6,
+   "telemetry": "exact"
+  }
+ ],
+ "elapsed_seconds": 178.1,
+ "stopped_at_ceiling": false
+}

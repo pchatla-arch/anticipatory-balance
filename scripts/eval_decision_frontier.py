@@ -245,7 +245,7 @@ def main(_):
     lp, lv = ref_info["proj_launch_pos"], ref_info["proj_launch_vel"]
     print(f"batch {b}: reference {time.time()-t0:.0f}s  contact(hits) {ref_info['impact_contact'][~is_miss].mean():.3f}  "
           f"contact(miss) {ref_info['impact_contact'][is_miss].mean():.3f}  fell(hits) {ref_info['fell'][~is_miss].mean():.3f}")
-    scn = lambda s: R.set_scenario(env, s, launch_pos=lp, launch_vel=lv, **base)
+    scn = lambda s: R.set_scenario(env, s, fixed_launch_pos=lp, fixed_launch_vel=lv, **base)
 
     for method, param, lat in conds:
       t0 = time.time()
