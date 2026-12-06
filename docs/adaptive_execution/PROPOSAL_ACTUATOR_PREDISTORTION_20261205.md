@@ -51,3 +51,43 @@ Simulation only, and the "real" actuator is our own synthetic model: a reviewer 
 1. Is there prior work doing online indirect-learning inversion of actuator dynamics for a learned legged policy? (classical friction/backlash compensation and feedback linearization are related; what exactly separates this?)
 2. Is the synthetic actuator model in Stage 0 defensible, and which parameter ranges are realistic for G1-class motors?
 3. Are H1–H4 falsifiable as written?
+
+## 7. Discussion with the author (Dec 5, 20:17 PST): what can be inverted, how to find the nonlinearity, how to invert
+
+Prasuna's concern: an inverse with memory may not work; first establish how much can be inverted, how the nonlinearity is found, and which technique reverses it.
+
+### 7.1 How much can be inverted
+
+| Effect | Invertible? | Why |
+|---|---|---|
+| Gain loss, slow thermal drift | Yes, up to the torque limit | Static scale; the current linear inverse already does this. |
+| Lag (current loop, filter) | Partly | The inverse is a lead filter; it amplifies noise and commands, so it works only below a bandwidth set by telemetry noise and the bound. |
+| Viscous and Coulomb friction | Mostly | Feedforward torque; weak at zero velocity, where the friction sign is ambiguous. |
+| Pure telemetry or actuation delay | No | A delay cannot be undone, only predicted through. |
+| Saturation (torque or speed limit) | No | Information is lost; the inverse can only avoid asking for more than exists. |
+| Backlash, stiction | Poorly | Multi-valued; usually a dead-band and accepted error. |
+
+Realistic claim: recover gain, lag and friction within a stated bandwidth and torque range. Not "linearize the actuator".
+
+### 7.2 How to find the nonlinearity
+
+1. Characterize before fitting: torque against commanded gap and velocity from logs. A static curve shows gain compression and saturation; a loop (hysteresis) shows memory; a jump at zero velocity shows Coulomb friction.
+2. Check for memory: if the residual of a static fit correlates with past inputs there is memory; the lag where the correlation dies gives the memory depth.
+3. Choose a structure: Hammerstein or Wiener (static curve plus filter), memory polynomial, or a small neural net if those underfit. Start with the simplest that removes the residual.
+4. Check excitation: walking visits only part of the torque-velocity plane, so the fit is valid only where the gait has been; outside it the inverse falls back to the plain command.
+
+### 7.3 How to invert
+
+- Indirect learning: fit output-to-input, copy in front. Simple; biased when the output measurement is noisy.
+- Direct learning: adapt the inverse to minimize wanted-minus-achieved torque. Better with noise; needs a forward model or careful step sizes.
+- Model-based: fit a forward model; invert analytically where possible (friction, gain), by short iteration otherwise.
+
+### 7.4 Consequence for the gate (Stage 0)
+
+For each effect the sweep measures (a) how far the frozen walker degrades and (b) how much an **oracle inverse** recovers. If the oracle recovers little, the direction is dead regardless of the identification method. The sweep is on hold until the review answers question 2 (realistic parameter ranges).
+
+### 7.5 Additional questions for the reviewer
+
+4. Is the invertibility table right, and is anything missing (e.g. torque ripple, bus-voltage sag, gearbox compliance)?
+5. Indirect vs direct learning under 1-3 tick delayed, noisy torque telemetry: which would you choose and why?
+6. Is "oracle inverse recovers X %" the right go/no-go criterion for Stage 0?
