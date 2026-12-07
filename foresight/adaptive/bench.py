@@ -146,6 +146,8 @@ METHODS = {
     "oracle": MethodSpec("oracle", external=False, oracle=True),
     "estimated_inverse": MethodSpec("estimated_inverse", external=True, oracle=False),
     "heuristic_gate": MethodSpec("heuristic_gate", external=True, oracle=False),
+    # Diagnostic only: the ungated RLS inverse restricted to the 12 leg servos (the world-model arms' mask).
+    "estimated_inverse_legs": MethodSpec("estimated_inverse_legs", external=True, oracle=False),
     # Test-only: the privileged inverse sent through the external path. It must reproduce
     # the in-env oracle bitwise; it is the equivalence check of the shared limits.
     "oracle_external": MethodSpec("oracle_external", external=True, oracle=False),
@@ -261,6 +263,9 @@ def build_bench_rollout(env, policy, method: MethodSpec, telemetry: S.TelemetryC
         if method.name == "estimated_inverse":
             x = jax.vmap(lambda s, r: E.estimated_inverse(s, r, t, DT))(mstate.rls, reference)
             return x, mstate.reason
+        if method.name == "estimated_inverse_legs":
+            x = jax.vmap(lambda s, r: E.estimated_inverse(s, r, t, DT))(mstate.rls, reference)
+            return jp.where(leg[None, :], x, 0.0), mstate.reason
         if method.name == "heuristic_gate":
             x, reason = jax.vmap(lambda s, r: E.heuristic_gate(s, r, t, DT, method.heuristic))(mstate.rls, reference)
             return x, reason
