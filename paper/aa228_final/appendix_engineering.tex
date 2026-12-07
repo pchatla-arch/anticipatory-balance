@@ -36,4 +36,6 @@ Third, the layer is per-joint. It restores each servo's torque to what the polic
 
 \subsection{Intervals on the held-out table}
 \input{tables/heldout_ci}
+
+\riskDiffSentence
 Table~\ref{tab:heldoutci} adds 95\,\% intervals to Table~\ref{tab:designarms}. Three statements in the paper depend on them. (i) The separation between rules that wait and rules that act is not a sampling effect: the fall-rate intervals of the gate and the uncertainty weight lie wholly above those of the three prompt rules. (ii) The imagined-outcome rule tracks worse than the ungated inverse by \ciDRollSev\ at the severe fault and \ciDRollStale\ under stale telemetry; both intervals exclude zero, so the plain inverse is the better tracker and the case for the rollout rests on its smaller healthy-plant offset alone, where the intervals are far apart. (iii) The cautious law's deficit under stale telemetry, \ciDCautStale, comes from two falls in 64 and its interval reaches zero; it is reported as an observed failure, not as an established difference.
