@@ -41,6 +41,9 @@ REFERENCE_METHOD = "heuristic_gate"
 PAIRED_METRICS = ("postfault_loss", "harmful_offset_rad", "progress_m")
 
 
+WM_BASE = ("wm_inverse", "wm_rollout", "wm_cautious")
+WM_NAMES = WM_BASE + tuple(m + "_all" for m in WM_BASE)
+
 def family_seed(split, family_name):
     """Scenario seed depends on the split and the family name only, never on list position,
     so the same family draws the same scenarios in every run of that split."""
@@ -273,7 +276,7 @@ def main(argv=None):
             if candidate is None:
                 parser.error("method 'candidate' requested but foresight.adaptive.candidate is not available")
             specs[m] = B.MethodSpec("candidate", external=True, oracle=False, rls=rls_cfg, candidate=candidate)
-        elif m in ("wm_inverse", "wm_rollout", "wm_cautious"):
+        elif m in WM_NAMES:
             if args.wm_weights is None:
                 parser.error(f"method {m} needs --wm-weights")
             specs[m] = B.MethodSpec(m, external=True, oracle=False, rls=rls_cfg, candidate=None)   # bound after the env exists
@@ -313,14 +316,17 @@ def main(argv=None):
     cfg.history_len = args.history_len
     env = AdaptiveJoystick(config=cfg, config_overrides={"impl": args.impl}, telemetry=True)
     wm_config = None
-    if any(m in ("wm_inverse", "wm_rollout", "wm_cautious") for m in specs):
+    if any(m in WM_NAMES for m in specs):
         from foresight.adaptive import world_model as WM
         assert WM.RELEASE_PER_STEP == B.RELEASE_PER_STEP
         wm_params = WM.load_params(args.wm_weights)
         wm_kp = env.mj_model.actuator_gainprm[:, 0]
         for m in list(specs):
-            if m in ("wm_inverse", "wm_rollout", "wm_cautious"):
-                specs[m] = specs[m]._replace(candidate=WM.make(wm_params, env.leg_actuator_mask, wm_kp, mode=m,
+            if m in WM_NAMES:
+                # Diagnostic arms with the suffix _all apply the same RSSM rule to all 29 actuators (matched
+                # authority with the RLS inverse); the unsuffixed arms keep the 12-leg mask.
+                mask = np.ones_like(np.asarray(env.leg_actuator_mask, bool)) if m.endswith("_all") else env.leg_actuator_mask
+                specs[m] = specs[m]._replace(candidate=WM.make(wm_params, mask, wm_kp, mode=m.removesuffix("_all"),
                                                                 horizon=args.wm_horizon, lam=args.wm_lambda))
         wm_config = {"weights": str(args.wm_weights), "sigma0": float(wm_params["sigma0"]), "horizon": args.wm_horizon,
                      "lambda": args.wm_lambda, "w_grid": list(WM.W_GRID), "hidden": WM.HIDDEN, "latent": WM.LATENT}
