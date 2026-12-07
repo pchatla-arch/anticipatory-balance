@@ -1,0 +1,336 @@
+{
+  "cells": {
+    "gain_055|declared|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03613659203983843,
+      "mean_progress_m": 0.9059921763837337,
+      "mean_harmful_offset_rad": 0.07762910146266222,
+      "mean_applied_offset_rad": 0.15326287746429443,
+      "mean_gain_abs_error": 0.07483844365924597,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 4.75
+    },
+    "gain_055|declared|wm_cautious": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03701563854701817,
+      "mean_progress_m": 0.9142899289727211,
+      "mean_harmful_offset_rad": 0.003834963252302259,
+      "mean_applied_offset_rad": 0.12846672375996906,
+      "mean_gain_abs_error": 0.07393967546522617,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 4.75
+    },
+    "gain_055|declared|wm_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.75,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 1.4207644611597061,
+      "mean_progress_m": 2.8826651871204376,
+      "mean_harmful_offset_rad": 0.00038878012492205016,
+      "mean_applied_offset_rad": 0.058229576915993855,
+      "mean_gain_abs_error": 0.07393709383904934,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 4.75
+    },
+    "gain_055|declared|wm_rollout": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.037934861378744245,
+      "mean_progress_m": 0.9969774000346661,
+      "mean_harmful_offset_rad": 0.004414474562508985,
+      "mean_applied_offset_rad": 0.12867027123769126,
+      "mean_gain_abs_error": 0.07473043631762266,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 4.75
+    },
+    "healthy|declared|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.021891946787945926,
+      "mean_progress_m": 0.7429727986454964,
+      "mean_harmful_offset_rad": 0.07639098167419434,
+      "mean_applied_offset_rad": 0.07639098246892292,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 7.125
+    },
+    "healthy|declared|wm_cautious": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.02266848925501108,
+      "mean_progress_m": 0.7310942262411118,
+      "mean_harmful_offset_rad": 0.011911059613339603,
+      "mean_applied_offset_rad": 0.01191105971733729,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 7.125
+    },
+    "healthy|declared|wm_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.022895744303241372,
+      "mean_progress_m": 0.7263813018798828,
+      "mean_harmful_offset_rad": 0.0003605082893045619,
+      "mean_applied_offset_rad": 0.00036050828484197455,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 7.125
+    },
+    "healthy|declared|wm_rollout": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.022933463100343943,
+      "mean_progress_m": 0.7296650670468807,
+      "mean_harmful_offset_rad": 0.012871054466813803,
+      "mean_applied_offset_rad": 0.012871054609616597,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 7.125
+    },
+    "stale_telemetry|declared|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03174460167065263,
+      "mean_progress_m": 0.7670554146170616,
+      "mean_harmful_offset_rad": 0.09880337212234735,
+      "mean_applied_offset_rad": 0.14304872035980226,
+      "mean_gain_abs_error": 0.08207447081804276,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 6.25
+    },
+    "stale_telemetry|declared|wm_cautious": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.031019385904073715,
+      "mean_progress_m": 0.7553100809454918,
+      "mean_harmful_offset_rad": 0.005515033757546917,
+      "mean_applied_offset_rad": 0.10460101048151652,
+      "mean_gain_abs_error": 0.083154471591115,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 6.25
+    },
+    "stale_telemetry|declared|wm_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.047768114134669304,
+      "mean_progress_m": 1.2574789747595787,
+      "mean_harmful_offset_rad": 0.0006362085550790653,
+      "mean_applied_offset_rad": 0.02074487547079722,
+      "mean_gain_abs_error": 0.08424097020179033,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 6.25
+    },
+    "stale_telemetry|declared|wm_rollout": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03334047109819949,
+      "mean_progress_m": 0.9405970424413681,
+      "mean_harmful_offset_rad": 0.005260561854811385,
+      "mean_applied_offset_rad": 0.09780025879542033,
+      "mean_gain_abs_error": 0.0838350560516119,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 6.25
+    }
+  },
+  "paired_vs_reference": {},
+  "reference": "heuristic_gate",
+  "meta": {
+    "split": "dev",
+    "seed": 11000,
+    "impl": "jax",
+    "steps": 300,
+    "schedule": "walk_turn_stop_resume",
+    "episodes": 8,
+    "devices": [
+      "cpu:0"
+    ],
+    "versions": {
+      "jax": "0.12.0.1",
+      "mujoco": "3.16.0",
+      "mujoco-mjx": "3.16.0",
+      "warp-lang": "1.18.0",
+      "brax": "0.14.2"
+    },
+    "checkpoint": "/home/claude/anticipatory-balance/checkpoints/nominal_s1/000202342400",
+    "history_len": 1,
+    "source_commit": "814affea6a76793409f069c03ae3e634f7939c1a",
+    "rls": {
+      "forgetting": 0.9,
+      "initial_cov": 1000.0,
+      "prior_gain": 1.0,
+      "gain_min": 0.2,
+      "gain_max": 1.5,
+      "ewma": 0.9,
+      "min_excitation_rad": 0.001
+    },
+    "heuristic": {
+      "min_samples": 10,
+      "max_residual_rms": 0.02,
+      "min_excitation_rad": 0.02,
+      "dead_band": 0.1,
+      "max_age_steps": 3
+    },
+    "telemetry": {
+      "declared": {
+        "position_noise_rad": 0.002,
+        "torque_noise_nm": 0.5,
+        "position_bias_rad": 0.0,
+        "torque_bias_nm": 0.0,
+        "torque_scale": 1.0,
+        "latency_min": 1,
+        "latency_max": 3,
+        "dropout": 0.02,
+        "bound_position_rad": 0.006,
+        "bound_torque_nm": 1.5,
+        "velocity_error_rad_s": 0.5,
+        "bound_velocity_rad_s": 0.5
+      }
+    },
+    "families": {
+      "gain_055": {
+        "name": "gain_055",
+        "gain": 0.55,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 1.0,
+          "latency_min": 0,
+          "latency_max": 0,
+          "dropout": 0.0,
+          "bound_position_rad": 1e-05,
+          "bound_torque_nm": 0.001,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": ""
+      },
+      "healthy": {
+        "name": "healthy",
+        "gain": 1.0,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 1.0,
+          "latency_min": 0,
+          "latency_max": 0,
+          "dropout": 0.0,
+          "bound_position_rad": 1e-05,
+          "bound_torque_nm": 0.001,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": "no plant change; measures false adaptation at rest"
+      },
+      "stale_telemetry": {
+        "name": "stale_telemetry",
+        "gain": 0.7,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 1.0,
+          "latency_min": 5,
+          "latency_max": 10,
+          "dropout": 0.0,
+          "bound_position_rad": 0.0,
+          "bound_torque_nm": 0.0,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": "gain fault seen through 100-200 ms old packets"
+      }
+    },
+    "candidate_available": false,
+    "world_model": {
+      "weights": "results/wm1_v0_seed1/weights.npz",
+      "sigma0": 0.018315639346837997,
+      "horizon": 5,
+      "lambda": 0.01,
+      "w_grid": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "hidden": 64,
+      "latent": 16
+    }
+  },
+  "elapsed_seconds": 636.0
+}
