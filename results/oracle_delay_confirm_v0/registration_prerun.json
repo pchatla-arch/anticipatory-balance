@@ -10,7 +10,8 @@
   "methods": [
     "oracle_delay_0",
     "oracle_delay_15",
-    "oracle_delay_20"
+    "oracle_delay_30",
+    "oracle_delay_40"
   ],
   "telemetry": [
     "exact"
@@ -61,6 +62,6 @@
   "noninferiority_margins_loss": {},
   "primary": "paired mean difference in postfault_loss, candidate minus heuristic_gate, on gain families",
   "secondary": "harmful_offset_rad on healthy and nuisance families; fall_rate; withdrawal_steps on return families",
-  "git_commit": "9fa0cd6c0d9e0119d01c33f11f9da43c5c92569a",
-  "registered_at": "2026-12-07T07:00:59Z"
+  "git_commit": "36c47456dfc507af5fe4d0e6fae1c8e088c79ef8",
+  "registered_at": "2026-12-07T07:03:06Z"
 }
