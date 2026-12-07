@@ -95,10 +95,6 @@ The dev-split numbers above were screened at $n=8$; we re-ran the full arm set a
 \subsection{Failure and recovery, as rendered}
 Fig.~\ref{fig:filmstrip} shows the failure point itself: the same seed, the same fault (gain 0.55 on the twelve leg servos from $t=4.0$\,s), three execution-layer arms. With no correction the walker falls at 5.7\,s and with the confidence gate at 6.1\,s, 1.7 and 2.1\,s after the fault; the bounded RLS inverse keeps walking to the goal. Frames are from the rendered clips of the navigation batch (seed 44, \texttt{results/g3\_b2\_20261129T195331Z\_2da9b7}); the world-model rollout arm has been run in the paired bench but not rendered. Fig.~\ref{fig:boxplot} gives the per-episode data behind Table~\ref{tab:system}: each point is one paired episode.
 \begin{figure*}[!t]\centering
-\includegraphics[width=0.78\textwidth]{evidence_filmstrip.pdf}
-\caption{Failure and recovery under the same fault (seed 44, gain 0.55 from $t=4.0$\,s). Red frames: the walker has fallen. Frames are unedited crops of the rendered clips; robot size is the renderer's.}\label{fig:filmstrip}
-\end{figure*}
-\begin{figure*}[!t]\centering
 \includegraphics[width=0.78\textwidth]{evidence_boxplot.pdf}
 \caption{Per-episode outcomes of the six arms on the development split with declared telemetry ($n=8$ paired episodes per cell; boxes show quartiles, points are episodes). Left: post-fault loss at gain 0.55 (log scale; a fall costs the cap). Middle: post-fault loss at gain 0.70. Right: mean spurious offset on a healthy plant.}\label{fig:boxplot}
 \end{figure*}

@@ -37,7 +37,7 @@ fk = [sum(rows[f"oracle_delay_{k}"]) / len(rows[f"oracle_delay_{k}"]) for k in k
 nn = len(rows["none"]); f0 = sum(rows["none"]) / nn
 
 plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.spines.top": False, "axes.spines.right": False})
-fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.5), gridspec_kw={"width_ratios": [1.25, 1]})
+fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.05), gridspec_kw={"width_ratios": [1.25, 1]})
 a = ax[0]
 for i, (m, lab, kind) in enumerate(ARMS):
     p = falls[m] / n[m]; lo, hi = wilson(falls[m], n[m])
