@@ -1,64 +1,53 @@
-import csv, numpy as np, matplotlib
+import glob, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
-T="/home/claude/pr_src/AA228_peer_review/tables/"
-rows=list(csv.DictReader(open(T+"confirm_metrics.csv")))
-iv={r["method"]:r for r in csv.DictReader(open(T+"confirm_plot_intervals.csv"))}
-names=["No correction","Confidence gate","RSSM weight","RLS inverse","RSSM cautious","RSSM rollout","Oracle (priv.)"]
-lab={"No correction":"No correction","Confidence gate":"Confidence gate","RSSM weight":"RSSM uncertainty\nweight","RLS inverse":"RLS inverse","RSSM cautious":"RSSM cautious CE","RSSM rollout":"RSSM imagined\nrollout","Oracle (priv.)":"Oracle (privileged)"}
-src={"No correction":"No adapter","Confidence gate":"Confidence gate","RSSM weight":"RSSM uncertainty","RLS inverse":"RLS inverse","RSSM cautious":"RSSM cautious","RSSM rollout":"RSSM rollout","Oracle (priv.)":"Oracle"}
-d={r["method"]:r for r in rows}
-col={"No correction":"#7f8793","Confidence gate":"#d9822b","RSSM weight":"#d9822b","RLS inverse":"#1f6f9e","RSSM cautious":"#17896e","RSSM rollout":"#17896e","Oracle (priv.)":"#33383f"}
-n=64
-term=[int(d[src[m]]["severe_terminations_of_64"]) for m in names]
-loss=[float(d[src[m]]["severe_loss"]) for m in names]
-off=[float(d[src[m]]["healthy_offset_rad"]) for m in names]
-def wilson(k,n,z=1.96):
-    p=k/n; den=1+z*z/n; c=(p+z*z/(2*n))/den; h=z*np.sqrt(p*(1-p)/n+z*z/(4*n*n))/den; return max(c-h,0),min(c+h,1)
-plt.rcParams.update({"font.family":"DejaVu Sans","font.size":9})
-fig,axs=plt.subplots(1,3,figsize=(7.4,3.05),sharey=True,gridspec_kw={"wspace":0.08,"width_ratios":[1,1,1]})
-y=np.arange(len(names))[::-1]
-for ax in axs:
-    for lo,hi,c in ((-0.5+0,1.5-0.0,"#f6efe6"),(1.5,2.5,None)):
-        pass
-    ax.axhspan(y[2]-0.5,y[1]+0.5,color="#fbeee0",zorder=0,lw=0)   # withholding rules
-    ax.axhspan(y[5]-0.5,y[3]+0.5,color="#e6f2f4",zorder=0,lw=0)   # acting rules
-    ax.set_ylim(-0.6,len(names)-0.4); ax.tick_params(length=0)
-    for s in ("top","right","left"): ax.spines[s].set_visible(False)
-    ax.grid(axis="x",color="#d9dde2",lw=0.6,zorder=1); ax.set_axisbelow(True)
-# (a) terminations
-ax=axs[0]
-for yi,m,k in zip(y,names,term):
-    ax.barh(yi,k/n,height=0.58,color=col[m],zorder=3)
-    lo,hi=wilson(k,n); ax.plot([lo,hi],[yi,yi],color="#1b1f24",lw=1.1,zorder=4)
-    ax.text(max(k/n,wilson(k,n)[1])+0.03,yi,f"{k}/{n}",va="center",ha="left",fontsize=8.5,fontweight="bold" if k else "normal",color="#1b1f24")
-ax.set_xlim(0,1.3); ax.set_xticks([0,.5,1]); ax.set_xlabel("Terminated fraction")
-ax.set_yticks(y); ax.set_yticklabels([lab[m] for m in names],fontsize=8.6)
-ax.set_title("(a) Severe fault: falls",fontsize=9.5,fontweight="bold",loc="left")
-# (b) loss, log
-ax=axs[1]
-for yi,m,v in zip(y,names,loss):
-    ax.hlines(yi,0.02,v,color=col[m],lw=2.2,zorder=3,alpha=.85)
-    ax.plot([v],[yi],"o",ms=7,color=col[m],zorder=4,mec="white",mew=0.8)
-    lo,hi=float(iv[m]["loss_lo"]),float(iv[m]["loss_hi"]); ax.plot([lo,hi],[yi,yi],color="#1b1f24",lw=1.1,zorder=5)
-    ax.text(22,yi,f"{v:.3f}" if v<1 else f"{v:.2f}",va="center",ha="right",fontsize=8.5,color="#1b1f24")
-ax.set_xscale("log"); ax.set_xlim(0.02,25); ax.set_xticks([0.03,0.1,0.3,1,3]); ax.set_xticklabels(["0.03","0.1","0.3","1","3"])
-ax.set_xlabel("Capped tracking loss (log)")
-ax.set_title("(b) Severe fault: loss",fontsize=9.5,fontweight="bold",loc="left")
-# (c) offset
-ax=axs[2]
-mask={"RLS inverse":"29 targets","RSSM cautious":"12 legs","RSSM rollout":"12 legs"}
-for yi,m,v in zip(y,names,off):
-    ax.barh(yi,v,height=0.58,color=col[m],zorder=3)
-    lo,hi=float(iv[m]["offset_lo"]),float(iv[m]["offset_hi"]); ax.plot([lo,hi],[yi,yi],color="#1b1f24",lw=1.1,zorder=4)
-    t=f"{v:.4f}" if v>0 else "0"
-    ax.text(v+0.003,yi+(0.0 if m not in mask else 0.17),t,va="center",ha="left",fontsize=8.5,color="#1b1f24")
-    if m in mask: ax.text(v+0.003,yi-0.2,mask[m],va="center",ha="left",fontsize=7.2,color="#59616b",style="italic")
-ax.set_xlim(0,0.115); ax.set_xticks([0,.04,.08]); ax.set_xlabel("Healthy-plant offset (rad)")
-ax.set_title("(c) Healthy plant: offset",fontsize=9.5,fontweight="bold",loc="left")
-# group labels
-fig.legend(handles=[Patch(color="#d9822b",label="withhold correction"),Patch(color="#1f6f9e",label="RLS: act at once"),Patch(color="#17896e",label="RSSM: act / modulate"),Patch(color="#7f8793",label="none"),Patch(color="#33383f",label="oracle")],
-           loc="upper center",ncol=5,frameon=False,fontsize=8,bbox_to_anchor=(0.5,1.02),handlelength=1.1,columnspacing=1.4)
-fig.subplots_adjust(left=0.185,right=0.995,top=0.855,bottom=0.17)
-fig.savefig("core_confirm_new.pdf"); fig.savefig("core_confirm_new.png",dpi=170)
+from matplotlib.colors import LogNorm, LinearSegmentedColormap
+p=sorted(glob.glob("/home/claude/anticipatory-balance/results/gpu_confirm_n64_*/nominal/declared/episodes.csv"))[-1]
+d=pd.read_csv(p)
+arms=[("none","No correction"),("heuristic_gate","Confidence gate"),("wm_inverse","RSSM uncertainty weight"),("estimated_inverse","RLS inverse"),("wm_cautious","RSSM cautious CE"),("wm_rollout","RSSM imagined rollout"),("oracle","Oracle (privileged)")]
+col={"none":"#7f8793","heuristic_gate":"#d9822b","wm_inverse":"#d9822b","estimated_inverse":"#1f6f9e","wm_cautious":"#17896e","wm_rollout":"#17896e","oracle":"#33383f"}
+g=d[d.family=="gain_055"].copy(); g["env"]=g.scenario_id.str.extract(r"env(\d+)").astype(int)
+L=g.pivot(index="env",columns="method",values="postfault_loss"); F=g.pivot(index="env",columns="method",values="fell").astype(bool)
+T=g[g.method=="none"].set_index("env").termination_step
+order=T.sort_values().index          # scenarios sorted by when the uncorrected walker falls
+H=d[d.family=="healthy"].copy()
+plt.rcParams.update({"font.family":"DejaVu Sans","font.size":8})
+fig=plt.figure(figsize=(7.4,2.9))
+gs=fig.add_gridspec(1,2,width_ratios=[2.1,1],wspace=0.17,left=0.20,right=0.985,top=0.85,bottom=0.18)
+ax=fig.add_subplot(gs[0]); bx=fig.add_subplot(gs[1])
+cmap=LinearSegmentedColormap.from_list("q",["#e8f4f1","#7fc4b4","#2f8f8a","#245a7a","#4a2a63"])
+M=np.array([L.loc[order,a].values for a,_ in arms])
+im=ax.imshow(M,aspect="auto",cmap=cmap,norm=LogNorm(vmin=0.025,vmax=4),interpolation="nearest")
+for r,(a,_) in enumerate(arms):
+    fx=np.where(F.loc[order,a].values)[0]
+    ax.scatter(fx,np.full_like(fx,r),marker="x",s=9,color="#c0392b",lw=0.8,zorder=3)
+ax.set_yticks(range(len(arms))); ax.set_yticklabels([n for _,n in arms],fontsize=8)
+for r,(a,_) in enumerate(arms):
+    ax.get_yticklabels()[r].set_color("#1b1f24")
+    ax.text(64.2,r,f"{int(F[a].sum())}/64",va="center",ha="left",fontsize=8.5,fontweight="bold",color=col[a])
+ax.set_xlim(-0.5,63.5); ax.set_xticks([0,15,31,47,63]); ax.set_xticklabels(["1","16","32","48","64"])
+ax.set_xlabel("64 paired scenarios, ordered by when the uncorrected walker falls")
+ax.tick_params(length=0)
+for s in ax.spines.values(): s.set_visible(False)
+fig.text(0.01,0.945,"(a) Every severe-fault episode: loss (colour), fall (×)",fontsize=9,fontweight="bold",va="center")
+for y in np.arange(-0.5,len(arms),1): ax.axhline(y,color="white",lw=1.2)
+cax=fig.add_axes([0.30,0.905,0.22,0.025]); cb=fig.colorbar(im,cax=cax,orientation="horizontal")
+cb.set_ticks([0.03,0.1,0.3,1,3]); cb.set_ticklabels(["0.03","0.1","0.3","1","3"]); cb.ax.tick_params(labelsize=6.5,length=2); cax.xaxis.set_ticks_position("bottom"); cax.text(1.03,0.5,"capped loss (log)",transform=cax.transAxes,fontsize=6.8,va="center")
+cb.outline.set_visible(False)
+# (b) healthy offset strip
+rng=np.random.default_rng(3)
+mask={"estimated_inverse":"29 targets","wm_cautious":"12 legs","wm_rollout":"12 legs"}
+for r,(a,_) in enumerate(arms):
+    v=H[H.method==a].harmful_offset_rad.values
+    bx.scatter(v,r+rng.uniform(-0.28,0.28,len(v)),s=5,color=col[a],alpha=.55,lw=0,zorder=3)
+    bx.plot([np.median(v)]*2,[r-0.38,r+0.38],color="#1b1f24",lw=1.6,zorder=4)
+    t=f"{v.mean():.4f}" if v.mean()>0 else "0"
+    bx.text(0.139,r-(0.12 if a in mask else 0),t,va="center",ha="right",fontsize=8.2)
+    if a in mask: bx.text(0.139,r+0.2,mask[a],va="center",ha="right",fontsize=6.8,style="italic",color="#59616b")
+bx.set_ylim(len(arms)-0.5,-0.5); bx.set_yticks([]); bx.set_xlim(-0.003,0.14); bx.set_xticks([0,.04,.08])
+bx.set_xlabel("healthy-plant offset (rad)"); bx.grid(axis="x",color="#e0e3e7",lw=0.6,zorder=0)
+for s in ("top","right","left"): bx.spines[s].set_visible(False)
+bx.tick_params(length=0)
+for y in np.arange(0.5,len(arms)-0.5,1): bx.axhline(y,color="#eef0f2",lw=0.8,zorder=0)
+fig.text(0.715,0.945,"(b) Healthy plant: offset",fontsize=9,fontweight="bold",va="center")
+fig.savefig("core_confirm_v2.pdf"); fig.savefig("core_confirm_v2.png",dpi=170)
