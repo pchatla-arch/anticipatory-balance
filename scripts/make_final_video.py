@@ -356,9 +356,9 @@ def main(argv=None):
         ("beliefseeds", H(bullet_card("Belief accuracy: world model versus RLS", [
             ("Beats RLS in 11 of 12 recorded-data cells", "At every one of four offline training seeds. Validation error 0.0196 to 0.0203; rank correlation of uncertainty with error 0.56 to 0.61."),
             ("RLS wins only the cleanest case", "Gain 0.85 with exact telemetry. Under delayed, noisy telemetry the world model's error is about half of RLS."),
-            ("Only seed 0 is run in closed loop", "The four seeds repeat belief training on the same recorded data. They do not test the walking result.")], size=21)),
+            ("Only two seeds are run in closed loop", "The four seeds repeat belief training on the same recorded data. They do not test the walking result.")], size=21)),
          "On recorded data, the world model beats the R L S estimate in eleven of twelve cells, and it does so at each of four offline training seeds. "
-         "Its uncertainty is informative: larger spread goes with larger error. R L S wins only the cleanest case. Only seed zero is run in closed loop, so the four seeds do not test the walking result."),
+         "Its uncertainty is informative: larger spread goes with larger error. R L S wins only the cleanest case. Only two seeds are run in closed loop, so the four seeds do not test the walking result."),
         ("experiments", H(bullet_card("Experiments", [
             ("Paired by construction", "Every rule sees identical scenarios and identical sensor draws, so differences are differences between rules."),
             ("Nine fault and confound families", "Healthy; gain 0.85, 0.70, 0.55; gain 0.70 with an unannounced return; mis-scaled effort sensor; effort bias; tripled damping; stale telemetry."),
@@ -378,18 +378,18 @@ def main(argv=None):
          "Choosing the weight by imagined outcome cuts that sharply, at a small cost in tracking."),
         ("mask", H(bullet_card("How much of that restraint is just the smaller mask?", [
             ("The two systems have different authority", "The R L S inverse corrects all 29 targets; the world model corrects the 12 leg servos only."),
-            ("Restricting R L S to the legs", "Healthy-plant offset falls from 0.0764 to 0.0393 rad, about half, with similar tracking: 0 falls in 8 paired scenarios."),
-            ("What is left for the learned model", "A descriptive ratio of about a third on the development split. Not a matched, confirmatory estimate.")], size=21)),
+            ("Restricting R L S to the legs", "On the registered split, healthy-plant offset falls from 0.0784 to 0.0415 rad, about half, with similar tracking and no falls in 64 paired scenarios."),
+            ("What is left for the learned model", "Even with all 29 targets, the world model's offset is 0.026 to 0.029 rad, about a third of R L S. Exploratory, post hoc.")], size=21)),
          "Part of that restraint is just a smaller mask. The inverse corrects all twenty-nine targets, while the world model corrects only the twelve leg servos. "
-         "Restricting the same inverse to the legs cuts its healthy offset from zero point zero seven six to zero point zero three nine radians, with similar tracking. "
-         "What remains for the learned model is about a third, a descriptive number on the development split, not a matched estimate."),
+         "On the registered split, restricting the same inverse to the legs cuts its healthy offset from zero point zero seven eight to about zero point zero four radians, with similar tracking. "
+         "Give the world model all twenty-nine targets and its offset is still about a third of the inverse. That is an exploratory, post hoc comparison."),
         ("failed_next", H(bullet_card("Limits, and what a conference paper needs", [
-            ("One closed-loop world-model seed", "Four offline belief seeds repeat the accuracy result only. Closed-loop tests use seed 0."),
+            ("Two closed-loop world-model seeds", "Four offline belief seeds repeat the accuracy result only. Closed-loop tests use seed 0, and seed 1 on development scenarios."),
             ("A decision critic was not worth building", "The DECIDE feasibility gate found 3.0 to 3.7 percent headroom over a fixed correction weight, below the 0.01 margin: a negative result."),
-            ("Still needed", "Independent policy seeds, matched-authority comparisons, a second robot, 2025-26 baselines, faults beyond a scalar gain, and real actuator data.")], size=20)),
-         "The limits are clear. The world model is run in closed loop at one seed; four offline seeds only repeat the accuracy result. "
+            ("Two walkers, not a general result", "A second independently trained walker, 64 confirm scenarios, keeps the split but changes which prompt rule is best. Still needed: more policies, a second robot, 2025-26 baselines, faults beyond a scalar gain, and real actuator data.")], size=20)),
+         "The limits are clear. The world model is run in closed loop at two seeds; four offline seeds only repeat the accuracy result. A second independently trained walker keeps the split between prompt and waiting rules, but changes which prompt rule is best. "
          "A learned decision critic was not worth building: the feasibility gate found only three to four percent headroom, below the practical margin. "
-         "A conference paper would need independent policy seeds, matched authority comparisons, a second robot, recent baselines, faults beyond a scalar gain, and data from a real actuator."),
+         "A conference paper would need more independent policies, a second robot, recent baselines, faults beyond a scalar gain, and data from a real actuator."),
         ("end", H(mv.card(["Reliability of the integrated system is the objective of the architecture, not a result of this paper.",
                            "Paper, code and every result file: github.com/pchatla-arch/anticipatory-balance"], size=24,
                           title="Reliable humanoid locomotion\nunder actuator uncertainty")),
