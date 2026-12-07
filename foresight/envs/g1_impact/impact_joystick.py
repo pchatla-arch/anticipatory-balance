@@ -77,11 +77,19 @@ def default_config() -> config_dict.ConfigDict:
       reset_perturb=1.0,              # 0.0 = deterministic initial pose (eval, smoke test)
       hold_base=False,                # True: pin the floating base (contact smoke test only)
       resample_on_autoreset=True,     # resample the scenario at every episode start
+      aim_lead=True,                  # aim at pelvis + base velocity * flight time
+      aim_height=0.25,                # m above the pelvis at arrival
+      azimuth_range_deg=180.0,        # launch direction within +-this of the pelvis heading
+                                      # (180 = any direction; 60 = inside a 120-deg camera FOV)
   )
   cfg.skill = "nominal"               # "nominal" (walk) or "brace"
   cfg.brace = config_dict.create(
-      base_height_target=0.60,        # m; nominal keyframe pelvis height is 0.755
-      feet_sep_target=0.40,           # m between foot sites (nominal stance ~0.2)
+      base_height_target=0.65,        # m; nominal keyframe pelvis height is 0.755
+      feet_sep_target=0.35,           # m between foot sites (nominal stance ~0.2)
+      # BRACE v2: the frozen walker controls the first handover_time seconds of each episode
+      # so BRACE learns to take over from walking states. "" disables the handover.
+      handover_checkpoint="",
+      handover_time_range=[0.0, 2.0],
   )
   # Extra reward terms (zero weight for the nominal skill; metrics need the keys).
   cfg.reward_config.scales.feet_separation = 0.0
@@ -104,6 +112,10 @@ def brace_config() -> config_dict.ConfigDict:
   s.joint_deviation_hip = 0.0
   s.base_height = -10.0
   s.feet_separation = -5.0
+  # Impacts during BRACE training come from the regime where the walker fails 5-95%.
+  cfg.impact.mass_range = [4.0, 16.0]
+  cfg.impact.speed_range = [3.0, 8.0]
+  cfg.impact.hit_time_range = [2.5, 4.0]   # after the handover window
   s.feet_contact = 0.5
   s.orientation = -2.0
   s.action_rate = -0.1
@@ -112,8 +124,29 @@ def brace_config() -> config_dict.ConfigDict:
   return cfg
 
 
+def aware_config() -> config_dict.ConfigDict:
+  """E14 baseline: the walker itself sees delayed, noisy detections of the object (the same
+  observation model the decision layer gets) and must learn whatever anticipation it can,
+  end to end, with impacts from the heavy regime during training. Walking reward unchanged;
+  failure is penalised only through termination, as for every other skill."""
+  cfg = default_config()
+  cfg.skill = "aware"
+  cfg.impact.mass_range = [4.0, 16.0]
+  cfg.impact.speed_range = [3.0, 8.0]
+  cfg.impact.range_dist = [3.0, 5.0]
+  cfg.impact.azimuth_range_deg = 60.0
+  cfg.aware = config_dict.create(
+      period=5, latency=5, sigma0=0.03, sigma1=0.02, fov_deg=120.0, miss_prob=0.05,
+      max_range=6.0, stale_s=1.0,
+  )
+  return cfg
+
+
+AWARE_OBS = 5   # [valid, rel x, rel y, rel z (heading frame, m), age (s)]
+
+
 class ImpactJoystick(JoystickRobotSliced):
-  """Joystick env + launched projectile (+ optional BRACE skill reward)."""
+  """Joystick env + launched projectile (+ optional BRACE skill reward, + optional object obs)."""
 
   def __init__(
       self,
@@ -144,6 +177,19 @@ class ImpactJoystick(JoystickRobotSliced):
                   "proj_lthigh_found", "proj_rthigh_found")
     ]
     self._is_brace = self._config.skill == "brace"
+    self._is_aware = self._config.skill == "aware"
+    if self._is_aware:
+      from foresight.perception import detections as _D
+      a = self._config.aware
+      self._det_cfg = _D.DetectorConfig(period=int(a.period), latency=int(a.latency), sigma0=float(a.sigma0),
+                                        sigma1=float(a.sigma1), fov_deg=float(a.fov_deg),
+                                        miss_prob=float(a.miss_prob), max_range=float(a.max_range))
+      self._det_mod = _D
+    self._handover_policy = None
+    hc = self._config.brace.handover_checkpoint if self._is_brace else ""
+    if hc:
+      from foresight.eval.rollout import load_policy   # lazy: avoids a brax import for nominal
+      self._handover_policy = load_policy(hc)
 
   # ---- helpers -----------------------------------------------------------------
   def _proj_pos(self, data: mjx.Data) -> jax.Array:
@@ -163,12 +209,18 @@ class ImpactJoystick(JoystickRobotSliced):
   def _sample_scenario(self, rng: jax.Array) -> dict[str, jax.Array]:
     """One projectile scenario. Mass comes from the model (per-lane randomization)."""
     c = self._config.impact
-    k_speed, k_dist, k_h, k_az, k_t, k_miss, k_off, k_side = jax.random.split(rng, 8)
+    k_speed, k_dist, k_h, k_az, k_t, k_miss, k_off, k_side, k_ho = jax.random.split(rng, 9)
+    ho = self._config.brace.handover_time_range
+    handover_step = jp.where(
+        self._handover_policy is not None,
+        jp.round(jax.random.uniform(k_ho, minval=ho[0], maxval=ho[1]) / self.dt).astype(jp.int32),
+        jp.int32(0))
     mass = self.mjx_model.body_mass[self._proj_body]
     speed = jax.random.uniform(k_speed, minval=c.speed_range[0], maxval=c.speed_range[1])
     dist = jax.random.uniform(k_dist, minval=c.range_dist[0], maxval=c.range_dist[1])
     height = jax.random.uniform(k_h, minval=c.height_range[0], maxval=c.height_range[1])
-    azimuth = jax.random.uniform(k_az, maxval=2 * jp.pi)
+    az = jp.deg2rad(c.azimuth_range_deg)
+    azimuth = jax.random.uniform(k_az, minval=-az, maxval=az)   # relative to heading at launch
     t_hit = jax.random.uniform(k_t, minval=c.hit_time_range[0], maxval=c.hit_time_range[1])
     flight = dist / speed
     t_launch = jp.maximum(t_hit - flight, c.min_launch_time)
@@ -176,10 +228,11 @@ class ImpactJoystick(JoystickRobotSliced):
     off = jax.random.uniform(k_off, minval=c.miss_offset_range[0], maxval=c.miss_offset_range[1])
     side = jp.where(jax.random.uniform(k_side) < 0.5, -1.0, 1.0)
     lateral = jp.where(is_miss, side * off, 0.0)
-    dir_xy = jp.array([jp.cos(azimuth), jp.sin(azimuth)])
+    dir_xy = jp.array([jp.cos(azimuth), jp.sin(azimuth)])   # rotated by the heading at launch
     perp = jp.array([-dir_xy[1], dir_xy[0]])
     return {
         # scenario
+        "proj_azimuth_rel": azimuth,
         "proj_mass": mass,
         "proj_speed": speed,
         "proj_momentum": mass * speed,
@@ -199,6 +252,8 @@ class ImpactJoystick(JoystickRobotSliced):
         "proj_fixed_launch_vel": jp.zeros(3),
         "proj_launch_pos": jp.zeros(3),
         "proj_launch_vel": jp.zeros(3),
+        "proj_launch_fixed": jp.array(False),   # True: use the stored pos/vel (replay)
+        "handover_step": handover_step,
         # outcome latches
         "proj_launched": jp.array(False),
         "impact_contact": jp.array(False),
@@ -217,8 +272,12 @@ class ImpactJoystick(JoystickRobotSliced):
     rng, k_scn = jax.random.split(rng)
     state = super().reset(rng)
     state.info.update(self._sample_scenario(k_scn))
+    rng, k_cmd = jax.random.split(rng)
+    # BRACE training with handover: the walker needs a real walking command.
+    cmd_nominal = (JoystickRobotSliced.sample_command(self, k_cmd)
+                   if self._handover_policy is not None else state.info["command"])
     state.info.update({
-        "command_nominal": state.info["command"],
+        "command_nominal": cmd_nominal,
         "brace_active": jp.array(False),
         "brace_steps": jp.int32(0),
         # Privileged object state (present at reset so the info pytree is identical
@@ -227,7 +286,55 @@ class ImpactJoystick(JoystickRobotSliced):
         "obj_vel": self._proj_vel(state.data),
         "obj_rel_pos": self._proj_pos(state.data) - self._pelvis_pos(state.data),
     })
+    if self._is_aware:
+      state.info.update(self._aware_init())
+      state = state.replace(obs=self._get_obs(state.data, state.info, self._feet_contact(state.data)))
     return state
+
+  # ---- object observation for the end-to-end baseline --------------------------------
+  def _aware_init(self) -> dict:
+    d = self._det_mod.init_state(self._det_cfg)
+    return {"det_buf_pos": d.buf_pos, "det_buf_pelvis": d.buf_pelvis, "det_buf_fwd": d.buf_fwd,
+            "det_step": d.step, "det_buf_launched": d.buf_launched,
+            "det_last_rel": jp.zeros(3), "det_last_step": jp.int32(-100000),
+            "obj_obs": jp.zeros(AWARE_OBS)}
+
+  def _aware_update(self, info: dict, data: mjx.Data) -> dict:
+    """Run the detector on the true state; keep the latest delivered detection in the
+    robot's heading frame, with its age. Same model as the decision layer's detector."""
+    D = self._det_mod
+    st = D.DetectorState(info["det_buf_pos"], info["det_buf_pelvis"], info["det_buf_fwd"], info["det_step"],
+                         info["det_buf_launched"])
+    pelvis = self._pelvis_pos(data)
+    fwd = data.xmat[self._pelvis_body].reshape(3, 3)[:, 0]
+    info["rng"], k = jax.random.split(info["rng"])
+    st, det = D.step(self._det_cfg, st, self._proj_pos(data), pelvis, fwd, info["proj_launched"], k)
+    yaw = jp.arctan2(fwd[1], fwd[0])
+    c, s_ = jp.cos(yaw), jp.sin(yaw)
+    rel_w = det.pos - pelvis
+    rel = jp.array([c * rel_w[0] + s_ * rel_w[1], -s_ * rel_w[0] + c * rel_w[1], rel_w[2]])
+    last_rel = jp.where(det.valid, rel, info["det_last_rel"])
+    last_step = jp.where(det.valid, det.capture_step, info["det_last_step"])
+    age = (st.step - last_step).astype(jp.float32) * self.dt
+    valid = (age < self._config.aware.stale_s)
+    info.update({"det_buf_pos": st.buf_pos, "det_buf_pelvis": st.buf_pelvis, "det_buf_fwd": st.buf_fwd,
+                 "det_step": st.step, "det_buf_launched": st.buf_launched,
+                 "det_last_rel": last_rel, "det_last_step": last_step,
+                 "obj_obs": jp.where(valid, jp.concatenate([jp.ones(1), last_rel, age[None]]), jp.zeros(AWARE_OBS))})
+    return info
+
+  def _feet_contact(self, data: mjx.Data):
+    return jp.array([data.sensordata[self._mj_model.sensor_adr[i]] > 0 for i in self._feet_floor_found_sensor])
+
+  def _get_obs(self, data: mjx.Data, info: dict, contact: jax.Array):
+    obs = super()._get_obs(data, info, contact)
+    if self._is_aware:
+      obs = dict(obs)
+      oo = info.get("obj_obs", jp.zeros(AWARE_OBS))   # parent reset calls this before the info exists
+      obs["state"] = jp.hstack([obs["state"], oo])
+      obs["privileged_state"] = jp.hstack([obs["privileged_state"], oo,
+                                           self._proj_pos(data) - self._pelvis_pos(data), self._proj_vel(data)])
+    return obs
 
   def step(self, state: mjx_env.State, action: jax.Array) -> mjx_env.State:
     info = dict(state.info)
@@ -242,9 +349,15 @@ class ImpactJoystick(JoystickRobotSliced):
         info[k] = jp.where(new_ep, v, info[k])
       info["brace_active"] = jp.where(new_ep, False, info["brace_active"])
       info["brace_steps"] = jp.where(new_ep, 0, info["brace_steps"])
+      if self._is_aware:
+        for k, v in self._aware_init().items():
+          info[k] = jp.where(new_ep, v, info[k])
 
     # --- mode switch: BRACE zeroes the velocity command seen by policy and reward.
-    info["command"] = jp.where(info["brace_active"], jp.zeros(3), info["command_nominal"])
+    # In the BRACE training env the command is zero except during the walker's handover.
+    handover = info["ep_step"] < info["handover_step"]
+    zero_cmd = info["brace_active"] | (self._is_brace & ~handover)
+    info["command"] = jp.where(zero_cmd, jp.zeros(3), info["command_nominal"])
     info["brace_steps"] = jp.where(info["brace_active"], info["brace_steps"] + 1, 0)
 
     launch_now = (
@@ -253,14 +366,30 @@ class ImpactJoystick(JoystickRobotSliced):
         & (~info["proj_launched"])
     )
 
-    # Resolve launch pos/vel from the pelvis position *now* (so the aim is current).
+    # BRACE v2 handover: the frozen walker acts until handover_step.
+    if self._handover_policy is not None:
+      info["rng"], k_ho = jax.random.split(info["rng"])
+      a_walk, _ = self._handover_policy(state.obs, k_ho)
+      action = jp.where(handover, a_walk, action)
+
+    # Resolve launch pos/vel at the launch step: aim at the pelvis, led by the base velocity
+    # over the flight time (aim_lead), unless a replayed trajectory is fixed in info.
     pelvis = self._pelvis_pos(data)
-    launch_xy = pelvis[:2] + info["proj_dist"] * info["proj_dir_xy"] + info["proj_lateral"] * info["proj_perp_xy"]
-    target_xy = pelvis[:2] + info["proj_lateral"] * info["proj_perp_xy"]
+    # Launch direction = heading at launch rotated by the sampled relative azimuth. The
+    # object comes FROM dir_xy, so azimuth 0 means straight ahead of the robot.
+    fwd = data.xmat[self._pelvis_body].reshape(3, 3)[:, 0]
+    yaw = jp.arctan2(fwd[1], fwd[0]) + info["proj_azimuth_rel"]
+    dir_now = jp.array([jp.cos(yaw), jp.sin(yaw)])
+    info["proj_dir_xy"] = jp.where(launch_now, dir_now, info["proj_dir_xy"])
+    info["proj_perp_xy"] = jp.where(launch_now, jp.array([-dir_now[1], dir_now[0]]), info["proj_perp_xy"])
+    flight_t = info["proj_dist"] / info["proj_speed"]
+    base_v = jp.where(self._config.impact.aim_lead, data.qvel[0:3], jp.zeros(3))
+    aim = pelvis + base_v * flight_t
+    launch_xy = aim[:2] + info["proj_dist"] * info["proj_dir_xy"] + info["proj_lateral"] * info["proj_perp_xy"]
+    target_xy = aim[:2] + info["proj_lateral"] * info["proj_perp_xy"]
     d_xy = target_xy - launch_xy
     vel_xy = d_xy / (jp.linalg.norm(d_xy) + 1e-6) * info["proj_speed"]
-    target_z = pelvis[2] + 0.25
-    flight_t = info["proj_dist"] / info["proj_speed"]
+    target_z = aim[2] + self._config.impact.aim_height
     launch_pos = jp.array([launch_xy[0], launch_xy[1], info["proj_height"]])
     launch_vel = jp.array([vel_xy[0], vel_xy[1], (target_z - info["proj_height"]) / flight_t])
     # A paired evaluation supplies the same external trajectory to each policy,
@@ -287,11 +416,13 @@ class ImpactJoystick(JoystickRobotSliced):
       qvel = qvel.at[0:6].set(0.0)
     state = state.replace(data=data.replace(qpos=qpos, qvel=qvel), info=info)
     state = super().step(state, action)
+    if self._handover_policy is not None:
+      state = state.replace(reward=jp.where(handover, 0.0, state.reward))
 
     touch = jp.any(jp.array([state.data.sensordata[s] > 0 for s in self._impact_found_adrs]))
     info = state.info
     # Parent may resample the command (step > 500); keep the nominal copy in sync.
-    info["command_nominal"] = jp.where(info["brace_active"], info["command_nominal"], info["command"])
+    info["command_nominal"] = jp.where(zero_cmd, info["command_nominal"], info["command"])
     info["proj_launched"] = info["proj_launched"] | launch_now
     first_contact = touch & ~info["impact_contact"]
     info["contact_step"] = jp.where(first_contact, info["ep_step"], info["contact_step"])

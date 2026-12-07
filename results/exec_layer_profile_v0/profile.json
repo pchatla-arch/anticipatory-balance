@@ -1,0 +1,26 @@
+{
+ "belief": {
+  "median_us": 58.856,
+  "p99_us": 155.96473999999998,
+  "max_us": 2093.411
+ },
+ "decide": {
+  "median_us": 596.8495,
+  "p99_us": 1106.8974199999989,
+  "max_us": 4778.828
+ },
+ "calls": 3000,
+ "actuators": 29,
+ "weights": 5,
+ "horizon": 5,
+ "control_period_ms": 20.0,
+ "cpu": "x86_64",
+ "cores_visible": 2,
+ "affinity": [
+  0
+ ],
+ "jax": "0.12.0.1",
+ "xla_flags": "--xla_cpu_multi_thread_eigen=false intra_op_parallelism_threads=1",
+ "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "params": 41033
+}

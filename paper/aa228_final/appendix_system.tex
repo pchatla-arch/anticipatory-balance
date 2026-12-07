@@ -1,0 +1,120 @@
+% Appendix K: system view (Dec 5 2026). Added after submission-body freeze; the body is unchanged.
+\section{System View: Modules, Rates, Interactions and Roadmap}\label{app:system}
+This appendix is the one-place reference for how the pieces fit: what runs at what rate, what each block reads and writes, why the walker is frozen and what that costs, where the failure sits and which block closes it. Numbers come from the configuration files and result sets cited; nothing here is a new measurement except Table~\ref{tab:system}, which is generated from the existing result files by \texttt{scripts/make\_system\_table.py}.
+
+\subsection{The problem in one paragraph}
+A servo's effective gain drifts and the walking policy is never told. At a 45\,\% gain loss on the twelve leg servos the frozen walker falls in 8 of 8 episodes (Table~\ref{tab:system}); an execution layer between policy and motors can restore the intended torque only if it knows the gain, and it knows it only through telemetry that is late, noisy and sometimes missing. The failure therefore lives in a short window: the policy keeps commanding targets the weakened servos cannot track, while the layer's belief is still catching up. How fast the belief converges, and how much correction is applied \emph{while it is still uncertain}, decide whether the walker falls.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, >=Stealth, node distance=7mm and 9mm,
+  blk/.style={draw, rounded corners=2pt, minimum height=9mm, minimum width=22mm, align=center, inner sep=2pt},
+  task/.style={blk, fill=blue!8, draw=blue!50!black},
+  frozen/.style={blk, fill=black!8, draw=black!60},
+  plant/.style={blk, fill=green!10, draw=green!40!black},
+  exec/.style={blk, fill=orange!14, draw=orange!60!black},
+  eval/.style={blk, fill=red!6, draw=red!60!black, dashed},
+  rate/.style={font=\tiny\itshape, text=black!65}]
+% task layer
+\node[task] (cam) {Head depth camera\\96$\times$96 depth};
+\node[task, right=of cam] (det) {Obstacle detector\\flat floor, radius prior};
+\node[task, right=of det] (nav) {Navigator\\goal + detour waypoints};
+\node[rate, below=0pt of cam] {10 Hz};
+\node[rate, below=0pt of det] {10 Hz};
+\node[rate, below=0pt of nav] {50 Hz};
+% policy and plant
+\node[frozen, below=17mm of nav] (ppo) {Frozen PPO walker\\103 obs $\to$ 29 targets $r$\\MLP 512-256-128};
+\node[rate, below=0pt of ppo] {50 Hz};
+\node[exec, right=11mm of ppo] (sum) {$r+\delta$\\clip to actuator range};
+\node[plant, right=11mm of sum] (plant) {G1 servo plant\\hidden gain $g_j$ on 12 leg servos\\MuJoCo, 2\,ms physics};
+\node[rate, below=0pt of plant] {500 Hz physics, 50 Hz control};
+% execution layer
+\node[exec, below=24mm of sum] (bound) {Offset limits\\$|\delta|\le0.20$\,rad, 2\,rad/s};
+\node[exec, left=of bound] (decide) {Decide $w_t$\\none | gate | $e^{-\hat\sigma^2/\sigma_0^2}$ | rollout};
+\node[exec, left=of decide] (belief) {Belief per servo\\RLS \textbf{or} RSSM (GRU 64, $z$ 16)};
+\node[exec, right=of bound] (chan) {Telemetry channel\\delay 1--3 ticks, 2\,\% loss, noise};
+\node[rate, below=0pt of belief] {50 Hz (steps on each tick)};
+\node[rate, below=0pt of decide] {50 Hz; rollout $H{=}5$ ticks = 100\,ms};
+\node[rate, below=0pt of chan] {one packet per joint per tick};
+% evaluator
+\node[eval, above=12mm of plant] (ev) {Evaluator only\\true gain, onset/return, fall flag};
+% edges
+\coordinate (top) at ($(ppo.north west)+(4mm,9mm)$);
+\draw[->] (cam) -- (det); \draw[->] (det) -- (nav);
+\draw[->] (nav) -- node[left, rate]{command $(v_x,0,\omega_z)$} (ppo);
+\draw[->] (ppo) -- node[above, rate]{$r$} (sum);
+\draw[->] (sum) -- node[above, rate]{$u^{\mathrm{eff}}$} (plant);
+\draw[->] (plant.south) -- node[right, rate]{$\tilde q,\tilde{\dot q},\tilde u,\tilde\tau$} (chan.north);
+\draw[->] (chan.south) -- ++(0,-10mm) -| (belief.south);
+\draw[->] (belief) -- node[above, rate]{$\hat g,\hat\sigma$} (decide);
+\draw[->] (decide) -- node[above, rate]{$w_t$} (bound);
+\draw[->] (bound) -- node[right, rate]{$\delta$} (sum);
+\draw[->] (plant.east) -- ++(7mm,0) |- (top) -- ($(ppo.north west)+(4mm,0)$);
+\node[rate, above=0pt of top, xshift=22mm] {proprioception (observation)};
+\draw[dashed, red!60!black, ->] (ev) -- (plant);
+\end{tikzpicture}
+\caption{System view of the implemented stack with clock rates. Blue: task layer (navigation only); grey: the frozen PPO walker; green: plant; orange: the execution layer under study (the RLS and the world model are alternative belief blocks); red dashed: evaluator-only inputs that never reach a practical controller. The correction $\delta$ is added to the policy's range-clipped reference $r$ before the actuator clip; when $\delta=0$ the original action path is preserved exactly.}
+\label{fig:system}
+\end{figure*}
+
+\subsection{Modules, rates and interfaces}
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Modules of the stack (rates and sizes from the checkpoint and environment configuration files and the bench registration). ``Learned'' means trained from data; ``fixed'' means designed or frozen.}\label{tab:modules}
+\begin{tabular}{@{}p{0.13\textwidth}p{0.09\textwidth}p{0.27\textwidth}p{0.10\textwidth}p{0.30\textwidth}@{}}\toprule
+module & rate & reads $\to$ writes & learned / fixed & note\\\midrule
+Head depth camera & 10\,Hz & scene $\to$ 96$\times$96 metric depth & fixed & navigation batch only\\
+Obstacle detector & 10\,Hz & depth, pose $\to$ obstacle estimate & fixed & flat-floor model, radius prior, memory of a confirmed hit\\
+Navigator & 50\,Hz & goal, obstacle, pose $\to$ body command & fixed & disclosed localization; stop rules\\
+Frozen PPO walker & 50\,Hz & 103 proprioceptive numbers, command $\to$ 29 joint targets $r$ & learned, \emph{frozen} & \texttt{nominal\_s1}; never retrained in the main arms\\
+Telemetry channel & per tick & $(\tilde u,\tilde q,\tilde{\dot q},\tilde\tau)$ per joint $\to$ released packet & fixed model & 1--3 tick delay, 2\,\% loss, 2\,mrad / 0.5\,N$\cdot$m noise\\
+Belief (RLS) & 50\,Hz, per packet & packet $\to$ $\hat g$, $P$ & fixed & $\lambda=0.90$, causal, released packets only\\
+Belief (RSSM) & 50\,Hz, per tick & packet or none, held target $\to$ $\hat g,\hat\sigma$, state & learned offline & one model shared over the 12 leg servos\\
+Decide / rollout & 50\,Hz & belief $\to$ weight $w_t$ & fixed rule & imagined rollout: 5 ticks ahead in the model's prior\\
+Offset limits & 50\,Hz & requested $\Delta u\to\delta$ & fixed & 0.20\,rad clamp, 2\,rad/s slew (0.04\,rad per tick)\\
+Plant (G1, MuJoCo) & 500\,Hz phys., 50\,Hz ctrl & $u^{\mathrm{eff}}\to$ state & fixed & hidden gain $g_j$ on 12 leg servos\\\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{One control tick}
+In the order they happen every 20\,ms: (1) the plant's proprioception becomes the walker's observation; (2) the frozen PPO produces 29 targets $r$ from observation and command; (3) the telemetry channel releases the packets that have aged enough and drops 2\,\%; (4) the belief block ingests the released packets (RLS update, or one RSSM step on the posterior when a packet arrived and the prior otherwise); (5) the decide block maps belief to a weight $w$, and for the rollout method imagines five ticks for each of five candidate weights; (6) the correction $\Delta u=w(1/\hat g-1)(r-\hat q)$ is clamped and slew-limited into $\delta$; (7) $u^{\mathrm{eff}}=\mathrm{clip}(r+\delta)$ drives the servos for the next 20\,ms of 500\,Hz physics. The loop closes through the plant and telemetry, not through the policy: the policy sees the physical effect of the correction in its next observation but is never told it exists. No hidden-truth edge reaches the practical controllers.
+
+\subsection{Why the policy is frozen, and what that costs}
+\textbf{Why.} (i) \emph{Deployment}: a policy that has shipped cannot be retrained for every plant condition, and the observation it receives carries no actuator state. (ii) \emph{Attribution}: with the walker fixed, every difference in Table~\ref{tab:system} is due to the execution layer, because each arm runs the same policy on the same scenario and sensor draws. (iii) \emph{Safety argument}: with $\delta=0$ the system is bit-identical to the unwrapped walker, and the correction is bounded in size and slew, so the worst case of the layer is defined by two numbers rather than by a network. (iv) \emph{Reuse}: the same layer can wrap a different walker.
+
+\textbf{Side effects.} (a) The policy is never trained against the corrected plant, so the layer can only restore the torque the policy \emph{expects}; it cannot teach it a different gait (a wider stance, a shorter step), which an adapted policy can learn. (b) The bound that makes the layer safe also caps what it can recover: a fault larger than the bound allows is only partly compensated. (c) Two feedback loops at the same 50\,Hz rate, the policy's balance reflexes and the correction, act on the same targets. We bound their interaction by the slew limit and measure it in closed loop, but we do not prove stability. (d) The correction is applied on all 29 actuators while 12 degrade, so a mis-estimated gain on a healthy servo produces a spurious offset (the ``harm'' column of Table~\ref{tab:system}). (e) The layer depends on the telemetry channel: under stale telemetry the history-conditioned walker, which reads the policy's own observations, does better (Appendix~\ref{app:wm}); this is the one family where adapting inside the policy wins.
+
+\subsection{The controllers and how they differ}
+\input{tables/system_controllers}
+All six arms share the correction form of Eq.~\eqref{eq:corr}; they differ only in the weight $w_t$ and in the belief it reads. \texttt{none} is the frozen walker. The \texttt{estimated\_inverse} applies the RLS point estimate at full weight: it prevents the falls on the development split but applies the largest spurious offset on a healthy plant. The \texttt{heuristic\_gate} waits for five frozen tests to pass and falls at the severe fault because the window in which it waits is the window in which the fall happens. \texttt{wm\_inverse} scales the correction by the world model's own uncertainty and fails the same way, because uncertainty peaks during the transient; the median settling time of the belief at 45\,\% gain loss under declared telemetry on the registered test split is \sysSettleWm\ ticks for the world model against \sysSettleRls\ for the RLS. \texttt{wm\_rollout} chooses the weight by imagined outcome and does not fall, at a smaller spurious offset than the ungated inverse. The \texttt{oracle} uses the true gain and is the ceiling. Navigation, depth and the other task-layer blocks are identical across arms.
+
+\subsection{Held-out replication at $n=64$}
+
+The dev-split numbers above were screened at $n=8$; we re-ran the full arm set at $n=64$ paired episodes per cell on a \emph{registered} held-out split (the \texttt{confirm} split, seed 14000) that no method was tuned on. Table~\ref{tab:heldout} reports it, and the central finding sharpens rather than softens. At a 45\,\% gain loss the frozen walker falls in every one of the \heldoutNoneFalls\ episodes. The two confidence-driven arms stay close to that: the confidence gate falls \heldoutGateFalls\ and weighting the correction by the world model's own uncertainty falls \heldoutUncFalls, because both hold back during the estimator's transient, which is exactly the window in which the walker falls. Acting promptly removes the falls: the ungated RLS inverse, the cautious certainty-equivalence law and the imagined-outcome rule each fall \heldoutCautiousFalls. The difference between them is the price paid on a healthy plant, where the ungated inverse applies a mean spurious offset of \heldoutInvHarm\,rad against \heldoutCautiousHarm\,rad for the cautious law --- about a sixth, though half of the inverse's offset comes from acting on all 29 targets (Appendix~\ref{app:eng}). The fine-tuned walker removes the catastrophic failure by retraining (0/64 at gain 0.55) at a standing cost on the healthy plant, consistent with the dev split.
+
+\subsection{Failure and recovery, as rendered}
+Fig.~\ref{fig:filmstrip} shows the failure point itself: the same seed, the same fault (gain 0.55 on the twelve leg servos from $t=4.0$\,s), three execution-layer arms. With no correction the walker falls at 5.7\,s and with the confidence gate at 6.1\,s, 1.7 and 2.1\,s after the fault; the bounded RLS inverse keeps walking to the goal. Frames are from the rendered clips of the navigation batch (seed 44, \texttt{results/g3\_b2\_20261129T195331Z\_2da9b7}); the world-model rollout arm has been run in the paired bench but not rendered. Fig.~\ref{fig:boxplot} gives the per-episode data behind Table~\ref{tab:system}: each point is one paired episode.
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.78\textwidth]{evidence_boxplot.pdf}
+\caption{Per-episode outcomes of the six arms on the development split with declared telemetry ($n=8$ paired episodes per cell; boxes show quartiles, points are episodes). Left: post-fault loss at gain 0.55 (log scale; a fall costs the cap). Middle: post-fault loss at gain 0.70. Right: mean spurious offset on a healthy plant.}\label{fig:boxplot}
+\end{figure*}
+
+\subsection{Implementation details}
+The frozen walker is the \texttt{nominal\_s1} checkpoint: a Brax PPO policy trained on the G1 impact task (walking with a projectile disturbance), then frozen. Tables~\ref{tab:obs}--\ref{tab:dr} give its observation, networks, PPO settings, the training-time randomization, the injected fault and the telemetry model; all are generated from configuration files by \texttt{scripts/make\_spec\_tables.py}. Training used MuJoCo Playground (\texttt{rss2025}) with MJX and MuJoCo-Warp on RTX-class GPUs.
+\input{tables/spec_obs}
+\input{tables/spec_ppo}
+\input{tables/spec_dr}
+
+\subsection{Where the issue is and how each piece addresses it}
+\emph{Issue 1: the policy cannot see the actuator.} Addressed by a belief block reading telemetry (RLS, then the world model). \emph{Issue 2: the belief is late and noisy exactly when it is needed.} Addressed by the world model's faster settling and error-informative uncertainty, and by acting on the estimate at once within the bound instead of waiting on a confidence rule. \emph{Issue 3: a correction that is wrong costs more on a healthy plant.} Addressed by the bound, the weight and the corner-case harness (nine fault and confound families, three telemetry presets, a registered test split). \emph{Issue 4: the policy could learn this itself.} Priced by running the fault-randomized and history-conditioned walkers on the same bench: they remove the catastrophic failure alone but pay a standing tax on plants that did not need adapting.
+
+\subsection{What the evidence is, and is not}
+Section~\ref{sec:results} and Appendices~\ref{app:record} and~\ref{app:wm} hold the experiments: the world-model belief on twelve test cells, six belief-to-action maps paired on identical draws, the adapted walkers on the same bench, and the navigation batch. The footage that accompanies the paper (\texttt{paper/video/}) shows, for the navigation batch at seed 44, the frozen walker with no correction and with the confidence gate falling after the fault and the bounded RLS inverse completing the route; the world-model rollout correction has been evaluated in the paired bench but has not been rendered on the navigation task.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=\columnwidth]{training_curves.pdf}
+\caption{Training curves of the two adapted walkers (PPO episode reward vs cumulative environment steps), generated from the run logs by \texttt{scripts/make\_training\_curves.py}. Dashed lines mark curriculum-stage boundaries. The fine-tuned walker continues from the frozen \texttt{nominal\_s1} checkpoint, so its reward starts high and \emph{decreases} as each stage lowers the servo gain (0.85, 0.70, 0.55); the history-conditioned walker trains from scratch. The shaded band is the min--max over training seeds once seeds~2--3 complete.}\label{fig:training}
+\end{figure}
+
+\subsection{Proposals and future scope}
+These are proposals, not results. (1) \emph{Navigation with the rollout method}: run the navigation batch with the world-model rollout arm and render it. (2) \emph{Nonlinear execution layer}: replace the per-servo gain with a generalized memory polynomial over command and joint state for lag, friction and ripple, as in Appendix~\ref{app:design}. (3) \emph{Teacher--student distillation} of a gain-aware teacher into a proprioceptive student, and \emph{residual RL} on top of the belief. (4) \emph{More seeds, more walkers, another robot}: the world model and the adapted walkers were each trained once; the claims should be repeated across training seeds and a second policy family. (5) \emph{Hardware}: telemetry of the kind assumed here (position, velocity, effort per actuator) exists on real humanoid actuators, but the sensor model used is datasheet-like; a log of a real actuator is the most important missing input.

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\tiny
+\caption{WM-1 under the confound families (development split, declared telemetry): mean $|\hat g-1|$ on a healthy plant with a scaled or biased effort sensor or tripled damping, and $|\hat g-g|$ under stale packets. Source: \texttt{results/wm1\_v0/metrics.json}.}
+\label{tab:wm1ood}
+\begin{tabular}{lccc}
+\toprule
+Family & WM & GRU & RLS \\
+\midrule
+sensor $\times$0.8 & 0.167 & 0.159 & 0.227 \\
+sensor $+2$\,N$\cdot$m & 0.058 & 0.111 & 0.192 \\
+damping $\times$3 & 0.029 & 0.033 & 0.066 \\
+0.70, stale & 0.047 & 0.052 & 0.082 \\
+\bottomrule
+\end{tabular}
+\end{table}

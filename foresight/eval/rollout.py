@@ -27,6 +27,7 @@ from brax.training.agents.ppo import networks as ppo_networks
 from mujoco_playground._src import wrapper as pg_wrapper
 
 from foresight.envs.g1_impact import ImpactJoystick, default_config
+from foresight.envs.g1_impact.impact_joystick import brace_config, aware_config
 from foresight.envs.g1_impact.impact_joystick import brace_config
 from foresight.eval.observations import replace_command_observation
 from foresight.eval import metrics as eval_metrics
@@ -80,8 +81,12 @@ def load_policy(path: str | Path, deterministic: bool = True):
 
 def make_env(skill: str = "nominal", impl: str = "warp", miss_fraction: float = 0.0,
              reset_perturb: float = 1.0, hold_base: bool = False,
-             overrides: Optional[dict] = None) -> ImpactJoystick:
-  cfg = brace_config() if skill == "brace" else default_config()
+             overrides: Optional[dict] = None, azimuth_range_deg: float = 180.0,
+             range_dist: Optional[list] = None) -> ImpactJoystick:
+  cfg = {"brace": brace_config, "aware": aware_config}.get(skill, default_config)()
+  cfg.impact.azimuth_range_deg = azimuth_range_deg
+  if range_dist is not None:
+    cfg.impact.range_dist = list(range_dist)
   cfg.impact.miss_fraction = miss_fraction
   cfg.impact.reset_perturb = reset_perturb
   cfg.impact.hold_base = hold_base
@@ -154,8 +159,28 @@ def set_scenario(env: ImpactJoystick, state, speed=None, hit_time=None, is_miss=
     cmd = jp.broadcast_to(jp.asarray(command, jp.float32), info["command"].shape)
     info["command"] = cmd
     info["command_nominal"] = cmd
-    obs = replace_command_observation(obs, cmd, concatenate=jp.concatenate)
+    state_frames = env.history_len() if hasattr(env, "history_len") else 1
+    obs = replace_command_observation(obs, cmd, concatenate=jp.concatenate, state_frames=state_frames)
   return state.replace(info=info, obs=obs)
+
+
+CMD_SLICE = slice(9, 12)   # info["command"] inside the policy's "state" observation
+
+
+def _with_command(obs, cmd, frames=1):
+  """Policy observation with the command entries replaced (per env).
+
+  frames > 1: the "state" is a stack of `frames` observation frames (history walker); the
+  command is written into every frame. Older frames then carry the current segment's
+  command rather than the previous segment's for the first few steps after a segment
+  change, which touches 3 of 300 steps of the bench schedule.
+  """
+  if frames > 1:
+    n = obs["state"].shape[0]
+    st = obs["state"].reshape(n, frames, -1).at[:, :, CMD_SLICE].set(cmd[:, None, :]).reshape(n, -1)
+    return {**obs, "state": st}
+  st = obs["state"].at[:, CMD_SLICE].set(cmd)
+  return {**obs, "state": st}
 
 
 def no_brace(info, t):
@@ -177,11 +202,14 @@ def oracle_brace(lead_s: jax.Array, hold_s: float, dt: float):
 
 def rollout(env: ImpactJoystick, wenv, nominal_policy, rng: jax.Array, steps: int,
             brace_policy=None, decide: Callable = no_brace,
-            scenario_fn: Optional[Callable] = None, reset_keys: Optional[jax.Array] = None):
+            scenario_fn: Optional[Callable] = None, reset_keys: Optional[jax.Array] = None,
+            controller=None):
   """Run `steps` control steps for every env in `wenv` (built by batched_env).
 
   scenario_fn(state) -> state is applied right after reset (use set_scenario).
   reset_keys (n, 2): per-env reset keys; repeat a block to pair scenarios across conditions.
+  controller: an AnticipationController (detector + belief + rule); when given it replaces
+  `decide` and its per-step logs are added to traj under "ctrl_*".
   Returns (final_info: dict of np arrays, traj: dict of np arrays (T, N, ...)).
   """
   n = wenv._mjx_model_v.body_mass.shape[0]
@@ -196,20 +224,37 @@ def rollout(env: ImpactJoystick, wenv, nominal_policy, rng: jax.Array, steps: in
           env._left_foot_right_shin_found_sensor,
           env._right_foot_left_shin_found_sensor)])
 
-  def policy_act(obs, keys, brace):
-    a_nom, _ = jax.vmap(nominal_policy)(obs, keys)
+  feet_adr = [env._mj_model.sensor_adr[i] for i in env._feet_floor_found_sensor]
+
+  def policy_act(obs, info, keys, brace):
+    # Each actor sees the command of its own mode, in the step it is chosen (the env only
+    # zeroes the command in the observation one step later).
+    a_nom, _ = jax.vmap(nominal_policy)(_with_command(obs, info["command_nominal"]), keys)
     if brace_policy is None:
       return a_nom
-    a_br, _ = jax.vmap(brace_policy)(obs, keys)
+    a_br, _ = jax.vmap(brace_policy)(_with_command(obs, jp.zeros_like(info["command_nominal"])), keys)
     return jp.where(brace[:, None], a_br, a_nom)
 
   def body(carry, t):
-    state, rng = carry
-    rng, k = jax.random.split(rng)
+    state, rng, cstate = carry
+    rng, k, kc = jax.random.split(rng, 3)
     keys = jax.random.split(k, n)
-    brace = decide(state.info, t)
+    logs = {}
+    if controller is not None:
+      d0 = state.data
+      pel = d0.xpos[:, pelvis]
+      fwd = d0.xmat[:, pelvis].reshape(n, 3, 3)[:, :, 0]
+      # The robot's intended motion: commanded forward speed along its heading (the
+      # instantaneous pelvis velocity sways by +-0.3 m/s during walking).
+      fwd_xy = fwd[:, :2] / (jp.linalg.norm(fwd[:, :2], axis=-1, keepdims=True) + 1e-6)
+      pvel = jp.concatenate([fwd_xy * state.info["command"][:, :1], jp.zeros((n, 1))], axis=-1)
+      cstate, brace, logs = controller.step(cstate, state.info, pel, fwd, pvel, t, kc)
+    else:
+      brace = decide(state.info, t)
     info = dict(state.info)
     info["brace_active"] = brace
+    state = state.replace(info=info)
+    act = policy_act(state.obs, state.info, keys, brace)
     command = jp.where(brace[..., None], jp.zeros_like(info["command_nominal"]),
                        info["command_nominal"])
     info["command"] = command
@@ -223,6 +268,7 @@ def rollout(env: ImpactJoystick, wenv, nominal_policy, rng: jax.Array, steps: in
     state = wenv.step(state, act)
     d = state.data
     rec = {k: state.info[k] for k in TRAJ_INFO_KEYS}
+    rec.update({"ctrl_" + k: v for k, v in logs.items()})
     rec.update({
         "pelvis_pos": d.xpos[:, pelvis],
         "pelvis_fwd": d.xmat[:, pelvis].reshape(n, 3, 3)[:, :, 0],
@@ -237,18 +283,20 @@ def rollout(env: ImpactJoystick, wenv, nominal_policy, rng: jax.Array, steps: in
         "nonfinite_action": ~finite_action,
         "proj_pos": state.info["obj_pos"],
         "proj_vel": state.info["obj_vel"],
+        "feet_contact": jp.stack([d.sensordata[:, a] > 0 for a in feet_adr], axis=-1),
         "done": state.done,
     })
-    return (state, rng), rec
+    return (state, rng, cstate), rec
 
   @jax.jit
   def run(rng, reset_keys):
-    rng, k = jax.random.split(rng)
+    rng, k, kc = jax.random.split(rng, 3)
     keys = jax.random.split(k, n) if reset_keys is None else reset_keys
     state = wenv.reset(keys)
     if scenario_fn is not None:
       state = scenario_fn(state)
-    (state, _), traj = jax.lax.scan(body, (state, rng), jp.arange(steps))
+    cstate = controller.init(n, kc) if controller is not None else None
+    (state, _, _), traj = jax.lax.scan(body, (state, rng, cstate), jp.arange(steps))
     return state.info, traj
 
   final_info, traj = run(rng, reset_keys)
@@ -265,9 +313,14 @@ def episode_table(final_info: dict, traj: dict, dt: float,
   dp = np.diff(traj["pelvis_pos"][..., :2], axis=0)                 # (T-1, N, 2)
   fwd = traj["pelvis_fwd"][:-1, :, :2]
   fwd = fwd / (np.linalg.norm(fwd, axis=-1, keepdims=True) + 1e-9)
-  progress = np.sum(np.sum(dp * fwd, axis=-1), axis=0)              # (N,)
-  # Progress until the first failure/contact window end is also useful; keep total.
+  step_prog = np.sum(dp * fwd, axis=-1)                              # (T-1, N)
+  ts = final_info["term_step"]
+  alive = (np.arange(T - 1)[:, None] < np.where(ts < 0, T, ts)[None, :])
+  progress = np.sum(step_prog * alive, axis=0)                        # (N,) until first failure
   cs = final_info["contact_step"]
+  # Censored: contact happened with less than `window` seconds of observation left.
+  window = 2.5
+  censored = (cs >= 0) & ((T - cs) * dt < window) & ~final_info["fell"]
   pre = np.clip(cs - 1, 0, T - 1)
   idx = np.arange(n)
   com_pre = traj["com"][pre, idx]                                   # (N, 3)
@@ -283,14 +336,20 @@ def episode_table(final_info: dict, traj: dict, dt: float,
       "contact_step": cs, "fell": final_info["fell"],
       "fell_before_launch": final_info["fell_before_launch"],
       "term_reason": final_info["term_reason"], "term_step": final_info["term_step"],
-      "progress_m": progress,
+      "progress_m": progress, "censored": censored,
       "brace_steps_total": np.sum(traj["brace_active"], axis=0),
+      "brace_onset_step": np.where(traj["brace_active"].any(axis=0), np.argmax(traj["brace_active"], axis=0), -1),
       "com_x_pre": com_pre[:, 0], "com_y_pre": com_pre[:, 1], "com_z_pre": com_pre[:, 2],
       "com_vx_pre": com_vel[:, 0], "com_vy_pre": com_vel[:, 1],
       "lfoot_x_pre": feet_pre[:, 0, 0], "lfoot_y_pre": feet_pre[:, 0, 1],
       "rfoot_x_pre": feet_pre[:, 1, 0], "rfoot_y_pre": feet_pre[:, 1, 1],
       "proj_vx_pre": pvel[:, 0], "proj_vy_pre": pvel[:, 1], "proj_vz_pre": pvel[:, 2],
   }
+  if "ctrl_p_hit" in traj:
+    pre_p = traj["ctrl_p_hit"][pre, idx]
+    out["p_hit_pre_contact"] = pre_p
+    out["n_detections"] = np.sum(traj["ctrl_det_valid"], axis=0)
+    out["false_prep"] = (final_info["proj_is_miss"] & traj["brace_active"].any(axis=0))
   # Retain legacy progress_m for historical readers. New comparisons use the
   # explicitly censored metric and report incomplete post-contact follow-up.
   out.update(eval_metrics.post_contact_survival(

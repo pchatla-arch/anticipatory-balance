@@ -1,0 +1,260 @@
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, Driver 13.2
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA RTX A6000" (44 GiB, sm_86, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.20.0
+manifest written: {"experiment": "D1 PPO fine-tuning with actuator-gain domain randomization", "env": "G1ActuatorDR", "actuator_dr": {"g_min": 0.7, "prob": 0.5, "onset_max": 100}, "history_len": 1, "load_checkpoint_path": "logs/finetune_dr_085_s2/G1ActuatorDR-20261206-070740/checkpoints", "num_timesteps": 20000000, "num_envs": 2048, "seed": 2, "impl": "warp", "domain_randomization": true, "dry_run": false, "max_minutes": 60.0, "source_commit": "6264de0d06c3ad32c8e2df052af278305e19db3e", "started_utc": "2026-12-06T07:18:05Z", "versions": {"jax": "0.12.0.1", "mujoco_playground": "rss2025"}, "devices": ["cuda:0"]}
+Environment Config:
+action_repeat: 1
+action_scale: 0.5
+actuator_dr:
+  g_min: 0.7
+  onset_max: 100
+  prob: 0.5
+ang_vel_yaw:
+- -1.0
+- 1.0
+brace:
+  base_height_target: 0.65
+  feet_sep_target: 0.35
+  handover_checkpoint: ''
+  handover_time_range:
+  - 0.0
+  - 2.0
+command_config:
+  a:
+  - 1.0
+  - 0.8
+  - 1.0
+  b:
+  - 0.9
+  - 0.25
+  - 0.5
+ctrl_dt: 0.02
+episode_length: 300
+history_len: 1
+impact:
+  aim_height: 0.25
+  aim_lead: true
+  azimuth_range_deg: 180.0
+  height_range:
+  - 0.6
+  - 1.1
+  hit_time_range:
+  - 1.5
+  - 3.5
+  hold_base: false
+  mass_range:
+  - 1.0
+  - 8.0
+  min_launch_time: 0.3
+  miss_fraction: 0.3
+  miss_offset_range:
+  - 0.4
+  - 0.8
+  proj_radius: 0.15
+  range_dist:
+  - 2.0
+  - 4.0
+  resample_on_autoreset: true
+  reset_perturb: 1.0
+  speed_range:
+  - 1.0
+  - 4.0
+impl: warp
+lin_vel_x:
+- -1.0
+- 1.0
+lin_vel_y:
+- -0.5
+- 0.5
+naconmax: 131072
+njmax: 142
+noise_config:
+  level: 1.0
+  scales:
+    gravity: 0.05
+    gyro: 0.2
+    joint_pos: 0.03
+    joint_vel: 1.5
+    linvel: 0.1
+push_config:
+  enable: false
+  interval_range:
+  - 5.0
+  - 10.0
+  magnitude_range:
+  - 0.1
+  - 2.0
+restricted_joint_range: false
+reward_config:
+  base_height_target: 0.5
+  max_contact_force: 500.0
+  max_foot_height: 0.15
+  scales:
+    action_rate: 0.0
+    alive: 0.0
+    ang_vel_xy: -0.15
+    base_height: 0.0
+    collision: -0.1
+    contact_force: -0.01
+    dof_acc: 0.0
+    dof_pos_limits: -1.0
+    energy: 0.0
+    feet_air_time: 2.0
+    feet_clearance: 0.0
+    feet_contact: 0.0
+    feet_height: 0.0
+    feet_phase: 1.0
+    feet_separation: 0.0
+    feet_slip: -0.25
+    joint_deviation_hip: -0.25
+    joint_deviation_knee: -0.1
+    lin_vel_z: 0.0
+    orientation: -2.0
+    pose: -0.1
+    stand_still: -1.0
+    termination: -100.0
+    torques: 0.0
+    tracking_ang_vel: 0.75
+    tracking_lin_vel: 1.0
+  tracking_sigma: 0.25
+sim_dt: 0.002
+skill: nominal
+soft_joint_pos_limit_factor: 0.95
+
+Environment Config Overrides:
+{'impl': 'warp', 'actuator_dr.g_min': 0.7, 'actuator_dr.prob': 0.5, 'actuator_dr.onset_max': 100, 'history_len': 1}
+
+PPO Training Parameters:
+action_repeat: 1
+batch_size: 256
+clipping_epsilon: 0.2
+discounting: 0.97
+entropy_cost: 0.005
+episode_length: 300
+learning_rate: 0.0003
+max_grad_norm: 1.0
+network_factory:
+  policy_hidden_layer_sizes: &id001 !!python/tuple
+  - 512
+  - 256
+  - 128
+  policy_obs_key: state
+  value_hidden_layer_sizes: *id001
+  value_obs_key: privileged_state
+normalize_observations: true
+num_envs: 2048
+num_evals: 20
+num_minibatches: 32
+num_resets_per_eval: 1
+num_timesteps: 20000000
+num_updates_per_batch: 4
+reward_scaling: 1.0
+unroll_length: 20
+
+Experiment name: G1ActuatorDR-20261206-071805
+Logs are being stored in: /workspace/anticipatory-balance/logs/finetune_dr_070_s2/G1ActuatorDR-20261206-071805
+Restoring from: /workspace/anticipatory-balance/logs/finetune_dr_085_s2/G1ActuatorDR-20261206-070740/checkpoints/000021790720
+Checkpoint path: /workspace/anticipatory-balance/logs/finetune_dr_070_s2/G1ActuatorDR-20261206-071805/checkpoints
+Module mujoco.mjx.warp.ffi 6b08290 load on device 'cuda:0' took 0.83 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.smooth 4a891bd load on device 'cuda:0' took 8.29 ms  (cached)
+Module _nxn_broadphase__locals__kernel_f0885c54 f0885c5 load on device 'cuda:0' took 0.78 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_4c6b8985 4c6b898 load on device 'cuda:0' took 0.90 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_754fa322 754fa32 load on device 'cuda:0' took 0.87 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.constraint dada579 load on device 'cuda:0' took 0.84 ms  (cached)
+Module _friction_dof__locals__kernel_0e9cd8e8 0e9cd8e load on device 'cuda:0' took 0.79 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_af61d000 af61d00 load on device 'cuda:0' took 0.76 ms  (cached)
+Module _efc_contact_init__locals__kernel_59d58684 59d5868 load on device 'cuda:0' took 0.76 ms  (cached)
+Module _efc_contact_jac_sparse__locals__kernel_5ef92971 5ef9297 load on device 'cuda:0' took 0.74 ms  (cached)
+Module _efc_contact_update__locals__kernel_e8b79828 e8b7982 load on device 'cuda:0' took 0.74 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.sensor f5a40bb load on device 'cuda:0' took 1.03 ms  (cached)
+Module _contact_match_builder__locals___contact_match_da81f005 da81f00 load on device 'cuda:0' took 0.79 ms  (cached)
+Module _contact_sort__locals__contact_sort_6cf04b31 df08078 load on device 'cuda:0' took 0.80 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.forward 4d125d3 load on device 'cuda:0' took 1.02 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.passive 4785684 load on device 'cuda:0' took 1.02 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_d0f0984e d0f0984 load on device 'cuda:0' took 0.74 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.forward 12d246d load on device 'cuda:0' took 0.96 ms  (cached)
+Module _qfrc_smooth__locals__kernel_a0589e4a a0589e4 load on device 'cuda:0' took 0.73 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.support 1948712 load on device 'cuda:0' took 0.73 ms  (cached)
+Module _small_cholesky_factorize_solve_block__locals__kernel_da8e5c88 1a5dece load on device 'cuda:0' took 0.78 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_000b09d8 701818b load on device 'cuda:0' took 1.38 ms  (cached)
+Module _solve_init_dof__locals__kernel_9ca9328c 9ca9328 load on device 'cuda:0' took 0.76 ms  (cached)
+Module mujoco.mjx.third_party.mujoco_warp._src.solver fd0a35f load on device 'cuda:0' took 1.09 ms  (cached)
+Module _solve_init_jaref_kernel__locals__kernel_86475e1a 86475e1 load on device 'cuda:0' took 0.77 ms  (cached)
+Module mul_m_kernel__locals___mul_m_7d30cdca 7d30cdc load on device 'cuda:0' took 0.74 ms  (cached)
+Module _update_constraint_efc__locals__kernel_d465450f d465450 load on device 'cuda:0' took 0.80 ms  (cached)
+Module _update_constraint_init_qfrc_constraint_sparse__locals__kernel_ee6df366 ee6df36 load on device 'cuda:0' took 0.76 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_5613f67c 5613f67 load on device 'cuda:0' took 0.76 ms  (cached)
+Module _update_gradient_grad__locals__kernel_b2141294 b214129 load on device 'cuda:0' took 0.75 ms  (cached)
+Module _update_gradient_init_h_sparse__locals__kernel_199a4157 199a415 load on device 'cuda:0' took 0.72 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_218bfeff 218bfef load on device 'cuda:0' took 0.74 ms  (cached)
+Module _JTDACJ_sparse__locals__kernel_218bfeff 4c2d581 load on device 'cuda:0' took 0.72 ms  (cached)
+Module _update_gradient_cholesky_blocked__locals__kernel_1cf61979 228f53e load on device 'cuda:0' took 1.68 ms  (cached)
+Module _linesearch_jv_fused_kernel__locals__kernel_d645c9d9 d645c9d load on device 'cuda:0' took 0.89 ms  (cached)
+Module _linesearch_iterative_kernel__locals__kernel_e52db3a4 0bc90ef load on device 'cuda:0' took 0.95 ms  (cached)
+Module _update_constraint_efc__locals__kernel_88dbbca6 88dbbca load on device 'cuda:0' took 0.75 ms  (cached)
+Module _update_gradient_zero_grad_dot__locals__kernel_65c1aed4 65c1aed load on device 'cuda:0' took 0.70 ms  (cached)
+Module _update_gradient_grad__locals__kernel_59bde3df 59bde3d load on device 'cuda:0' took 0.76 ms  (cached)
+Module _update_gradient_h_incremental_sparse__locals__kernel_6f6af2f7 6f6af2f load on device 'cuda:0' took 0.72 ms  (cached)
+Module _update_gradient_cholesky_blocked_skip_unchanged__locals__kernel_44ea2360 ff6b389 load on device 'cuda:0' took 1.73 ms  (cached)
+Module _solve_done__locals__kernel_48fab61a 48fab61 load on device 'cuda:0' took 0.69 ms  (cached)
+Module _next_time_builder__locals___next_time_d06efcdc d06efcd load on device 'cuda:0' took 0.98 ms  (cached)
+0: reward=6.965
+1146880: reward=6.959
+2293760: reward=7.278
+3440640: reward=7.138
+4587520: reward=7.397
+5734400: reward=7.228
+6881280: reward=7.234
+8028160: reward=6.895
+9175040: reward=6.786
+10321920: reward=6.898
+11468800: reward=7.082
+12615680: reward=7.211
+13762560: reward=7.006
+14909440: reward=6.995
+16056320: reward=7.497
+17203200: reward=7.289
+18350080: reward=7.275
+19496960: reward=6.819
+20643840: reward=6.895
+21790720: reward=7.401
+Done training.
+Time to JIT compile: 80.4112352069933
+Time to train: 464.74075023201294
+Starting inference...
+Traceback (most recent call last):
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/warp/_src/jax/ffi.py", line 1103, in ffi_callback
+    self.func(*arg_list)
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/mjx/warp/ffi.py", line 173, in func_wrapper
+    return func(*unflat_args, *output_buffers, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/mjx/warp/ffi.py", line 250, in wrapper
+    return func(*args)
+           ^^^^^^^^^^^
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/mjx/warp/forward.py", line 1352, in _forward_shim
+    mjwarp.forward(_m, _d)
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/mjx/third_party/mujoco_warp/_src/warp_util.py", line 123, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/mjx/third_party/mujoco_warp/_src/forward.py", line 2076, in forward
+    solver.solve(m, d)
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/mjx/third_party/mujoco_warp/_src/warp_util.py", line 123, in wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/mjx/third_party/mujoco_warp/_src/solver.py", line 3936, in solve
+    _solve(m, d, ctx)
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/mjx/third_party/mujoco_warp/_src/solver.py", line 3976, in _solve
+    _update_gradient(m, d, ctx, compact=compact)
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/mjx/third_party/mujoco_warp/_src/solver.py", line 3318, in _update_gradient
+    groups_per_world = _jtdaj_groups_per_world(d.nworld, d.njmax)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/mujoco_playground/rss2025/.venv/lib/python3.12/site-packages/mujoco/mjx/third_party/mujoco_warp/_src/solver.py", line 3268, in _jtdaj_groups_per_world
+    return max(1, min(njmax, _JTDAJ_OVERSUBSCRIBE_WAVES * device_warps // nworld))
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^~~~~~~~
+ZeroDivisionError: integer division or modulo by zero
+
+FPS for rendering: 25.0

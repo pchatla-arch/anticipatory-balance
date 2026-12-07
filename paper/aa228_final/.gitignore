@@ -1,0 +1,10 @@
+*.aux
+AA228_final_scaffold_Chatla.pdf
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz
+build.log
+pg-*.png
+main.pdf

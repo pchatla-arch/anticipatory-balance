@@ -1,0 +1,40 @@
+{
+ "experiment": "WM-1 per-servo RSSM world model on recorded telemetry",
+ "started_utc": "2026-12-05T20:21:55Z",
+ "inputs": {
+  "dev": "results/bench_dev_cpu_v1_frozen",
+  "test": "results/bench_test_cpu_v1_frozen",
+  "p2": "results/wm_data_20261205T200414Z",
+  "le1": "results/learned_estimator_v0/metrics.json"
+ },
+ "args": {
+  "dev": "results/bench_dev_cpu_v1_frozen",
+  "test": "results/bench_test_cpu_v1_frozen",
+  "p2": "results/wm_data_20261205T200414Z",
+  "le1": "results/learned_estimator_v0/metrics.json",
+  "out": "results/wm1_v0",
+  "epochs": 30,
+  "batch": 128,
+  "lr": 0.001,
+  "seed": 0,
+  "threads": 2,
+  "max_minutes": 150.0,
+  "kl_beta": 0.1,
+  "rec_weight": 1.0,
+  "free_nats": 0.0,
+  "p2_train_max": 120,
+  "p2_val": 26,
+  "dry_run": false
+ },
+ "model": {
+  "hidden": 64,
+  "latent": 16,
+  "features": 6,
+  "action_dim": 2,
+  "deterministic_path": "GRU([z_prev, a_prev, x_t]) - the packet enters the state directly; imagination feeds no-packet features"
+ },
+ "loss": "1.0 * one-step prediction NLL of the next packet (phi, y, vel) + 0.1 * KL(posterior || prior) (free nats 0.0) + gain Gaussian NLL",
+ "source_commit": "40aa3abc9163823903943c56b014be6877f0217f",
+ "torch": "2.15.0+cu132",
+ "numpy": "2.5.3"
+}

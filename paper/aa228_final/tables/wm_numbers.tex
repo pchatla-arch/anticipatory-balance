@@ -1,0 +1,18 @@
+\newcommand{\wmSigmaZero}{0.018}
+\newcommand{\wmJaxCheck}{3e-07}
+\newcommand{\wmSpearman}{0.61}
+\newcommand{\wmCalQuartiles}{0.004, 0.005, 0.012, 0.062}
+\newcommand{\wmMinutes}{54}
+\newcommand{\wmEpochs}{30}
+\newcommand{\wmValErr}{0.020}
+\newcommand{\wmPtwoValNarrative}{On the world-model data set's validation episodes, whose gains are continuous in $[0.5,1]$ and whose arms include random excitation, the belief error on fault ticks is 0.010--0.037 with a healthy-plant deviation of 0.004--0.022 and a median settling time of 3--9 ticks, against the 13--21 ticks the replayed RLS needed (LE-1).}
+\newcommand{\wmGainErrSummary}{0.036 against 0.075 for the RLS and 0.043 for the GRU at gain 0.70 under declared telemetry}
+\newcommand{\wmHarmSummary}{1--18\,\%}
+\newcommand{\wmClosedLoopSummary}{at gain 0.55 under declared telemetry the belief-weighted inverse falls 5/8 and the rollout selection 0/8 where the uncorrected walker falls 8/8 and the gate 6/8}
+\newcommand{\adaptedNarrative}{Both adaptation paths remove the catastrophic failure on their own: at gain 0.55 under declared telemetry the fine-tuned walker scores 0.0565 and the history-conditioned walker 0.0643 with no correction at all, where the nominal walker scores 2.64 and falls 8 times of 8. The frozen walker with the imagined-rollout correction scores 0.0443, better than the history walker alone and indistinguishable from the history walker with the same correction (0.0457): the two are alternative solutions to the same failure rather than additive ones. The adapted policies pay a standing tax on plants that do not need adapting --- the history walker is 15--26\,\% worse than the nominal walker on the healthy, effort-bias and damping families --- and the one family where implicit adaptation wins is telemetry staleness (0.0364 against 0.0398 for the frozen walker with the correction), which is exactly the channel the execution layer depends on and the policy does not.}
+\newcommand{\wmTwoByTwoFrozenNone}{2.64}
+\newcommand{\wmTwoByTwoFrozenRoll}{0.0443}
+\newcommand{\wmTwoByTwoMemNone}{0.0643}
+\newcommand{\wmTwoByTwoMemRoll}{0.0457}
+\newcommand{\wmFineTunedNone}{0.0565}
+\newcommand{\wmSeedNarrative}{At the time of writing the multi-seed repeat had not yet produced completed seeds, so the calibration figures in this appendix are from the single registered run and should be read as a single-seed result; the lightweight path above is the route by which the repeat is being completed.}

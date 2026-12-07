@@ -1,0 +1,15 @@
+\begin{table}[!t]\centering\caption{Network sizes and PPO settings of the walker (from the checkpoint configuration and the logged training parameters; fine-tuning stages use the same settings with 2048 environments and 20\,M steps per stage, the history walker 4096 environments and 100\,M steps).}\label{tab:ppo}\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule module & hidden layers / setting & note\\\midrule
+policy MLP & [512, 256, 128] & in 103, out 29\\
+value MLP & [512, 256, 128] & in 216\\
+activation / output & silu / tanh normal & observations normalized\\
+\midrule parameter & value & \\\midrule
+learning rate & 0.0003 & \\
+discount $\gamma$ & 0.97 & \\
+clip $\epsilon$ & 0.2 & \\
+entropy coefficient & 0.005 & \\
+minibatches $\times$ batch & 32 $\times$ 256 & \\
+unroll length & 20 & \\
+epochs per batch & 4 & \\
+max grad norm & 1.0 & \\
+\bottomrule\end{tabular}\end{table}

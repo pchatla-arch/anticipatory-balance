@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\scriptsize
+\caption{LE-1, out-of-distribution families of the development split, never seen in training: mean $|\hat g - 1|$ while the plant is healthy. The three confounds keep every gain at 1 throughout; the stale-packet family is a gain-0.70 fault seen through packets 5--10 steps old and is scored here before its onset (its fault-window errors are in the text).}
+\label{tab:le1ood}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{llcccc}
+\toprule
+Family & Preset & RLS & MLP & GRU & Transf. \\
+\midrule
+0.70, stale & exact & 0.0000 & 0.0098 & 0.0087 & 0.0187 \\
+0.70, stale & decl.\,0 & 0.0661 & 0.0250 & 0.0200 & 0.0201 \\
+0.70, stale & decl. & 0.0661 & 0.0250 & 0.0200 & 0.0201 \\
+sensor$\times$0.8 & exact & 0.1998 & 0.1729 & 0.1661 & 0.1391 \\
+sensor$\times$0.8 & decl.\,0 & 0.2293 & 0.1728 & 0.1607 & 0.1430 \\
+sensor$\times$0.8 & decl. & 0.2270 & 0.1711 & 0.1590 & 0.1428 \\
+sensor $+2$ & exact & 0.1947 & 0.1371 & 0.1129 & 0.1710 \\
+sensor $+2$ & decl.\,0 & 0.1953 & 0.1341 & 0.1119 & 0.1526 \\
+sensor $+2$ & decl. & 0.1925 & 0.1336 & 0.1113 & 0.1514 \\
+damping$\times$3 & exact & 0.0000 & 0.0114 & 0.0125 & 0.0467 \\
+damping$\times$3 & decl.\,0 & 0.0661 & 0.0381 & 0.0326 & 0.0678 \\
+damping$\times$3 & decl. & 0.0662 & 0.0377 & 0.0326 & 0.0681 \\
+\bottomrule
+\end{tabular}
+\end{table}

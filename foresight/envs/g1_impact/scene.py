@@ -27,6 +27,9 @@ TEMPLATE = HERE / "xmls" / "scene_impact_flat.xml.tmpl"
 TORSO_CAPSULE = (
     '<geom name="torso_impact_geom" class="collision" type="capsule" '
     'size="0.09" fromto="0 0 0.02 0 0 0.30"/>'
+    # Head depth camera for the perception pilot: on the torso, 0.42 m up, looking along
+    # +x (MuJoCo cameras look down their -z; xyaxes sets x=-y_world, y=+z_world).
+    '<camera name="head_cam" pos="0.08 0 0.42" xyaxes="0 -1 0 0 0 1" fovy="90"/>'
 )
 PELVIS_CAPSULE = (
     '<geom name="pelvis_impact_geom" class="collision" type="capsule" '
@@ -61,7 +64,10 @@ def build_scene(
     out_dir: Path,
     proj_radius: float = 0.15,
     proj_mass: float = 4.0,
-    park_x: float = 6.0,
+    # Parked (not yet launched) position. It must be outside every sensor's range: the earlier
+    # default (6 m straight ahead at camera height) was inside the depth camera's view and the
+    # walker closed on it, so the rendered detector reported it (E17b false alarms).
+    park_x: float = -80.0,
     park_z: float = 0.9,
 ) -> tuple[Path, dict[str, str]]:
   """Write a patched robot xml and the impact scene xml into out_dir.

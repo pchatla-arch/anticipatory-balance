@@ -1,0 +1,196 @@
+1
+00:00:00,350 --> 00:00:03,725
+Reliable humanoid locomotion under actuator uncertainty.
+
+2
+00:00:03,725 --> 00:00:09,390
+A final project for Stanford's course on decision making under uncertainty, by Prasuna Chatla.
+
+3
+00:00:10,350 --> 00:00:13,662
+A learned walking policy sends joint targets to its servos.
+
+4
+00:00:13,662 --> 00:00:20,902
+When a servo's gain drops, from heat, wear or supply voltage, the same target produces less torque, and the policy is never told.
+
+5
+00:00:20,902 --> 00:00:29,939
+On the Unitree G one walker in simulation, a forty-five percent loss of leg servo gain makes the frozen policy fall in every one of sixty-four held-out episodes.
+
+6
+00:00:29,939 --> 00:00:38,302
+The decision to make, every twenty milliseconds, is how much to correct the joint targets, using telemetry that is late, noisy and sometimes missing.
+
+7
+00:00:39,217 --> 00:00:40,779
+The system has four layers.
+
+8
+00:00:40,779 --> 00:00:45,584
+A task layer turns depth images, taken ten times a second, into a velocity command.
+
+9
+00:00:45,584 --> 00:00:51,950
+A walking policy, trained with P P O, turns that command into twenty-nine joint targets, fifty times a second.
+
+10
+00:00:51,950 --> 00:00:55,307
+An execution layer sits between the policy and the motors.
+
+11
+00:00:55,307 --> 00:00:58,317
+The robot itself is simulated at five hundred hertz.
+
+12
+00:00:58,317 --> 00:01:01,269
+The execution layer never sees the true servo gain.
+
+13
+00:01:01,269 --> 00:01:06,305
+It sees telemetry that arrives one to three steps late, with noise and dropped packets.
+
+14
+00:01:07,217 --> 00:01:09,306
+Here is what is fixed and what adapts.
+
+15
+00:01:09,306 --> 00:01:10,901
+The walking policy is frozen.
+
+16
+00:01:10,901 --> 00:01:13,155
+It was trained once and is never changed.
+
+17
+00:01:13,155 --> 00:01:16,784
+The execution layer is the part that adapts while the robot walks.
+
+18
+00:01:16,784 --> 00:01:21,953
+A world model keeps a belief about each servo's gain and updates it every twenty milliseconds.
+
+19
+00:01:21,953 --> 00:01:30,750
+A decision rule chooses how much of the correction to apply, by imagining the next five steps, and a hard bound limits the correction to zero point two radians.
+
+20
+00:01:30,750 --> 00:01:33,444
+The only signal that changes is the joint target:
+
+21
+00:01:33,444 --> 00:01:35,809
+the policy's target, plus a bounded offset.
+
+22
+00:01:36,750 --> 00:01:38,585
+This is the belief in one episode.
+
+23
+00:01:38,585 --> 00:01:42,524
+The true gain drops, and the estimate follows within a few control steps.
+
+24
+00:01:42,524 --> 00:01:45,870
+The question is what to do while the estimate is still moving.
+
+25
+00:01:46,817 --> 00:01:50,886
+Every rule was tested on identical scenarios and identical sensor noise.
+
+26
+00:01:50,886 --> 00:01:54,956
+There are nine fault and confound families and three telemetry settings.
+
+27
+00:01:54,956 --> 00:02:00,721
+The final test is a held-out split of sixty-four paired episodes per cell, which no rule was tuned on.
+
+28
+00:02:01,683 --> 00:02:05,084
+At the severe fault, the rules that wait for confidence fail.
+
+29
+00:02:05,084 --> 00:02:08,484
+A confidence gate falls in fifty-four of sixty-four episodes.
+
+30
+00:02:08,484 --> 00:02:12,442
+Weighting the correction by the model's own uncertainty falls in fifty.
+
+31
+00:02:12,442 --> 00:02:18,796
+The reason is timing. Uncertainty is highest just after the fault, which is exactly when the correction is needed.
+
+32
+00:02:18,796 --> 00:02:20,970
+The rules that act at once do not fall:
+
+33
+00:02:20,970 --> 00:02:25,485
+the plain inverse, the cautious law, and choosing the weight by imagined outcome.
+
+34
+00:02:25,485 --> 00:02:26,934
+A direct test confirms it.
+
+35
+00:02:26,934 --> 00:02:32,787
+Even a perfect correction, applied more than about fifteen control steps late, starts to lose the walker.
+
+36
+00:02:33,750 --> 00:02:36,297
+Here is the same fault on the same seed, rendered.
+
+37
+00:02:36,297 --> 00:02:38,131
+Without correction the walker falls.
+
+38
+00:02:38,131 --> 00:02:40,627
+With the confidence gate it falls a little later.
+
+39
+00:02:40,627 --> 00:02:44,550
+With the bounded inverse correction it keeps walking and completes the route.
+
+40
+00:02:51,417 --> 00:02:54,038
+Among the rules that act at once there is a trade.
+
+41
+00:02:54,038 --> 00:02:59,174
+The plain inverse tracks best, but it pushes the largest unneeded correction into a healthy robot.
+
+42
+00:02:59,174 --> 00:03:04,207
+Choosing the weight by imagined outcome cuts that to about a sixth, at a small cost in tracking.
+
+43
+00:03:04,207 --> 00:03:06,985
+The learned model buys restraint, not better walking.
+
+44
+00:03:07,950 --> 00:03:14,163
+Not everything worked. The extra training seeds did not finish, so the world model is reported at one seed.
+
+45
+00:03:14,163 --> 00:03:19,854
+Two neighbouring projects, Foresight and Decide, reached the same conclusion from different sides:
+
+46
+00:03:19,854 --> 00:03:24,035
+a learned decision layer only pays off where a strong simple rule fails.
+
+47
+00:03:24,035 --> 00:03:31,758
+A conference paper needs more seeds, a second robot, published baselines, faults beyond a simple gain, and data from a real actuator.
+
+48
+00:03:32,683 --> 00:03:37,694
+Reliability of the whole system is the goal of this architecture, not a claim of this paper.
+
+49
+00:03:37,694 --> 00:03:41,179
+The paper, the code and every result file are in the repository.
+

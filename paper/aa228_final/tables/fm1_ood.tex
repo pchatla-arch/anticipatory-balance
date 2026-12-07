@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering\scriptsize
+\caption{FM-1, out-of-distribution families of the development split: fraction of servo-episodes on which each detector alarmed while the plant was healthy (for the stale-packet family, before its onset).}
+\label{tab:fm1ood}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{llccc}
+\toprule
+Family & Preset & fwd. model & unit-gain & RLS band \\
+\midrule
+0.70, stale & exact & 0.08 & 0.00 & 0.00 \\
+0.70, stale & decl.\,0 & 0.04 & 0.00 & 0.21 \\
+0.70, stale & decl. & 0.04 & 0.00 & 0.21 \\
+sensor$\times$0.8 & exact & 0.14 & 0.00 & 1.00 \\
+sensor$\times$0.8 & decl.\,0 & 0.12 & 0.04 & 1.00 \\
+sensor$\times$0.8 & decl. & 0.14 & 0.04 & 1.00 \\
+sensor $+2$ & exact & 0.21 & 0.17 & 1.00 \\
+sensor $+2$ & decl.\,0 & 0.23 & 0.17 & 1.00 \\
+sensor $+2$ & decl. & 0.21 & 0.17 & 1.00 \\
+damping$\times$3 & exact & 0.11 & 0.00 & 0.00 \\
+damping$\times$3 & decl.\,0 & 0.06 & 0.01 & 0.26 \\
+damping$\times$3 & decl. & 0.06 & 0.00 & 0.26 \\
+\bottomrule
+\end{tabular}
+\end{table}

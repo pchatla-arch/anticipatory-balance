@@ -1,0 +1,14 @@
+{
+  "policy": "\\pi:\\; b_t=\\bigl(\\hat g_t,\\,P_t,\\,\\overline{e^2}_t,\\,\\overline{|\\phi|}_t,\\,n_{\\mathrm{valid},t},\\,t-s_t\\bigr)_{j=1\\ldots 29}\\;\\longmapsto\\;\\delta_t\\in[-0.20,\\,0.20]^{29}\\ \\mathrm{rad}",
+  "plant": "\\tau_{t,j}\\;\\approx\\;g_{t,j}\\,K_{p,j}\\,\\bigl(u_{t,j}-q_{t,j}\\bigr)+\\tau^{\\mathrm{other}}_{t,j}",
+  "rls_regressor": "\\phi_t=\\tilde u_t-\\tilde q_t,\\qquad y_t=\\frac{\\tilde\\tau_t}{K_p},\\qquad e_t=y_t-\\hat g_{t-1}\\,\\phi_t",
+  "rls_update": "k_t=\\frac{P_{t-1}\\,\\phi_t}{\\lambda+\\phi_t^{2}P_{t-1}},\\qquad \\hat g_t=\\operatorname{clip}_{[0.2,\\,1.5]}\\bigl(\\hat g_{t-1}+k_t\\,e_t\\bigr),\\qquad P_t=\\frac{P_{t-1}-k_t\\,\\phi_t\\,P_{t-1}}{\\lambda}",
+  "rls_stats": "\\overline{e^2}_t=0.9\\,\\overline{e^2}_{t-1}+0.1\\,e_t^{2},\\qquad \\overline{|\\phi|}_t=0.9\\,\\overline{|\\phi|}_{t-1}+0.1\\,|\\phi_t|",
+  "causal_position": "\\hat q_t=\\tilde q_s+\\tilde{\\dot q}_s\\,(t-s)\\,\\Delta t,\\qquad s<t\\ \\text{the capture step of the newest released packet}",
+  "correction": "\\Delta u_t=\\Bigl(\\frac{1}{\\hat g_t}-1\\Bigr)\\bigl(r_t-\\hat q_t\\bigr)",
+  "bound": "\\delta_t=\\operatorname{slew}_{2\\,\\mathrm{rad/s}}\\!\\Bigl(\\operatorname{clip}_{\\pm 0.20\\,\\mathrm{rad}}(\\Delta u_t)\\Bigr),\\qquad u^{\\mathrm{eff}}_t=\\operatorname{clip}_{\\mathcal U}\\bigl(r_t+\\delta_t\\bigr)",
+  "gate": "\\text{apply }\\Delta u_t\\iff n_{\\mathrm{valid}}\\ge 10\\;\\wedge\\;t-s\\le 3\\;\\wedge\\;\\sqrt{\\overline{e^2}_t}\\le 0.02\\;\\wedge\\;\\overline{|\\phi|}_t\\ge 0.02\\ \\mathrm{rad}\\;\\wedge\\;|\\hat g_t-1|>0.10",
+  "cost": "\\ell_t=\\min\\!\\Bigl(\\bigl\\lVert v^{\\mathrm{body}}_t-v^{\\mathrm{cmd}}_t\\bigr\\rVert^{2},\\;4.0\\Bigr),\\qquad J=\\frac{1}{T-t_0}\\sum_{t=t_0}^{T-1}\\ell_t",
+  "nav_primary": "\\mathrm{MSE}_{\\mathrm{fwd}}=\\frac{1}{700}\\sum_{t=200}^{899}\\bigl(v^{\\mathrm{fwd}}_t-c^{\\mathrm{fwd}}_t\\bigr)^{2}",
+  "identifiability": "\\tilde\\tau_{t,j}\\;\\approx\\;s_j\\,g_{t,j}\\,K_{p,j}\\,\\bigl(u_{t,j}-q_{t,j}\\bigr)\\qquad\\Longrightarrow\\qquad\\text{only the product } s_j\\,g_{t,j}\\ \\text{is identifiable}"
+}

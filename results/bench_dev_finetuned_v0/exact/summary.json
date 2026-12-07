@@ -1,0 +1,1772 @@
+{
+  "cells": {
+    "damping_x3|exact|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03455537720583379,
+      "mean_progress_m": 0.9674021676182747,
+      "mean_harmful_offset_rad": 1.6482069320478132e-08,
+      "mean_applied_offset_rad": 1.648206951661753e-08,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "damping_x3|exact|heuristic_gate": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03477920708246529,
+      "mean_progress_m": 0.97071223706007,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "damping_x3|exact|none": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03477920708246529,
+      "mean_progress_m": 0.97071223706007,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "damping_x3|exact|oracle": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03477920708246529,
+      "mean_progress_m": 0.97071223706007,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_055|exact|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03673354699276388,
+      "mean_progress_m": 0.7879123315215111,
+      "mean_harmful_offset_rad": 2.067810256356495e-08,
+      "mean_applied_offset_rad": 0.12702236811319986,
+      "mean_gain_abs_error": 0.016981936991214752,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_055|exact|heuristic_gate": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.04153858497738838,
+      "mean_progress_m": 0.7704935446381569,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.11384241580963134,
+      "mean_gain_abs_error": 0.017239046283066273,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_055|exact|none": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.05652772472240031,
+      "mean_progress_m": 0.9628269821405411,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.44999951869249344,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_055|exact|oracle": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03712749504484236,
+      "mean_progress_m": 0.8096053972840309,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.1286249574025472,
+      "mean_gain_abs_error": 0.44999951869249344,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_070|exact|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.031179017620161176,
+      "mean_progress_m": 0.8177981600165367,
+      "mean_harmful_offset_rad": 2.1843416964095752e-08,
+      "mean_applied_offset_rad": 0.08952326854070028,
+      "mean_gain_abs_error": 0.013345259008929133,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_070|exact|heuristic_gate": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.033185764914378524,
+      "mean_progress_m": 0.8122586756944656,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.08433160384496054,
+      "mean_gain_abs_error": 0.013629974098876119,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_070|exact|none": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03247201768681407,
+      "mean_progress_m": 0.8125270269811153,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.29999952763319016,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_070|exact|oracle": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.030604009749367833,
+      "mean_progress_m": 0.820108525454998,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.09005311091740927,
+      "mean_gain_abs_error": 0.29999952763319016,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_070_return|exact|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.0288740664254874,
+      "mean_progress_m": 0.7587196715176105,
+      "mean_harmful_offset_rad": 0.007820212689694017,
+      "mean_applied_offset_rad": 0.056833948691685995,
+      "mean_gain_abs_error": 0.022647339152172208,
+      "withdrawal_steps_median": 26.5,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_070_return|exact|heuristic_gate": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.030166122131049633,
+      "mean_progress_m": 0.7403511740267277,
+      "mean_harmful_offset_rad": 0.004214762768242508,
+      "mean_applied_offset_rad": 0.051070381402969364,
+      "mean_gain_abs_error": 0.022974262945353985,
+      "withdrawal_steps_median": 12.5,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_070_return|exact|none": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.031254064524546266,
+      "mean_progress_m": 0.6923659071326256,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.2999996580183506,
+      "withdrawal_steps_median": 0.0,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_070_return|exact|oracle": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.029431786853820086,
+      "mean_progress_m": 0.7507954090833664,
+      "mean_harmful_offset_rad": 0.0006885923289701168,
+      "mean_applied_offset_rad": 0.055350910822550455,
+      "mean_gain_abs_error": 0.2999996580183506,
+      "withdrawal_steps_median": 2.5,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_085|exact|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.029118359787389636,
+      "mean_progress_m": 0.8311736136674881,
+      "mean_harmful_offset_rad": 1.918496972397321e-08,
+      "mean_applied_offset_rad": 0.038395446141560874,
+      "mean_gain_abs_error": 0.007416401174850762,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_085|exact|heuristic_gate": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.029636061284691095,
+      "mean_progress_m": 0.8254883289337158,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.037781121333440144,
+      "mean_gain_abs_error": 0.007498302264139056,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_085|exact|none": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03047420969232917,
+      "mean_progress_m": 0.8031915426254272,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.14999975264072418,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "gain_085|exact|oracle": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.028055040631443262,
+      "mean_progress_m": 0.8051997423171997,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.039800898234049475,
+      "mean_gain_abs_error": 0.14999975264072418,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "healthy|exact|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.024564632447436452,
+      "mean_progress_m": 0.8334028944373131,
+      "mean_harmful_offset_rad": 1.8954740610421794e-08,
+      "mean_applied_offset_rad": 1.8954740805080897e-08,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "healthy|exact|heuristic_gate": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.024884221609681845,
+      "mean_progress_m": 0.8381474241614342,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "healthy|exact|none": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.024884221609681845,
+      "mean_progress_m": 0.8381474241614342,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "healthy|exact|oracle": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.024884221609681845,
+      "mean_progress_m": 0.8381474241614342,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "sensor_bias|exact|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03412766964174807,
+      "mean_progress_m": 0.9261419698596001,
+      "mean_harmful_offset_rad": 0.15917178243398666,
+      "mean_applied_offset_rad": 0.1591717831293742,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "sensor_bias|exact|heuristic_gate": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03388679074123502,
+      "mean_progress_m": 0.8327758833765984,
+      "mean_harmful_offset_rad": 0.01354138518217951,
+      "mean_applied_offset_rad": 0.013541385332743325,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "sensor_bias|exact|none": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.033397166058421135,
+      "mean_progress_m": 0.828418891876936,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "sensor_bias|exact|oracle": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.033397166058421135,
+      "mean_progress_m": 0.828418891876936,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "sensor_scale_080|exact|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03548940015025437,
+      "mean_progress_m": 0.9470345750451088,
+      "mean_harmful_offset_rad": 0.0769480774179101,
+      "mean_applied_offset_rad": 0.07694807767868042,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "sensor_scale_080|exact|heuristic_gate": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03532339655794203,
+      "mean_progress_m": 0.9449433013796806,
+      "mean_harmful_offset_rad": 0.07460786867886782,
+      "mean_applied_offset_rad": 0.07460786898930868,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "sensor_scale_080|exact|none": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03667157934978604,
+      "mean_progress_m": 0.9706673622131348,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "sensor_scale_080|exact|oracle": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03667157934978604,
+      "mean_progress_m": 0.9706673622131348,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.0,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "stale_telemetry|exact|estimated_inverse": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03398327389732003,
+      "mean_progress_m": 0.7128251567482948,
+      "mean_harmful_offset_rad": 4.5838052020741316e-08,
+      "mean_applied_offset_rad": 0.10351491848627727,
+      "mean_gain_abs_error": 0.026153457816690207,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "stale_telemetry|exact|heuristic_gate": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03259489149786532,
+      "mean_progress_m": 0.7509626895189285,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.026348844170570374,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "stale_telemetry|exact|none": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03259489149786532,
+      "mean_progress_m": 0.7509626895189285,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.0,
+      "mean_gain_abs_error": 0.29999952018260956,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    },
+    "stale_telemetry|exact|oracle": {
+      "n": 8,
+      "invalid_episodes": 0,
+      "fall_rate": 0.0,
+      "pre_fault_failures": 0,
+      "mean_postfault_loss": 0.03422545362263918,
+      "mean_progress_m": 0.7812954261898994,
+      "mean_harmful_offset_rad": 0.0,
+      "mean_applied_offset_rad": 0.09453603982925415,
+      "mean_gain_abs_error": 0.29999952018260956,
+      "withdrawal_steps_median": null,
+      "never_withdrew": 0,
+      "control_bound_violations": 0,
+      "lost_packets_mean": 0.0
+    }
+  },
+  "paired_vs_reference": {
+    "damping_x3|exact|estimated_inverse": {
+      "postfault_loss": {
+        "mean_difference": -0.00022382987663149834,
+        "ci95": [
+          -0.0006825328920967877,
+          0.00018188029062002876
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 1.6482069320478132e-08,
+        "ci95": [
+          1.2846118163656329e-08,
+          2.015702588453738e-08
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": -0.003310069441795349,
+        "ci95": [
+          -0.008270321413874626,
+          0.0014713548123836506
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "damping_x3|exact|none": {
+      "postfault_loss": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "damping_x3|exact|oracle": {
+      "postfault_loss": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "gain_055|exact|estimated_inverse": {
+      "postfault_loss": {
+        "mean_difference": -0.004805037984624505,
+        "ci95": [
+          -0.008550277457106858,
+          -0.0013709131046198309
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 2.067810256356495e-08,
+        "ci95": [
+          1.714081261372513e-08,
+          2.4650702201700622e-08
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.017418786883354187,
+        "ci95": [
+          -0.04819899313151836,
+          0.07519045006483792
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_055|exact|none": {
+      "postfault_loss": {
+        "mean_difference": 0.014989139745011926,
+        "ci95": [
+          -0.0049769587349146605,
+          0.04003728724201208
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.19233343750238419,
+        "ci95": [
+          -0.05442164577543736,
+          0.38330405205488205
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_055|exact|oracle": {
+      "postfault_loss": {
+        "mean_difference": -0.0044110899325460196,
+        "ci95": [
+          -0.008345140382880345,
+          -3.096219734288939e-05
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.03911185264587402,
+        "ci95": [
+          -0.03146312534809113,
+          0.1057587333023548
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_070|exact|estimated_inverse": {
+      "postfault_loss": {
+        "mean_difference": -0.002006747294217348,
+        "ci95": [
+          -0.0034961576806381346,
+          -0.0006238876550924034
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 2.1843416964095752e-08,
+        "ci95": [
+          1.733755774502299e-08,
+          2.6834895780480925e-08
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.0055394843220710754,
+        "ci95": [
+          -0.021276708319783212,
+          0.032516328617930405
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_070|exact|none": {
+      "postfault_loss": {
+        "mean_difference": -0.0007137472275644541,
+        "ci95": [
+          -0.005899250158108771,
+          0.005488215188961446
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.000268351286649704,
+        "ci95": [
+          -0.054581732396036385,
+          0.05103735998272892
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_070|exact|oracle": {
+      "postfault_loss": {
+        "mean_difference": -0.0025817551650106907,
+        "ci95": [
+          -0.004930261778645218,
+          -0.0009728840203024451
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.00784984976053238,
+        "ci95": [
+          -0.010192553326487542,
+          0.02842931225895881
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_070_return|exact|estimated_inverse": {
+      "postfault_loss": {
+        "mean_difference": -0.001292055705562234,
+        "ci95": [
+          -0.0021915579214692115,
+          -0.00046846118057146787
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.003605449921451509,
+        "ci95": [
+          0.0031206691142870112,
+          0.004149123068054905
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.018368497490882874,
+        "ci95": [
+          0.0035296168178319933,
+          0.03429088369011877
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_070_return|exact|none": {
+      "postfault_loss": {
+        "mean_difference": 0.0010879423934966326,
+        "ci95": [
+          -0.0010844920587260276,
+          0.003278310084715484
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": -0.004214762768242508,
+        "ci95": [
+          -0.004696869440522278,
+          -0.0037570695618342146
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": -0.0479852668941021,
+        "ci95": [
+          -0.10049575567245483,
+          0.009042196068912732
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_070_return|exact|oracle": {
+      "postfault_loss": {
+        "mean_difference": -0.0007343352772295475,
+        "ci95": [
+          -0.0019343988969922066,
+          0.0005474727076943963
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": -0.0035261704392723914,
+        "ci95": [
+          -0.003983406986094451,
+          -0.003048228348779958
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.010444235056638718,
+        "ci95": [
+          -0.011992992460727691,
+          0.03279758598655462
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_085|exact|estimated_inverse": {
+      "postfault_loss": {
+        "mean_difference": -0.0005177014973014593,
+        "ci95": [
+          -0.0015533617581240833,
+          0.00045111590297892637
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 1.918496972397321e-08,
+        "ci95": [
+          1.2926216669262303e-08,
+          2.5756592775261208e-08
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.005685284733772278,
+        "ci95": [
+          -0.008935138583183289,
+          0.018796783126890655
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_085|exact|none": {
+      "postfault_loss": {
+        "mean_difference": 0.000838148407638073,
+        "ci95": [
+          -0.0011634919501375407,
+          0.0026505872490815807
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": -0.022296786308288574,
+        "ci95": [
+          -0.05750668440014124,
+          0.008164510875940313
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "gain_085|exact|oracle": {
+      "postfault_loss": {
+        "mean_difference": -0.0015810206532478333,
+        "ci95": [
+          -0.0026376548805274068,
+          -0.000571457942714915
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": -0.020288586616516113,
+        "ci95": [
+          -0.03707144185900688,
+          -0.004305472038686278
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "healthy|exact|estimated_inverse": {
+      "postfault_loss": {
+        "mean_difference": -0.0003195891622453928,
+        "ci95": [
+          -0.0006280967500060797,
+          -8.886690484359872e-05
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 1.8954740610421794e-08,
+        "ci95": [
+          1.1994026050121676e-08,
+          2.626978480163577e-08
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": -0.004744529724121094,
+        "ci95": [
+          -0.009843909181654453,
+          0.00024725478142499494
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "healthy|exact|none": {
+      "postfault_loss": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "healthy|exact|oracle": {
+      "postfault_loss": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "sensor_bias|exact|estimated_inverse": {
+      "postfault_loss": {
+        "mean_difference": 0.00024087890051305294,
+        "ci95": [
+          -0.0015740021655801684,
+          0.0022703325899783512
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.14563039725180715,
+        "ci95": [
+          0.140594698782661,
+          0.15079262946965172
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.09336608648300171,
+        "ci95": [
+          0.0678812924772501,
+          0.11157721281051636
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "sensor_bias|exact|none": {
+      "postfault_loss": {
+        "mean_difference": -0.0004896246828138828,
+        "ci95": [
+          -0.0015295563614927232,
+          0.0005648771650157856
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": -0.01354138518217951,
+        "ci95": [
+          -0.014584174929768778,
+          -0.012262880269554445
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": -0.004356991499662399,
+        "ci95": [
+          -0.013416986912488937,
+          0.0036139210686087606
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "sensor_bias|exact|oracle": {
+      "postfault_loss": {
+        "mean_difference": -0.0004896246828138828,
+        "ci95": [
+          -0.0015295563614927232,
+          0.0005648771650157856
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": -0.01354138518217951,
+        "ci95": [
+          -0.014584174929768778,
+          -0.012262880269554445
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": -0.004356991499662399,
+        "ci95": [
+          -0.013416986912488937,
+          0.0036139210686087606
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "sensor_scale_080|exact|estimated_inverse": {
+      "postfault_loss": {
+        "mean_difference": 0.00016600359231233597,
+        "ci95": [
+          -0.0007031944172922522,
+          0.0011194843216799197
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.002340208739042282,
+        "ci95": [
+          0.0014394910307601095,
+          0.003144197026267647
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.0020912736654281616,
+        "ci95": [
+          -0.011288437806069852,
+          0.01708908975124359
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "sensor_scale_080|exact|none": {
+      "postfault_loss": {
+        "mean_difference": 0.0013481827918440104,
+        "ci95": [
+          -0.0009592833404894918,
+          0.0038873120211064816
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": -0.07460786867886782,
+        "ci95": [
+          -0.07672770288772882,
+          -0.07244383187498897
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.025724060833454132,
+        "ci95": [
+          -0.004990048147737979,
+          0.05656969957053661
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "sensor_scale_080|exact|oracle": {
+      "postfault_loss": {
+        "mean_difference": 0.0013481827918440104,
+        "ci95": [
+          -0.0009592833404894918,
+          0.0038873120211064816
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": -0.07460786867886782,
+        "ci95": [
+          -0.07672770288772882,
+          -0.07244383187498897
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.025724060833454132,
+        "ci95": [
+          -0.004990048147737979,
+          0.05656969957053661
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "noninferior_loss": true
+    },
+    "stale_telemetry|exact|estimated_inverse": {
+      "postfault_loss": {
+        "mean_difference": 0.0013883823994547129,
+        "ci95": [
+          -0.0026694525207858534,
+          0.005524289963068438
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 4.5838052020741316e-08,
+        "ci95": [
+          3.8529222734506875e-08,
+          5.301718161154767e-08
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": -0.0381375327706337,
+        "ci95": [
+          -0.12450205087661743,
+          0.03122080918401478
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "stale_telemetry|exact|none": {
+      "postfault_loss": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    },
+    "stale_telemetry|exact|oracle": {
+      "postfault_loss": {
+        "mean_difference": 0.00163056212477386,
+        "ci95": [
+          -0.0011858522251714022,
+          0.0044198320247232905
+        ],
+        "n": 8
+      },
+      "harmful_offset_rad": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      },
+      "progress_m": {
+        "mean_difference": 0.030332736670970917,
+        "ci95": [
+          -0.022278880327939985,
+          0.06346877180039881
+        ],
+        "n": 8
+      },
+      "fall_rate": {
+        "mean_difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 8
+      }
+    }
+  },
+  "reference": "heuristic_gate",
+  "meta": {
+    "split": "dev",
+    "seed": 11000,
+    "impl": "jax",
+    "steps": 300,
+    "schedule": "walk_turn_stop_resume",
+    "episodes": 8,
+    "devices": [
+      "cpu:0"
+    ],
+    "versions": {
+      "jax": "0.12.0.1",
+      "mujoco": "3.16.0",
+      "mujoco-mjx": "3.16.0",
+      "warp-lang": "1.18.0",
+      "brax": "0.14.2"
+    },
+    "checkpoint": "/home/claude/anticipatory-balance/checkpoints/finetune_dr_055/000021790720",
+    "history_len": 1,
+    "source_commit": "07bc43c1c3f747b1609f007a077145de61ef010d",
+    "rls": {
+      "forgetting": 0.9,
+      "initial_cov": 1000.0,
+      "prior_gain": 1.0,
+      "gain_min": 0.2,
+      "gain_max": 1.5,
+      "ewma": 0.9,
+      "min_excitation_rad": 0.001
+    },
+    "heuristic": {
+      "min_samples": 10,
+      "max_residual_rms": 0.02,
+      "min_excitation_rad": 0.02,
+      "dead_band": 0.1,
+      "max_age_steps": 3
+    },
+    "telemetry": {
+      "exact": {
+        "position_noise_rad": 0.0,
+        "torque_noise_nm": 0.0,
+        "position_bias_rad": 0.0,
+        "torque_bias_nm": 0.0,
+        "torque_scale": 1.0,
+        "latency_min": 0,
+        "latency_max": 0,
+        "dropout": 0.0,
+        "bound_position_rad": 1e-05,
+        "bound_torque_nm": 0.001,
+        "velocity_error_rad_s": 0.0,
+        "bound_velocity_rad_s": 0.0
+      }
+    },
+    "families": {
+      "gain_085": {
+        "name": "gain_085",
+        "gain": 0.85,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 1.0,
+          "latency_min": 0,
+          "latency_max": 0,
+          "dropout": 0.0,
+          "bound_position_rad": 1e-05,
+          "bound_torque_nm": 0.001,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": ""
+      },
+      "gain_070": {
+        "name": "gain_070",
+        "gain": 0.7,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 1.0,
+          "latency_min": 0,
+          "latency_max": 0,
+          "dropout": 0.0,
+          "bound_position_rad": 1e-05,
+          "bound_torque_nm": 0.001,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": ""
+      },
+      "gain_055": {
+        "name": "gain_055",
+        "gain": 0.55,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 1.0,
+          "latency_min": 0,
+          "latency_max": 0,
+          "dropout": 0.0,
+          "bound_position_rad": 1e-05,
+          "bound_torque_nm": 0.001,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": ""
+      },
+      "gain_070_return": {
+        "name": "gain_070_return",
+        "gain": 0.7,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": [
+          100,
+          150
+        ],
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 1.0,
+          "latency_min": 0,
+          "latency_max": 0,
+          "dropout": 0.0,
+          "bound_position_rad": 1e-05,
+          "bound_torque_nm": 0.001,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": "unannounced return to healthy gain"
+      },
+      "healthy": {
+        "name": "healthy",
+        "gain": 1.0,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 1.0,
+          "latency_min": 0,
+          "latency_max": 0,
+          "dropout": 0.0,
+          "bound_position_rad": 1e-05,
+          "bound_torque_nm": 0.001,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": "no plant change; measures false adaptation at rest"
+      },
+      "sensor_scale_080": {
+        "name": "sensor_scale_080",
+        "gain": 1.0,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 0.8,
+          "latency_min": 0,
+          "latency_max": 0,
+          "dropout": 0.0,
+          "bound_position_rad": 0.0,
+          "bound_torque_nm": 0.0,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": "healthy motor, effort sensor reads 80%: identifiability confound"
+      },
+      "sensor_bias": {
+        "name": "sensor_bias",
+        "gain": 1.0,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 2.0,
+          "torque_scale": 1.0,
+          "latency_min": 0,
+          "latency_max": 0,
+          "dropout": 0.0,
+          "bound_position_rad": 0.0,
+          "bound_torque_nm": 0.0,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": "healthy motor, constant effort bias"
+      },
+      "damping_x3": {
+        "name": "damping_x3",
+        "gain": 1.0,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 3.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 1.0,
+          "latency_min": 0,
+          "latency_max": 0,
+          "dropout": 0.0,
+          "bound_position_rad": 1e-05,
+          "bound_torque_nm": 0.001,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": "healthy actuators, tripled passive joint losses after onset"
+      },
+      "stale_telemetry": {
+        "name": "stale_telemetry",
+        "gain": 0.7,
+        "joint_group": "legs",
+        "onset_range": [
+          75,
+          125
+        ],
+        "return_after": null,
+        "damping_scale": 1.0,
+        "telemetry": {
+          "position_noise_rad": 0.0,
+          "torque_noise_nm": 0.0,
+          "position_bias_rad": 0.0,
+          "torque_bias_nm": 0.0,
+          "torque_scale": 1.0,
+          "latency_min": 5,
+          "latency_max": 10,
+          "dropout": 0.0,
+          "bound_position_rad": 0.0,
+          "bound_torque_nm": 0.0,
+          "velocity_error_rad_s": 0.0,
+          "bound_velocity_rad_s": 0.0
+        },
+        "description": "gain fault seen through 100-200 ms old packets"
+      }
+    },
+    "candidate_available": false,
+    "world_model": null
+  },
+  "elapsed_seconds": 1624.8
+}

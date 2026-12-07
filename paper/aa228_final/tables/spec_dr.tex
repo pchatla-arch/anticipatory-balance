@@ -1,0 +1,18 @@
+\begin{table}[!t]\centering\caption{Training-time domain randomization (\texttt{foresight/envs/g1\_impact/randomize.py}), the injected fault and the declared telemetry model (bench registration).}\label{tab:dr}\footnotesize
+\begin{tabular}{@{}ll@{}}\toprule term & range\\\midrule
+foot--floor friction & $\mathcal U(0.4,1.0)$\\
+joint dry friction (per joint) $\times$ & $\mathcal U(0.5,2.0)$\\
+joint rotor inertia $\times$ & $\mathcal U(1.0,1.05)$\\
+link masses $\times$ & $\mathcal U(0.9,1.1)$\\
+torso mass (kg) $+$ & $\mathcal U(-1.0,1.0)$\\
+projectile mass (kg) & $\mathcal U(1,8)$\\
+initial joint position (rad) $+$ & $\mathcal U(-0.05,0.05)$\\
+leg-servo gain $g$, fine-tuning (12 servos) & $\mathcal U(g_{\min},1)$\\
+curriculum $g_{\min}$ per stage & 0.85, 0.70, 0.55\\
+fault probability / onset & 0.5 / first 100 steps\\
+telemetry position / torque noise & 2\,mrad / 0.5\,N$\cdot$m\\
+telemetry velocity error & 0.5\,rad/s\\
+telemetry latency / dropout & 1--3 ticks / 2\,\%\\
+RLS forgetting / initial covariance & 0.9 / 1000\\
+gain clip & [0.2, 1.5]\\
+\bottomrule\end{tabular}\end{table}

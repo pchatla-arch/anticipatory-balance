@@ -1,0 +1,15 @@
+{
+  "a_cont": -23.6286549047055,
+  "b_cont": 6.477847143305516,
+  "a_brace": -19.44106562447943,
+  "b_brace": 4.785327865815438,
+  "n_cont": 511,
+  "n_brace": 503,
+  "brace_lead": 0.5,
+  "a_brace_lead": -18.15209963733896,
+  "b_brace_lead": 4.980737169438276,
+  "c_lead": -4.2816853984732,
+  "lead_max": 0.5,
+  "n_brace_lead": 2023,
+  "source": "results/E6b_oracle_v2/episodes.csv"
+}
