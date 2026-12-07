@@ -163,7 +163,7 @@ def bars_cost(cells):
     arms = [("estimated_inverse", "RLS inverse"), ("wm_cautious", "cautious law"), ("wm_rollout", "imagined outcome")]
     cols = [mv.COL["estimated_inverse"], "#b8862b", mv.COL["wm_rollout"]]
     n = cell(cells, "healthy", "none")["n"]
-    fig = mv.base("The price of acting at once")
+    fig = mv.base("Among the rules that act at once: tracking against restraint")
     panels = [("Unneeded correction on a healthy robot (rad)", [cell(cells, "healthy", m)["mean_harmful_offset_rad"] for m, _ in arms], "{:.3f}"),
               ("Loss under stale telemetry (5–10 ticks old)", [cell(cells, "stale_telemetry", m)["mean_postfault_loss"] for m, _ in arms], "{:.3f}")]
     for j, (ttl, vals, fmt) in enumerate(panels):
@@ -285,6 +285,14 @@ def main(argv=None):
     assert all(nfalls(cells, "gain_055", m) == 0 for m in ("estimated_inverse", "wm_cautious", "wm_rollout"))
     assert 1 / 7 < harm_ratio < 1 / 5, harm_ratio
     assert f_stale_c == 2 and nfalls(cells, "stale_telemetry", "wm_rollout") == 0
+    import csv
+    trec = {}
+    for r in csv.DictReader(open("results/trec_dev_oracle_delay_v0/episodes.csv")):
+        if r["method"].startswith("oracle_delay_"):
+            trec.setdefault(int(r["method"].rsplit("_", 1)[1]), []).append(r["fell"] == "True")
+    safe = max(k for k in trec if all(not any(trec[j]) for j in trec if j <= k))
+    assert safe == 15 and any(trec[20]), safe
+    say_safe = "fifteen"
     num = {50: "fifty", 54: "fifty-four"}
     say_gate, say_unc = num[f_gate], num[f_unc]
 
@@ -331,12 +339,13 @@ def main(argv=None):
         ("results", H(bars_falls(cells)),
          f"At the severe fault, the rules that wait for confidence fail. A confidence gate falls in {say_gate} of sixty-four episodes. Weighting the correction by the model's own uncertainty falls in {say_unc}. "
          "The reason is timing. Uncertainty is highest just after the fault, which is exactly when the correction is needed. "
-         "The rules that act at once do not fall: the plain inverse, the cautious law, and choosing the weight by imagined outcome."),
+         "The rules that act at once do not fall: the plain inverse, the cautious law, and choosing the weight by imagined outcome. "
+         f"A direct test confirms it. Even a perfect correction, applied more than about {say_safe} control steps late, starts to lose the walker."),
         ("footage", mv.scene_footage(Path(a.footage)),
          "Here is the same fault on the same seed, rendered. Without correction the walker falls. With the confidence gate it falls a little later. With the bounded inverse correction it keeps walking and completes the route."),
         ("cost", H(bars_cost(cells)),
-         "Acting at once has a price. The plain inverse pushes the largest unneeded correction into a healthy robot. Choosing the weight by imagined outcome cuts that to about a sixth, "
-         "and it still survives stale telemetry, where the cautious law falls twice. That is why it is the chosen design."),
+         "Among the rules that act at once there is a trade. The plain inverse tracks best, but it pushes the largest unneeded correction into a healthy robot. "
+         "Choosing the weight by imagined outcome cuts that to about a sixth, at a small cost in tracking. The learned model buys restraint, not better walking."),
         ("failed_next", H(bullet_card("What did not work, and what a conference paper needs", [
             ("Extra training seeds did not finish", "The world model and the history walker are reported at one seed; the launch tooling, not the method, lost the runs."),
             ("Two neighbouring projects were set aside", "Foresight (bracing for a seen impact) and DECIDE (a learned intervention selector): in both, a simple rule on the point estimate left the learned decision layer almost nothing to gain."),
