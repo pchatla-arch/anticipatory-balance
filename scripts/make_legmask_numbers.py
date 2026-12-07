@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Leg-mask diagnostic: the ungated RLS inverse limited to the 12 leg servos (the world-model arms' mask), development split, n=8, declared telemetry.
-Input:  results/legmask_dev_v0/episodes.csv (estimated_inverse, estimated_inverse_legs), results/bench_dev_wm_v0/declared/episodes.csv (wm_rollout)
+Input:  results/legmask_dev_v1_300/episodes.csv (estimated_inverse, estimated_inverse_legs), results/bench_dev_wm_v0/declared/episodes.csv (wm_rollout)
 Output: paper/aa228_final/tables/legmask_numbers.tex (macros)"""
 import csv
 from collections import defaultdict
@@ -12,7 +12,7 @@ def load(path):
     for r in csv.DictReader(open(path)):
         d[(r["family"], r["method"])].append(r)
     return d
-a = load(ROOT / "results/legmask_dev_v0/episodes.csv")
+a = load(ROOT / "results/legmask_dev_v1_300/episodes.csv")
 b = load(ROOT / "results/bench_dev_wm_v0/declared/episodes.csv")
 m = lambda d, k, col: float(np.mean([float(r[col]) for r in d[k]]))
 H = {"all": m(a, ("healthy", "estimated_inverse"), "harmful_offset_rad"), "legs": m(a, ("healthy", "estimated_inverse_legs"), "harmful_offset_rad"),
